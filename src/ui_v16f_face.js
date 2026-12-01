@@ -11,13 +11,16 @@ const FACE2_IRIS={afri:['#3b2416','#2a180e'],indi:['#3b2416','#4a2e1a'],chin:['#
 function face2Shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return '#'+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1);}
 function faceV2(x,size,o){o=o||{};const name=x.name||(x.first+' '+x.surname)||'x',sd=hsh(name),age=x.age||0,sex=x.sex||'M',c=x.c||x.cult||(typeof P!=='undefined'&&P&&P.cult)||'hisp';
   const R=k=>(hsh(name+'|'+k)%1000)/1000;
-  const sk=(SKIN[c]||SKIN.hisp)[sd%4],skD=face2Shade(sk,-.16),skDD=face2Shade(sk,-.32),skL=face2Shade(sk,.18);
+  /* v2.6f: aspecto elegido (P.look, opcional); sin elección se usa el cálculo por nombre de siempre */
+  const LK=(x.look&&typeof V26F_PAL!=='undefined')?x.look:{};
+  const sk=(LK.sk!=null&&V26F_PAL.sk[LK.sk])?V26F_PAL.sk[LK.sk]:(SKIN[c]||SKIN.hisp)[sd%4],skD=face2Shade(sk,-.16),skDD=face2Shade(sk,-.32),skL=face2Shade(sk,.18);
   const darkHair=['afri','indi','chin','japo','core','arab','pers','turc','seas','hisp','luso'].includes(c);
   let hc=HAIR[darkHair?(sd>>>3)%3:(sd>>>3)%7];
+  if(LK.hc!=null&&V26F_PAL.hc[LK.hc])hc=V26F_PAL.hc[LK.hc];
   const gray=age<45?0:Math.min(1,(age-45)/30+R('gr')*.25);if(gray>.15)hc=gray>.85?'#e4e4e4':gray>.5?'#a8a8a8':face2Shade(hc,.25+gray*.35);
   const hcD=face2Shade(hc,-.28);
   const mood=o.mood!=null?o.mood:60,dead=o.dead,baby=age<3,kid=age<13,teen=age>=13&&age<18,old=age>=60,F=sex==='F';
-  const ir=(FACE2_IRIS[c]||FACE2_IRIS.hisp);const iris=ir[(sd>>>4)%ir.length];
+  const ir=(FACE2_IRIS[c]||FACE2_IRIS.hisp);const iris=(LK.ey!=null&&V26F_PAL.ey[LK.ey])?V26F_PAL.ey[LK.ey]:ir[(sd>>>4)%ir.length];
   const hy=baby?50:48; /* centro de la cabeza */
   const rx=baby?24:kid?21.5:F?19.5:20.5,ry=baby?24:kid?23:25;
   const jaw=F?3:kid?2:5+((sd>>>9)%3); /* mandíbula: más ancha en hombres */
@@ -37,7 +40,7 @@ function faceV2(x,size,o){o=o||{};const name=x.name||(x.first+' '+x.surname)||'x
     return hsM===6?`<path d="M28 44 Q25 62 30 72 L70 72 Q75 62 72 44 Z" fill="${hcD}"/>`:'';};
   s+=backHair();
   /* --- hombros y cuello --- */
-  s+=`<path d="M30 86 Q50 ${baby?80:76} 70 86 L76 100 L24 100 Z" fill="${o.shirt||['#3d6ea8','#a8443d','#3d8a5a','#7a5aa8','#c08a2a','#2f6f6a','#8a3a5a'][sd%7]}"/>`;
+  s+=`<path d="M30 86 Q50 ${baby?80:76} 70 86 L76 100 L24 100 Z" fill="${o.shirt||((LK.sh!=null&&V26F_PAL.sh[LK.sh])?V26F_PAL.sh[LK.sh]:['#3d6ea8','#a8443d','#3d8a5a','#7a5aa8','#c08a2a','#2f6f6a','#8a3a5a'][sd%7])}"/>`;
   s+=`<rect x="44" y="${baby?66:68}" width="12" height="12" fill="${sk}"/><path d="M44 ${baby?70:72} Q50 ${baby?75:77} 56 ${baby?70:72} V${baby?66:68} H44Z" fill="${skD}" opacity=".7"/>`;
   /* --- orejas --- */
   if(!baby||true){const ey0=hy+1;s+=`<ellipse cx="${50-rx+.5}" cy="${ey0}" rx="3.6" ry="5.2" fill="${sk}"/><ellipse cx="${50+rx-.5}" cy="${ey0}" rx="3.6" ry="5.2" fill="${sk}"/><path d="M${50-rx-.6} ${ey0-2} q1.5 2 0 4M${50+rx+.6} ${ey0-2} q-1.5 2 0 4" stroke="${skD}" stroke-width="1.1" fill="none"/>`;
