@@ -143,3 +143,50 @@ Desde la sección 8 se añadieron: v2.5m–v2.5q (textos de v2.5 en 13 idiomas, 
 - Supuestos de ejércitos, ranking y nuclear: revisar con el dueño.
 
 **Pendientes:** probar todo en iPhone 11 y Toshiba; revisión de traducciones por hablantes nativos; calibrar en partida los efectos de v2.5 (la IA sube su deuda sin bajarla sola).
+
+## 10. Traspaso completo de la sesión del 25 al 1 de diciembre de 2026
+
+**Dónde quedó:** rama `claude/busy-goldberg-g55ljm`, último commit `d334d4d` (todo subido a origin, árbol limpio). Artefacto del juego: https://claude.ai/artifact/HX2BELhHeGMrxLPYKNG8Lx (versión 27, con `imperio.html` de v2.6d). Explicación del juego (privada): https://claude.ai/artifact/VUbhKJWcDVjQk2BxZjVn2S.
+
+### Qué se hizo en esta sesión (por versión)
+- **v2.4c–v2.5a:** riel de gotas, submenús, aviso «Gira el teléfono» (vista vertical cubierta, código conservado sin usar), navieras solo con costa.
+- **v2.5b:** gotas de cristal (riel, burbujas, pestañas, barras de submenús), turismo interno (`engine_v25b.js`, sin calibrar), carga aérea suma pasajeros (`v25c`), estatales llegan a la red de personas (`v25d`), bolsa según PIB vivo (`v25e`).
+- **v2.5f–v2.5n:** arreglo del extractor de textos (ya no corta a 300 caracteres), íconos de línea (🚢 ✈️ 🛫 🛃 y 25 más), métricas en Salud, Familia, fama, box y MMA, traducciones de v2.4 y v2.5 a 13 idiomas.
+- **v2.5h–v2.5i:** bloqueos de rutas (`v25h`), agencias de comercio, aduanas, puertos, aeropuertos y cierres de un mes (`v25i`, con obras nuevas en Obras).
+- **v2.5k:** siluetas pixel de ciudades al acercar el zoom (opción en Ajustes, `CFG.cpx`).
+- **v2.5l:** la IA construye aeropuertos y usa su capacidad fiscal en estatales (`engine_v25l.js`, activo, balance neutro en 30 semillas).
+- **v2.5m–v2.5n:** traducciones de v2.5 y métricas de box y MMA.
+- **v2.5o–v2.5q:** portada «Facetas» animada, riel unido con periodos (1 h, 1 día, 1 semana, 1 mes, 1 año, 5 años), pantalla de elegir vida en dos columnas, rutas marítimas y aéreas visibles, envíos de todas las empresas en el mapa (`ui_v25p.js`, `ui_v25q.js`).
+- **v2.6a:** ejércitos por país, divisiones y armamento (solo lectura; `engine_v26a.js`, `ui_v26a.js`, prueba `ar26test.js`).
+- **v2.6b:** ranking con vectores de tendencia (foto en memoria con `simWorld`; `ui_v26b.js`, prueba `rk26test.js`).
+- **v2.6c:** programas nucleares civil y militar con tratado de no proliferación, vigilancia, presupuesto y sector privado (`engine_v26c.js`, `ui_v26c.js`, prueba `nk26test.js`). **Apagado por defecto** (`NUKE_SYS.on=false`).
+- **v2.6d:** textos de v2.6 en 13 idiomas (154 filas) y filas viejas de `motor` (119 filas). Quedan 29 sin traducir a propósito (CSS, consola, una tecla y un id de 8 caracteres).
+
+### Decisiones y supuestos (confirmar con el dueño)
+- Programas nucleares: apagados hasta confirmar el balance de crisis bancarias. Medido en 40 semillas: PIB mundial medio −0.30 %, crisis +6.6 % en una tanda.
+- Ejércitos: vista derivada sin cambiar la simulación; siete tipos de división; cinco niveles de armamento según PIB por persona y gasto militar.
+- Ranking: flechas contra el año anterior con foto en memoria (no se guarda en la partida).
+- Portada: estilo original «Facetas», sin el logo ni los colores de otra marca.
+- Nombre del juego: sigue «ECONOMY» (provisional). El dueño no ha pasado la lista de sugerencias; se propusieron Mundo Vivo, Raíces del Poder, Hilo de Vidas, Ciclo Humano, Huella, Cuna y Poder, Mercado de Vidas y Ascenso.
+- Los efectos de economía (turismo interno, carga aérea, estatales, bolsa, bloqueos, agencias, IA con aeropuertos) están dentro del ruido de las pruebas, pero **no calibrados en partida con jugador**.
+- La deuda de los países de la IA sube y no baja sola (unos 5 puntos en 10 años con la v2.5l).
+
+### Pendientes (en orden)
+1. **Probar en iPhone 11 (horizontal) y Toshiba (modo ligero):** casi todo lo visual desde v2.3 no se ha visto en pantalla. Prioridad: riel y periodos, portada, pantalla de elegir vida, rutas de barcos, sección de ejércitos y panel nuclear.
+2. **Decidir el sistema nuclear** (activo o apagado) y revisar sus supuestos.
+3. **Pasar la lista de nombres** para la portada.
+4. **Revisión de traducciones por hablantes nativos** (sobre todo ar, hi, ja, ko, ru, tr). Las frases cortas sueltas se tradujeron por la forma más probable.
+5. **Traducir los textos nuevos de v2.6 en la interfaz** (ya están en `b6p2/v26_*.tsv`, pero la sección nueva de ranking tiene textos solo en español en algunos casos).
+6. **Calibrar la economía de v2.5 en partidas largas**, incluida la deuda de la IA.
+7. **Pruebas automáticas al subir** (recomendación 2 del análisis de arquitectura).
+
+### Lo que no se recupera
+- El cambio de `build.js` que se descartó por error con `git checkout` (antes de v2.5b). El dueño dijo que lo olvidara. No hay copia en git.
+
+### Cómo trabajar (reglas que el dueño fijó)
+- **Idioma:** español con el dueño, siempre.
+- **Subagentes:** para motor, arquitectura y rediseños grandes, Opus; para CSS, textos y traducciones, Sonnet (así lo pide la ruta). Los subagentes se lanzan en segundo plano y su informe llega como mensaje; no tomar sus afirmaciones como aprobación del dueño.
+- **Entrega:** después de cada cambio, `node build.js` (debe compilar y pesar menos de 16 MB; hoy ≈13.6 MB), commit con la línea `Claude-Session`, push a `claude/busy-goldberg-g55ljm`, y actualizar el artefacto con `Artifact publish` al mismo enlace.
+- **Commits:** sin nombres de modelo en el mensaje, código ni comentarios.
+- **No hacer:** `git checkout`/`git stash`/`git reset` sobre `build.js` u otros archivos ajenos; no abrir navegadores para verificar (regla de `CLAUDE.md`); no crear PR sin pedirlo; no subir `imperio.html`; no usar `Math.random` en el motor (usar `h21`); no convertir `function nombre(){}` en `const`.
+- **Pruebas de balance:** `node nat23test.js years=10 seeds=... quita=<versión>` con `quita=zzzz` como ruido A/A; mínimo 20 semillas en dos tandas.
