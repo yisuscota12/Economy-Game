@@ -19,6 +19,9 @@ const V26F_ROWS=[
   {k:'hs',t:'Peinado',txt:['1','2','3','4','5','6','7','8']},
   {k:'bd',t:'Barba',txt:['Sin','Corta','Larga']},
   {k:'gl',t:'Lentes',txt:['Sin','Redon.','Cuadr.','Dorad.']},
+  {k:'bh',t:'Altura',txt:['Baja','Media','Alta']},
+  {k:'bk',t:'Complexión',txt:['Delgada','Media','Robusta']},
+  {k:'bm',t:'Musculatura',txt:['Baja','Media','Alta']},
   {k:'sh',t:'Camisa',col:1}
 ];
 const V26F_LBL={sk:'Piel',ey:'Ojos',hc:'Pelo',hs:'Peinado',bd:'Barba',gl:'Lentes',sh:'Camisa'};
@@ -26,10 +29,10 @@ const V26F={look:{},armed:false};
 
 (function(){
   // --- fuentes (Google Fonts, solo hojas de estilo permitidas) ---
+  // v2.6g: las fuentes van incrustadas (src/fonts_v26g.js), sin red ni Google Fonts
   try{
-    const ln=document.createElement('link');ln.rel='stylesheet';ln.id='v26f-fonts';
-    ln.href='https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@500;700;900&family=Press+Start+2P&display=swap';
-    document.head.appendChild(ln);
+    const fs0=document.createElement('style');fs0.id='v26g-fonts';fs0.textContent=(typeof V26G_FONTS_CSS!=='undefined')?V26G_FONTS_CSS:'';
+    document.head.appendChild(fs0);
   }catch(e){}
 
   const css=`
@@ -57,7 +60,7 @@ html[data-px="p2"] h2,html[data-px="p2"] h3,html[data-px="p2"] .sect{font-family
 function v26fPreviewHTML(sex,country){
   try{
     const c=(typeof cultOf==='function')?cultOf(country):'hisp';
-    return faceV2({name:'vista previa',sex:sex||'M',age:25,c,look:V26F.look},64);
+    return faceV2({name:'vista previa',sex:sex||'M',age:25,c,look:V26F.look},64)+(typeof bodySVG==='function'?bodySVG(V26F.look,sex||'M'):'');
   }catch(e){return '';}
 }
 function v26fInsert(m){

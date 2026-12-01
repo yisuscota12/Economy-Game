@@ -68,7 +68,7 @@ function tourShow(){if(!TUR)return;const [sel,t,x]=TOUR[TUR.i];const el=sel&&doc
   const below=!r||r.top+r.height/2<H/2;TUR.box.style.top=below?Math.min(H-200,(r?Math.min(r.bottom,H*.7):H*.3)+14)+'px':'auto';TUR.box.style.bottom=below?'auto':(H-r.top+14)+'px';
   TUR.box.querySelector('#tNx').onclick=e=>{e.stopPropagation();tourStep(1);};TUR.box.querySelector('#tSk').onclick=e=>{e.stopPropagation();endTour(1);};}
 // se ofrece solo la primera vez que hay partida en pantalla
-(function(){let tried=false;setInterval(()=>{if(tried||TUR)return;try{if(!P||!P.alive||CFG.tut)return;}catch(e){return;}
+(function(){let tried=false;setInterval(()=>{if(tried||TUR||document.body.classList.contains('cvon'))return;try{if(!P||!P.alive||CFG.tut)return;}catch(e){return;}
   if($('modal').classList.contains('on')||$('sheet').classList.contains('on'))return;tried=true;setTimeout(startTour,600);},1500);})();
 
 /* ----- entradas en el menú Más ----- */

@@ -52,8 +52,8 @@ html.v4lt .cv-flt{display:none}
       _cs(prev);
       try{
         const c=document.getElementById('cover');if(!c)return;
-        c.querySelectorAll('.cv-flt').forEach(n=>n.remove());
-        if(c.classList.contains('cv-facetas'))c.insertAdjacentHTML('afterbegin',FL);
+        c.querySelectorAll('.cv-flt,.cv-flt2').forEach(n=>n.remove());
+        if(c.classList.contains('cv-facetas'))c.insertAdjacentHTML('afterbegin',V26G_FLOATERS());
       }catch(e){}
     };
   }
