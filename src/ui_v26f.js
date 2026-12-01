@@ -13,7 +13,15 @@ const V26F_PAL={
   hc:['#1b1410','#4a2e1a','#8a5a2b','#d6b36a','#b8432a','#e6e6ea'],
   sh:['#3d6ea8','#a8443d','#3d8a5a','#7a5aa8','#c08a2a','#2f6f6a','#8a3a5a']
 };
-const V26F_LBL={sk:'Piel',ey:'Ojos',hc:'Pelo',sh:'Camisa'};
+// filas del selector: col = colores (usa V26F_PAL), txt = opciones con texto; sin valor (A) = automático
+const V26F_ROWS=[
+  {k:'sk',t:'Piel',col:1},{k:'ey',t:'Ojos',col:1},{k:'hc',t:'Pelo',col:1},
+  {k:'hs',t:'Peinado',txt:['1','2','3','4','5','6','7','8']},
+  {k:'bd',t:'Barba',txt:['Sin','Corta','Larga']},
+  {k:'gl',t:'Lentes',txt:['Sin','Redon.','Cuadr.','Dorad.']},
+  {k:'sh',t:'Camisa',col:1}
+];
+const V26F_LBL={sk:'Piel',ey:'Ojos',hc:'Pelo',hs:'Peinado',bd:'Barba',gl:'Lentes',sh:'Camisa'};
 const V26F={look:{},armed:false};
 
 (function(){
@@ -37,6 +45,8 @@ html[data-px="p2"] h2,html[data-px="p2"] h3,html[data-px="p2"] .sect{font-family
 .v26f-sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;color:#fff;font-size:10px;line-height:1}
 .v26f-sw.auto{background:linear-gradient(135deg,#888 49%,#333 51%)}
 .v26f-sw.on{outline:2px solid #f2c14e;outline-offset:2px}
+.v26f-tx{min-width:34px;height:26px;padding:0 6px;border-radius:13px;border:1px solid rgba(255,255,255,.35);background:rgba(10,16,26,.6);color:#eef3f8;font-size:12px;font-weight:700}
+.v26f-tx.on{border-color:#f2c14e;color:#f2c14e}
 .v26f-prev{display:flex;justify-content:center;margin:4px 0}
 .v26f-prev svg{width:64px;height:64px}
 `;
@@ -54,11 +64,11 @@ function v26fInsert(m){
   if(!m||m.querySelector('#v26fBox'))return;
   const sP=m.querySelector('#sP');if(!sP)return;
   const anchor=sP.previousElementSibling;// la etiqueta «País de nacimiento»
-  const rows=['sk','ey','hc','sh'].map(k=>
-    `<div class="v26f-row"><span class="lb">${V26F_LBL[k]}</span>`+
-    `<button type="button" class="v26f-sw auto${V26F.look[k]==null?' on':''}" data-v26k="${k}" data-v26i="-1" title="Automático (según el nombre)">A</button>`+
-    V26F_PAL[k].map((col,i)=>`<button type="button" class="v26f-sw${V26F.look[k]===i?' on':''}" data-v26k="${k}" data-v26i="${i}" style="background:${col}" title="${V26F_LBL[k]} ${i+1}"></button>`).join('')+
-    `</div>`).join('');
+  const rows=V26F_ROWS.map(r=>{const k=r.k;
+    const opts=r.col?V26F_PAL[k].map((col,i)=>`<button type="button" class="v26f-sw${V26F.look[k]===i?' on':''}" data-v26k="${k}" data-v26i="${i}" style="background:${col}" title="${r.t} ${i+1}"></button>`).join('')
+      :r.txt.map((t,i)=>`<button type="button" class="v26f-tx${V26F.look[k]===i?' on':''}" data-v26k="${k}" data-v26i="${i}">${t}</button>`).join('');
+    return `<div class="v26f-row"><span class="lb">${r.t}</span>`+
+    `<button type="button" class="v26f-sw auto${V26F.look[k]==null?' on':''}" data-v26k="${k}" data-v26i="-1" title="Automático">A</button>`+opts+`</div>`;}).join('');
   const box=`<div class="v26f-box" id="v26fBox"><div class="sect">Aspecto</div><div class="v26f-prev" id="v26fPrev">${v26fPreviewHTML(m.querySelector('#sX')&&m.querySelector('#sX').value,sP.value)}</div>${rows}</div>`;
   if(anchor)anchor.insertAdjacentHTML('beforebegin',box);else sP.insertAdjacentHTML('beforebegin',box);
   const refresh=()=>{const pv=m.querySelector('#v26fPrev');if(pv)pv.innerHTML=v26fPreviewHTML(m.querySelector('#sX').value,sP.value);};

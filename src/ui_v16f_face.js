@@ -24,7 +24,7 @@ function faceV2(x,size,o){o=o||{};const name=x.name||(x.first+' '+x.surname)||'x
   const hy=baby?50:48; /* centro de la cabeza */
   const rx=baby?24:kid?21.5:F?19.5:20.5,ry=baby?24:kid?23:25;
   const jaw=F?3:kid?2:5+((sd>>>9)%3); /* mandíbula: más ancha en hombres */
-  const hsM=(sd>>>5)%8,hsF=(sd>>>6)%8;
+  const hsM=(LK.hs!=null)?LK.hs%8:(sd>>>5)%8,hsF=(LK.hs!=null)?LK.hs%8:(sd>>>6)%8;
   let s=`<svg viewBox="0 0 100 100" width="${size}" height="${size}" class="face${dead?' dead':''}${size<56?' px2':' px3'}"><circle cx="50" cy="50" r="49" fill="${o.bg||'#22303f'}"/>`;
   /* --- pelo de atrás (largo) --- */
   const backHair=()=>{if(baby)return '';
@@ -105,8 +105,11 @@ function faceV2(x,size,o){o=o||{};const name=x.name||(x.first+' '+x.surname)||'x
       default:h=`M${L-.5} ${hy-3} Q${L-1.5} ${T-2.5} 50 ${T-3} Q${Rr+1.5} ${T-2.5} ${Rr+.5} ${hy-3} Q${Rr-2} ${T+3+r0} ${58} ${T+6+r0} Q50 ${T+4+r0} ${42} ${T+6+r0} Q${L+2} ${T+3+r0} ${L-.5} ${hy-3}Z`;}} /* ondulado */
     s+=`<path d="${h}" fill="${hc}"/><path d="${h}" fill="none" stroke="${hcD}" stroke-width=".8" opacity=".6"/>`;
     if(!F&&hsM===4||F&&hsF===4){for(let i=0;i<11;i++){const a=Math.PI*(1.04+i*.092),cx=50+Math.cos(a)*(rx+2.2),cy=hy-3+Math.sin(a)*(ry+2.2);s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="${hc}"/>`;}}}
+  /* --- barba (v2.6f, solo si se eligió en P.look; 1 = corta, 2 = larga) --- */
+  if(!F&&!kid&&LK.bd>0){const bl=LK.bd===2?9:5;
+    s+=`<path d="M${50-rx+1} ${hy+3} Q${50-rx+3} ${hy+ry+bl} 50 ${hy+ry+bl+1.5} Q${50+rx-3} ${hy+ry+bl} ${50+rx-1} ${hy+3} Q${50+rx-5} ${hy+ry-3} 50 ${hy+ry-2} Q${50-rx+5} ${hy+ry-3} ${50-rx+1} ${hy+3}Z" fill="${hcD}" opacity=".9"/>`;}
   /* --- lentes --- */
-  if(age>=14&&(sd>>>10)%5===0||old&&(sd>>>10)%3===0){const g=(sd>>>11)%3,gc=g===2?'#7a4a1a':'#1e1e1e';
+  if(LK.gl!=null?LK.gl>0:(age>=14&&(sd>>>10)%5===0||old&&(sd>>>10)%3===0)){const g=(LK.gl!=null)?LK.gl-1:(sd>>>11)%3,gc=g===2?'#7a4a1a':'#1e1e1e';
     s+=g===1?`<rect x="${50-ex-5}" y="${ey-3.6}" width="10" height="7" rx="2" fill="#9fd0ff" fill-opacity=".12" stroke="${gc}" stroke-width="1.5"/><rect x="${50+ex-5}" y="${ey-3.6}" width="10" height="7" rx="2" fill="#9fd0ff" fill-opacity=".12" stroke="${gc}" stroke-width="1.5"/>`
       :`<circle cx="${50-ex}" cy="${ey}" r="5.3" fill="#9fd0ff" fill-opacity=".12" stroke="${gc}" stroke-width="${g===2?1.8:1.4}"/><circle cx="${50+ex}" cy="${ey}" r="5.3" fill="#9fd0ff" fill-opacity=".12" stroke="${gc}" stroke-width="${g===2?1.8:1.4}"/>`;
     s+=`<path d="M${50-ex+5} ${ey-.5} Q50 ${ey-2} ${50+ex-5} ${ey-.5}M${50-ex-5.2} ${ey-1} L${50-rx} ${ey-2}M${50+ex+5.2} ${ey-1} L${50+rx} ${ey-2}" stroke="${gc}" stroke-width="1.2" fill="none"/>`;}
