@@ -1,60 +1,49 @@
-/* ===== v2.6h — riel solo con temporalidades, botones del personaje a su lado y Más abajo a la izquierda; cuerpo más detallado =====
-   1) Riel (horizontal, html.v3m body.land): quedan los periodos de tiempo y el avance. Acciones y Carrera pasan a una columna
-      junto a la ficha de Personaje (al abrirla). Nación queda en el botón País (arriba a la derecha). Más pasa a un botón
-      flotante abajo a la izquierda, como los del mapa.
-      Los botones originales no se borran: quedan ocultos y los nuevos les delegan el toque, así que sus menús no cambian.
+/* ===== v2.6i — riel solo con temporalidades; Acciones y Carrera a la izquierda de la ficha del personaje; Más en la columna de zoom; cuerpo más detallado =====
+   1) Riel (horizontal, html.v3m body.land): quedan los periodos de tiempo y el avance. Nación queda en el botón País.
+      Acciones y Carrera aparecen en el riel solo mientras la ficha del personaje (#topCard) está abierta.
+      Más pasa a la columna de zoom, abajo a la izquierda, y el zoom sube para dejarle lugar.
+      Los botones originales no se borran: quedan ocultos y el botón nuevo delega el toque, así que sus menús no cambian.
    2) Cuerpo: ropa (camiseta, camisa con cuello, chaqueta, vestido), tatuaje (brazo u hombro) y accesorio (reloj o collar).
       Campos opcionales en P.look: pr, tt, ac. Reemplaza el dibujo de ui_v26g.js (bodySVG).
    Solo interfaz y campos opcionales. No toca el motor, IndexedDB, el Worker ni imperioVida_v3 / imperioCfg. */
 
-/* ---------- 1) riel y botones del personaje ---------- */
+/* ---------- 1) riel y botones del personaje ----------
+   Orden de los botones del riel (igual en cualquier idioma): Acciones, Carrera, Nación, Más.
+   Acciones y Carrera solo aparecen cuando la ficha del personaje (#topCard) está abierta.
+   Más pasa a la columna de zoom, abajo a la izquierda; el zoom sube para dejarle sitio. */
 (function(){
   const css=`
-html.v3m body.land .v26h-hid{display:none!important}
+html.v3m body.land .bottom>.in>.nav.v26h-hid{display:none!important}
+html.v3m body.land .bottom>.in>.nav.v26h-pj{display:none!important}
+html.v3m body.land.v26h-pshow .bottom>.in>.nav.v26h-pj{display:flex!important}
 html.v3m body.land .bottom>.in{background:rgba(10,18,30,.3)!important}
-.v26h-btn{display:none}
-html.v3m body.land .v26h-mas{display:flex;position:fixed;left:calc(var(--v3l,94px) + 12px);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:24;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,26,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#eef3f8;font-size:11px;font-weight:700;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
-html.v3m body.land .v26h-pc{display:none;position:fixed;left:calc(env(safe-area-inset-left) + 10px);top:50%;transform:translateY(-50%);z-index:24;flex-direction:column;gap:8px}
-html.v3m body.land body.v26h-pshow .v26h-pc{display:flex}
-html.v3m body.land .v26h-pc button{width:64px;height:60px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,26,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#eef3f8;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
-html.v4lt .v26h-mas,html.v4lt .v26h-pc button{backdrop-filter:none;-webkit-backdrop-filter:none}
+html.v3m body.land .v26h-mas{display:flex;position:fixed;left:110px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,26,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#eef3f8;font-size:9px;font-weight:700;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+html.v3m body.land .zoom{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 64px)!important}
+html.v4lt .v26h-mas{backdrop-filter:none;-webkit-backdrop-filter:none}
 `;
   const st=document.createElement('style');st.id='v26h-css';st.textContent=css;document.head.appendChild(st);
 })();
 
-const V26H={pj:false,done:false};
+const V26H={done:false};
 function v26hRail(){
   if(V26H.done)return;
   const bt=document.querySelector('.bottom');if(!bt)return;
-  const btns=[...bt.querySelectorAll('button')];
+  const navs=[...bt.querySelectorAll('.nav')];
+  if(navs.length<4)return;// el riel aún no está montado: se reintenta
   const txt=b=>(b.textContent||'').replace(/\s+/g,' ').trim();
-  const acc=btns.find(b=>/^\W*Acciones/.test(txt(b)));
-  const car=btns.find(b=>/^\W*Carrera/.test(txt(b)));
-  const nac=btns.find(b=>/^\W*Nación/.test(txt(b)));
-  const mas=btns.find(b=>/^\W*Más/.test(txt(b)));
-  if(!acc&&!car&&!mas)return;// el riel aún no está montado: se reintenta
+  const pick=(re,i)=>navs.find(b=>re.test(txt(b)))||navs[i];
+  const acc=pick(/Acciones|Actions/,0), car=pick(/Carrera|Career/,1), nac=pick(/Nación|Nacion|Nation/,2), mas=pick(/Más|More/,3);
   V26H.done=true;
-  [acc,car,nac,mas].forEach(b=>{if(b)b.classList.add('v26h-hid');});
-  // Más flotante abajo a la izquierda (delega el toque al original)
-  if(mas){const m=document.createElement('button');m.type='button';m.className='v26h-mas';m.setAttribute('aria-label','Más');m.innerHTML=mas.innerHTML;m.onclick=()=>mas.click();document.body.appendChild(m);V26H.mas=m;}
-  // columna del personaje: Acciones y Carrera
-  const pc=document.createElement('div');pc.className='v26h-pc';pc.setAttribute('role','group');pc.setAttribute('aria-label','Acciones del personaje');
-  [[acc,'Acciones'],[car,'Carrera']].forEach(([b,lbl])=>{if(!b)return;const x=document.createElement('button');x.type='button';x.setAttribute('aria-label',lbl);x.innerHTML=b.innerHTML;x.onclick=()=>b.click();pc.appendChild(x);});
-  document.body.appendChild(pc);
+  acc.classList.add('v26h-pj');car.classList.add('v26h-pj');
+  [nac,mas].forEach(b=>b.classList.add('v26h-hid'));
+  // Más flotante en la columna de zoom (delega el toque al original del riel)
+  const m=document.createElement('button');m.type='button';m.className='v26h-mas';m.setAttribute('aria-label',txt(mas)||'Más');m.innerHTML=mas.innerHTML;m.onclick=()=>mas.click();document.body.appendChild(m);
+  // la ficha del personaje es #topCard: mientras esté visible, se muestran Acciones y Carrera en el riel
+  const tc=document.getElementById('topCard');
+  const shown=()=>{if(!tc)return false;const cs=getComputedStyle(tc),r=tc.getBoundingClientRect();return cs.display!=='none'&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)>0.5&&r.width>0;};
+  setInterval(()=>{document.body.classList.toggle('v26h-pshow',shown()||(typeof TUR!=='undefined'&&!!TUR));},250);
 }
-
-// la columna aparece solo cuando la ficha abierta es la del personaje
-(function(){
-  document.addEventListener('click',e=>{
-    const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;
-    if(b.dataset.v==='pj'||/Personaje/.test((b.textContent||'').trim()))V26H.pj=true;
-  },true);
-  const sh=document.getElementById('sheet');
-  const sync=()=>{const on=!!(sh&&sh.classList.contains('on'));document.body.classList.toggle('v26h-pshow',on&&V26H.pj);if(!on)V26H.pj=false;};
-  if(sh)new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['class']});
-  // reintenta montar el riel hasta que exista (se monta al cargar la partida)
-  let n=0;const iv=setInterval(()=>{v26hRail();if(V26H.done||++n>120)clearInterval(iv);},500);
-})();
+(function(){let n=0;const iv=setInterval(()=>{v26hRail();if(V26H.done||++n>120)clearInterval(iv);},500);})();
 
 /* ---------- 2) cuerpo más detallado (reemplaza bodySVG de ui_v26g.js) ---------- */
 // look: bh altura (0 baja, 1 media, 2 alta), bk complexión, bm musculatura, pr ropa (0 camiseta, 1 camisa, 2 chaqueta, 3 vestido),
@@ -107,3 +96,60 @@ function bodySVG(look,sex){
   }
   return `<svg class="v26g-body" viewBox="0 0 100 200" aria-hidden="true"><g transform="translate(50 200) scale(1 ${hs}) translate(-50 -200)">${s}</g></svg>`;
 }
+
+// al ocultar el modal se quita la clase de pantalla completa de «Nueva partida» (v2.6g)
+(function(){
+  if(typeof hideModal!=='function')return;
+  const _hm=hideModal;
+  hideModal=function(){const m=document.getElementById('modal');if(m)m.classList.remove('v26g-full');return _hm.apply(this,arguments);};
+})();
+
+/* ---------- 3) recorrido guiado: 23 tarjetas, una idea por tarjeta ----------
+   Orden: observar (mapa, personaje) → actuar (tiempo, acciones, carrera) → ritmo (periodos, avanzar, noticias)
+   → decidir (zoom, país, ejército) → explorar (Más: familia, economía, guía) → cierre.
+   «Saltar» termina el recorrido en cualquier momento; «Guía» en Más lo repite. Se aplica después de fixTour (ui_v25g.js).
+   Durante el recorrido, Acciones y Carrera quedan visibles en el riel para que no cambie la forma de la pantalla. */
+const V26J_STEPS=[
+ [null,'Bienvenido a ECONOMY','Vives año por año en el mundo real de 2026. Este recorrido es corto: puedes saltarlo.'],
+ [null,'Tu objetivo','Vivir bien y, si quieres, llegar al poder. Cada decisión suma o resta.'],
+ ['#mapWrap','Mueve el mapa','Arrastra para moverte y pellizca para acercar.'],
+ ['#mapWrap','Toca una provincia','Verás su población, su economía y las acciones posibles allí.'],
+ ['.mmodes','Modos de mapa','Cambian lo que ves: política, terreno, riqueza, población o felicidad.'],
+ ['#topCard','Tu personaje','Nombre, edad, dinero y año.'],
+ ['#topCard','Tus atributos','Salud, felicidad, inteligencia, apariencia e influencia. Cuídalos: abren o cierran opciones.'],
+ ['#nAct','Tu tiempo libre','Cada año tienes 120 días. Cada acción gasta días; se recuperan unos 10 al mes.'],
+ ['#nAct','Acciones','Estudiar cuesta unos 30 días; una cita, unos 5; una campaña, unos 45. Repetir una acción el mismo año rinde menos.'],
+ ['#nCar','Carrera','Empleos, estudios y trayectorias: política, militar, empresa o fama.'],
+ ['#v5per','Cuánto avanzar','Elige hora, día, semana, mes, año o 5 años.'],
+ ['#ageBtn','Avanzar','Pulsa para avanzar el periodo elegido. Envejeces al cerrar cada año.'],
+ ['#v5per','Qué corre cada día','Tu tiempo libre y las noticias avanzan a diario. La economía y la guerra cierran al final del mes o del año.'],
+ ['#tick','Noticias','Titulares en vivo. Tócalos para abrir el portal regional, nacional o internacional.'],
+ ['#v5per','El reloj se detiene','Solo se para ante decisiones importantes. Responde con calma: no hay prisa.'],
+ ['#zIn','Zoom','Acerca para ver ciudades, carreteras e iconos de edificios.'],
+ ['#v26jPais','País','Provincias, economía, diplomacia y poder. Se vuelve central cuando gobiernas.'],
+ ['#v26jPais','Ejército y guerra','Divisiones, armamento y conflictos. Cada decisión militar tiene costo político.'],
+ ['.v26h-mas','Más','Personas, bienes, finanzas, dinastía y ajustes.'],
+ ['.v26h-mas','Familia y patrimonio','Tu red de personas, tus bienes y tus deudas viven aquí.'],
+ ['.v26h-mas','Economía y empresas','Bolsa, empresas y precios. Tu dinero puede trabajar o costarte.'],
+ ['.v26h-mas','Guía','Repite este recorrido desde Más → Guía cuando quieras.'],
+ [null,'¡Listo!','Ya conoces lo básico. Tu vida empieza ahora.']
+];
+(function(){
+  if(typeof startTour!=='function'||typeof TOUR==='undefined'||typeof tourShow!=='function')return;
+  const _st=startTour;
+  startTour=function(){
+    const r=_st.apply(this,arguments);
+    try{TOUR.length=0;V26J_STEPS.forEach(s=>TOUR.push(s.slice()));if(typeof TUR!=='undefined'&&TUR)tourShow();}catch(e){}
+    return r;
+  };
+  const _ts=tourShow;
+  tourShow=function(){
+    try{
+      // País: el botón visible de la barra superior (hay copias ocultas en otros menús)
+      const pb=[...document.querySelectorAll('body *')].filter(x=>x.children.length<=2&&/^\W*(Country|País)\s*$/.test((x.textContent||'').trim())&&x.getBoundingClientRect().width>0).sort((a,b)=>a.children.length-b.children.length)[0];
+      if(pb&&pb.id!=='v26jPais')pb.id='v26jPais';
+      if(typeof TUR!=='undefined'&&TUR)document.body.classList.add('v26h-pshow');
+    }catch(e){}
+    return _ts.apply(this,arguments);
+  };
+})();
