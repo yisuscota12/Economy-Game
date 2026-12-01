@@ -10,7 +10,7 @@
      insumos importados, el flete que pagan. Ficha de bolsa de los transportistas que cotizan: su red.
    Textos solo en español (traducción pendiente, ver CONTEXTO_IA.md). */
 
-Object.assign(SH_CL,{nlog:'Flete de las importaciones'});
+Object.assign(SH_CL,{nlog:'Flete y aranceles de las importaciones'});
 (function(){const st=document.createElement('style');st.id='st24a';st.textContent=`
 #lgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .mmodes button.lgt{opacity:.55}.mmodes button.lgt.lgon{opacity:1;border-color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
@@ -42,7 +42,7 @@ function lgBizHTML(b){const m=lgMode(b);const T=bzT(b);let h='';
     if(!C.length)h+=`<div class="hint">No hay envíos ${M.n.toLowerCase()}s que salgan o lleguen a ${G.nations[G.regions[b.r].o].name} este año.</div>`;
     else h+=C.map(fl=>lgFlowRow(fl,g.id)).join('')+`<div class="hint"><span>Toca una ruta para tomarla o dejarla.</span> <span>Cada sucursal cubre una ruta (hasta 8).</span></div>`+(g.au?'':`<button class="btn" id="lgau" style="width:100%">🔄 <span>Asignar rutas automáticamente</span></button>`);}
   const fr=(()=>{try{return lgImpFreight(b);}catch(e){return 0;}})();
-  if(fr&&(T.in||[]).length){const n=lgNat(G.regions[b.r].o);h+=`<div class="hint">🚚 <span>Flete de tus insumos importados:</span> <b>${lgPct(n.tc)}</b> <span>del valor (normal</span> <b>${lgPct(n.tc0)}</b>) → <span>costo de insumos</span> <b class="${fr>0?'dn':'up'}">${pctV(fr)}</b></div>`;}
+  if(fr&&(T.in||[]).length){const n=lgNat(G.regions[b.r].o);h+=`<div class="hint">🚚 <span>Flete y aranceles de tus insumos importados:</span> <b>${lgPct(n.tc+lgAr(G.regions[b.r].o))}</b> <span>del valor (normal</span> <b>${lgPct(n.tc0+lgAr(G.regions[b.r].o))}</b>) → <span>costo de insumos</span> <b class="${fr>0?'dn':'up'}">${pctV(fr)}</b></div>`;}
   return h;}
 {const _sd=showBizD;showBizD=function(i,...a){const r=_sd(i,...a);try{lgBizD(i);}catch(e){console.warn('v24a empresa',e);}return r;};showBizD._shk=1;}
 function lgBizD(i){const B=$('sheetIn');const b=bzList(P)[i];if(!B||!b||!b.v14||B.querySelector('#lgbx'))return;const h=lgBizHTML(b);if(!h)return;
@@ -56,7 +56,7 @@ function showLogi(tab){if(!P||!G)return;lgEnsure();lgFlows();if(tab)LGV.tab=tab;
   let h=`<h3>🚚 Logística</h3><div class="ntabs">${[['red','Red de tu país'],['emp','Transportistas']].map(([k,t])=>`<button data-lgt="${k}" class="${T===k?'on':''}">${t}</button>`).join('')}</div>`;
   if(T==='red'){const F=(LGC.byN[n.id]||[]).slice().sort((a,b)=>b.v-a.v);const imp=F.filter(f=>f.nb===n.id&&!f.dom),exp=F.filter(f=>f.na===n.id&&!f.dom),dom=F.filter(f=>f.dom);
     h+=`<div class="sect">${flag(n.id,14)} <span>${n.name}</span></div>`+v19Tiles([['Eficiencia de la red',o.n?o.sc+'/100':'—',o.n?'50 = normal':'sin importaciones en la red',o.n?shCol(o.sc):''],
-      ['Flete de las importaciones',o.n?lgPct(o.tc):'—',o.n?'normal '+lgPct(o.tc0):''],['Dependencia de importaciones',Math.round(o.dep*100)+' %','de lo que consume en recursos'],
+      ['Flete y aranceles de las importaciones',o.n?lgPct(o.tc+lgAr(n.id)):'—',o.n?'normal '+lgPct(o.tc0+lgAr(n.id)):''],['Dependencia de importaciones',Math.round(o.dep*100)+' %','de lo que consume en recursos'],
       ['Envíos',`${imp.length} · ${exp.length} · ${dom.length}`,'llegan · salen · internos']],2);
     try{const S=['retail','ind'].map(k=>[k,shParts(n,k).filter(([c])=>c==='nlog')]).filter(e=>e[1].length);
       if(S.length)h+=`<div class="sect">🏭 <span>Lo que el transporte mueve en la economía</span></div>`+S.map(([k,L])=>`<div class="v21sr v21sx"><div class="h"><span>${SECT[k][0]}</span><span>${shBar(shOf(n.id,k))} <b>${Math.round(shOf(n.id,k))}</b></span></div><div class="v21cs">${L.map(([c,v])=>`<span class="v21cz"><span>${SH_CL[c]}</span> <b class="${v>=0?'up':'dn'}">${v>=0?'+':'−'}${Math.abs(v).toFixed(1)}</b></span>`).join('')}</div></div>`).join('');}catch(e){}
@@ -85,7 +85,7 @@ function lgFocus(f){const p=RG[f.a].c,q=RG[f.b].c;let dx=q[0]-p[0];if(Math.abs(d
 {const _sb=showBiz;showBiz=function(...a){const r=_sb(...a);try{const B=$('sheetIn');if(B&&P&&!B.querySelector('#lgbz')){const x=document.createElement('button');x.className='btn';x.id='lgbz';x.style.width='100%';
   x.innerHTML='🚚 <span>Logística</span>';x.onclick=()=>showLogi();const a2=B.querySelector('#v21ba');if(a2)a2.append(x);else{const nb=B.querySelector('#bzNew');if(nb)nb.before(x);else B.append(x);}}}catch(e){console.warn('v24a empresas',e);}return r;};showBiz._shk=1;}
 {const _rv=renderView;renderView=function(...a){const r=_rv(...a);try{if(VIEW.v==='pa'&&VIEW.tab==='eco'){const body=$('natBody');if(body&&!body.querySelector('#lgpa')){const n=natOf(P);const o=lgNat(n.id);
-  const d=document.createElement('div');d.id='lgpa';d.innerHTML=`<div class="sect">🚚 <span>Logística</span></div>`+v19Tiles([['Eficiencia de la red',o.n?o.sc+'/100':'—','',o.n?shCol(o.sc):''],['Flete de las importaciones',o.n?lgPct(o.tc):'—',o.n?'normal '+lgPct(o.tc0):'']],2)+
+  const d=document.createElement('div');d.id='lgpa';d.innerHTML=`<div class="sect">🚚 <span>Logística</span></div>`+v19Tiles([['Eficiencia de la red',o.n?o.sc+'/100':'—','',o.n?shCol(o.sc):''],['Flete y aranceles de las importaciones',o.n?lgPct(o.tc+lgAr(n.id)):'—',o.n?'normal '+lgPct(o.tc0+lgAr(n.id)):'']],2)+
    `<button class="btn" style="width:100%">🚚 <span>Logística</span></button>`;body.append(d);d.querySelector('button').onclick=()=>showLogi('red');}}}catch(e){console.warn('v24a país',e);}return r;};}
 {const _ss=showStock;showStock=function(id,...a){const r=_ss(id,...a);try{lgStock(id);}catch(e){console.warn('v24a bolsa',e);}return r;};showStock._shk=1;}
 function lgStock(id){const B=$('sheetIn');if(!B||B.querySelector('#lgst'))return;const a=LG_AI.find(z=>z[5]===id);if(!a||!G.lg)return;const s=G.lg.ai[a[0]];const F=lgFlows().filter(f=>lgCarrier(f).id===a[0]);

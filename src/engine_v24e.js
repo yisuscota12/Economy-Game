@@ -5,3 +5,5 @@
    Sin azar: es una tabla fija. Si el módulo no se carga (quita=v24e), lgArancel no existe y el costo queda como antes. */
 const LG_ARA={'High income':.03,'Upper middle income':.06,'Lower middle income':.08,'Low income':.09};
 function lgArancel(nid){const n=(typeof N0!=='undefined'&&N0[nid])||{};return LG_ARA[n.inc]!=null?LG_ARA[n.inc]:.05;}
+// arancel para la interfaz (0 si el módulo no se carga)
+function lgAr(nid){return typeof lgArancel==='function'?lgArancel(nid):0;}
