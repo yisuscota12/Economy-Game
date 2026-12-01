@@ -1,4 +1,4 @@
-# ECONOMY (antes «Imperio de una Vida») — Contexto completo para otra IA (estado al 25 de noviembre de 2026, versión 2.4c; interfaz v2.4c; textos de las v2.3a–e traducidos a los 13 idiomas; textos de la v2.4a, la v2.4b y la v2.4c solo en español, traducción pendiente)
+# ECONOMY (antes «Imperio de una Vida») — Contexto completo para otra IA (estado al 1 de diciembre de 2026, versión 2.6m; interfaz v2.6m; textos de las v2.3a–e traducidos a los 13 idiomas; textos de la v2.4a, la v2.4b y la v2.4c solo en español, traducción pendiente)
 
 Este documento es para que cualquier IA (u otra persona) pueda continuar el proyecto sin haber visto las conversaciones anteriores. Léelo completo antes de tocar el código. El detalle módulo por módulo está en `LEEME.md`; aquí está el *por qué*, las reglas de la casa, las trampas conocidas y lo que sigue.
 
