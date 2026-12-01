@@ -59,6 +59,7 @@ function bodySVG(look,sex){
 html.v4lt .cv-flt2{display:none}
 @media (prefers-reduced-motion:reduce){.cv-flt2{display:none}}
 #modal.v26g-full{left:6px!important;right:6px!important;top:6px!important;bottom:6px!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important;margin:0!important;overflow-y:auto;overscroll-behavior:contain;border-radius:16px}
+#modal.v26g-full select[data-noi18n]{margin-right:52px}
 .v26g-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,16,26,.85);color:#eef3f8;font-size:18px;line-height:1;padding:0;cursor:pointer}
 .v26f-prev svg.v26g-body{width:70px;height:140px}
 `;
@@ -74,6 +75,7 @@ html.v4lt .cv-flt2{display:none}
   if(typeof showStart==='function'){
     const _st=showStart;
     showStart=function(f,k){
+      try{if(typeof v4DropsClose==='function')v4DropsClose();}catch(e){}
       _st(f,k);
       try{
         const m=document.getElementById('modal');

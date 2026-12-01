@@ -239,7 +239,7 @@ function v4Sprout(id){const nav=$(id);if(!V3.on||document.documentElement.classL
   const same=V4.dn===id&&!d.hidden;V4.dn=id;if(!same)V4.dk=null;
   d.innerHTML=`<i class="v4dn" aria-hidden="true"></i><div class="v4dt" role="menu" aria-label="${v4E((nav.textContent||'').replace(/\d+/g,'').trim())}">${L.map((x,n)=>`<button type="button" class="v4d${V4.dk===x.k?' on':''}" role="menuitem" style="--n:${n}" data-k="${v4E(x.k)}" title="${v4E(x.lab)}"><i>${x.ic}</i><span>${v4E(x.lab)}</span></button>`).join('')}</div>`;
   const nb=nav.getBoundingClientRect();const sh=$('sheet');const sl=sh&&sheetIsOpen()?sh.getBoundingClientRect().left:innerWidth;const left=Math.round(nb.right+4);
-  d.style.left=left+'px';d.style.top=Math.round(nb.top+nb.height/2-31)+'px';d.querySelector('.v4dt').style.maxWidth=Math.max(120,sl-left-26)+'px';
+  d.style.left=left+'px';const tb=$('v3top');const tt=(tb&&getComputedStyle(tb).display!=='none')?Math.round(tb.getBoundingClientRect().bottom+6):0;d.style.top=Math.max(tt,Math.min(Math.round(nb.top+nb.height/2-31),innerHeight-66))+'px';d.querySelector('.v4dt').style.maxWidth=Math.max(120,sl-left-26)+'px';
   d.hidden=false;v4Drag(d.querySelector('.v4dt'));if(same)d.classList.add('v4o');else{d.classList.remove('v4o');void d.offsetWidth;requestAnimationFrame(()=>d.classList.add('v4o'));}}
 function v4DropGo(k){const n=V4.dn;if(!n)return;V4.dk=k;const run=()=>{const B=$('sheetIn');if(!B)return;
     if(k.slice(0,2)==='g:'){const h=B.querySelector(`.v4gh[data-g="${k.slice(2)}"]`);const S=$('sheet');if(h&&S){const top=S.scrollTop+h.getBoundingClientRect().top-S.getBoundingClientRect().top-48;S.scrollTo({top:Math.max(0,top),behavior:'smooth'});h.classList.remove('v4fl');void h.offsetWidth;h.classList.add('v4fl');}}
