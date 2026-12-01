@@ -22,6 +22,9 @@ const V26F_ROWS=[
   {k:'bh',t:'Altura',txt:['Baja','Media','Alta']},
   {k:'bk',t:'Complexión',txt:['Delgada','Media','Robusta']},
   {k:'bm',t:'Musculatura',txt:['Baja','Media','Alta']},
+  {k:'pr',t:'Ropa',txt:['Camiseta','Camisa','Chaqueta','Vestido']},
+  {k:'tt',t:'Tatuaje',txt:['Ninguno','Brazo','Hombro']},
+  {k:'ac',t:'Accesorio',txt:['Ninguno','Reloj','Collar']},
   {k:'sh',t:'Camisa',col:1}
 ];
 const V26F_LBL={sk:'Piel',ey:'Ojos',hc:'Pelo',hs:'Peinado',bd:'Barba',gl:'Lentes',sh:'Camisa'};
