@@ -150,7 +150,7 @@ function lgGood(k){return LG_GOOD[k]||(RES0[k]?RES0[k][0].toLowerCase():k);}
 
 /* ---------- tus empresas: demanda según las rutas y flete de los insumos importados ---------- */
 function lgImpFreight(b){const T=bzT(b);const x=G.regions[b.r];if(!x||!(T.in||[]).length)return 0;const o=lgNat(x.o);if(!o.n)return 0;
-  const R=lgRes(x.o);let w=0;T.in.forEach(([rk,wt])=>{const e=R.find(z=>z.k===rk);if(e&&e.st<=1)w+=wt;});return w*(o.tc-o.tc0);}
+  const R=lgRes(x.o);let w=0;T.in.forEach(([rk,wt])=>{const e=R.find(z=>z.k===rk);if(e&&e.st<=1)w+=wt;});return w*(o.tc-o.tc0+(typeof lgArancel==='function'?lgArancel(x.o):0));}
 {const _bm=bzMonth;bzMonth=function(p,b){if(!b||!b.v14||!G||!G.regions[b.r])return _bm(p,b);const T=bzT(b);let f=1,fr=0;
   try{if(T.lg&&p===P){lgBiz(b);f=lgBizF(b);}fr=lgImpFreight(b);}catch(e){f=1;fr=0;}
   const c0=b.comp,g0=T.gm,n0=b.m?b.m.length:0;if(f!==1)b.comp=(c0==null?1:c0)*f;if(fr)T.gm=1-(1-g0)*(1+fr);

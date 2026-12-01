@@ -525,7 +525,7 @@ Une la lista de la 9c, la hoja de ruta 9b y sus pedidos nuevos. Estimados con tr
 | 3 ✅ (v2.0a, v2.0b) | Modos educativos | Tres modos que unen los actuales (Rápido/Realista + dificultad): **Fácil** (para quien no conoce el juego ni cómo funciona el mundo: menos variables, guía activa, explicaciones simples sin ser infantiles), **Medio** (aprende sin entrar a fondo en mecánicas) y **Realista** (reto disfrutable, todas las mecánicas). En todos se aprende algo real según el nivel: «¿Sabías que…?» con fuentes, glosario y explicación de causas y efectos | 8–12 |
 | 4 ✅ (v2.1a, v2.1b, v2.1c) | Economía conectada | Fase 3 de la 9c | 18–24 |
 | 5 (parte 1 ✅ v2.3a, parte 2 ✅ v2.3b, parte 3 ✅ v2.3c) | Naturaleza y recursos | Fase 4 de la 9c | 20–26 |
-| 6 (parte 1 ✅ v2.4a; logística aérea ✅ v2.4c; parte 2a ✅ v2.6n: eventos de envíos; parte 2b pendiente: agencias y aduanas, puertos como obras, rutas del jugador, estrechos, íconos propios) | Logística | Fase 5 de la 9c (la v2.4c, fase 2 de la lista del dueño, sumó aeropuertos y rutas aéreas, empresas estatales, turismo por provincia y bolsa según el PIB) | 12–16 |
+| 6 (parte 1 ✅ v2.4a; logística aérea ✅ v2.4c; parte 2a ✅ v2.6n: eventos de envíos; parte 2b-i ✅ v2.6n: aduanas y aranceles por grupo de ingreso; pendiente: agencias de comercio, puertos como obras, rutas del jugador, estrechos, íconos propios) | Logística | Fase 5 de la 9c (la v2.4c, fase 2 de la lista del dueño, sumó aeropuertos y rutas aéreas, empresas estatales, turismo por provincia y bolsa según el PIB) | 12–16 |
 | 7 | Política y mundo | Fase 6 de la 9c | 28–36 |
 | 8 | Poder duro | Fase 7 de la 9c | 22–28 |
 | 9 | Etapa E y vida material | Nuevos deportes; casa, vehículos y mascotas (etapa H) | 30–40 |
