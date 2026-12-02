@@ -719,6 +719,9 @@ Al tocar una provincia, su ficha abre con una escena ilustrada generada por regl
 - Estimado: 16–26 h + arte.
 - Alternativa barata: escena vectorial plana por bioma sin colocación procedural (6–10 h).
 
+- **Estado (v2.6s, versión barata, hecha):** `src/ui_v26s.js`, envoltura de `renderSel`. Escena SVG plana por bioma: cielo, colina lejana y suelo en el color del bioma; vegetación según el nombre del bioma (coníferas, dunas, vegetación baja o árboles redondos); casas según población (`min(8, round(2·log10(pop/1000)))`). Semilla FNV-1a del id de provincia. Sin texto nuevo, así que no hay traducciones pendientes. Verificado: 3 provincias con escena, sin errores; captura de Farāh (desierto).
+  - **Pendiente del bloque B:** colocación procedural con muestreo Poisson y 3 variantes por bioma (la versión completa del plan, 16–26 h); ríos y lagos (sin dato hidrográfico en la ficha); fauna y flora (flora sigue oculta hasta la revisión botánica; fauna sin datos en la ficha).
+
 ### 4. Bloque C: gobierno provincial (fase 7)
 - Cada provincia con Apoyo, Inflación local y Riesgo de corrupción (barras de 3 tonos).
 - Ficha con 4 pestañas: Resumen · Civil · Gobierno · Militar.
