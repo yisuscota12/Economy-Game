@@ -45,7 +45,7 @@ void main(){vec2 m=uVB.xy+v*uVB.zw;float px=uVB.z/uView.x;vec3 rel=texture2D(uRe
    c=mix(c,c*vec3(.78,1.08,1.16)+vec3(.03,.09,.11),.6*sh);c*=mix(1.,.78,smoothstep(8.,48.,d));
    float lw=max(px*1.2,.35),fa=clamp(1.6-px,0.,1.);
    float rp=(1.-smoothstep(0.,lw,abs(d-2.6)))*.30+(1.-smoothstep(0.,lw,abs(d-6.5)))*.18+(1.-smoothstep(0.,lw,abs(d-12.)))*.10;
-   c=mix(c,vec3(.80,.92,.97),rp*fa);c+=(vnz(m*.18)-.5)*.035;}
+   c=mix(c,vec3(.80,.92,.97),rp*fa);c+=(vnz(m*.18)-.5)*.035;float cl=.6*vnz(m*.07)+.4*vnz(m*.19);c=mix(c,vec3(.93,.96,.98),smoothstep(.56,.78,cl)*exp(-max(d,0.)/9.)*.38*fa);}
   if(n>.5)c=mix(c,vec3(.04,.06,.09),.55);gl_FragColor=vec4(c,1.);return;}
  vec4 o=lut(id);vec4 ow=own(id);float lum=dot(rel,vec3(.3,.59,.11));
  vec3 c=mix(rel,o.rgb*(.5+.75*lum),uMix);
