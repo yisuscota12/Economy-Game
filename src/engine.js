@@ -84,7 +84,7 @@ function newWorld(mode){
     nations[id]={id,name:d.nm,color:`hsl(${Math.round((i*137.508)%360)} ${48+(i%3)*8}% ${44+((i*7)%4)*4}%)`,
       army:armyIdx(d.milx),stab:d.stab,stab0:d.stab,allies:[],gov:'democracia',leader:rndName(id),alive:true,
       infl:d.infl,price:1,g:d.gdpg,rate:d.lend,approval:RI(35,60),congress:RI(35,60),
-      nextElec:2026+RI(1,d.term),term:d.term,rule:d.rule,gdp:d.gdp,pop:d.pop,trade:0,sanc:0,rec:0};
+      nextElec:2026+RI(1,d.term),term:d.term,rule:d.rule,gdp:d.gdp,pop:d.pop,trade:0,sanc:0,rec:0,treas:Math.round(d.gdp*.01)};
     const rs=byN[id];const pw=r=>Math.pow(RG[r].pop,.75);const cp=rs.reduce((s,r)=>s+pw(r),0),ar=rs.reduce((s,r)=>s+RG[r].area,0)||1;
     // población real (Wikidata) donde existe; el resto se estima por ciudades y superficie
     const est=r=>cp>0?0.55*pw(r)/cp+0.45*RG[r].area/ar:RG[r].area/ar;
