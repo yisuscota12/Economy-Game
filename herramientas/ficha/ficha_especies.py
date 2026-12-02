@@ -67,8 +67,23 @@ def top(reino, geo):
 M = json.load(open(os.path.join(ROOT, 'raw', 'map2.json')))['regions']
 items = list(M.items())
 if args.limite: items = items[:args.limite]
+
+# punto de control: provincias ya consultadas y caché de nombres; se guarda cada 25 provincias
+CKPT = args.salida + '.ckpt.json'
 res, fallos = {}, 0
+if os.path.exists(CKPT):
+    C = json.load(open(CKPT, encoding='utf-8'))
+    res, nombres = C['provincias'], {int(k): v for k, v in C['nombres'].items()}
+    print('retomando desde el punto de control: provincias ya consultadas', len(res), flush=True)
+
+def guardar_control():
+    tmp = CKPT + '.tmp'
+    json.dump({'provincias': res, 'nombres': {str(k): v for k, v in nombres.items()}},
+              open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
+    os.replace(tmp, CKPT)
+
 for n, (rid, r) in enumerate(items, 1):
+    if rid in res: continue
     x0, y0, x1, y1 = r['bb']
     p = [lonlat(x0, y0), lonlat(x1, y0), lonlat(x1, y1), lonlat(x0, y1), lonlat(x0, y0)]
     if any(not all(np.isfinite(v) for v in q) for q in p):
@@ -77,7 +92,9 @@ for n, (rid, r) in enumerate(items, 1):
     fa, fl = top(1, geo), top(6, geo)
     if fa is None or fl is None: fallos += 1
     res[rid] = {'fauna': fa or [], 'flora': fl or []}
-    if n % 100 == 0: print('provincias:', n, flush=True)
+    if n % 25 == 0:
+        guardar_control(); print('provincias:', len(res), flush=True)
+guardar_control()
 json.dump({'fuente': 'GBIF (CC0 / CC BY 4.0), conteo de registros en la caja de la provincia',
            'nota': 'conteo de observación, no de endemismo', 'provincias': res},
           open(args.salida, 'w'), ensure_ascii=False, separators=(',', ':'))

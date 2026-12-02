@@ -63,10 +63,25 @@ for rid, r in items:
         puntos.setdefault(nombre_tesela(lat_, lon_), []).append((rid, float(lon_), float(lat_)))
 print('provincias:', len(items), '| teselas necesarias:', len(puntos), flush=True)
 
-# lectura por teselas
+# lectura por teselas, con punto de control: se guarda cada 25 teselas y al terminar
+CKPT = args.salida + '.ckpt.json'
+hechas, sin_tesela = set(), []
 conteo = collections.defaultdict(collections.Counter)
-sin_tesela = []
+if os.path.exists(CKPT):
+    C = json.load(open(CKPT, encoding='utf-8'))
+    hechas, sin_tesela = set(C['hechas']), C['sin']
+    for rid, d in C['conteo'].items(): conteo[rid] = collections.Counter({int(k): v for k, v in d.items()})
+    print('retomando desde el punto de control: teselas ya leídas', len(hechas), flush=True)
+
+def guardar_control():
+    tmp = CKPT + '.tmp'
+    json.dump({'hechas': sorted(hechas), 'sin': sin_tesela,
+               'conteo': {r: {str(k): v for k, v in c.items()} for r, c in conteo.items()}},
+              open(tmp, 'w', encoding='utf-8'))
+    os.replace(tmp, CKPT)
+
 for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
+    if tesela in hechas: continue
     try:
         with rasterio.open(BASE.format(tesela)) as ds:
             vals_ = list(ds.sample([(p[1], p[2]) for p in pts], indexes=1))
@@ -75,7 +90,10 @@ for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
             if v in CLASES: conteo[rid][v] += 1
     except Exception:
         sin_tesela.append(tesela)   # océano u otra tesela sin publicar
-    if n % 50 == 0: print('teselas leídas:', n, flush=True)
+    hechas.add(tesela)
+    if n % 25 == 0:
+        guardar_control(); print('teselas leídas:', len(hechas), flush=True)
+guardar_control()
 
 res = {}
 for rid, _ in items:
