@@ -109,4 +109,10 @@ function scnSVG(id){
   return g+'</svg>';
 }
 /* Se envuelve renderSel (ficha de provincia en #selInfo) sin reemplazarla: la escena se inserta al principio. */
-{const _rsV26s=renderSel;renderSel=function(){_rsV26s.apply(this,arguments);try{const box=$('selInfo');if(!box||!G.sel||!RG[G.sel])return;const h=scnSVG(G.sel);if(h)box.insertAdjacentHTML('afterbegin','<div class="scn">'+h+'</div>');}catch(e){}};}
+{const _rsV26s=renderSel;renderSel=function(){_rsV26s.apply(this,arguments);try{const box=$('selInfo');if(!box||!G.sel||!RG[G.sel])return;const id=G.sel;
+  /* Render 3D precalculado (atlas/scn3d/<id>.webp); si no existe, se recurre a la escena SVG 2D. */
+  const wrap=document.createElement('div');wrap.className='scn';
+  const im=document.createElement('img');im.alt='';im.src='atlas/scn3d/'+id.replace(/[^\w-]/g,'_')+'.webp';
+  im.style.cssText='display:block;width:100%;height:auto;border-radius:10px;margin:0 0 8px';
+  im.onerror=()=>{const h=scnSVG(id);if(h)wrap.innerHTML=h;};
+  wrap.appendChild(im);box.insertBefore(wrap,box.firstChild);}catch(e){}};}
