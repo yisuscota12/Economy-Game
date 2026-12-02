@@ -854,7 +854,8 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 
 **Mapa pintado (bloque A), numeración confirmada por el dueño: v2.6t.**
 - **v2.6t-a (hecho):** tinte de bioma en el modo Política (15 % del color del bioma sobre el color político). Interruptor en Ajustes (`CFG.tinte`, por defecto activo). Verificado en iPhone 11 horizontal: el valor cambia y el interruptor alterna. Textos en 13 idiomas (`tr13_v26t.tsv`).
-- **Pendiente del bloque A:** relieve sombreado, borde con brillo interior, nubes en las orillas (estas tres son «v2.6t» en el plan, sin separar), instancing de vegetación y casas (v2.6u). Requieren cambios en el shader del mapa (`src/map.js`) y medición de FPS en iPhone 11. Estimado restante: 18–30 h.
+- **v2.6t-b (hecho):** relieve sombreado. Pendiente de pendiente de luminancia del propio relieve (`uRlv` en `src/map.js`, dentro del shader, solo tierra). Se activa con el interruptor de efectos del mapa (`CFG.mfx`), así que no añade textos ni ajustes nuevos. Coste: 2 muestras extra de textura por píxel de tierra. Verificado en iPhone 11 horizontal: cordilleras con textura visible, fronteras intactas. La diferencia con efectos apagados incluye también los demás efectos de `mfx`.
+- **Pendiente del bloque A:** nubes en las orillas, instancing de vegetación y casas (v2.6u). Las nubes requieren cambios en el shader y el instancing requiere medir FPS en un iPhone 11 real (no es válido medirlo en Chromium headless). Estimado restante: 12–20 h.
 - **v2.6r** en el plan (instancing) queda reasignada a **v2.6u**.
 
 **Pendiente:** la revisión nativa de las traducciones.
