@@ -5,5 +5,5 @@
 const LG_AG={min:.10,max:.25,minFlows:2};
 function lgAgRoll(){const L=lgEnsure();if(!L)return;const F=lgFlows();const cnt={};
   for(const f of F){if(f.dom)continue;cnt[f.nb]=(cnt[f.nb]||0)+1;}
-  L.ag={};for(const k in cnt){if(cnt[k]>=LG_AG.minFlows)L.ag[k]=LG_AG.min+(LG_AG.max-LG_AG.min)*h21('ag|'+k);}}
-function lgAgF(f){const L=G&&G.lg;if(!L||!L.ag||f.dom)return 1;const s=L.ag[f.nb];return s!=null?1-s:1;}
+  L.ag={};for(const k in cnt){if(cnt[k]>=LG_AG.minFlows)L.ag[k]=LG_AG.min+(LG_AG.max-LG_AG.min)*h21('ag|'+k);}try{if(typeof agPlayerMonth==='function')agPlayerMonth(F);}catch(e){}}
+function lgAgF(f){const L=G&&G.lg;if(!L||f.dom)return 1;let k=1;if(L.ag){const s=L.ag[f.nb];if(s!=null)k*=1-s;}if(typeof agPlayerF==='function')k*=agPlayerF(f);return k;}
