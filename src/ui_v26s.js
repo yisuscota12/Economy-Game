@@ -13,6 +13,8 @@ const SCN_MIDATLAS='atlas/edificios_medios_v26s.webp',SCN_MIDW=481,SCN_MIDH=251,
 const SCN_TREEATLAS='atlas/arbol_v26s.webp';
 /* Farolas (Isometric City, cityDetails_005 y _006, CC0): atlas/farola_v26s.webp, dos sprites de 22×46 lado a lado. */
 const SCN_LAMPATLAS='atlas/farola_v26s.webp';
+/* Torres residenciales de 2×2 a 3×4 celdas con cubierta: muros de Retro Urban Kit (Kenney, CC0), renderizados en 3D a isométrico con three.js. Atlas atlas/torres_medias_v26s.webp; [x,y,w,h] de cada torre. */
+const SCN_RMATLAS='atlas/torres_medias_v26s.webp',SCN_RMW=1603,SCN_RMH=331,SCN_RM=[[0,0,156,314],[160,0,140,320],[304,0,126,325],[434,0,114,329],[552,0,105,331],[661,0,126,305],[791,0,116,309],[911,0,108,312],[1023,0,122,328],[1149,0,164,315],[1317,0,140,322],[1461,0,138,306]];
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
 function scnHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -63,10 +65,12 @@ function scnSVG(id){
   for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.5,q=(rnd()+rnd()-1)*G*.5,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_BLD[Math.floor(rnd()*SCN_BLD.length)];
     if(isR(Math.floor(p),Math.floor(q)))continue;
     const tower=lp>=3&&rnd()<.55;
+    const retro=!tower&&lp>=3&&rnd()<.45;
     let tbx=bx,tby=by,tbw=bw,tbh=bh,tatlas=SCN_BLDATLAS,tW=SCN_BW,tH=SCN_BH;
-    if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
+    if(retro){const rc=SCN_RM[Math.floor(rnd()*SCN_RM.length)];[tbx,tby,tbw,tbh]=rc;tatlas=SCN_RMATLAS;tW=SCN_RMW;tH=SCN_RMH;}
+    else if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
     else if(lp>=2&&rnd()<.4){const mc=SCN_MID[Math.floor(rnd()*SCN_MID.length)];[tbx,tby,tbw,tbh]=mc;tatlas=SCN_MIDATLAS;tW=SCN_MIDW;tH=SCN_MIDH;}
-    const dw=tower?34:38,sc=dw/tbw,dh=tbh*sc;
+    const dw=retro?30:(tower?34:38),sc=dw/tbw,dh=tbh*sc;
     /* Sombra proyectada: elipse desplazada hacia la derecha de la escena (luz desde la izquierda). */
     const sh=`<ellipse cx="${f(sx+dw*.3)}" cy="${f(sy+1)}" rx="${f(dw*.6)}" ry="${f(3.5)}" fill="#000" opacity=".3"/>`;
     const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${tbx} ${tby} ${tbw} ${tbh}" preserveAspectRatio="none" overflow="hidden"><image href="${tatlas}" x="${-tbx}" y="${-tby}" width="${tW}" height="${tH}"/></svg>`;
