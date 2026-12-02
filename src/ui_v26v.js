@@ -1,23 +1,23 @@
 /* ----- v2.6v: estilo pixel «B2» (prueba elegida por el dueño): el mapa se dibuja a un tercio de resolución,
    sin filtrar, y se oscurecen los bordes de luminancia (contorno). Solo WebGL. Interruptor en Ajustes (P6), CFG.pixB2 (1 por defecto). ----- */
 if(CFG.pixB2==null)CFG.pixB2=1;
-const PXB2={prog:null,loc:null,uSrc:null,uTx:null,uOut:null,fb:null,tex:null,w:0,h:0,fail:false,k:3};
+const PXB2={prog:null,loc:null,uSrc:null,uTx:null,uOut:null,uThr:null,uDk:null,uSat:null,fb:null,tex:null,w:0,h:0,fail:false,k:3,thr:.40,dk:.65,sat:1.25};
 const PXB2_VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 /* Contorno como en la prueba: laplaciano de luminancia sobre la rejilla de baja resolución, umbral ≈55/255; saturación 1,2 */
-const PXB2_FS=`precision mediump float;uniform sampler2D uSrc;uniform vec2 uTx;uniform vec2 uOut;
+const PXB2_FS=`precision mediump float;uniform sampler2D uSrc;uniform vec2 uTx;uniform vec2 uOut;uniform float uThr;uniform float uDk;uniform float uSat;
 float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){vec2 uv=gl_FragCoord.xy/uOut;vec3 c=texture2D(uSrc,uv).rgb;float L=lum(c);
  float s=lum(texture2D(uSrc,uv+vec2(-uTx.x,-uTx.y)).rgb)+lum(texture2D(uSrc,uv+vec2(0.,-uTx.y)).rgb)+lum(texture2D(uSrc,uv+vec2(uTx.x,-uTx.y)).rgb)
    +lum(texture2D(uSrc,uv+vec2(-uTx.x,0.)).rgb)+lum(texture2D(uSrc,uv+vec2(uTx.x,0.)).rgb)
    +lum(texture2D(uSrc,uv+vec2(-uTx.x,uTx.y)).rgb)+lum(texture2D(uSrc,uv+vec2(0.,uTx.y)).rgb)+lum(texture2D(uSrc,uv+vec2(uTx.x,uTx.y)).rgb);
- float e=abs(8.*L-s);c=mix(vec3(L),c,1.2);if(e>.30)c*=.55;gl_FragColor=vec4(c,1.);}`;
+ float e=abs(8.*L-s);c=mix(vec3(L),c,uSat);if(e>uThr)c*=uDk;gl_FragColor=vec4(c,1.);}`;
 
 function pixB2Init(){
   try{
     const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
     const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,PXB2_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,PXB2_FS));gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('pxb2');
-    PXB2.prog=pr;PXB2.loc=gl.getAttribLocation(pr,'p');PXB2.uSrc=gl.getUniformLocation(pr,'uSrc');PXB2.uTx=gl.getUniformLocation(pr,'uTx');PXB2.uOut=gl.getUniformLocation(pr,'uOut');
+    PXB2.prog=pr;PXB2.loc=gl.getAttribLocation(pr,'p');PXB2.uSrc=gl.getUniformLocation(pr,'uSrc');PXB2.uTx=gl.getUniformLocation(pr,'uTx');PXB2.uOut=gl.getUniformLocation(pr,'uOut');PXB2.uThr=gl.getUniformLocation(pr,'uThr');PXB2.uDk=gl.getUniformLocation(pr,'uDk');PXB2.uSat=gl.getUniformLocation(pr,'uSat');
     return true;
   }catch(e){PXB2.fail=true;return false;}
 }
@@ -47,7 +47,7 @@ function pixB2End(pb,cv){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
   gl.useProgram(pb.prog);gl.bindBuffer(gl.ARRAY_BUFFER,GLX.qbuf);gl.enableVertexAttribArray(pb.loc);gl.vertexAttribPointer(pb.loc,2,gl.FLOAT,false,0,0);
   gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,pb.tex);
-  gl.uniform1i(pb.uSrc,5);gl.uniform2f(pb.uTx,1/pb.w,1/pb.h);gl.uniform2f(pb.uOut,cv.width,cv.height);
+  gl.uniform1i(pb.uSrc,5);gl.uniform2f(pb.uTx,1/pb.w,1/pb.h);gl.uniform2f(pb.uOut,cv.width,cv.height);gl.uniform1f(pb.uThr,pb.thr);gl.uniform1f(pb.uDk,pb.dk);gl.uniform1f(pb.uSat,pb.sat);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   gl.useProgram(GLX.prog);
 }
