@@ -126,6 +126,8 @@ Para probar el motor sin pantalla: `node sim.js mode=realista n=20 years=300 pol
 
 - `src/ui_v26v.js` (v2.6v): estilo pixel B2 del mapa (pasada WebGL a baja resolución con contorno), interruptor `CFG.pixB2` en Ajustes. Se engancha en `drawGL` de `src/map.js`.
 
+- `src/ui_v26w.js` (v2.6w): barra de cifras sobre el mapa (apoyo, dinero, población, crisis), interruptor `CFG.barraNum`.
+
 ## Plan de mundo vivo (9f)
 - El plan «mundo vivo, cuerpo y crisis» (ficha de provincia, lentes, mapa pintado, escenas, gobierno, crisis y salud) está en `CONTEXTO_IA.md`, sección 9f. Ya hay ficha de provincia y tres lentes en el mapa (Bioma, Clima y Cobertura, v2.6p). Faltan las lentes de Apoyo, Corrupción, Salud y Crisis, que dependen de datos de gobierno y estado.
 
