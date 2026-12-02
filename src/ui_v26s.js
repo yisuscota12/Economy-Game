@@ -66,7 +66,7 @@ function scnSVG(id){
   const nB=pop>0?Math.min(120,Math.round(18+14*lp)):0;
   for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.5,q=(rnd()+rnd()-1)*G*.5,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_BLD[Math.floor(rnd()*SCN_BLD.length)];
     if(isR(Math.floor(p),Math.floor(q)))continue;
-    const tower=lp>=3&&rnd()<.55;
+    const tower=false;/* torres de píxeles retiradas: sustituidas por City Kit y torres residenciales 3D */
     const c3=!tower&&lp>=3&&rnd()<.3;
     const retro=!tower&&!c3&&lp>=3&&rnd()<.45;
     let tbx=bx,tby=by,tbw=bw,tbh=bh,tatlas=SCN_BLDATLAS,tW=SCN_BW,tH=SCN_BH;
