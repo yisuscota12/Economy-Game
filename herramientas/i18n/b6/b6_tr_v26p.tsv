@@ -1,0 +1,6 @@
+9481e5	Biyom, iklim ve baskın bitki örtüsüyle tanımlanan doğal bir peyzaj türüdür: yağmur ormanı, çöl, tundra, otlak. Burada her il, RESOLVE ekobölgelerine göre sınıflandırılır (Dinerstein et al., 2017).
+411647	Her ili biyomuna göre renklendirir. Bu veri sabittir ve oyun sırasında değişmez.
+c6fc51	Köppen sistemi iklimi sıcaklık ve yağışa göre sınıflandırır: tropikal (A), kurak (B), ılıman (C), karasal (D) ve kutup (E). Burada Beck ve arkadaşlarının (2018) sınıflandırması kullanılır.
+b386d4	Her ili iklim grubuna göre renklendirir. Bu veri sabittir ve oyun sırasında değişmez.
+1f9fa3	Yeryüzünü neyin kapladığını gösterir: orman, ekili alan, kentsel alan, su, kar. Burada her il için 16 piksellik örnekle ESA WorldCover 2020 kullanılır; bu yüzden yaklaşıktır.
+8df5bd	Her ili baskın arazi örtüsüne göre renklendirir. Bu veri yaklaşık ve sabittir; oyun sırasında değişmez.

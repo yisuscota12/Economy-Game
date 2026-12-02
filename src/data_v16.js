@@ -143,6 +143,9 @@ const HELP=[
 ['Datos reales','Fuentes','Los datos iniciales vienen de fuentes públicas (Banco Mundial, FMI, OIT, ONU).','Lista de fuentes usadas.'],
 ['Universidad','Universidad','Un título universitario suele aumentar de forma importante el ingreso de por vida, aunque varía mucho por carrera y país.','Estudiar toma años y a veces colegiatura; abre empleos y carreras.'],
 ['Empleos','Empleos','Trabajos asalariados. El sueldo depende de tu formación, la ocupación y la economía de tu región; el desempleo hace más difícil que te contraten.','Elige un empleo según tus requisitos.'],
-['Carreras hacia el poder','Carreras hacia el poder','Política, ejército, empresa y gobierno: escaleras de ascensos que pueden llevarte a gobernar un país.','Cada rango exige años, influencia e inteligencia.']
+['Carreras hacia el poder','Carreras hacia el poder','Política, ejército, empresa y gobierno: escaleras de ascensos que pueden llevarte a gobernar un país.','Cada rango exige años, influencia e inteligencia.'],
+['lente:bioma','Lente: Bioma','Un bioma es un tipo de paisaje natural definido por su clima y su vegetación dominante: selva, desierto, tundra, pradera. Aquí se clasifica cada provincia con la ecorregión RESOLVE (Dinerstein et al., 2017).','Colorea cada provincia según su bioma. Es un dato fijo; no cambia durante la partida.'],
+['lente:clima','Lente: Clima (Köppen)','El sistema de Köppen clasifica el clima según temperatura y lluvia: tropical (A), árido (B), templado (C), continental (D) y polar (E). Aquí se usa la clasificación de Beck et al. (2018).','Colorea cada provincia según su grupo climático. Es un dato fijo; no cambia durante la partida.'],
+['lente:cobertura','Lente: Cobertura del suelo','Describe qué cubre la superficie: bosque, cultivo, ciudad, agua, nieve. Aquí se usa ESA WorldCover 2020 con una muestra de 16 píxeles por provincia, así que es aproximado.','Colorea cada provincia según su cubierta dominante en tierra firme. Es un dato fijo; no cambia durante la partida.'],
 ];
 const HELP_RX=HELP.map(h=>new RegExp('^'+h[0].replace(/^kv:/,''),'i'));

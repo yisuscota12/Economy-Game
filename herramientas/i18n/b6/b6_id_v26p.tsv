@@ -1,0 +1,6 @@
+9481e5	Bioma adalah jenis lanskap alami yang ditentukan oleh iklim dan vegetasi dominannya: hutan hujan, gurun, tundra, padang rumput. Di sini setiap provinsi diklasifikasikan dengan ekoregion RESOLVE (Dinerstein et al., 2017).
+411647	Mewarnai setiap provinsi sesuai biomanya. Data ini tetap dan tidak berubah selama permainan.
+c6fc51	Sistem Köppen mengklasifikasikan iklim berdasarkan suhu dan curah hujan: tropis (A), kering (B), sedang (C), kontinental (D) dan kutub (E). Di sini digunakan klasifikasi Beck et al. (2018).
+b386d4	Mewarnai setiap provinsi sesuai kelompok iklimnya. Data ini tetap dan tidak berubah selama permainan.
+1f9fa3	Menjelaskan apa yang menutupi permukaan tanah: hutan, lahan pertanian, kawasan kota, air, salju. Di sini digunakan ESA WorldCover 2020 dengan sampel 16 piksel per provinsi, jadi bersifat perkiraan.
+8df5bd	Mewarnai setiap provinsi sesuai tutupan lahan dominan. Data ini perkiraan dan tetap; tidak berubah selama permainan.

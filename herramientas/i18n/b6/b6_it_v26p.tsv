@@ -1,0 +1,6 @@
+9481e5	Un bioma è un tipo di paesaggio naturale definito dal clima e dalla vegetazione dominante: foresta pluviale, deserto, tundra, prateria. Qui ogni provincia è classificata con le ecoregioni RESOLVE (Dinerstein et al., 2017).
+411647	Colora ogni provincia in base al suo bioma. È un dato fisso che non cambia durante la partita.
+c6fc51	Il sistema di Köppen classifica il clima in base a temperatura e precipitazioni: tropicale (A), arido (B), temperato (C), continentale (D) e polare (E). Qui si usa la classificazione di Beck et al. (2018).
+b386d4	Colora ogni provincia in base al suo gruppo climatico. È un dato fisso che non cambia durante la partita.
+1f9fa3	Descrive cosa copre la superficie: foresta, colture, aree urbane, acqua, neve. Qui si usa ESA WorldCover 2020 con un campione di 16 pixel per provincia, quindi è approssimativo.
+8df5bd	Colora ogni provincia in base alla copertura dominante. È un dato approssimativo e fisso; non cambia durante la partita.

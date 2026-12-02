@@ -1,0 +1,6 @@
+9481e5	Un biome est un type de paysage naturel défini par son climat et sa végétation dominante : forêt tropicale, désert, toundra, prairie. Ici chaque province est classée selon les écorégions RESOLVE (Dinerstein et al., 2017).
+411647	Colore chaque province selon son biome. Cette donnée est fixe et ne change pas pendant la partie.
+c6fc51	Le système de Köppen classe le climat selon la température et les précipitations : tropical (A), aride (B), tempéré (C), continental (D) et polaire (E). Ici on utilise la classification de Beck et al. (2018).
+b386d4	Colore chaque province selon son groupe climatique. Cette donnée est fixe et ne change pas pendant la partie.
+1f9fa3	Décrit ce qui couvre la surface : forêt, terres cultivées, zones urbaines, eau, neige. Ici on utilise ESA WorldCover 2020 avec un échantillon de 16 pixels par province, donc c’est approximatif.
+8df5bd	Colore chaque province selon sa couverture dominante. Cette donnée est approximative et fixe ; elle ne change pas pendant la partie.

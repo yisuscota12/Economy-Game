@@ -1,0 +1,6 @@
+9481e5	Ein Biom ist ein Typ von Naturlandschaft, der durch Klima und vorherrschende Vegetation bestimmt wird: Regenwald, Wüste, Tundra, Grasland. Hier wird jede Provinz anhand der RESOLVE-Ökoregionen eingeordnet (Dinerstein et al., 2017).
+411647	Färbt jede Provinz nach ihrem Biom. Diese Daten sind fest und ändern sich während des Spiels nicht.
+c6fc51	Das Köppen-System ordnet das Klima nach Temperatur und Niederschlag ein: tropisch (A), arid (B), gemäßigt (C), kontinental (D) und polar (E). Hier wird die Einteilung von Beck et al. (2018) verwendet.
+b386d4	Färbt jede Provinz nach ihrer Klimagruppe. Diese Daten sind fest und ändern sich während des Spiels nicht.
+1f9fa3	Beschreibt, was die Landoberfläche bedeckt: Wald, Ackerland, Siedlungen, Wasser, Schnee. Hier wird ESA WorldCover 2020 mit einer Stichprobe von 16 Pixeln pro Provinz verwendet, daher ist es ungefähr.
+8df5bd	Färbt jede Provinz nach ihrer vorherrschenden Landbedeckung. Die Daten sind ungefähr und fest; sie ändern sich während des Spiels nicht.

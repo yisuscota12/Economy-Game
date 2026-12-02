@@ -1,0 +1,6 @@
+9481e5	A biome is a type of natural landscape defined by its climate and dominant vegetation: rainforest, desert, tundra, grassland. Each province is classified here using the RESOLVE ecoregions (Dinerstein et al., 2017).
+411647	Colors each province by its biome. This data is fixed and does not change during the game.
+c6fc51	The Köppen system classifies climate by temperature and rainfall: tropical (A), arid (B), temperate (C), continental (D) and polar (E). This map uses the classification by Beck et al. (2018).
+b386d4	Colors each province by its climate group. This data is fixed and does not change during the game.
+1f9fa3	Describes what covers the land surface: forest, cropland, urban areas, water, snow. This map uses ESA WorldCover 2020 with a sample of 16 pixels per province, so it is approximate.
+8df5bd	Colors each province by its dominant land cover. This data is approximate and fixed; it does not change during the game.

@@ -35,10 +35,12 @@ LEG.cub=FICHA_CUB_CLASES.map(c=>[FICHA_CUB_COL[c],FICHA_CUB_NOM[c]]);
 // v2.6p-b: leyenda de Bioma plegable y compacta; el resto de lentes no cambian
 (function(){
   const st=document.createElement('style');
-  st.textContent='#mLeg.bioLeg{max-width:min(92vw,560px)}#mLeg.bioLeg .mlk{font-size:11px;line-height:1.3}#mLeg.bioLeg.collapsed .mlk{display:none}#mLeg.bioLeg>span:first-child{cursor:pointer}#mLeg.bioLeg>span:first-child::after{content:\' \\25BE\'}#mLeg.bioLeg.collapsed>span:first-child::after{content:\' \\25B8\'}';
+  st.textContent='#mLeg .lens-i{background:none;border:0;color:inherit;font-size:12px;padding:0 4px;cursor:pointer}#mLeg.bioLeg{max-width:min(92vw,560px)}#mLeg.bioLeg .mlk{font-size:11px;line-height:1.3}#mLeg.bioLeg.collapsed .mlk{display:none}#mLeg.bioLeg>span:first-child{cursor:pointer}#mLeg.bioLeg>span:first-child::after{content:\' \\25BE\'}#mLeg.bioLeg.collapsed>span:first-child::after{content:\' \\25B8\'}';
   document.head.appendChild(st);
   const L=document.getElementById('mLeg');
-  L.addEventListener('click',e=>{if(MMODE==='bio'&&e.target===L.firstElementChild)L.classList.toggle('collapsed');});
+  L.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('.lens-i');if(q){e.stopPropagation();hlpShow(+q.dataset.h,q);return;}if(MMODE==='bio'&&e.target===L.firstElementChild)L.classList.toggle('collapsed');});
   const _sm=setMapMode;
-  setMapMode=function(k){_sm.apply(this,arguments);L.classList.toggle('bioLeg',k==='bio');L.classList.toggle('collapsed',k==='bio');};
+  const LENS_HELP={bio:HELP.findIndex(h=>h[0]==='lente:bioma'),clim:HELP.findIndex(h=>h[0]==='lente:clima'),cub:HELP.findIndex(h=>h[0]==='lente:cobertura')};
+  setMapMode=function(k){_sm.apply(this,arguments);L.classList.toggle('bioLeg',k==='bio');L.classList.toggle('collapsed',k==='bio');
+    const hi=LENS_HELP[k];if(hi>=0&&L.firstElementChild){const x=document.createElement('button');x.className='lens-i';x.dataset.h=hi;x.textContent='ⓘ';x.setAttribute('aria-label','ⓘ');L.firstElementChild.appendChild(x);}};
 })();

@@ -1,0 +1,6 @@
+9481e5	Um bioma é um tipo de paisagem natural definido pelo clima e pela vegetação dominante: floresta tropical, deserto, tundra, pradaria. Aqui cada província é classificada com as ecorregiões RESOLVE (Dinerstein et al., 2017).
+411647	Colore cada província pelo seu bioma. Este dado é fixo e não muda durante a partida.
+c6fc51	O sistema de Köppen classifica o clima por temperatura e chuva: tropical (A), árido (B), temperado (C), continental (D) e polar (E). Aqui usa-se a classificação de Beck et al. (2018).
+b386d4	Colore cada província pelo seu grupo climático. Este dado é fixo e não muda durante a partida.
+1f9fa3	Descreve o que cobre a superfície: floresta, cultivo, área urbana, água, neve. Aqui usa-se o ESA WorldCover 2020 com uma amostra de 16 pixels por província, por isso é aproximado.
+8df5bd	Colore cada província pela cobertura dominante. Este dado é aproximado e fixo; não muda durante a partida.
