@@ -11,6 +11,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 ap = argparse.ArgumentParser()
 ap.add_argument('salida', nargs='?', default=os.path.join(ROOT, 'raw', 'ficha_especies.json'))
 ap.add_argument('--limite', type=int, default=0)
+ap.add_argument('--segundos', type=int, default=0, help='parar con punto de control tras N segundos (0 = sin límite)')
 args = ap.parse_args()
 
 W, H, XMAX = 4096, 1755, 17005833.333
@@ -89,7 +90,10 @@ def guardar_control():
               open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
     os.replace(tmp, CKPT)
 
+T0 = time.time()
 for n, (rid, r) in enumerate(items, 1):
+    if args.segundos and time.time() - T0 > args.segundos:
+        guardar_control(); print('pausa con punto de control. provincias:', len(res), flush=True); raise SystemExit(0)
     if rid in res: continue
     x0, y0, x1, y1 = r['bb']
     p = [lonlat(x0, y0), lonlat(x1, y0), lonlat(x1, y1), lonlat(x0, y1), lonlat(x0, y0)]

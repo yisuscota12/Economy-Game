@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('salida', nargs='?', default=os.path.join(ROOT, 'raw', 'ficha_cobertura.json'))
 ap.add_argument('--limite', type=int, default=0, help='procesar solo las N primeras provincias (prueba)')
 ap.add_argument('--muestras', type=int, default=16)
+ap.add_argument('--segundos', type=int, default=0, help='parar con punto de control tras N segundos (0 = sin límite)')
 args = ap.parse_args()
 
 # clases de ESA WorldCover
@@ -100,7 +101,10 @@ def leer_tesela(tesela, pts):
             time.sleep(5 * (intento + 1))
     return None
 
+T0 = time.time()
 for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
+    if args.segundos and time.time() - T0 > args.segundos:
+        guardar_control(); print('pausa con punto de control. teselas leídas:', len(hechas), flush=True); raise SystemExit(0)
     if tesela in hechas: continue
     vals_ = leer_tesela(tesela, pts)
     if vals_ is None:
