@@ -96,7 +96,12 @@ def procesar(rid, r):
     p = [lonlat(x0, y0), lonlat(x1, y0), lonlat(x1, y1), lonlat(x0, y1), lonlat(x0, y0)]
     if any(not all(np.isfinite(v) for v in q) for q in p):
         return rid, 'nulo', None
-    geo = 'POLYGON((' + ','.join(f'{lo:.4f} {la:.4f}' for lo, la in p) + '))'
+    # GBIF rechaza cajas degeneradas (provincias muy pequeñas): se da un mínimo de 0.1° por lado
+    lons = [q[0] for q in p]; lats = [q[1] for q in p]
+    cx, cy = (min(lons) + max(lons)) / 2, (min(lats) + max(lats)) / 2
+    hw = max((max(lons) - min(lons)) / 2, 0.05); hh = max((max(lats) - min(lats)) / 2, 0.05)
+    rect = [(cx - hw, cy - hh), (cx + hw, cy - hh), (cx + hw, cy + hh), (cx - hw, cy + hh), (cx - hw, cy - hh)]
+    geo = 'POLYGON((' + ','.join(f'{lo:.4f} {la:.4f}' for lo, la in rect) + '))'
     fa, fl = top(1, geo), top(6, geo)
     if fa is None or fl is None:
         return rid, 'fallo', None          # no se guarda: se reintenta al retomar
