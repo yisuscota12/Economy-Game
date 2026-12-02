@@ -1,0 +1,8 @@
+Edificios de desierto (scn3d, provincias secas: desierto y tundra)
+Pack: "Low Poly Desert Buildings" de Anker's Assets
+Página: https://ankersassets.itch.io/low-poly-desert-buildings
+  (antes enlazado como https://lowpolyassets.itch.io/low-poly-desert-buildings, que redirige a la anterior)
+Licencia: Creative Commons Zero v1.0 Universal (CC0 1.0), dominio público.
+Comprobado en la página del paquete el 2 de diciembre de 2026. El paquete no incluye archivo de licencia propio.
+Uso: modelos FBX convertidos a GLB (three.js) y renderizados en isométrico para atlas/scn3d/<ID>.webp
+(400 provincias: scnGround = 1 desierto, 2 tundra).
