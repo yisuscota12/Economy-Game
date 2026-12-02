@@ -687,7 +687,7 @@ Objetivo: que el mundo se vea vivo, que el cuerpo del personaje importe y que ca
 
 **Presupuestos técnicos obligatorios:**
 - FPS: 60 en iPhone 11. La Toshiba se retiró como banco de pruebas (decisión del 2 dic 2026).
-- Peso: tope de 16 MB con **≥2 MB de margen**. Hoy `imperio.html` mide **13.79 MB** (13,794,027 bytes), así que quedan ≈2.2 MB. Si no alcanza, comprimir o cargar en varios archivos (ver «Choques» más abajo).
+- Peso: tope de 16 MB con **≥2 MB de margen**. Medido el 2 dic 2026 tras la v2.6n con las hojas 3D: `imperio.html` mide **13.94 MB**, así que quedan ≈2.06 MB (justo por encima del mínimo de 2 MB). Si no alcanza, comprimir o cargar en varios archivos (ver «Choques» más abajo).
 - Arte: un solo atlas WebP ≤1.5 MB para vegetación, edificios y figuras. Escenas generadas por semilla, nunca imágenes únicas por provincia.
 - Simulación pesada en el Web Worker; el hilo principal solo dibuja.
 
@@ -824,7 +824,7 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 **A favor:** casi todo reutiliza sistemas existentes (diálogos, eventos, provincias, Mando, worker, íconos, partículas, sonido), así que el código nuevo es sobre todo datos e interfaz.
 
 ### 10. Choques y decisiones pendientes
-1. **Peso.** Con 13.79 MB quedan ≈2.2 MB bajo 16 MB. El atlas (≤1.5 MB) y la ficha no caben en el HTML con 2 MB de margen. Opciones: (a) comprimir y cargar en archivos separados servidos desde GitHub Pages (cambia la entrega de un solo archivo), o (b) reducir datos existentes. Recomendación: (a) para el atlas, manteniendo el HTML como base.
+1. **Peso.** Con 13.94 MB quedan ≈2.06 MB bajo 16 MB. Las imágenes 3D ya no están en el HTML: van en `atlas/scn3d_hojas/` (72 hojas, ≈70 MB) y en el artifact como archivos aparte. El atlas (≤1.5 MB) y la ficha no caben en el HTML con 2 MB de margen. Opciones: (a) comprimir y cargar en archivos separados servidos desde GitHub Pages (cambia la entrega de un solo archivo), o (b) reducir datos existentes. Recomendación: (a) para el atlas, manteniendo el HTML como base.
 2. **Reglas del proyecto.** `CLAUDE.md` prohíbe abrir navegadores y da por terminada la verificación al compilar. El punto 5 pide capturas en árabe, mediciones de FPS en la Toshiba y publicación del artifact. Hay que decidir si se cambia `CLAUDE.md` o si esas pruebas las hace el dueño.
 3. **FPS de iPhone 11.** No se puede medir desde este entorno. Solo se mide en la Toshiba (con el menú de prueba de velocidad, si existe).
 4. **Fase 5 ya marcada ✅.** La ficha se reabre como 5b.
@@ -834,6 +834,8 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 8. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
 9. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
 10. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
+11. **Toshiba: conflicto con el encargo.** El encargo pide FPS ≥30 y medición «Más → Prueba de velocidad» en la Toshiba. Esto contradice la retirada de la Toshiba como banco de pruebas (decisión del 2 dic 2026, `CLAUDE.md`). **Recomendación:** mantener la retirada; medir el modo ligero en el navegador y el iPhone 11 cuando haya dispositivo. Pendiente de confirmar con el dueño.
+12. **Hojas 3D (estado).** Las 3.422 imágenes de provincia están empaquetadas en 72 hojas (`herramientas/render3d/hojas.py`), con índice `SCN3D_IDS` en `src/ui_v26s.js`. El artifact ya las incluye (versión 4). Consecuencia para el bloque B: las escenas nuevas deben sumarse a una hoja o a un atlas aparte, nunca al HTML.
 
 
 ### Decisiones tomadas (2 dic 2026)

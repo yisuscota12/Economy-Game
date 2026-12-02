@@ -127,6 +127,8 @@ Para probar el motor sin pantalla: `node sim.js mode=realista n=20 years=300 pol
 ## Plan de mundo vivo (9f)
 - El plan «mundo vivo, cuerpo y crisis» (ficha de provincia, lentes, mapa pintado, escenas, gobierno, crisis y salud) está en `CONTEXTO_IA.md`, sección 9f. Ya hay ficha de provincia y tres lentes en el mapa (Bioma, Clima y Cobertura, v2.6p). Faltan las lentes de Apoyo, Corrupción, Salud y Crisis, que dependen de datos de gobierno y estado.
 
+- Escenas 3D de provincia: `atlas/scn3d_hojas/` (72 hojas de 48 provincias) generadas con `herramientas/render3d/hojas.py`; el renderer está en `herramientas/render3d/`. Detalle en `CONTEXTO_IA.md`, 9e y 9f.
+
 ## Datos (`raw/`)
 - `terr.json` — terreno de cada provincia [relieve 0–2, clima, río, latitud], calculado con `python3 terrain.py .` a partir de `terrain2.webp` y `id.png`.
 - `map2.json` — 3,185 provincias (centroide, área, población Wikidata, vecinos, costa).
