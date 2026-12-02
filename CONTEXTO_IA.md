@@ -687,7 +687,7 @@ Objetivo: que el mundo se vea vivo, que el cuerpo del personaje importe y que ca
 
 **Presupuestos técnicos obligatorios:**
 - FPS: 60 en iPhone 11. La Toshiba se retiró como banco de pruebas (decisión del 2 dic 2026).
-- Peso: tope de 16 MB con **≥2 MB de margen**. Medido el 2 dic 2026 tras la v2.6n con las hojas 3D: `imperio.html` mide **13.94 MB**, así que quedan ≈2.06 MB (justo por encima del mínimo de 2 MB). Si no alcanza, comprimir o cargar en varios archivos (ver «Choques» más abajo).
+- Peso: tope de 16 MB (sin margen mínimo desde el 2 dic 2026, decisión del dueño). Si un dato pesado hace falta, va dentro del HTML. Tamaño actual de `imperio.html`: ver la última compilación.
 - Arte: un solo atlas WebP ≤1.5 MB para vegetación, edificios y figuras. Escenas generadas por semilla, nunca imágenes únicas por provincia.
 - Simulación pesada en el Web Worker; el hilo principal solo dibuja.
 

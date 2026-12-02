@@ -8,7 +8,7 @@
 ## Arquitectura y compilación
 - `node build.js` concatena unos 60 módulos de `src/` en un solo archivo, `imperio.html`. **No subas `imperio.html` al repositorio**: está en `.gitignore` y GitHub Pages lo genera al publicar `main`.
 - **Ejecuta siempre `node build.js` antes de entregar.** Así validas la sintaxis y compruebas que `imperio.html` pese **menos de 16 MB**.
-- **Atlas y datos pesados** (decisión del dueño, dic 2026): van como archivos separados servidos desde GitHub Pages, no dentro de `imperio.html`. El HTML sigue siendo la base; el margen de 2 MB bajo 16 MB se mantiene.
+- **Datos pesados** (decisión del dueño, 2 dic 2026): ya no hay margen mínimo bajo 16 MB. Si un dato pesado hace falta, va dentro de `imperio.html`; el único límite es el tope de 16 MB del artifact. Las hojas 3D (`atlas/scn3d_hojas/`) siguen fuera del HTML porque son imágenes, no porque falte margen.
 - No rompas el Web Worker de guardado ni IndexedDB (`ui_v18b.js`), y no cambies las claves `imperioVida_v3` ni `imperioCfg`.
 - Patrón central: cada versión **envuelve** funciones anteriores declaradas con `function nombre(){}`. No las conviertas a `const`.
 

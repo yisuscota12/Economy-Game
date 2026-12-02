@@ -1,10 +1,9 @@
 /* ----- v2.6x: ficha de provincia con (B) fauna observada (GBIF, top 3; solo fauna, la flora espera revisión botánica)
    y (C, primera parte) bloque «Gobierno» con datos que ya existen: apoyo y inflación del país, riesgo de corrupción de la provincia.
-   Fauna en atlas/fauna_v26x.json (fuera del HTML, se carga al abrir una ficha). Interruptor en Ajustes: CFG.fichaX (1 por defecto). ----- */
+   Fauna embebida en src/ui_v26x_datos.js. Interruptor en Ajustes: CFG.fichaX (1 por defecto). ----- */
 if(CFG.fichaX==null)CFG.fichaX=1;
 let FAU=null,FAUP=null;
-function fauLoad(){if(FAU)return Promise.resolve(FAU);if(FAUP)return FAUP;
-  FAUP=fetch('atlas/fauna_v26x.json').then(r=>r.ok?r.json():null).then(j=>{FAU=j;return j;}).catch(()=>null).then(j=>{FAUP=null;return j;});return FAUP;}
+function fauLoad(){FAU=FAU_V26X;return Promise.resolve(FAU);}
 function fichaXBar(lab,v,col,txt){return `<div class="gvx-row"><span class="gvx-lab">${lab}</span><div class="gvx-bar"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${col}"></i></div><b>${txt}</b></div>`;}
 function fichaXGob(id){
   const x=G.regions&&G.regions[id];const n=x&&x.o!=null&&G.nations?G.nations[x.o]:null;
