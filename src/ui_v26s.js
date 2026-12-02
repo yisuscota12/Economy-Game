@@ -44,8 +44,14 @@ function scnSVG(id){
   walk(0,0,(d0+2)%4,Math.round(G*1.2));
   const nBr=2+Math.floor(lp*1.5);
   for(let k=0;k<nBr;k++){const [bp,bq]=RC[Math.floor(rnd()*RC.length)];walk(bp,bq,Math.floor(rnd()*4),3+Math.floor(rnd()*Math.round(G*.6)));}
-  const RDT=(p,q)=>{const m=(isR(p,q-1)?1:0)|(isR(p+1,q)?2:0)|(isR(p,q+1)?4:0)|(isR(p-1,q)?8:0);const k=RDK[m];if(k===undefined)return '';const [px,py]=P(p,q);return `<svg x="${f(px-11)}" y="${f(py)}" width="22" height="14.3" viewBox="0 0 100 65" preserveAspectRatio="none" overflow="hidden"><image href="atlas/calles_v26s.webp" x="${-k*100}" y="0" width="1500" height="65"/></svg>`;};
-  for(const [p,q] of RC)g+=RDT(p,q);
+  /* Calzada 3D (Retro Urban Kit, CC0): centro de asfalto y, en cada lado sin carretera vecina, lateral con acera.
+     atlas/calles3d_v26t.webp: [centro, acera S, acera E, acera N, acera W], losetas de 256 px; el rombo mide 242 px = 1 celda. */
+  const RT3=(p,q)=>{const [cx,cy]=P(p+.5,q+.5),s=22/242,S=256*s,x0=cx-128*s,y0=cy-128*s;
+    let o=`<svg x="${f(x0)}" y="${f(y0)}" width="${f(S)}" height="${f(S)}" viewBox="0 0 256 256" overflow="hidden"><image href="atlas/calles3d_v26t.webp" x="0" y="0" width="1280" height="256"/></svg>`;
+    const side=[[!isR(p,q+1),1],[!isR(p+1,q),2],[!isR(p,q-1),3],[!isR(p-1,q),4]];
+    for(const [miss,k] of side)if(miss)o+=`<svg x="${f(x0)}" y="${f(y0)}" width="${f(S)}" height="${f(S)}" viewBox="0 0 256 256" overflow="hidden"><image href="atlas/calles3d_v26t.webp" x="${-k*256}" y="0" width="1280" height="256"/></svg>`;
+    return o;};
+  for(const [p,q] of RC)g+=RT3(p,q);
   const objs=[];
   /* Farolas en el bordillo: en el punto medio de una arista de la celda de carretera cuyo vecino no es carretera (acera). */
   for(const [p,q] of RC){if(rnd()>=.18)continue;
