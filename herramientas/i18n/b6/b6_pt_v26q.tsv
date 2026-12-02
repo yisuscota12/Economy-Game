@@ -1,0 +1,6 @@
+060085	Percentagem da população que aprova o governo do seu país. No jogo, é a aprovação atual de cada governo nacional.
+7e5a08	Colore cada país pela aprovação do seu governo neste momento. Sobe e desce com as decisões e as crises.
+9f7f3f	Risco sistémico: quão provável é que a economia de um país entre em crise, por bancos fracos, dívida, setores frágeis ou contágio de vizinhos. Vai de 0 a 100.
+d7ed0c	Colore cada país pelo seu risco sistémico atual. Vermelho: risco alto; verde: risco baixo. Muda todos os meses com a economia e os bancos.
+3cc4f1	Leitos hospitalares por 1.000 habitantes (Banco Mundial, CC BY 4.0). Mede capacidade, não qualidade do atendimento. É um dado nacional de um ano recente.
+e5bf12	Colore cada província pelos leitos hospitalares do seu país. Este dado é fixo e não muda durante a partida.

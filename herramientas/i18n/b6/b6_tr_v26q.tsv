@@ -1,0 +1,6 @@
+060085	Nüfusun ülkesinin hükümetini onaylayan yüzdesi. Oyunda her ulusal hükümetin güncel onay oranıdır.
+7e5a08	Her ülkeyi hükümetinin o anki onayına göre renklendirir. Kararlar ve krizlerle yükselir ve düşer.
+9f7f3f	Sistemik risk: bir ülkenin ekonomisinin zayıf bankalar, borç, kırılgan sektörler veya komşulardan bulaşma nedeniyle kriz yaşama olasılığı. 0 ile 100 arasındadır.
+d7ed0c	Her ülkeyi güncel sistemik riskine göre renklendirir. Kırmızı: yüksek risk; yeşil: düşük risk. Her ay ekonomi ve bankalarla değişir.
+3cc4f1	Her 1.000 kişiye düşen hastane yatağı (Dünya Bankası, CC BY 4.0). Kapasiteyi ölçer, bakım kalitesini değil. Yakın bir yılın ulusal verisidir.
+e5bf12	Her ili ülkesinin hastane yatağı sayısına göre renklendirir. Bu veri sabittir ve oyun sırasında değişmez.

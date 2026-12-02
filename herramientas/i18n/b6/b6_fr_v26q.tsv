@@ -1,0 +1,6 @@
+060085	Pourcentage de la population qui approuve le gouvernement de son pays. Dans le jeu, c’est l’approbation actuelle de chaque gouvernement national.
+7e5a08	Colore chaque pays selon l’approbation de son gouvernement en ce moment. Elle monte et descend avec les décisions et les crises.
+9f7f3f	Risque systémique : probabilité qu’une économie entre en crise à cause de banques fragiles, de la dette, de secteurs fragiles ou de la contagion des voisins. Va de 0 à 100.
+d7ed0c	Colore chaque pays selon son risque systémique actuel. Rouge : risque élevé ; vert : risque faible. Il change chaque mois avec l’économie et les banques.
+3cc4f1	Lits d’hôpital pour 1 000 habitants (Banque mondiale, CC BY 4.0). Mesure la capacité, pas la qualité des soins. Donnée nationale d’une année récente.
+e5bf12	Colore chaque province selon les lits d’hôpital de son pays. Cette donnée est fixe et ne change pas pendant la partie.

@@ -1,0 +1,6 @@
+060085	Persentase penduduk yang menyetujui pemerintah negaranya. Dalam permainan, ini adalah tingkat persetujuan terkini setiap pemerintah nasional.
+7e5a08	Mewarnai setiap negara sesuai persetujuan pemerintahnya saat ini. Naik turun mengikuti keputusan dan krisis.
+9f7f3f	Risiko sistemik: seberapa besar kemungkinan ekonomi suatu negara masuk krisis, karena bank yang lemah, utang, sektor yang rapuh, atau penularan dari tetangga. Rentangnya 0 sampai 100.
+d7ed0c	Mewarnai setiap negara sesuai risiko sistemik saat ini. Merah: risiko tinggi; hijau: risiko rendah. Berubah setiap bulan mengikuti ekonomi dan bank.
+3cc4f1	Tempat tidur rumah sakit per 1.000 penduduk (Bank Dunia, CC BY 4.0). Mengukur kapasitas, bukan kualitas layanan. Angka nasional dari tahun terkini.
+e5bf12	Mewarnai setiap provinsi sesuai tempat tidur rumah sakit di negaranya. Data ini tetap dan tidak berubah selama permainan.

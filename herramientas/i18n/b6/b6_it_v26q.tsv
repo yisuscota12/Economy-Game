@@ -1,0 +1,6 @@
+060085	Percentuale della popolazione che approva il governo del proprio paese. Nel gioco è l’approvazione attuale di ciascun governo nazionale.
+7e5a08	Colora ogni paese in base all’approvazione del suo governo in questo momento. Sale e scende con le decisioni e le crisi.
+9f7f3f	Rischio sistemico: quanto è probabile che l’economia di un paese entri in crisi, per banche deboli, debito, settori fragili o contagio dai vicini. Va da 0 a 100.
+d7ed0c	Colora ogni paese in base al suo rischio sistemico attuale. Rosso: rischio alto; verde: rischio basso. Cambia ogni mese con l’economia e le banche.
+3cc4f1	Posti letto ospedalieri ogni 1.000 abitanti (Banca mondiale, CC BY 4.0). Misura la capacità, non la qualità delle cure. Dato nazionale di un anno recente.
+e5bf12	Colora ogni provincia in base ai posti letto ospedalieri del suo paese. È un dato fisso che non cambia durante la partita.

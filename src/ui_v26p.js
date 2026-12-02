@@ -20,14 +20,24 @@ function hexRGB(h){const n=parseInt(h.replace('#',''),16);return [(n>>16)&255,(n
 MODES_MAP.bio={n:'Bioma',ic:'🌿',mix:.66};
 MODES_MAP.clim={n:'Clima (Köppen)',ic:'🌡️',mix:.66};
 MODES_MAP.cub={n:'Cobertura del suelo',ic:'🛰️',mix:.66};
+MODES_MAP.apo={n:'Apoyo',ic:'👍',mix:.7,lo:'0 %',hi:'100 %'};
+MODES_MAP.cri={n:'Riesgo de crisis',ic:'⚠️',mix:.7,lo:'alto riesgo',hi:'bajo riesgo'};
+MODES_MAP.sal={n:'Camas hospitalarias',ic:'🏥',mix:.7,lo:'0',hi:'12 por 1000'};
 LEG.bio=FICHA_BIO_NOM.slice(1).map((t,i)=>[FICHA_BIO_COL[i+1],t]);
 LEG.clim=Object.values(FICHA_KOP_GRUPO).map(([t,c])=>[c,t]);
 LEG.cub=FICHA_CUB_CLASES.map(c=>[FICHA_CUB_COL[c],FICHA_CUB_NOM[c]]);
 // colores de provincia: el mapa llama a provColor(id); para las lentes nuevas se usan los datos de la ficha
-{const _pc=provColor;provColor=function(id){if(MMODE==='bio'||MMODE==='clim'||MMODE==='cub')return fichaColor(id,MMODE);return _pc.apply(this,arguments);};}
+{const _pc=provColor;provColor=function(id){if(MMODE==='bio'||MMODE==='clim'||MMODE==='cub')return fichaColor(id,MMODE);if(MMODE==='apo'||MMODE==='cri'||MMODE==='sal')return lensColor(id,MMODE);return _pc.apply(this,arguments);};}
+// lentes de gobierno y salud: Apoyo y Crisis salen del estado vivo del país (la caché evita recalcular el riesgo por provincia); Salud, del dato nacional de la ficha
+let CRI_C=null,CRI_T=0;
+function criOf(nid){const t=performance.now();if(!CRI_C||t-CRI_T>500){CRI_C={};CRI_T=t;}if(!(nid in CRI_C)){const n=G.nations[nid];CRI_C[nid]=n?hzRisk(n).v:null;}return CRI_C[nid];}
+function lensColor(id,modo){const x=G.regions[id];if(!x||x.o==null)return FICHA_SIN;const n=G.nations[x.o];if(!n)return FICHA_SIN;
+  if(modo==='apo'){if(n.approval==null)return FICHA_SIN;return ramp(n.approval/100);}
+  if(modo==='cri'){const v=criOf(x.o);return v==null?FICHA_SIN:ramp(1-v/100);}
+  const i=FICHA_IDX[id];const sv=i===undefined?255:FICHA_SAL[i];return sv===255?FICHA_SIN:ramp(sv/10/12);}
 // botones de las lentes en el selector del mapa
 (function(){const mm=document.querySelector('.mmodes');if(!mm)return;
-  [['bio','🌿','Bioma'],['clim','🌡️','Clima (Köppen)'],['cub','🛰️','Cobertura del suelo']].forEach(([k,ic,t])=>{
+  [['bio','🌿','Bioma'],['clim','🌡️','Clima (Köppen)'],['cub','🛰️','Cobertura del suelo'],['apo','👍','Apoyo'],['cri','⚠️','Riesgo de crisis'],['sal','🏥','Camas hospitalarias']].forEach(([k,ic,t])=>{
     if(mm.querySelector(`[data-mm="${k}"]`))return;
     const x=document.createElement('button');x.dataset.mm=k;x.title=t;x.textContent=ic;
     x.onclick=e=>{e.stopPropagation();setMapMode(k);};mm.appendChild(x);});})();
@@ -40,7 +50,7 @@ LEG.cub=FICHA_CUB_CLASES.map(c=>[FICHA_CUB_COL[c],FICHA_CUB_NOM[c]]);
   const L=document.getElementById('mLeg');
   L.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('.lens-i');if(q){e.stopPropagation();hlpShow(+q.dataset.h,q);return;}if(MMODE==='bio'&&e.target===L.firstElementChild)L.classList.toggle('collapsed');});
   const _sm=setMapMode;
-  const LENS_HELP={bio:HELP.findIndex(h=>h[0]==='lente:bioma'),clim:HELP.findIndex(h=>h[0]==='lente:clima'),cub:HELP.findIndex(h=>h[0]==='lente:cobertura')};
+  const LENS_HELP={bio:HELP.findIndex(h=>h[0]==='lente:bioma'),clim:HELP.findIndex(h=>h[0]==='lente:clima'),cub:HELP.findIndex(h=>h[0]==='lente:cobertura'),apo:HELP.findIndex(h=>h[0]==='lente:apoyo'),cri:HELP.findIndex(h=>h[0]==='lente:crisis'),sal:HELP.findIndex(h=>h[0]==='lente:salud')};
   setMapMode=function(k){_sm.apply(this,arguments);L.classList.toggle('bioLeg',k==='bio');L.classList.toggle('collapsed',k==='bio');
     const hi=LENS_HELP[k];if(hi>=0&&L.firstElementChild){const x=document.createElement('button');x.className='lens-i';x.dataset.h=hi;x.textContent='ⓘ';x.setAttribute('aria-label','ⓘ');L.firstElementChild.appendChild(x);}};
 })();

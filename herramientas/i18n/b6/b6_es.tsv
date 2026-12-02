@@ -559,3 +559,9 @@ c6fc51	El sistema de Köppen clasifica el clima según temperatura y lluvia: tro
 411647	Colorea cada provincia según su bioma. Es un dato fijo; no cambia durante la partida.
 b386d4	Colorea cada provincia según su grupo climático. Es un dato fijo; no cambia durante la partida.
 8df5bd	Colorea cada provincia según su cubierta dominante en tierra firme. Es un dato fijo; no cambia durante la partida.
+060085	Porcentaje de la población que aprueba al gobierno de su país. En el juego es la aprobación actual de cada gobierno nacional.
+9f7f3f	Riesgo sistémico: qué tan probable es que la economía de un país entre en crisis, por bancos débiles, deuda, sectores frágiles o contagio de vecinos. Va de 0 a 100.
+3cc4f1	Camas hospitalarias por cada 1,000 habitantes (Banco Mundial, CC BY 4.0). Mide capacidad, no calidad de la atención. Es un dato nacional de un año reciente.
+7e5a08	Colorea cada país según la aprobación de su gobierno en este momento. Sube y baja con las decisiones y las crisis.
+d7ed0c	Colorea cada país según su riesgo sistémico actual. Rojo: riesgo alto; verde: riesgo bajo. Cambia cada mes con la economía y los bancos.
+e5bf12	Colorea cada provincia según las camas hospitalarias de su país. Es un dato fijo; no cambia durante la partida.

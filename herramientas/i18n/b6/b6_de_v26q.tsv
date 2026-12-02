@@ -1,0 +1,6 @@
+060085	Prozentsatz der Bevölkerung, der die Regierung des Landes unterstützt. Im Spiel ist das die aktuelle Zustimmung zu jeder nationalen Regierung.
+7e5a08	Färbt jedes Land nach der aktuellen Zustimmung zu seiner Regierung. Sie steigt und fällt mit Entscheidungen und Krisen.
+9f7f3f	Systemisches Risiko: wie wahrscheinlich es ist, dass die Wirtschaft eines Landes in eine Krise gerät, durch schwache Banken, Schulden, fragile Sektoren oder Ansteckung durch Nachbarn. Reicht von 0 bis 100.
+d7ed0c	Färbt jedes Land nach seinem aktuellen systemischen Risiko. Rot: hohes Risiko; grün: niedriges Risiko. Ändert sich jeden Monat mit Wirtschaft und Banken.
+3cc4f1	Krankenhausbetten pro 1.000 Einwohner (Weltbank, CC BY 4.0). Misst die Kapazität, nicht die Qualität der Versorgung. Nationaler Wert eines aktuellen Jahres.
+e5bf12	Färbt jede Provinz nach den Krankenhausbetten ihres Landes. Diese Daten sind fest und ändern sich während des Spiels nicht.

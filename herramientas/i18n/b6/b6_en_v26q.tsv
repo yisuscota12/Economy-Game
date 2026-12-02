@@ -1,0 +1,6 @@
+060085	Percentage of the population that approves of its country’s government. In the game it is the current approval of each national government.
+7e5a08	Colors each country by the approval of its government right now. It rises and falls with decisions and crises.
+9f7f3f	Systemic risk: how likely a country’s economy is to enter a crisis, due to weak banks, debt, fragile sectors or contagion from neighbours. It runs from 0 to 100.
+d7ed0c	Colors each country by its current systemic risk. Red: high risk; green: low risk. It changes every month with the economy and the banks.
+3cc4f1	Hospital beds per 1,000 people (World Bank, CC BY 4.0). It measures capacity, not quality of care. It is a national figure from a recent year.
+e5bf12	Colors each province by its country’s hospital beds. This data is fixed and does not change during the game.
