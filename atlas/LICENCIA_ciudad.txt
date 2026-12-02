@@ -1,0 +1,6 @@
+
+Procedencia: "400+ Isometric Town Tiles", Screaming Brain Studios (OpenGameArt).
+Página: https://opengameart.org/content/400-isometric-town-tiles (licencia indicada: CC0)
+Archivo usado: sbs_-_isometric_town_pack.zip, hojas «Isometric Buildings 1–3 - 64x96».
+Atlas generado: 432 celdas 64x96 (fondo #008080 convertido a transparencia), formato WebP calidad 80.
+Índice: ciudad_v26s.json (x, y, w, h, hoja, columna, fila por celda).
