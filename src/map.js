@@ -29,7 +29,7 @@ function pxOn(){try{return CFG.pxui==='p2';}catch(e){return false;}}
 function mapDpr(){return pxOn()?1:Math.min(2,window.devicePixelRatio||1);}
 const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
-uniform sampler2D uId,uRel,uLut,uOwn,uCoast;uniform float uFx;uniform vec2 uTex,uLutN,uView;uniform vec4 uVB;uniform float uSel,uMe,uDetail,uMix,uVec,uPulse,uRiv,uRlv;varying vec2 v;
+uniform sampler2D uId,uRel,uLut,uOwn,uCoast;uniform float uFx;uniform vec2 uTex,uLutN,uView;uniform vec4 uVB;uniform float uSel,uMe,uDetail,uMix,uVec,uPulse,uRiv,uRlv,uT;varying vec2 v;
 float idAt(vec2 m){if(m.x<0.||m.y<0.||m.x>=uTex.x||m.y>=uTex.y)return 0.;vec4 c=texture2D(uId,(floor(m)+.5)/uTex);return floor(c.r*255.+.5)+floor(c.g*255.+.5)*256.;}
 vec2 lc(float i){return (vec2(mod(i,${LUTW}.),floor(i/${LUTW}.))+.5)/uLutN;}
 vec4 lut(float i){return texture2D(uLut,lc(i));}
@@ -45,7 +45,7 @@ void main(){vec2 m=uVB.xy+v*uVB.zw;float px=uVB.z/uView.x;vec3 rel=texture2D(uRe
    c=mix(c,c*vec3(.78,1.08,1.16)+vec3(.03,.09,.11),.6*sh);c*=mix(1.,.78,smoothstep(8.,48.,d));
    float lw=max(px*1.2,.35),fa=clamp(1.6-px,0.,1.);
    float rp=(1.-smoothstep(0.,lw,abs(d-2.6)))*.30+(1.-smoothstep(0.,lw,abs(d-6.5)))*.18+(1.-smoothstep(0.,lw,abs(d-12.)))*.10;
-   c=mix(c,vec3(.80,.92,.97),rp*fa);c+=(vnz(m*.18)-.5)*.035;float cl=.6*vnz(m*.07)+.4*vnz(m*.19);c=mix(c,vec3(.93,.96,.98),smoothstep(.56,.78,cl)*exp(-max(d,0.)/9.)*.38*fa);}
+   c=mix(c,vec3(.80,.92,.97),rp*fa);c+=(vnz(m*.18)-.5)*.035;float cl=.6*vnz(m*.07+vec2(uT*.035,uT*.012))+.4*vnz(m*.19+vec2(uT*.06,uT*.025));c=mix(c,vec3(.93,.96,.98),smoothstep(.56,.78,cl)*exp(-max(d,0.)/9.)*.38*fa);}
   if(n>.5)c=mix(c,vec3(.04,.06,.09),.55);gl_FragColor=vec4(c,1.);return;}
  vec4 o=lut(id);vec4 ow=own(id);float lum=dot(rel,vec3(.3,.59,.11));
  vec3 c=mix(rel,o.rgb*(.5+.75*lum),uMix);
@@ -83,7 +83,7 @@ function initGL(idImg,relImg){
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
     if(src instanceof Uint8Array)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);return t;};
   tex(0,idImg,gl.NEAREST);tex(1,relImg,gl.LINEAR);GLX.lutData=new Uint8Array(LUTW*LUTH*4);GLX.lut=tex(2,GLX.lutData,gl.NEAREST,LUTW,LUTH);GLX.ownData=new Uint8Array(LUTW*LUTH*4);GLX.own=tex(3,GLX.ownData,gl.NEAREST,LUTW,LUTH);if(GLX.coastImg)tex(4,GLX.coastImg,gl.LINEAR);else tex(4,new Uint8Array(4),gl.NEAREST,1,1);
-  const U=n=>gl.getUniformLocation(pr,n);GLX.u={id:U('uId'),rel:U('uRel'),lut:U('uLut'),tex:U('uTex'),lutN:U('uLutN'),view:U('uView'),vb:U('uVB'),sel:U('uSel'),me:U('uMe'),det:U('uDetail'),own:U('uOwn'),mix:U('uMix'),vec:U('uVec'),pulse:U('uPulse'),coast:U('uCoast'),fx:U('uFx'),riv:U('uRiv'),rlv:U('uRlv')};GLX.prog=pr;GLX.pLoc=loc;GLX.qbuf=b;
+  const U=n=>gl.getUniformLocation(pr,n);GLX.u={id:U('uId'),rel:U('uRel'),lut:U('uLut'),tex:U('uTex'),lutN:U('uLutN'),view:U('uView'),vb:U('uVB'),sel:U('uSel'),me:U('uMe'),det:U('uDetail'),own:U('uOwn'),mix:U('uMix'),vec:U('uVec'),pulse:U('uPulse'),coast:U('uCoast'),fx:U('uFx'),riv:U('uRiv'),rlv:U('uRlv'),ut:U('uT')};GLX.prog=pr;GLX.pLoc=loc;GLX.qbuf=b;
   gl.uniform1i(GLX.u.id,0);gl.uniform1i(GLX.u.rel,1);gl.uniform1i(GLX.u.lut,2);gl.uniform1i(GLX.u.own,3);gl.uniform1i(GLX.u.coast,4);gl.uniform2f(GLX.u.tex,MW,MH);gl.uniform2f(GLX.u.lutN,LUTW,LUTH);
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();try{localStorage.setItem('imperioLite','1');}catch(_){}} ,false);
   try{initBorders();}catch(e){GLX.lines=null;}
@@ -151,7 +151,7 @@ function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEa
   $('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';$('mLeg').style.display=md.lo?'block':'none';refreshMap();}
 function drawGL(){const cv=$('glc');gl.viewport(0,0,cv.width,cv.height);const u=GLX.u;
   gl.uniform2f(u.view,cv.width,cv.height);gl.uniform4f(u.vb,vb.x,vb.y,vb.w,vb.h);
-  gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);
+  gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.ut,performance.now()/1000);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);
   const tpp=vb.w/cv.width,det=clamp((2.2-tpp)/1.4,0,1);gl.uniform1f(u.det,det);gl.uniform1f(u.vec,GLX.lines?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   if(GLX.roads&&mapRoads()){const rd=clamp((1.5-tpp)/.9,0,1);if(rd>0)drawLines(rd,GLX.roads);}
   if(GLX.lines)drawLines(det);if(mapFx())drawInst(tpp);}
@@ -231,7 +231,10 @@ function pulseConquests(){if(mapMode!=='gl'||!G)return;let any=false;for(const i
 function pulseStep(t){const e=(t-PULSE.t0)/2600;if(e>=1){PULSE.v=0;PULSE.on=false;requestDraw();return;}PULSE.v=Math.sin(e*Math.PI*4)**2*(1-e);if(mapMode==='gl')drawGL();requestAnimationFrame(pulseStep);}
 /* zoom y centrado animados */
 let TW=null;function tweenVB(x,y,w,ms){if(typeof mapInrStop==="function")mapInrStop();const s={x:vb.x,y:vb.y,w:vb.w},t0=performance.now();ms=ms||320;const go=t=>{const e=Math.min(1,(t-t0)/ms),k=1-Math.pow(1-e,3);vb.w=s.w+(w-s.w)*k;vb.x=s.x+(x-s.x)*k;vb.y=s.y+(y-s.y)*k;setVB();if(e<1)TW=requestAnimationFrame(go);else{TW=null;drawOverlay();}};if(TW)cancelAnimationFrame(TW);TW=requestAnimationFrame(go);}
-function requestDraw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!mapReady)return;if(mapMode==='gl')drawGL();else drawLite();});}
+/* ----- v2.6t-d: nubes móviles; bucle limitado a ~9 fps, solo con mapa WebGL, efectos activos y pestaña visible ----- */
+let CLD=0;function cloudTick(){CLD=0;if(mapMode!=='gl'||!mapFx()||!mapReady||document.hidden)return;drawGL();CLD=setTimeout(()=>{CLD=requestAnimationFrame(cloudTick);},110);}
+function cloudStart(){if(!CLD)cloudTick();}
+function requestDraw(){cloudStart();if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!mapReady)return;if(mapMode==='gl')drawGL();else drawLite();});}
 function refreshMap(){if(!mapReady||!G)return;if(mapMode==='gl'){updateLut();updateBorders();}else composeLite();drawOverlay();setVB();}
 function centerOn(id,w,anim){const r=RG[id];if(!r)return;const h=w*wrap().clientHeight/Math.max(1,wrap().clientWidth);if(anim&&mapReady){tweenVB(r.c[0]-w/2,r.c[1]-h/2,w);return;}vb.w=w;vb.h=h;vb.x=r.c[0]-w/2;vb.y=r.c[1]-vb.h/2;setVB();}
 function pickAt(clientX,clientY){decodeIds();const b=wrap().getBoundingClientRect();const mx=Math.floor(vb.x+(clientX-b.left)/b.width*vb.w),my=Math.floor(vb.y+(clientY-b.top)/b.height*vb.h);
