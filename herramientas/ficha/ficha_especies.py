@@ -48,6 +48,13 @@ EXCLUIR = {'Triticum aestivum','Hordeum vulgare','Oryza sativa','Zea mays','Glyc
   'Equus caballus','Sus scrofa domesticus','Camelus dromedarius','Bubalus bubalis','Cavia porcellus','Apis mellifera'}
 
 def top(reino, geo):
+    for intento in range(4):
+        out = _top(reino, geo)
+        if out is not None: return out
+        time.sleep(4 * (intento + 1))
+    return None
+
+def _top(reino, geo):
     url = ('https://api.gbif.org/v1/occurrence/search?limit=0&taxonRank=SPECIES&facet=speciesKey&facetLimit=15'
            f'&kingdomKey={reino}{LIC}&geometry={urllib.parse.quote(geo)}')
     try:
@@ -90,8 +97,9 @@ for n, (rid, r) in enumerate(items, 1):
         res[rid] = None; continue
     geo = 'POLYGON((' + ','.join(f'{lo:.4f} {la:.4f}' for lo, la in p) + '))'
     fa, fl = top(1, geo), top(6, geo)
-    if fa is None or fl is None: fallos += 1
-    res[rid] = {'fauna': fa or [], 'flora': fl or []}
+    if fa is None or fl is None:
+        fallos += 1; continue   # no se guarda: se reintenta al retomar
+    res[rid] = {'fauna': fa, 'flora': fl}
     if n % 25 == 0:
         guardar_control(); print('provincias:', len(res), flush=True)
 guardar_control()

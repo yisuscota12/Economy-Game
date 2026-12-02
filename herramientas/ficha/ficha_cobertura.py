@@ -4,7 +4,7 @@ Fuente: ESA WorldCover 10 m 2020 v100 (Zanaga et al. 2021), licencia CC BY 4.0.
 Método: por cada provincia se toman hasta `muestras` píxeles de raw/id.png (distribuidos de forma determinista)
 y se leen solo esos puntos del GeoTIFF de cada tesela de 3°, por HTTP con rangos (no se descargan los mosaicos).
 La clase de la provincia es la más frecuente entre sus muestras válidas; se guarda también su fracción."""
-import sys, os, json, argparse, collections, numpy as np
+import sys, os, json, time, argparse, collections, urllib.request, urllib.error, numpy as np
 from PIL import Image
 import rasterio
 from pyproj import Transformer
@@ -80,17 +80,37 @@ def guardar_control():
               open(tmp, 'w', encoding='utf-8'))
     os.replace(tmp, CKPT)
 
+def existe_tesela(url):
+    """True si la tesela está publicada, False si da 404 (océano), None si hubo otro error."""
+    try:
+        urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=30).close(); return True
+    except urllib.error.HTTPError as e:
+        return False if e.code == 404 else None
+    except Exception:
+        return None
+
+def leer_tesela(tesela, pts):
+    """Reintenta hasta 4 veces; devuelve la lista de valores o None si no se pudo leer."""
+    url = BASE.format(tesela)
+    for intento in range(4):
+        try:
+            with rasterio.open(url) as ds:
+                return [int(v[0]) for v in ds.sample([(p[1], p[2]) for p in pts], indexes=1)]
+        except Exception:
+            time.sleep(5 * (intento + 1))
+    return None
+
 for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
     if tesela in hechas: continue
-    try:
-        with rasterio.open(BASE.format(tesela)) as ds:
-            vals_ = list(ds.sample([(p[1], p[2]) for p in pts], indexes=1))
+    vals_ = leer_tesela(tesela, pts)
+    if vals_ is None:
+        if existe_tesela(BASE.format(tesela)) is False:
+            sin_tesela.append(tesela); hechas.add(tesela)   # océano: no está publicada
+        # en otro caso no se marca como hecha: se reintenta al retomar
+    else:
         for (rid, _, _), v in zip(pts, vals_):
-            v = int(v[0])
             if v in CLASES: conteo[rid][v] += 1
-    except Exception:
-        sin_tesela.append(tesela)   # océano u otra tesela sin publicar
-    hechas.add(tesela)
+        hechas.add(tesela)
     if n % 25 == 0:
         guardar_control(); print('teselas leídas:', len(hechas), flush=True)
 guardar_control()
