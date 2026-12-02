@@ -78,7 +78,7 @@ let html = `<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ECONOMY — v2.4c</title>
+<title>ECONOMY — v2.6n</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 ${css}
 </head>
