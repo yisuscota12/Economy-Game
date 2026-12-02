@@ -156,19 +156,19 @@ function drawGL(){const cv=$('glc');gl.viewport(0,0,cv.width,cv.height);const u=
   if(GLX.roads&&mapRoads()){const rd=clamp((1.5-tpp)/.9,0,1);if(rd>0)drawLines(rd,GLX.roads);}
   if(GLX.lines)drawLines(det);if(mapFx())drawInst(tpp);}
 /* ----- v2.6u: instancing de vegetación (árboles, matorral) y casas (zona construida); solo WebGL con efectos ----- */
-const INST={max:3000,ok:false,pts:null,prog:null,buf:null,data:null,la:0,lk:0,uVB:null,uS:null};
+const INST={max:3000,treeMax:2300,houseMax:700,ok:false,pts:null,prog:null,buf:null,data:null,la:0,lk:0,uVB:null,uS:null};
 const INST_VS='attribute vec2 a;attribute float k;uniform vec4 uVB;uniform float uS;varying float vk;void main(){vec2 q=(a-uVB.xy)/uVB.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);gl_PointSize=(k>.5?2.4:3.2)*uS;vk=k;}';
 const INST_FS='precision mediump float;varying float vk;void main(){vec2 d=gl_PointCoord-.5;if(vk>.5){if(abs(d.x)>.4||abs(d.y)>.4)discard;gl_FragColor=vec4(.80,.66,.46,1.);}else{if(dot(d,d)>.22)discard;gl_FragColor=vec4(.16,.44,.18,1.);}}';
 function instBuild(){
   INST.pts=[];if(typeof FICHA_CUB==='undefined'||typeof FICHA_IDX==='undefined'||!RG)return;
   let s=12345;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
-  const want=[];let tot=0;
-  for(const id in RG){const i=FICHA_IDX[id],x=RG[id];if(i===undefined||!x||!x.c||!x.a)continue;const c=FICHA_CUB[i];let k=0,kind=0;
-    if(c===0)k=Math.min(40,Math.sqrt(x.a)/3);else if(c===1)k=Math.min(20,Math.sqrt(x.a)/6);else if(c===4){k=Math.min(30,Math.sqrt(x.a)/3);kind=1;}
-    k=Math.round(k);if(k>0){want.push([x,k,kind]);tot+=k;}}
-  const f=tot>INST.max?INST.max/tot:1;
-  for(const [x,k0,kind] of want){const k=Math.round(k0*f),R=Math.sqrt(x.a/Math.PI)*.7;
-    for(let j=0;j<k;j++){const a=rnd()*6.2832,r=Math.sqrt(rnd())*R;INST.pts.push([x.c[0]+Math.cos(a)*r,x.c[1]+Math.sin(a)*r,kind]);}}
+  const T=[],H=[];let tt=0,th=0;
+  for(const id in RG){const i=FICHA_IDX[id],x=RG[id];if(i===undefined||!x||!x.c||!x.a)continue;const c=FICHA_CUB[i];
+    let k=0;if(c===0)k=Math.min(40,Math.sqrt(x.a)/3);else if(c===1)k=Math.min(20,Math.sqrt(x.a)/6);k=Math.round(k);if(k>0){T.push([x,k]);tt+=k;}
+    const h=x.pop>0?Math.min(24,Math.round(2*Math.log10(Math.max(1,x.pop/1000)))):0;if(h>0){H.push([x,h]);th+=h;}}
+  const ft=tt>INST.treeMax?INST.treeMax/tt:1,fh=th>INST.houseMax?INST.houseMax/th:1;
+  const emit=(L,f,kind)=>{for(const [x,k0] of L){const k=Math.floor(k0*f+rnd()),R=Math.sqrt(x.a/Math.PI)*.7;for(let j=0;j<k;j++){const a=rnd()*6.2832,r=Math.sqrt(rnd())*R;INST.pts.push([x.c[0]+Math.cos(a)*r,x.c[1]+Math.sin(a)*r,kind]);}}};
+  emit(T,ft,0);emit(H,fh,1);
 }
 function instInit(){const pr=gl.createProgram();const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,INST_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,INST_FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('inst');
