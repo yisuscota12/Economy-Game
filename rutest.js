@@ -36,3 +36,11 @@ const pos=X(`(()=>{const f=lgFlows().find(f=>!f.dom&&f.m==='aer');if(!f)return {
   const ra=regionsOf(f.na)[0],rb=regionsOf(f.nb)[0];const f0=rutF(f);const msg=rutCreate(ra,rb,'aer');
   return {id:f.id,valor_MUSD:Math.round(f.v/1e6*10)/10,factor_antes:f0,factor_despues:rutF(f),flete_MEX:rutBizRed(f.na),msg};})()`);
 console.log('caso positivo:', JSON.stringify(pos));
+// límites por dueño: empresa 2 rutas base, agencia 2 + nivel
+X(`P.rut=[];`);
+const own=X(`(()=>{const out=[];const p=[];for(const a of Object.keys(RG)){if(RG[a].adj)for(const b of RG[a].adj){if(p.length<6&&G.regions[b])p.push([a,b]);}}
+  for(const [a,b] of p){out.push(rutCreate(a,b,'ter','b:TEST'));}
+  const emp=rutOwn('b:TEST').length;const agr=rutCreate(p[5][0],p[5][1],'ter','ag');
+  return {empresa_rutas:emp,tope_empresa:rutMaxOf('b:TEST'),mensaje_empresa_4a:out[3],agencia:agr,agencia_rutas:rutOwn('ag').length};})()`);
+console.log('por dueño:', JSON.stringify(own));
+const q=X(`rutRemove(P.rut[0].id);P.rut.length`);console.log('tras quitar una:', q);

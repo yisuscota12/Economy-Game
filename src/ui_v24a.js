@@ -41,7 +41,7 @@ function lgBizHTML(b){const m=lgMode(b);const T=bzT(b);let h='';
     const C=lgCand(b);h+=`<div class="sect">🗺️ <span>Rutas que puede cubrir</span></div>`;
     if(!C.length)h+=`<div class="hint">No hay envíos ${M.n.toLowerCase()}s que salgan o lleguen a ${G.nations[G.regions[b.r].o].name} este año.</div>`;
     else h+=C.map(fl=>lgFlowRow(fl,g.id)).join('')+`<div class="hint"><span>Toca una ruta para tomarla o dejarla.</span> <span>Cada sucursal cubre una ruta (hasta 8).</span></div>`+(g.au?'':`<button class="btn" id="lgau" style="width:100%">🔄 <span>Asignar rutas automáticamente</span></button>`);}
-  h+=rutBtnHTML();
+  h+=rutBtnHTML(b);
   const fr=(()=>{try{return lgImpFreight(b);}catch(e){return 0;}})();
   if(fr&&(T.in||[]).length){const n=lgNat(G.regions[b.r].o);h+=`<div class="hint">🚚 <span>Flete y aranceles de tus insumos importados:</span> <b>${lgPct(n.tc+lgAr(G.regions[b.r].o))}</b> <span>del valor (normal</span> <b>${lgPct(n.tc0+lgAr(G.regions[b.r].o))}</b>) → <span>costo de insumos</span> <b class="${fr>0?'dn':'up'}">${pctV(fr)}</b></div>`;}
   return h;}
