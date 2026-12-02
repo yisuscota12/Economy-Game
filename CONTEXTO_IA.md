@@ -844,6 +844,14 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 - **Riesgo de corrupción (v2.6q-b):** WGI «Control of Corruption» (Banco Mundial, indicador GOV_WGI_CC.SC, puntuación 0–100), invertido a riesgo (100 − puntuación). Licencia CC BY 4.0 según el catálogo de datos del Banco Mundial (no se abrió la página de términos de uso). Descarga con `herramientas/ficha/ficha_corrupcion.py` → `raw/ficha_corrupcion.json` (207 países, año más reciente de 2015–2025). Codificado en `FICHA_COR`; 16 provincias sin dato. Dato nacional fijo.
 - Textos (etiquetas, rangos, ⓘ) en 13 idiomas: `tr10_v26q.tsv`, `tr11_v26r.tsv` y `b6/b6_<idioma>_v26q.tsv` / `_v26r.tsv`. Sin revisión de hablantes nativos.
 
+**Estado tras el cierre de las lentes (v2.6q-c):**
+- **Flora fuera de la ficha visible:** `raw/ficha_especies.json` no se referencia desde `src/` (comprobado). No se muestra como dato hasta que un botánico revise la lista (cultivos, especies marinas e introducidas).
+- **Licencia de RESOLVE en la fuente primaria: bloqueada.** `ecoregions2017.appspot.com`, `developers.google.com` y `resolve.ngo` dan error de DNS desde esta sesión. Sigue en CC BY 4.0 según Earth Engine y el mirror de UNEP-WCMC (fuentes secundarias). Verificar desde un equipo con acceso.
+- **Selector único de capas:** un botón 🗂️ en `.mmodes` abre el selector con Bioma, Clima, Cobertura, Apoyo, Crisis, Salud, Corrupción e Inflación. Los botones individuales quedan ocultos (`.lensHide`). Comprobado en iPhone 11 horizontal.
+- **Inflación local (v2.6q-c):** `n.infl` del país, en vivo (`ramp(1 − infl/15)`; rojo ≥ 15 %). Textos en 13 idiomas (`tr12_v26s.tsv`, `b6/*_v26s.tsv`).
+- **Campos sin lente (sin dato o sin motor):** presupuesto (no hay campo por país en el motor), gobernador (solo existe `leader` del país, no por provincia), ríos y lagos (la ficha no tiene datos hidrográficos; el mapa sí dibuja ríos, pero no como dato de provincia) y semilla de escena (es un hash del id, sin lente).
+- **Bloque 9f siguiente: no iniciado.** Conflicto de numeración: el plan asigna **v2.6q** y **v2.6r** al mapa pintado, pero aquí esas versiones ya se usaron para las lentes. Proponer que el mapa pintado sea **v2.6t** y el resto siga la secuencia del plan, o decidir otra numeración.
+
 **Pendiente:** la revisión nativa de las traducciones.
 - **Pendiente de la ficha:** los campos de gobierno y estado (valores del juego, van en el motor).
 - **Red:** se añadieron a la lista permitida de la sesión: naturalearthdata.com, naciscdn.org, figshare.com, api.gbif.org, ecoregions.appspot.com, ourworldindata.org, storage.googleapis.com, ndownloader.figshare.com, api.figshare.com y zenodo.org.

@@ -567,3 +567,5 @@ d7ed0c	Colorea cada país según su riesgo sistémico actual. Rojo: riesgo alto;
 e5bf12	Colorea cada provincia según las camas hospitalarias de su país. Es un dato fijo; no cambia durante la partida.
 bdc26a	Riesgo de corrupción según el Banco Mundial (indicador de gobernanza WGI, control de la corrupción, invertido a riesgo de 0 a 100). Refleja percepciones de expertos y encuestas sobre el abuso del poder público. Es un dato nacional de un año reciente, no de cada provincia.
 e55317	Colorea cada provincia según el riesgo de corrupción de su país. Es un dato fijo; no cambia durante la partida.
+d1ae4e	Inflación anual del país: cuánto suben los precios en un año. En el juego es la inflación actual de la economía de cada país.
+c116de	Colorea cada país según su inflación actual: verde, precios estables; rojo, inflación de 15 % o más. Cambia cada mes con la economía.
