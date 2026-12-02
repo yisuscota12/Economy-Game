@@ -36,6 +36,8 @@ function rutChooseMode(a,b){
       const k=x.dataset.rtm;hideModal();if(k==='x')return;
       toast('🛣️',rutCreate(a,b,k));save();render();});});
 }
+// ficha de empresa: contador y botón para trazar
+function rutBtnHTML(){return `<div class="sect">🛣️ <span>Rutas que trazas</span></div><div class="hint">${rutList().length} de ${rutMax()}. Quítalas desde la pestaña «Agencia de transporte».</div><button class="btn gold" data-rtx="draw" style="width:100%">Trazar ruta en el mapa</button>`;}
 // pestaña «Agencia de transporte»: se añade la sección de rutas
 {const _agh=agHTML;agHTML=function(){return _agh.apply(this,arguments)+rutHTML();};}
 // clics de la sección de rutas
