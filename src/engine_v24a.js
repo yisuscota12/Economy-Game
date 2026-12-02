@@ -131,7 +131,7 @@ function lgSect(n){const o=lgNat(n.id);if(!o||!o.n)return null;return {r:-clamp(
 function lgMonth(t){const L=lgEnsure();const F=lgFlows();L.t=(L.t||0)+1;const dl=[];const em={ter:[0,0],mar:[0,0],aer:[0,0]};const Y=G.year;
   const me=P&&P.alive&&G.regions[P.r]?natOf(P).id:null;const warN={};const isW=id=>warN[id]!=null?warN[id]:(warN[id]=warsOf(id).length>0);
   const nc={};for(const f of F){const c=lgCarrier(f);if(!c.p)nc[c.id]=(nc[c.id]||0)+1;}
-  for(const f of F){const c=lgCarrier(f);const w=isW(f.na)||isW(f.nb)?1.8:1;const sc=(1+2*Math.max(0,1-c.e))*w;const dm=((typeof lgDisF==='function')?lgDisF(f):1)*((typeof lgAgF==='function')?lgAgF(f):1);const pl=.005*sc*dm,pd=.035*sc*dm;const u=h21(f.id+'|'+t+'|lg');
+  for(const f of F){const c=lgCarrier(f);const w=isW(f.na)||isW(f.nb)?1.8:1;const sc=(1+2*Math.max(0,1-c.e))*w;const dm=((typeof lgDisF==='function')?lgDisF(f):1)*((typeof lgAgF==='function')?lgAgF(f):1)*((typeof rutF==='function')?rutF(f):1);const pl=.005*sc*dm,pd=.035*sc*dm;const u=h21(f.id+'|'+t+'|lg');
     const ev=u<pl?2:u<pl+pd?1:0;
     if(c.p){const b=c.b;const g=lgBiz(b);const m=b.m&&b.m[b.m.length-1];const rv=m?m.rev:0;
       if(ev===2){g.y.ls++;b.cash=Math.max(0,(b.cash||0)-.03*rv);b.rep=clamp((b.rep||50)-1.5,0,100);if(b.lg.lw!==t){b.lg.lw=t;try{log(`📦 ${b.n} pierde un envío de ${lgGood(f.k)} en la ruta ${RG[f.a].nm} → ${RG[f.b].nm}: pagas el seguro y baja tu reputación.`,'bad');}catch(e){}}}
@@ -141,7 +141,7 @@ function lgMonth(t){const L=lgEnsure();const F=lgFlows();L.t=(L.t||0)+1;const dl
   for(const id in L.ai){const a=L.ai[id];a.e=clamp(a.e+(1.07-a.e)*.06+(h21(id+'|'+t+'|e')-.5)*.02,.6,1.25);const m=LGA[id]&&LGA[id][2];if(m){em[m][0]+=a.e;em[m][1]++;}}
   for(const m in em)L.em[m]=em[m][1]?em[m][0]/em[m][1]:1;
   L.dl=dl.slice(0,60);if(L.ev.length>14)L.ev.splice(0,L.ev.length-14);}
-function lgTick(){const L=lgEnsure();if(!L)return;const c=L.c||(L.c={y:G.year,mi:monthOfDay(G.day||0)});if(c.y!==G.year){c.y=G.year;c.mi=0;}if(c.mi>=12)return;const t=G.year*12+c.mi;c.mi++;try{if(typeof lgDisRoll==='function')lgDisRoll(t);}catch(e){}try{if(typeof lgAgRoll==='function')lgAgRoll();}catch(e){}lgMonth(t);}
+function lgTick(){const L=lgEnsure();if(!L)return;const c=L.c||(L.c={y:G.year,mi:monthOfDay(G.day||0)});if(c.y!==G.year){c.y=G.year;c.mi=0;}if(c.mi>=12)return;const t=G.year*12+c.mi;c.mi++;try{if(typeof lgDisRoll==='function')lgDisRoll(t);}catch(e){}try{if(typeof lgAgRoll==='function')lgAgRoll();}catch(e){}lgMonth(t);try{if(typeof rutMonth==='function')rutMonth();}catch(e){}}
 const LG_GOOD={food:'alimentos'};
 function lgGood(k){return LG_GOOD[k]||(RES0[k]?RES0[k][0].toLowerCase():k);}
 {const _me=mkMonthEnd;mkMonthEnd=function(...a){const r=_me(...a);try{if(G&&G.regions)lgTick();}catch(e){console.warn('v24a mes',e);}return r;};}
@@ -150,7 +150,7 @@ function lgGood(k){return LG_GOOD[k]||(RES0[k]?RES0[k][0].toLowerCase():k);}
 
 /* ---------- tus empresas: demanda según las rutas y flete de los insumos importados ---------- */
 function lgImpFreight(b){const T=bzT(b);const x=G.regions[b.r];if(!x||!(T.in||[]).length)return 0;const o=lgNat(x.o);if(!o.n)return 0;
-  const R=lgRes(x.o);let w=0;T.in.forEach(([rk,wt])=>{const e=R.find(z=>z.k===rk);if(e&&e.st<=1)w+=wt;});return w*(o.tc-o.tc0+(typeof lgArancel==='function'?lgArancel(x.o):0));}
+  const R=lgRes(x.o);let w=0;T.in.forEach(([rk,wt])=>{const e=R.find(z=>z.k===rk);if(e&&e.st<=1)w+=wt;});return w*(o.tc-o.tc0+(typeof lgArancel==='function'?lgArancel(x.o):0))*((typeof rutBizRed==='function')?rutBizRed(x.o):1);}
 {const _bm=bzMonth;bzMonth=function(p,b){if(!b||!b.v14||!G||!G.regions[b.r])return _bm(p,b);const T=bzT(b);let f=1,fr=0;
   try{if(T.lg&&p===P){lgBiz(b);f=lgBizF(b);}fr=lgImpFreight(b);}catch(e){f=1;fr=0;}
   const c0=b.comp,g0=T.gm,n0=b.m?b.m.length:0;if(f!==1)b.comp=(c0==null?1:c0)*f;if(fr)T.gm=1-(1-g0)*(1+fr);
