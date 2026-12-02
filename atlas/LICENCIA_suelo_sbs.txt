@@ -1,0 +1,4 @@
+Procedencia: "Isometric Floor Tiles" (small 128x64), Screaming Brain Studios (OpenGameArt).
+Página: https://opengameart.org/content/1000-isometric-floor-tiles (licencia indicada en la página: CC0).
+Archivo: sbs_-_isometric_floor_tiles_-_small_128x64.zip, carpeta Worldmap: 1 Forests, 2 Ground - Dry, 2 Ground - Rocky.
+Atlas: atlas/suelo_v26s.webp (384x64): 3 losetas 128x64 (bosque, seco, roca), la celda superior izquierda de cada hoja.

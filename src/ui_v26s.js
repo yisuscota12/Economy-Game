@@ -1,6 +1,9 @@
 /* ----- v2.6s: escena isométrica por bioma en la ficha de provincia; edificios completos CC0 (Kenney, Isometric Buildings) ----- */
 /* Atlas atlas/edificios_v26s.webp; índice [x,y,w,h] de cada PNG. Cuadrícula isométrica 2:1; objetos ordenados por profundidad (i+j). */
 const SCN_BLDATLAS='atlas/edificios_v26s.webp',SCN_BW=1024,SCN_BH=1168;
+/* Suelo (losetas de Screaming Brain Studios, CC0): 0 bosque, 1 seco, 2 roca. */
+const SCN_GRATLAS='atlas/suelo_v26s.webp',SCN_GRW=384,SCN_GRH=64;
+function scnGround(b){const n=FICHA_BIO_NOM[b]||'';if(/Desierto/i.test(n))return 1;if(/Tundra/i.test(n))return 2;return 0;}
 /* Torres (nivel alto de desarrollo, provincias de más de 1 M de habitantes): Pixel City, pixel32, CC0. */
 const SCN_TOWATLAS='atlas/torres_v26s.webp',SCN_TOW=[[0, 0, 34, 66], [36, 0, 34, 65], [72, 0, 52, 63], [126, 0, 34, 60], [162, 0, 34, 58], [198, 0, 34, 58], [234, 0, 52, 56], [288, 0, 34, 54], [324, 0, 34, 51], [360, 0, 34, 50], [396, 0, 52, 48]],SCN_TOWW=1024,SCN_TOWH=68;
 const SCN_BLD=[[0,0,132,130],[134,0,132,130],[268,0,132,130],[402,0,132,130],[536,0,132,128],[670,0,132,128],[804,0,132,128],[0,132,132,128],[134,132,133,127],[269,132,132,127],[403,132,132,127],[537,132,132,127],[671,132,132,127],[805,132,132,127],[0,262,132,127],[134,262,132,127],[268,262,132,127],[402,262,132,127],[536,262,132,127],[670,262,132,127],[804,262,133,127],[0,391,132,127],[134,391,132,127],[268,391,132,127],[402,391,133,127],[537,391,132,127],[671,391,133,127],[806,391,133,127],[0,520,132,127],[134,520,133,127],[269,520,133,127],[404,520,133,127],[539,520,132,127],[673,520,133,127],[808,520,133,127],[0,649,132,127],[134,649,133,127],[269,649,133,127],[404,649,132,127],[538,649,132,127],[672,649,132,127],[806,649,133,127],[0,778,133,127],[135,778,132,127],[269,778,132,127],[403,778,133,127],[538,778,132,127],[672,778,132,127],[806,778,132,127],[0,907,99,85],[101,907,99,85],[202,907,99,85],[303,907,99,85],[404,907,99,85],[505,907,99,85],[606,907,99,85],[707,907,99,85],[808,907,99,85],[909,907,100,85],[0,994,99,85],[101,994,99,85],[202,994,100,85],[304,994,99,85],[405,994,100,85],[507,994,99,85],[608,994,100,85],[710,994,99,85],[811,994,100,85],[913,994,99,85],[0,1081,100,85],[102,1081,100,85],[204,1081,99,85],[305,1081,100,85]];
@@ -16,10 +19,9 @@ function scnSVG(id){
   const cx=W/2,cy=H/2+4,hw=11,hh=5.5,G=7+Math.min(lp,4)*1.2;
   const P=(p,q)=>[cx+(p-q)*hw,cy+(p+q)*hh];
   let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true" style="display:block;border-radius:10px;margin:0 0 8px">`;
-  g+=`<rect width="${W}" height="${H}" fill="${col}" opacity=".55"/>`;
+  g+=`<rect width="${W}" height="${H}" fill="#1a2430"/>`;
   const c0=P(-G,-G),c1=P(G,-G),c2=P(G,G),c3=P(-G,G);
-  g+=`<polygon points="${[c0,c1,c2,c3].map(q=>f(q[0])+','+f(q[1])).join(' ')}" fill="${col}"/>`;
-  for(let p=-G;p<G;p+=1)for(let q=-G;q<G;q+=1){if(rnd()<.55)continue;const a=P(p,q),bq=P(p+1,q),cq=P(p+1,q+1),dq=P(p,q+1);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#fff':'#000'}" opacity="${f(.03+rnd()*.05)}"/>`;}
+  const gk=scnGround(b);for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){const tx=P(p,q+2)[0],ty=P(p,q)[1];g+=`<svg x="${f(tx)}" y="${f(ty)}" width="44" height="22" viewBox="0 0 128 64" preserveAspectRatio="none"><image href="${SCN_GRATLAS}" x="${-gk*128}" y="0" width="${SCN_GRW}" height="${SCN_GRH}"/></svg>`;}
   if(cub===3){for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){if(rnd()<.6)continue;const a=P(p,q),bq=P(p+2,q),cq=P(p+2,q+2),dq=P(p,q+2);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#c9b75e':'#8aa84e'}" opacity=".45"/>`;}}
   const ra=Math.floor(rnd()*5)-2,rb=Math.floor(rnd()*5)-2;
   const roadA=[P(-G,ra),P(G,ra)],roadB=[P(rb,-G),P(rb,G)];
