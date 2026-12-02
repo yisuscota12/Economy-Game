@@ -9,6 +9,8 @@ const SCN_TOWATLAS='atlas/torres_v26s.webp',SCN_TOW=[[0, 0, 34, 66], [36, 0, 34,
 const SCN_BLD=[[0,0,132,130],[134,0,132,130],[268,0,132,130],[402,0,132,130],[536,0,132,128],[670,0,132,128],[804,0,132,128],[0,132,132,128],[134,132,133,127],[269,132,132,127],[403,132,132,127],[537,132,132,127],[671,132,132,127],[805,132,132,127],[0,262,132,127],[134,262,132,127],[268,262,132,127],[402,262,132,127],[536,262,132,127],[670,262,132,127],[804,262,133,127],[0,391,132,127],[134,391,132,127],[268,391,132,127],[402,391,133,127],[537,391,132,127],[671,391,133,127],[806,391,133,127],[0,520,132,127],[134,520,133,127],[269,520,133,127],[404,520,133,127],[539,520,132,127],[673,520,133,127],[808,520,133,127],[0,649,132,127],[134,649,133,127],[269,649,133,127],[404,649,132,127],[538,649,132,127],[672,649,132,127],[806,649,133,127],[0,778,133,127],[135,778,132,127],[269,778,132,127],[403,778,133,127],[538,778,132,127],[672,778,132,127],[806,778,132,127],[0,907,99,85],[101,907,99,85],[202,907,99,85],[303,907,99,85],[404,907,99,85],[505,907,99,85],[606,907,99,85],[707,907,99,85],[808,907,99,85],[909,907,100,85],[0,994,99,85],[101,994,99,85],[202,994,100,85],[304,994,99,85],[405,994,100,85],[507,994,99,85],[608,994,100,85],[710,994,99,85],[811,994,100,85],[913,994,99,85],[0,1081,100,85],[102,1081,100,85],[204,1081,99,85],[305,1081,100,85]];
 /* Nivel medio (bloques de viviendas de unas 7 plantas): Sprite City Series 1 "Flats", CC0 (OpenGameArt). Recortes en atlas/edificios_medios_v26s.webp. */
 const SCN_MIDATLAS='atlas/edificios_medios_v26s.webp',SCN_MIDW=481,SCN_MIDH=251,SCN_MID=[[0,0,253,251],[257,0,220,244]];
+/* Árbol de copa (Isometric City, cityDetails_010, CC0): atlas/arbol_v26s.webp, 32×45. Se usa en la mitad de los árboles de bosque/pradera. */
+const SCN_TREEATLAS='atlas/arbol_v26s.webp';
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
 function scnHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -46,6 +48,7 @@ function scnSVG(id){
     if(kind==='con')svg=`<path d="M${f(sx)} ${f(sy-12*vs)} L${f(sx-5*vs)} ${f(sy)} L${f(sx+5*vs)} ${f(sy)}Z" fill="#1e4d2b"/>`;
     else if(kind==='dun')svg=`<rect x="${f(sx-1.5*vs)}" y="${f(sy-7*vs)}" width="${f(3*vs)}" height="${f(7*vs)}" rx="1.5" fill="#4f7a3a"/>`;
     else if(kind==='low')svg=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#4f7a3e"/>`;
+    else if(rnd()<.5)svg=`<ellipse cx="${f(sx+2*vs)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2*vs)}" fill="#000" opacity=".28"/><image href="${SCN_TREEATLAS}" x="${f(sx-5*vs)}" y="${f(sy-14*vs)}" width="${f(10*vs)}" height="${f(14*vs)}" preserveAspectRatio="xMidYMax meet"/>`;
     else svg=`<ellipse cx="${f(sx+1)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2.5*vs)}" fill="#000" opacity=".25"/><circle cx="${f(sx)}" cy="${f(sy-5*vs)}" r="${f(5*vs)}" fill="#24552a"/><circle cx="${f(sx-1.5)}" cy="${f(sy-6.5*vs)}" r="${f(2.6*vs)}" fill="#3f7d35"/>`;
     objs.push({d:p+q,svg});}
   const nB=pop>0?Math.min(120,Math.round(18+14*lp)):0;
@@ -56,7 +59,8 @@ function scnSVG(id){
     if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
     else if(lp>=2&&rnd()<.4){const mc=SCN_MID[Math.floor(rnd()*SCN_MID.length)];[tbx,tby,tbw,tbh]=mc;tatlas=SCN_MIDATLAS;tW=SCN_MIDW;tH=SCN_MIDH;}
     const dw=tower?34:38,sc=dw/tbw,dh=tbh*sc;
-    const sh=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(10)}" ry="${f(4)}" fill="#000" opacity=".25"/>`;
+    /* Sombra proyectada: elipse desplazada hacia la derecha de la escena (luz desde la izquierda). */
+    const sh=`<ellipse cx="${f(sx+dw*.3)}" cy="${f(sy+1)}" rx="${f(dw*.6)}" ry="${f(3.5)}" fill="#000" opacity=".3"/>`;
     const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${tbx} ${tby} ${tbw} ${tbh}" preserveAspectRatio="none" overflow="hidden"><image href="${tatlas}" x="${-tbx}" y="${-tby}" width="${tW}" height="${tH}"/></svg>`;
     objs.push({d:p+q,svg:sh+sp});}
   objs.sort((a,b)=>a.d-b.d);
