@@ -681,7 +681,7 @@ Objetivo: que el mundo se vea vivo, que el cuerpo del personaje importe y que ca
 - **P7. Educativo y respetuoso:** datos reales con fuente y licencia verificada; salud mental y conflictos sin estigma ni glorificación.
 
 **Presupuestos técnicos obligatorios:**
-- FPS: 60 en iPhone 11 y ≥30 en la Toshiba (Celeron, 4 GB) en modo ligero.
+- FPS: 60 en iPhone 11. La Toshiba se retiró como banco de pruebas (decisión del 2 dic 2026).
 - Peso: tope de 16 MB con **≥2 MB de margen**. Hoy `imperio.html` mide **13.79 MB** (13,794,027 bytes), así que quedan ≈2.2 MB. Si no alcanza, comprimir o cargar en varios archivos (ver «Choques» más abajo).
 - Arte: un solo atlas WebP ≤1.5 MB para vegetación, edificios y figuras. Escenas generadas por semilla, nunca imágenes únicas por provincia.
 - Simulación pesada en el Web Worker; el hilo principal solo dibuja.
@@ -818,6 +818,17 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 8. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
 9. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
 10. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
+
+
+### Decisiones tomadas (2 dic 2026)
+1. **Atlas y datos pesados fuera del HTML:** archivos separados servidos desde GitHub Pages. Ya está en `CLAUDE.md`. Ningún atlas existe todavía, así que el cambio en `build.js` se hace con el primer atlas (v2.6q).
+2. **Navegador permitido** (Playwright con `/opt/pw-browsers/chromium`) para pruebas visuales, capturas en árabe y publicación del artifact. Ya está en `CLAUDE.md`.
+3. **Toshiba retirada** como banco de pruebas: no se miden FPS en ella. Los presupuestos de FPS quedan solo para iPhone 11 (60 FPS) y el modo ligero se prueba en navegador.
+4. **Licencias sin confirmar:**
+   - WHO GHO: las fuentes se contradicen. La metadata de GHO dice CC BY-NC-SA 3.0 IGO (no comercial) y data.who.int dice CC BY 4.0. Hay que revisar la licencia de cada dataset antes de usarlo; mientras tanto, no se usa.
+   - RESOLVE Ecoregions 2017: Google Earth Engine lista CC BY 4.0. Es una fuente secundaria; falta confirmarla en la fuente original (Dinerstein et al. 2017, BioScience) antes de publicar.
+5. **Reproducibilidad verificada:** dos builds seguidos dan el mismo SHA-256 (`26959f63…b7f7f0`). `build.js` no usa fechas ni aleatoriedad, así que el zip sin `imperio.html` puede reconstruir un archivo idéntico.
+6. **Catálogo médico:** requiere revisión profesional antes de publicar. Un disclaimer ayuda, pero no sustituye la revisión.
 
 
 ## 10. Lo que quedó en la v1.6d y la v1.6e (hecha en v1.7p)

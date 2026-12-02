@@ -8,17 +8,19 @@
 ## Arquitectura y compilación
 - `node build.js` concatena unos 60 módulos de `src/` en un solo archivo, `imperio.html`. **No subas `imperio.html` al repositorio**: está en `.gitignore` y GitHub Pages lo genera al publicar `main`.
 - **Ejecuta siempre `node build.js` antes de entregar.** Así validas la sintaxis y compruebas que `imperio.html` pese **menos de 16 MB**.
+- **Atlas y datos pesados** (decisión del dueño, dic 2026): van como archivos separados servidos desde GitHub Pages, no dentro de `imperio.html`. El HTML sigue siendo la base; el margen de 2 MB bajo 16 MB se mantiene.
 - No rompas el Web Worker de guardado ni IndexedDB (`ui_v18b.js`), y no cambies las claves `imperioVida_v3` ni `imperioCfg`.
 - Patrón central: cada versión **envuelve** funciones anteriores declaradas con `function nombre(){}`. No las conviertas a `const`.
 
 ## Hardware objetivo
 - **iPhone 11 (Safari iOS)** es el dispositivo mínimo. Lo que importa ahí es que el toque sea fluido y que todo se vea nítido.
-- **Laptop Toshiba (Windows, Celeron, 4 GB)**: solo sirve como banco de pruebas del **modo ligero** (mapa en Canvas 2D, sin partículas ni efectos caros). No es el objetivo de cada efecto.
+- **Laptop Toshiba (Windows, Celeron, 4 GB)**: retirada como banco de pruebas por decisión del dueño (dic 2026). Ya no se miden FPS ni rendimiento en ella.
+- **Modo ligero**: sigue existiendo como interruptor (mapa en Canvas 2D, sin partículas ni efectos caros) y se prueba en el navegador, no en la Toshiba.
 
 ## Entrega
 - No pidas subir `imperio.html` como artifact.
 - Al final de cada entrega indica el **nombre exacto de la rama** y la **lista de archivos modificados**.
 
 ## 5. Optimización Quirúrgica de Costos y Modelos
-- **Prohibido abrir navegadores (Chrome/Playwright/Puppeteer):** Nunca levantes servidores ni navegadores headless para hacer pruebas visuales o multi-idioma; la verificación termina en cuanto `node build.js` compila sin errores y pesa menos de 16 MB.
+- **Navegador permitido (decisión del dueño, dic 2026):** se pueden abrir navegadores (Playwright con `/opt/pw-browsers/chromium`, sin instalar Playwright de nuevo) para pruebas visuales, capturas en árabe y multi-idioma, y publicación del artifact. Los scripts de prueba van en el scratchpad, no en el repositorio, salvo que se pidan. La verificación mínima sigue siendo: `node build.js` compila sin errores y `imperio.html` pesa menos de 16 MB, con al menos 2 MB de margen.
 - **Selección adaptativa de modelo:** Resuelve ediciones de CSS, UI, textos y ajustes puntuales directamente con el modelo estándar rápido (Sonnet). Escala a un subagente de razonamiento profundo (Opus) únicamente cuando la tarea exija refactorizar lógica compleja del motor (`engine_*`) o arquitectura multi-módulo.
