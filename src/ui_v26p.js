@@ -3,7 +3,7 @@
    Datos: src/ficha_data.js (generado por herramientas/ficha/ficha_codificar.py).
    Fuentes: RESOLVE Ecoregions 2017 (CC BY 4.0), Beck et al. 2018 Köppen-Geiger (CC BY 4.0), ESA WorldCover 2020 (CC BY 4.0). */
 const FICHA_BIO_NOM=['','Bosque húmedo tropical y subtropical','Bosque seco tropical y subtropical','Bosque de coníferas tropical y subtropical','Bosque templado caducifolio y mixto','Bosque de coníferas templado','Taiga boreal','Pastizales y sabanas tropicales','Pastizales templados','Sabanas inundadas','Pastizales y matorrales de montaña','Tundra','Bosque y matorral mediterráneo','Desierto y matorral xerófilo','Manglares'];
-const FICHA_BIO_COL=['#666','#1b5e20','#689f38','#33691e','#8bc34a','#2e7d32','#00695c','#fbc02d','#cddc39','#26a69a','#a1887f','#cfd8dc','#ad8f5a','#e6b35c','#00acc1'];
+const FICHA_BIO_COL=['#666','#0b5d1e','#c0ca33','#6d4c41','#7cb342','#1565c0','#00838f','#f9a825','#fff59d','#80deea','#a1887f','#eeeeee','#c62828','#e8c79a','#6a1b9a'];
 const FICHA_KOP_GRUPO={A:['Tropical','#1565c0'],B:['Árido','#ef6c00'],C:['Templado','#43a047'],D:['Continental','#7e57c2'],E:['Polar','#90a4ae']};
 const FICHA_CUB_NOM={10:'Bosque',20:'Matorral',30:'Pastizal',40:'Cultivo',50:'Urbano',60:'Suelo desnudo',70:'Nieve y hielo',80:'Agua',90:'Humedal herbáceo',95:'Manglar',100:'Musgo y liquen'};
 const FICHA_CUB_COL={10:'#006400',20:'#ffbb22',30:'#ffff4c',40:'#f096ff',50:'#fa0000',60:'#b4b4b4',70:'#f0f0f0',80:'#0064c8',90:'#0096a0',95:'#00cf75',100:'#fae6a0'};
@@ -31,3 +31,14 @@ LEG.cub=FICHA_CUB_CLASES.map(c=>[FICHA_CUB_COL[c],FICHA_CUB_NOM[c]]);
     if(mm.querySelector(`[data-mm="${k}"]`))return;
     const x=document.createElement('button');x.dataset.mm=k;x.title=t;x.textContent=ic;
     x.onclick=e=>{e.stopPropagation();setMapMode(k);};mm.appendChild(x);});})();
+
+// v2.6p-b: leyenda de Bioma plegable y compacta; el resto de lentes no cambian
+(function(){
+  const st=document.createElement('style');
+  st.textContent='#mLeg.bioLeg{max-width:min(92vw,560px)}#mLeg.bioLeg .mlk{font-size:11px;line-height:1.3}#mLeg.bioLeg.collapsed .mlk{display:none}#mLeg.bioLeg>span:first-child{cursor:pointer}#mLeg.bioLeg>span:first-child::after{content:\' \\25BE\'}#mLeg.bioLeg.collapsed>span:first-child::after{content:\' \\25B8\'}';
+  document.head.appendChild(st);
+  const L=document.getElementById('mLeg');
+  L.addEventListener('click',e=>{if(MMODE==='bio'&&e.target===L.firstElementChild)L.classList.toggle('collapsed');});
+  const _sm=setMapMode;
+  setMapMode=function(k){_sm.apply(this,arguments);L.classList.toggle('bioLeg',k==='bio');L.classList.toggle('collapsed',k==='bio');};
+})();
