@@ -23,15 +23,23 @@ function scnSVG(id){
   const c0=P(-G,-G),c1=P(G,-G),c2=P(G,G),c3=P(-G,G);
   const gk=scnGround(b);for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){const tx=P(p,q+2)[0],ty=P(p,q)[1];g+=`<svg x="${f(tx)}" y="${f(ty)}" width="44" height="22" viewBox="0 0 128 64" preserveAspectRatio="none"><image href="${SCN_GRATLAS}" x="${-gk*128}" y="0" width="${SCN_GRW}" height="${SCN_GRH}"/></svg>`;}
   if(cub===3){for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){if(rnd()<.6)continue;const a=P(p,q),bq=P(p+2,q),cq=P(p+2,q+2),dq=P(p,q+2);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#c9b75e':'#8aa84e'}" opacity=".45"/>`;}}
-  const ra=Math.floor(rnd()*5)-2,rb=Math.floor(rnd()*5)-2;
-  const roadA=[P(-G,ra),P(G,ra)],roadB=[P(rb,-G),P(rb,G)];
-  /* Calles con losetas CC0 de Kenney (Isometric Road Tiles): recta en el eje A, recta en el eje B y cruce en la intersección. */
-  const RDIMG=(k,px,py)=>`<svg x="${f(px-11)}" y="${f(py)}" width="22" height="14.3" viewBox="${k*100} 0 100 65" preserveAspectRatio="none"><image href="atlas/calles_v26s.webp" x="${-k*100}" y="0" width="300" height="65"/></svg>`;
-  for(let p=-G;p<G;p++){const [px,py]=P(p,ra);g+=RDIMG(p===rb?2:0,px,py);}
-  for(let q=-G;q<G;q++){if(q===ra)continue;const [px,py]=P(rb,q);g+=RDIMG(1,px,py);}
+  /* Red vial (losetas CC0 de Kenney, 15 piezas por bordes). Paseos aleatorios desde el centro con curvas y ramas; cada celda
+     elige su loseta según sus vecinos (bit 1=N, 2=E, 4=S, 8=W). Las celdas de carretera no reciben edificios ni árboles. */
+  const RDK={1:0,3:1,2:2,7:3,5:4,9:5,8:6,6:7,11:8,4:9,14:10,10:11,12:12,13:13,15:14};
+  const RD=new Set(),RC=[],rk=(p,q)=>p+','+q,isR=(p,q)=>RD.has(rk(p,q));
+  const addR=(p,q)=>{const k=rk(p,q);if(!RD.has(k)){RD.add(k);RC.push([p,q]);}};
+  const walk=(p,q,dir,len)=>{for(let s=0;s<len;s++){if(p<-G||p>=G||q<-G||q>=G)break;addR(p,q);if(rnd()<.3)dir=(dir+(rnd()<.5?1:3))%4;p+=[0,1,0,-1][dir];q+=[-1,0,1,0][dir];}};
+  const d0=Math.floor(rnd()*4);
+  walk(0,0,d0,Math.round(G*1.6));
+  walk(0,0,(d0+2)%4,Math.round(G*1.2));
+  const nBr=2+Math.floor(lp*1.5);
+  for(let k=0;k<nBr;k++){const [bp,bq]=RC[Math.floor(rnd()*RC.length)];walk(bp,bq,Math.floor(rnd()*4),3+Math.floor(rnd()*Math.round(G*.6)));}
+  const RDT=(p,q)=>{const m=(isR(p,q-1)?1:0)|(isR(p+1,q)?2:0)|(isR(p,q+1)?4:0)|(isR(p-1,q)?8:0);const k=RDK[m];if(k===undefined)return '';const [px,py]=P(p,q);return `<svg x="${f(px-11)}" y="${f(py)}" width="22" height="14.3" viewBox="0 0 100 65" preserveAspectRatio="none" overflow="hidden"><image href="atlas/calles_v26s.webp" x="${-k*100}" y="0" width="1500" height="65"/></svg>`;};
+  for(const [p,q] of RC)g+=RDT(p,q);
   const objs=[];
   const nV=kind==='dun'?8:(kind==='low'?30:(kind==='con'?36:40));
   for(let k=0;k<nV;k++){const p=(rnd()*2-1)*G,q=(rnd()*2-1)*G,[sx,sy]=P(p,q),vs=.7+rnd()*.6;
+    if(isR(Math.floor(p),Math.floor(q)))continue;
     let svg;
     if(kind==='con')svg=`<path d="M${f(sx)} ${f(sy-12*vs)} L${f(sx-5*vs)} ${f(sy)} L${f(sx+5*vs)} ${f(sy)}Z" fill="#1e4d2b"/>`;
     else if(kind==='dun')svg=`<rect x="${f(sx-1.5*vs)}" y="${f(sy-7*vs)}" width="${f(3*vs)}" height="${f(7*vs)}" rx="1.5" fill="#4f7a3a"/>`;
@@ -40,6 +48,7 @@ function scnSVG(id){
     objs.push({d:p+q,svg});}
   const nB=pop>0?Math.min(120,Math.round(18+14*lp)):0;
   for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.5,q=(rnd()+rnd()-1)*G*.5,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_BLD[Math.floor(rnd()*SCN_BLD.length)];
+    if(isR(Math.floor(p),Math.floor(q)))continue;
     const tower=lp>=3&&rnd()<.55;
     let tbx=bx,tby=by,tbw=bw,tbh=bh,tatlas=SCN_BLDATLAS,tW=SCN_BW,tH=SCN_BH;
     if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
