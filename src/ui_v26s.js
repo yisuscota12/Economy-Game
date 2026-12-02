@@ -16,6 +16,7 @@ function scnSVG(id){
   g+=`<rect width="${W}" height="${H}" fill="${col}" opacity=".55"/>`;
   const c0=P(-G,-G),c1=P(G,-G),c2=P(G,G),c3=P(-G,G);
   g+=`<polygon points="${[c0,c1,c2,c3].map(q=>f(q[0])+','+f(q[1])).join(' ')}" fill="${col}"/>`;
+  for(let p=-G;p<G;p+=1)for(let q=-G;q<G;q+=1){if(rnd()<.55)continue;const a=P(p,q),bq=P(p+1,q),cq=P(p+1,q+1),dq=P(p,q+1);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#fff':'#000'}" opacity="${f(.03+rnd()*.05)}"/>`;}
   if(cub===3){for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){if(rnd()<.6)continue;const a=P(p,q),bq=P(p+2,q),cq=P(p+2,q+2),dq=P(p,q+2);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#c9b75e':'#8aa84e'}" opacity=".45"/>`;}}
   const ra=Math.floor(rnd()*5)-2,rb=Math.floor(rnd()*5)-2;
   const roadA=[P(-G,ra),P(G,ra)],roadB=[P(rb,-G),P(rb,G)];
@@ -32,7 +33,8 @@ function scnSVG(id){
   const nB=pop>0?Math.min(110,Math.round(14+14*lp)):0;
   for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.6,q=(rnd()+rnd()-1)*G*.6,[sx,sy]=P(p,q),cell=Math.floor(rnd()*SCN_NCELL);
     const cc=cell%SCN_COLS,cr=Math.floor(cell/SCN_COLS),bw=30,bh=44;
-    const sh=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(10)}" ry="${f(4)}" fill="#000" opacity=".4"/>`;
+    const fp=[P(p-.6,q-.6),P(p+.6,q-.6),P(p+.6,q+.6),P(p-.6,q+.6)].map(z=>f(z[0])+','+f(z[1])).join(' ');
+    const sh=`<polygon points="${fp}" fill="#8a8473" opacity=".75"/>`;
     const sp=`<svg x="${f(sx-bw/2)}" y="${f(sy-bh+2)}" width="${bw}" height="${bh}" viewBox="${cc*64} ${cr*96} 64 96" preserveAspectRatio="none" overflow="hidden"><image href="${SCN_ATLAS}" x="${-cc*64}" y="${-cr*96}" width="${SCN_AW}" height="${SCN_AH}"/></svg>`;
     objs.push({d:p+q,svg:sh+sp});}
   objs.sort((a,b)=>a.d-b.d);
