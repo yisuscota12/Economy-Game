@@ -666,7 +666,7 @@ Visión completa ≈ **410–650 h** con lo que falta de la 9d. Riesgo: que el a
 **Escena 3D de provincias (2 dic 2026, rama `claude/amazing-curie-1nadsx`).** La ficha de provincia muestra `atlas/scn3d/<ID>.webp` (556×314, 3.422 imágenes); si falta, cae a la escena SVG de `src/ui_v26s.js`.
 - Desierto (`scnGround = 1`) y tundra (`scnGround = 2`), 400 provincias: edificios bajos del pack CC0 «Low Poly Desert Buildings» (Anker's Assets), suelo del atlas `suelo_v26s` y calzadas con las losetas de `calles3d_v26t` (Retro Urban Kit, CC0). Licencias en `atlas/LICENCIA_desierto_anker.txt` y `atlas/LICENCIA_calles_kenney.txt`.
 - Herramienta para regenerarlas: `herramientas/render3d/` (README con los pasos). Disposición fiel a `scnSVG`; `dump.js` saca los datos de `imperio.html`, `runner.js` renderiza con Playwright.
-- Pendiente conocido: las celdas candidatas tienen coordenadas fraccionarias en `scnSVG`, así que algún edificio puede pisar una calzada. Corregirlo cambia la disposición de las 3.422 provincias; es decisión del dueño.
+- Cuadrícula de `scnSVG` corregida (entera, `floor(G)`): los edificios ya no pisan calzadas. Las 400 provincias secas están regeneradas con ella. Las 3.022 de otros biomas conservan la disposición anterior (el desfase de las celdas), porque su renderer original se perdió; aceptado por el dueño el 2 dic 2026.
 
 ## 9f. Mundo vivo, cuerpo y crisis (registrado el 2 dic 2026, sin construir)
 
