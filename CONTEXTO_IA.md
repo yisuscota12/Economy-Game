@@ -852,6 +852,11 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 - **Campos sin lente (sin dato o sin motor):** presupuesto (no hay campo por país en el motor), gobernador (solo existe `leader` del país, no por provincia), ríos y lagos (la ficha no tiene datos hidrográficos; el mapa sí dibuja ríos, pero no como dato de provincia) y semilla de escena (es un hash del id, sin lente).
 - **Bloque 9f siguiente: no iniciado.** Conflicto de numeración: el plan asigna **v2.6q** y **v2.6r** al mapa pintado, pero aquí esas versiones ya se usaron para las lentes. Proponer que el mapa pintado sea **v2.6t** y el resto siga la secuencia del plan, o decidir otra numeración.
 
+**Mapa pintado (bloque A), numeración confirmada por el dueño: v2.6t.**
+- **v2.6t-a (hecho):** tinte de bioma en el modo Política (15 % del color del bioma sobre el color político). Interruptor en Ajustes (`CFG.tinte`, por defecto activo). Verificado en iPhone 11 horizontal: el valor cambia y el interruptor alterna. Textos en 13 idiomas (`tr13_v26t.tsv`).
+- **Pendiente del bloque A:** relieve sombreado, borde con brillo interior, nubes en las orillas (estas tres son «v2.6t» en el plan, sin separar), instancing de vegetación y casas (v2.6u). Requieren cambios en el shader del mapa (`src/map.js`) y medición de FPS en iPhone 11. Estimado restante: 18–30 h.
+- **v2.6r** en el plan (instancing) queda reasignada a **v2.6u**.
+
 **Pendiente:** la revisión nativa de las traducciones.
 - **Pendiente de la ficha:** los campos de gobierno y estado (valores del juego, van en el motor).
 - **Red:** se añadieron a la lista permitida de la sesión: naturalearthdata.com, naciscdn.org, figshare.com, api.gbif.org, ecoregions.appspot.com, ourworldindata.org, storage.googleapis.com, ndownloader.figshare.com, api.figshare.com y zenodo.org.

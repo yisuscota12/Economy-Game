@@ -29,7 +29,7 @@ LEG.bio=FICHA_BIO_NOM.slice(1).map((t,i)=>[FICHA_BIO_COL[i+1],t]);
 LEG.clim=Object.values(FICHA_KOP_GRUPO).map(([t,c])=>[c,t]);
 LEG.cub=FICHA_CUB_CLASES.map(c=>[FICHA_CUB_COL[c],FICHA_CUB_NOM[c]]);
 // colores de provincia: el mapa llama a provColor(id); para las lentes nuevas se usan los datos de la ficha
-{const _pc=provColor;provColor=function(id){if(MMODE==='bio'||MMODE==='clim'||MMODE==='cub')return fichaColor(id,MMODE);if(MMODE==='apo'||MMODE==='cri'||MMODE==='sal'||MMODE==='cor'||MMODE==='inf')return lensColor(id,MMODE);return _pc.apply(this,arguments);};}
+{const _pc=provColor;provColor=function(id){if(MMODE==='bio'||MMODE==='clim'||MMODE==='cub')return fichaColor(id,MMODE);if(MMODE==='apo'||MMODE==='cri'||MMODE==='sal'||MMODE==='cor'||MMODE==='inf')return lensColor(id,MMODE);if(MMODE==='pol'&&CFG.tinte&&FICHA_IDX[id]!==undefined){const b=FICHA_BIO[FICHA_IDX[id]];const c0=_pc.apply(this,arguments);if(b&&c0){const bc=hexRGB(FICHA_BIO_COL[b]);return [0,1,2].map(j=>Math.round(c0[j]*.85+bc[j]*.15));}}return _pc.apply(this,arguments);};}
 // lentes de gobierno y salud: Apoyo y Crisis salen del estado vivo del país (la caché evita recalcular el riesgo por provincia); Salud, del dato nacional de la ficha
 let CRI_C=null,CRI_T=0;
 function criOf(nid){const t=performance.now();if(!CRI_C||t-CRI_T>500){CRI_C={};CRI_T=t;}if(!(nid in CRI_C)){const n=G.nations[nid];CRI_C[nid]=n?hzRisk(n).v:null;}return CRI_C[nid];}
@@ -81,3 +81,10 @@ function lensColor(id,modo){const x=G.regions[id];if(!x||x.o==null)return FICHA_
   const _s=setMapMode;
   setMapMode=function(k){_s.apply(this,arguments);const on=GRP.includes(k);g.classList.toggle('on',on);g.textContent=on?ICON[k]:'🗂️';g.title=on?NAME[k]:'Capas de la ficha';pop.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));};
 })();
+
+// v2.6t (paso 1 del mapa pintado): tinte de bioma en el modo Política, con interruptor en Ajustes (P6)
+if(CFG.tinte==null)CFG.tinte=1;
+{const _ss2=showSettings;showSettings=function(){_ss2();const b=$('sheetIn');if(!b)return;const x=document.createElement('button');x.className='item';
+  x.innerHTML=`<span><div class="t">Tinte de bioma: ${CFG.tinte?'visible':'oculto'}</div><div class="s">Tiñe ligeramente cada provincia con el color de su bioma en el modo Política. Sin tinte, el mapa es el de siempre.</div></span>`;
+  x.onclick=()=>{CFG.tinte=CFG.tinte?0:1;saveCfg();if(typeof refreshMap==='function')refreshMap();showSettings();};
+  const h3=b.querySelector('h3');if(h3)h3.after(x);};}
