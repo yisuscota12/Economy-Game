@@ -1,0 +1,89 @@
+"""Ficha de provincia, paso 3 (v2.6o): cobertura del suelo ESA WorldCover 2020 v100 por provincia.
+Uso: python3 herramientas/ficha/ficha_cobertura.py [--limite N] [--muestras 16] [salida=raw/ficha_cobertura.json]
+Fuente: ESA WorldCover 10 m 2020 v100 (Zanaga et al. 2021), licencia CC BY 4.0.
+Método: por cada provincia se toman hasta `muestras` píxeles de raw/id.png (distribuidos de forma determinista)
+y se leen solo esos puntos del GeoTIFF de cada tesela de 3°, por HTTP con rangos (no se descargan los mosaicos).
+La clase de la provincia es la más frecuente entre sus muestras válidas; se guarda también su fracción."""
+import sys, os, json, argparse, collections, numpy as np
+from PIL import Image
+import rasterio
+from pyproj import Transformer
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
+ap = argparse.ArgumentParser()
+ap.add_argument('salida', nargs='?', default=os.path.join(ROOT, 'raw', 'ficha_cobertura.json'))
+ap.add_argument('--limite', type=int, default=0, help='procesar solo las N primeras provincias (prueba)')
+ap.add_argument('--muestras', type=int, default=16)
+args = ap.parse_args()
+
+# clases de ESA WorldCover
+CLASES = {10:'bosque',20:'matorral',30:'pastizal',40:'cultivo',50:'urbano',60:'suelo desnudo',
+          70:'nieve y hielo',80:'agua',90:'humedal herbáceo',95:'manglar',100:'musgo y liquen'}
+BASE = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_{}_Map.tif'
+
+# proyección del mapa (misma que ficha_bioma.py)
+W, H, XMAX = 4096, 1755, 17005833.333
+S = W / (2 * XMAX)
+L = json.load(open(os.path.join(ROOT, 'raw', 'latfit.json')))
+lat_t, ypx = np.array(L['lat']), np.array(L['ypx'])
+fwd = Transformer.from_crs('EPSG:4326', '+proj=robin +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m', always_xy=True)
+inv = Transformer.from_crs('+proj=robin +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m', 'EPSG:4326', always_xy=True)
+gy_t = np.array([fwd.transform(0, la)[1] for la in lat_t])
+YMAX = float(np.median(ypx / S + gy_t))
+def lonlat_arr(x, y):
+    lo, la = inv.transform((x + 0.5) / S - XMAX, YMAX - (y + 0.5) / S)
+    return np.asarray(lo), np.asarray(la)
+
+def nombre_tesela(lat, lon):
+    la = int(np.floor(lat / 3) * 3); lo = int(np.floor(lon / 3) * 3)
+    return f"{'N' if la >= 0 else 'S'}{abs(la):02d}{'E' if lo >= 0 else 'W'}{abs(lo):03d}"
+
+# píxeles por provincia desde id.png
+a = np.array(Image.open(os.path.join(ROOT, 'raw', 'id.png')).convert('RGB')).astype(np.int32)
+ID = a[..., 0] + 256 * a[..., 1]
+order = np.argsort(ID.ravel(), kind='stable')
+vals = ID.ravel()[order]
+bounds = np.searchsorted(vals, np.arange(vals.max() + 2))
+M = json.load(open(os.path.join(ROOT, 'raw', 'map2.json')))['regions']
+items = list(M.items())
+if args.limite: items = items[:args.limite]
+
+# muestras por provincia y su tesela
+puntos = {}   # tesela -> [(rid, lon, lat)]
+for rid, r in items:
+    i = r['i']
+    ids = order[bounds[i]:bounds[i + 1]]
+    if ids.size == 0: continue
+    k = min(args.muestras, ids.size)
+    sel = ids[np.linspace(0, ids.size - 1, k).astype(int)]
+    ys, xs = np.divmod(sel, W)
+    lo, la = lonlat_arr(xs, ys)
+    for lon_, lat_ in zip(lo, la):
+        if not (np.isfinite(lon_) and np.isfinite(lat_)): continue  # bordes de Robinson fuera de dominio
+        puntos.setdefault(nombre_tesela(lat_, lon_), []).append((rid, float(lon_), float(lat_)))
+print('provincias:', len(items), '| teselas necesarias:', len(puntos), flush=True)
+
+# lectura por teselas
+conteo = collections.defaultdict(collections.Counter)
+sin_tesela = []
+for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
+    try:
+        with rasterio.open(BASE.format(tesela)) as ds:
+            vals_ = list(ds.sample([(p[1], p[2]) for p in pts], indexes=1))
+        for (rid, _, _), v in zip(pts, vals_):
+            v = int(v[0])
+            if v in CLASES: conteo[rid][v] += 1
+    except Exception:
+        sin_tesela.append(tesela)   # océano u otra tesela sin publicar
+    if n % 50 == 0: print('teselas leídas:', n, flush=True)
+
+res = {}
+for rid, _ in items:
+    c = conteo.get(rid)
+    if not c: res[rid] = None; continue
+    cl, k = c.most_common(1)[0]
+    res[rid] = [cl, CLASES[cl], round(k / sum(c.values()), 2)]
+json.dump({'fuente': 'ESA WorldCover 2020 v100 (Zanaga et al. 2021), CC BY 4.0', 'muestras': args.muestras,
+           'clases': CLASES, 'provincias': res}, open(args.salida, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('listas:', sum(1 for v in res.values() if v), 'sin dato:', sum(1 for v in res.values() if not v),
+      '| teselas sin publicar (océano):', len(sin_tesela), '| salida:', args.salida)
