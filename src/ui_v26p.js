@@ -5,7 +5,7 @@
 const FICHA_BIO_NOM=['','Bosque húmedo tropical y subtropical','Bosque seco tropical y subtropical','Bosque de coníferas tropical y subtropical','Bosque templado caducifolio y mixto','Bosque de coníferas templado','Taiga boreal','Pastizales y sabanas tropicales','Pastizales templados','Sabanas inundadas','Pastizales y matorrales de montaña','Tundra','Bosque y matorral mediterráneo','Desierto y matorral xerófilo','Manglares'];
 const FICHA_BIO_COL=['#666','#0b5d1e','#c0ca33','#6d4c41','#7cb342','#1565c0','#00838f','#f9a825','#fff59d','#80deea','#a1887f','#eeeeee','#c62828','#e8c79a','#6a1b9a'];
 const FICHA_KOP_GRUPO={A:['Tropical','#1565c0'],B:['Árido','#ef6c00'],C:['Templado','#43a047'],D:['Continental','#7e57c2'],E:['Polar','#90a4ae']};
-const FICHA_CUB_NOM={10:'Bosque',20:'Matorral',30:'Pastizal',40:'Cultivo',50:'Urbano',60:'Suelo desnudo',70:'Nieve y hielo',80:'Agua',90:'Humedal herbáceo',95:'Manglar',100:'Musgo y liquen'};
+const FICHA_CUB_NOM={10:'Bosque',20:'Matorral',30:'Pastizal',40:'Cultivo',50:'Urbano',60:'Suelo desnudo',70:'Nieve y hielo',80:'Agua',90:'Humedal herbáceo',95:'Manglar',100:'Musgo y líquen'};
 const FICHA_CUB_COL={10:'#006400',20:'#ffbb22',30:'#ffff4c',40:'#f096ff',50:'#fa0000',60:'#b4b4b4',70:'#f0f0f0',80:'#0064c8',90:'#0096a0',95:'#00cf75',100:'#fae6a0'};
 const FICHA_IDX={};FICHA_KEYS.forEach((k,i)=>FICHA_IDX[k]=i);
 const FICHA_SIN=[70,70,70];
