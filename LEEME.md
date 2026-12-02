@@ -125,7 +125,7 @@ Para probar el motor sin pantalla: `node sim.js mode=realista n=20 years=300 pol
 - `herramientas/pw_18b.py imperio.html [idioma] [cpu]` — v1.8b: worker (guardado rápido igual al de siempre, ranura idéntica a `slPayload`, respuestas viejas descartadas), «+1 año» por meses (detener y completar), registro, mapa diferido, ajuste, y tareas largas con la CPU frenada ×4.
 
 ## Plan de mundo vivo (9f)
-- El plan «mundo vivo, cuerpo y crisis» (ficha de provincia, lentes, mapa pintado, escenas, gobierno, crisis y salud) está en `CONTEXTO_IA.md`, sección 9f. Aún no hay código nuevo.
+- El plan «mundo vivo, cuerpo y crisis» (ficha de provincia, lentes, mapa pintado, escenas, gobierno, crisis y salud) está en `CONTEXTO_IA.md`, sección 9f. Ya hay ficha de provincia y tres lentes en el mapa (Bioma, Clima y Cobertura, v2.6p). Faltan las lentes de Apoyo, Corrupción, Salud y Crisis, que dependen de datos de gobierno y estado.
 
 ## Datos (`raw/`)
 - `terr.json` — terreno de cada provincia [relieve 0–2, clima, río, latitud], calculado con `python3 terrain.py .` a partir de `terrain2.webp` y `id.png`.
