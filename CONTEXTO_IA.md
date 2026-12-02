@@ -1,4 +1,4 @@
-# ECONOMY (antes «Imperio de una Vida») — Contexto completo para otra IA (estado al 1 de diciembre de 2026, versión 2.6m; interfaz v2.6m; textos de las v2.3a–e traducidos a los 13 idiomas (`herramientas/i18n/b6p2/v23_<idioma>.tsv`); los textos de logística de la v2.4a–c (≈230 cadenas de interfaz, p. ej. «Red de tu país», «Transportistas», «Flete») siguen en español, y los archivos `v24_<idioma>.tsv` cubren solo algunos textos narrativos y nombres; v2.5 y v2.6: los commits dicen que están traducidos, sin verificar en pantalla)
+# ECONOMY (antes «Imperio de una Vida») — Contexto completo para otra IA (estado al 1 de diciembre de 2026, versión 2.6n; interfaz v2.6m; textos de las v2.3a–e traducidos a los 13 idiomas (`herramientas/i18n/b6p2/v23_<idioma>.tsv`); los textos de logística de la v2.4a–c (≈230 cadenas de interfaz, p. ej. «Red de tu país», «Transportistas», «Flete») siguen en español, y los archivos `v24_<idioma>.tsv` cubren solo algunos textos narrativos y nombres; v2.5 y v2.6: los commits dicen que están traducidos, sin verificar en pantalla)
 
 Este documento es para que cualquier IA (u otra persona) pueda continuar el proyecto sin haber visto las conversaciones anteriores. Léelo completo antes de tocar el código. El detalle módulo por módulo está en `LEEME.md`; aquí está el *por qué*, las reglas de la casa, las trampas conocidas y lo que sigue.
 
@@ -662,6 +662,163 @@ Visión completa ≈ **410–650 h** con lo que falta de la 9d. Riesgo: que el a
 - **F3. Epiciclos: portada que se dibuja sola, silueta del país y clips (4–8 h).** *Encaje:* dentro del paso 3 (beta y material para Steam), al preparar la portada final y la página de Steam; no antes. *Flujo:* contorno offline en Python (OpenCV + numpy.fft), 100–300 coeficientes complejos por figura, render en Canvas 2D. *Costo por país:* 300 coeficientes × 2 valores de 16 bits = 1.2 KB; en base64 ≈ 1.6 KB; 175 países ≈ 0.28 MB, con lo que el tope pasa de ~13.8 MB a ~14.1 MB y se activa el plan de «publicar en varios archivos» (ver «Tope de 16 MB»). Provincias (3,422 × 1.6 KB ≈ 5.5 MB): no (regla de abajo). *Alternativa existente y más barata:* animar el trazo de un SVG del logo con `stroke-dashoffset` (0 MB, ~2 h) o las figuras SVG de la portada (v2.6e). *Riesgo de rendimiento:* 300 círculos + 300 líneas por cuadro ≈ 600 trazos en el Celeron. *Contramedida:* trazo acumulado en un lienzo fuera de pantalla (por cuadro solo se dibuja la punta), solo los 24–40 círculos de mayor amplitud, 30 cuadros/s en modo ligero y apagado por omisión en la Toshiba. *Error:* el objetivo «<1 %» depende de la forma; en una figura de 300 px, 1 % son 3 px: medirlo por país antes de fijar K. *Interruptor propuesto:* `CFG.draw`.
 
 **Reglas del bloque:** cada efecto con su interruptor en Ajustes y respetando el modo ligero; **Fourier no se usa para fronteras ni provincias** (3,422): rompe esquinas y la topología compartida, y la simplificación actual se queda. Antes de construir cada punto: tiempo y costo medidos, alternativas y riesgo con su contramedida; los cálculos y tablas van en el chat, no en archivos.
+
+## 9f. Mundo vivo, cuerpo y crisis (registrado el 2 dic 2026, sin construir)
+
+**Estado: solo registro.** El orden no cambia: v2.1c → 3 pruebas de estilo pixel (✅ v2.2a–d) → fases 5, 6 y 7 → beta cerrada. Este bloque se integra en esas fases; cada punto dice en qué versión va. Las versiones son **tentativas** y empiezan en la 2.6o (la 2.6n ya está en `src/engine.js`). El bloque F (Fourier) sigue como está en la sección 9e.
+
+**Ajuste al estado de la fase 5:** la fase 5 figura como ✅ (v2.3a–c: naturaleza y recursos). La ficha de provincia (bioma, Köppen, ecorregión, especies, semilla) **no** está hecha, así que se reabre como **5b** y debe cerrarse antes de terminar la fase 6.
+
+### 0. Visión y principios (aplican a todo el bloque)
+Objetivo: que el mundo se vea vivo, que el cuerpo del personaje importe y que cada crisis se entienda en segundos y tenga consecuencias que se conectan entre sistemas. Referencias solo de mecánicas y estilo, **nunca** arte, pantallas ni textos: After Inc., Rebel Inc., Bio Inc., Zombie Outbreak Simulator.
+
+- **P1. Bucle en cada sistema nuevo:** VER (mapa o panel) → ENTENDER (ⓘ de una línea) → DECIDIR (2–4 opciones) → CONSECUENCIA visible → APRENDER (dato real con su fuente).
+- **P2. Un toque para entender, dos para actuar.** Nada a más de 3 toques del mapa. Nunca regresar al menú principal tras una acción: el jugador se queda en la pestaña.
+- **P3. Revelación progresiva por nivel:** Fácil muestra lo esencial (3 indicadores grandes, 2–3 opciones); Medio, el sistema completo; Realista agrega cifras, fuentes y efectos secundarios.
+- **P4. Una sola fuente de verdad:** todo sale de la Ficha de provincia (sección 1). Ningún bloque inventa datos por su cuenta.
+- **P5. Reutilizar antes que crear:** motor de diálogo v1.2b, eventos, capa Mando, worker del mundo, íconos game-icons, partículas Canvas y sonido WebAudio propios.
+- **P6. Cada efecto visual con interruptor en Ajustes** y modo ligero automático en la Toshiba.
+- **P7. Educativo y respetuoso:** datos reales con fuente y licencia verificada; salud mental y conflictos sin estigma ni glorificación.
+
+**Presupuestos técnicos obligatorios:**
+- FPS: 60 en iPhone 11 y ≥30 en la Toshiba (Celeron, 4 GB) en modo ligero.
+- Peso: tope de 16 MB con **≥2 MB de margen**. Hoy `imperio.html` mide **13.79 MB** (13,794,027 bytes), así que quedan ≈2.2 MB. Si no alcanza, comprimir o cargar en varios archivos (ver «Choques» más abajo).
+- Arte: un solo atlas WebP ≤1.5 MB para vegetación, edificios y figuras. Escenas generadas por semilla, nunca imágenes únicas por provincia.
+- Simulación pesada en el Web Worker; el hilo principal solo dibuja.
+
+### 1. Base común: Ficha de provincia (fase 5b, primero)
+Un registro por cada una de las 3,422 provincias, calculado una vez offline en Python (geopandas) y guardado en formato compacto:
+- **Naturaleza:** bioma (≈14 clases), clima Köppen, cobertura del suelo, ecorregión, ríos y lagos, 3–6 especies emblemáticas de flora y fauna.
+- **Sociedad:** población, urbanización, acceso a salud, agua potable, calidad del aire.
+- **Gobierno:** apoyo, inflación local, riesgo de corrupción, gobernador, presupuesto.
+- **Estado:** crisis activas con su intensidad.
+- **Semilla:** hash del id de la provincia, para que su escena siempre sea la misma.
+
+**Fuentes (verificar la licencia de cada una antes de publicar):** Natural Earth (dominio público); ESA WorldCover y Köppen-Geiger de Beck et al. (CC BY 4.0); RESOLVE Ecoregions 2017 (verificar; se espera CC BY 4.0); GBIF (la licencia varía por conjunto: solo CC0 o CC BY); Our World in Data y Banco Mundial (CC BY 4.0). Datos de OMS o IHME solo si la licencia permite uso comercial; si no, citar la fuente original vía OWID.
+
+**Lentes del mapa (parte de 5b):** un solo botón abre un selector de capas (Política · Bioma · Apoyo · Corrupción · Salud · Crisis · Recursos). La capa activa tiñe las provincias con leyenda de 3 tonos y un ⓘ.
+- Versiones: **v2.6o** (datos de la ficha, script offline) y **v2.6p** (lentes en la interfaz).
+- Estimado: 6–10 h (datos 4–6 + lentes 2–4).
+
+### 2. Bloque A: mapa pintado y ambiente (fase 5b)
+- Relieve sombreado, tinte por bioma y ruido de textura, horneado al cargar o en shader.
+- Borde de territorio con brillo interior y nubes en las orillas como niebla de guerra.
+- Vegetación, casas y multitudes con instancing WebGL y nivel de detalle por zoom: ≈3,000 instancias en iPhone y 0 en modo ligero. Solo se dibuja lo visible.
+- Barra lateral compacta de íconos con número (apoyo, dinero, población, crisis), coherente con el estilo Noche de la portada.
+- Versiones: **v2.6q** (relieve, tinte, borde y nubes) y **v2.6r** (instancing).
+- Estimado: 21–35 h + arte.
+- **Riesgo:** FPS y peso. **Contramedida:** presupuestos de la sección 0, interruptor por efecto y medición en la Toshiba antes de cerrar.
+
+### 3. Bloque B: escenas por provincia y ciudad (fase 5b)
+Al tocar una provincia, su ficha abre con una escena ilustrada generada por reglas:
+- Bioma → paleta y tipo de vegetación; ≈14 biomas × 3 variantes ≈ 40 conjuntos.
+- Semilla → colocación con muestreo Poisson; misma provincia, misma escena.
+- Población, época y economía → densidad y tipo de edificios. Ríos y lagos de la ficha.
+- Fauna y flora: 3–6 especies emblemáticas con ícono y ficha educativa de una línea.
+- Versión: **v2.6s**. Comparte atlas con el bloque A.
+- Estimado: 16–26 h + arte.
+- Alternativa barata: escena vectorial plana por bioma sin colocación procedural (6–10 h).
+
+### 4. Bloque C: gobierno provincial (fase 7)
+- Cada provincia con Apoyo, Inflación local y Riesgo de corrupción (barras de 3 tonos).
+- Ficha con 4 pestañas: Resumen · Civil · Gobierno · Militar.
+- Gobernadores con rasgo (técnico, leal, corrupto, popular) y presupuesto anual que asigna el jugador.
+- Corrupción visible como fuga (p. ej. «la corrupción reduce tu apoyo 4 %»), con acciones contra ella que tienen costo político.
+- Se conecta con lo existente: presupuesto nacional, secretarías, sistemas de gobierno, ideologías.
+- Versiones: a partir de **v2.7a**, dentro de la fase 7 (después de la política mundial de la fase 7).
+- Estimado: 12–20 h.
+
+### 5. Bloque D: crisis narrativas (fases 7–8; el motor táctico queda para después de la beta)
+Tipos: desastre natural (sismo, inundación, incendio, huracán, sequía), brote o pandemia, insurgencia, rebelión, control de multitudes, operativo contra grupos criminales y batalla puntual.
+
+**Flujo de cada crisis:**
+1. Aparece como nodo pulsante en el mapa (lente Crisis) con intensidad de 1 a 5, causada por las variables de la ficha. Nada es azar puro: un incendio sale de sequía + bosque; una insurgencia, de apoyo bajo + corrupción alta.
+2. Tarjeta de crisis: situación en 2 líneas, imagen de la escena de la provincia y 2–4 opciones con probabilidad visible, costo y tiempo (motor v1.2b).
+3. Decisiones encadenadas de 1 a 3 rondas, según el nivel.
+4. Informe posterior: rescatados, bajas, daño colateral y efectos en apoyo, economía, salud, legitimidad y relaciones exteriores, más un dato real educativo.
+5. Visor pasivo opcional de 10–20 s: puntos moviéndose sobre la escena, sin control del jugador; se apaga en modo ligero.
+
+**Cadena de crisis:** las crisis se contagian entre sistemas. Ejemplo: inundación → agua contaminada → brote (bloque E) → hospitales saturados → apoyo baja → riesgo de insurgencia. El informe muestra una mini cadena de 3–4 eslabones.
+
+**Campañas con objetivos** (p. ej. «Estabiliza la región: 5/8»), reutilizables en escenarios de pago y en el modo maestro.
+
+**Compatibilidad futura:** cada crisis guarda sus parámetros (población, terreno, facciones, recursos, intensidad) con el esquema que usaría el motor táctico.
+
+- Versiones: **v2.8a** (nodos), **v2.8b** (narrativa y cadena), **v2.8c** (campañas).
+- Estimado: 26–45 h (nodos 10–16 + narrativa 8–15 + campañas 8–14).
+- **Riesgo:** que se sienta superficial frente a un juego táctico. **Contramedida:** consecuencias grandes, visibles y encadenadas, más el visor pasivo.
+- **Riesgo:** contenido sensible (represión, conflictos reales) frente a la clasificación por edades y los mercados de Asia y Medio Oriente. **Contramedida:** facciones genéricas, énfasis en consecuencias y no en violencia, sin gore, y revisión de contenido antes de publicar.
+
+### 6. Bloque E: cuerpo y mente del personaje (versión mínima antes de la beta; ampliación después)
+**Panel de salud:**
+- Silueta vectorial propia y estilizada (no usar arte anatómico CC BY-SA) con capas por sistema que cambian de color según su salud de 0 a 100 %.
+- Sistemas: circulatorio, respiratorio, nervioso, muscular, esquelético, renal, digestivo, inmune y endocrino.
+- Barras con %, ECG animado en Canvas, «Recuperación %» y días en tratamiento.
+
+**Panel gemelo de habilidades** con el mismo diseño: Físicas (fuerza, resistencia, coordinación) · Cognitivas (memoria, atención, razonamiento) · Sociales · Emocionales. Las habilidades dependen de los sistemas: si el nervioso baja, bajan memoria y atención.
+
+**Revelación progresiva:** Fácil, 3 barras grandes (Cuerpo, Mente, Energía); Medio, los 9 sistemas; Realista, sistemas, estudios de laboratorio, factores de riesgo y fuentes.
+
+**Motor de salud:** cada sistema se calcula con edad, hábitos, enfermedades, estrés, sueño (ya existe el reloj día/noche) y ambiente de la provincia (aire, agua, acceso a salud, de la ficha).
+
+**Registro por enfermedad:** prevalencia por edad, sexo y país; factores de riesgo; incidencia anual; etapas de progresión y sistemas afectados con peso por sistema; síntomas; diagnóstico (consulta y estudios con costo y tiempo); tratamientos con eficacia, costo, efectos secundarios y adherencia; mortalidad, comorbilidades, efecto en habilidades, estigma social y acceso según el país.
+
+**Versión mínima para la beta:** panel + 9 sistemas + ~15 enfermedades comunes: diabetes tipo 2, hipertensión, asma, EPOC, cardiopatía isquémica, ictus, cáncer de pulmón, depresión, ansiedad, insomnio, migraña, epilepsia, Alzheimer, Parkinson y adicción al alcohol.
+**Ampliación posterior (~40 más):** esclerosis múltiple, trastorno bipolar, TDAH, esquizofrenia, TEPT, TOC, cáncer por tipo, infecciosas y tropicales por región.
+
+**Reglas de salud mental (obligatorias):**
+- Sin tópicos estigmatizantes (p. ej. «esquizofrenia = violento»).
+- Nunca mostrar métodos de autolesión ni de suicidio.
+- Tratamiento y recuperación como parte central del juego.
+- Aviso de «contenido educativo, no consejo médico».
+- Revisión del catálogo por un profesional de la salud antes de publicar.
+
+- Versiones: **v2.8d** (panel y 9 sistemas), **v2.8e** (10–15 enfermedades); ampliación en **v2.9x**.
+- Estimado: versión mínima 25–35 h; ampliación 40–70 h.
+
+### 7. Bloque F: Fourier / ciclos (opcional, ya acordado; detalle en 9e)
+- **F1.** Estacionalidad y ciclos en economía y Bolsa: 3–6 senoidales por sector + ruido, con deriva de frecuencia y fase para que no sea explotable. 0 MB. 2–4 h.
+- **F2.** Timbres WebAudio con `createPeriodicWave`, solo si se vuelve a tocar el sonido. 1–2 h.
+- **F3.** Epiciclos para la portada animada, la silueta del país al elegirlo y clips de TikTok: 100–300 armónicos, contorno offline con OpenCV + numpy.fft. 4–8 h.
+- **Prohibido:** usar Fourier para fronteras o provincias (rompe esquinas y topología).
+
+### 8. Solo registrar: después de la beta
+Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agentes con campos de flujo en el worker, evacuar con helicópteros, barricadas, escuadras), (b) ciudad estilo TheoTown y (c) ciudad abierta estilo GTA 2D.
+- Mapa generado por reglas a partir de la ficha. Nada de imágenes de Google Maps; OpenStreetMap solo con atribución ODbL y hosting propio.
+- Topes: ≈3,000 agentes en iPhone y 300–800 en modo ligero.
+- Primer piloto: solo evacuación por desastre (50–80 h), probado con jugadores antes de seguir.
+- Total estimado: 110–190 h. Se decide según lo que pida la beta.
+
+### 9. Totales y versión mínima
+**Antes de la beta (completo):**
+
+| Bloque | Fase / versiones | Horas |
+|---|---|---|
+| Ficha + lentes | 5b · v2.6o–p | 6–10 |
+| A. Mapa pintado | 5b · v2.6q–r | 21–35 |
+| B. Escenas | 5b · v2.6s | 16–26 |
+| C. Gobierno provincial | 7 · desde v2.7a | 12–20 |
+| D. Crisis narrativas | 7–8 · v2.8a–c | 26–45 |
+| E. Cuerpo y mente (mínima) | antes de beta · v2.8d–e | 25–35 |
+| Traducción a 13 idiomas | en cada versión | 10–18 |
+| **Total** | | **≈116–189 h** (+ Fourier 7–14 h) |
+
+**Versión mínima para llegar antes a la beta (≈60–85 h):** ficha + lentes, mapa pintado sin instancing (solo relieve, tinte, brillo y nubes), escenas vectoriales planas por bioma, gobierno provincial, crisis narrativas sin campañas y panel de salud con 10 enfermedades.
+
+**A favor:** casi todo reutiliza sistemas existentes (diálogos, eventos, provincias, Mando, worker, íconos, partículas, sonido), así que el código nuevo es sobre todo datos e interfaz.
+
+### 10. Choques y decisiones pendientes
+1. **Peso.** Con 13.79 MB quedan ≈2.2 MB bajo 16 MB. El atlas (≤1.5 MB) y la ficha no caben en el HTML con 2 MB de margen. Opciones: (a) comprimir y cargar en archivos separados servidos desde GitHub Pages (cambia la entrega de un solo archivo), o (b) reducir datos existentes. Recomendación: (a) para el atlas, manteniendo el HTML como base.
+2. **Reglas del proyecto.** `CLAUDE.md` prohíbe abrir navegadores y da por terminada la verificación al compilar. El punto 5 pide capturas en árabe, mediciones de FPS en la Toshiba y publicación del artifact. Hay que decidir si se cambia `CLAUDE.md` o si esas pruebas las hace el dueño.
+3. **FPS de iPhone 11.** No se puede medir desde este entorno. Solo se mide en la Toshiba (con el menú de prueba de velocidad, si existe).
+4. **Fase 5 ya marcada ✅.** La ficha se reabre como 5b.
+5. **Estilo pixel.** El bloque A depende de cuál de las 3 pruebas elija el dueño. Confirmar cuál.
+6. **Licencias.** WHO GHO suele venir con licencia no comercial (CC BY-NC-SA IGO); verificar antes de usarla. RESOLVE: verificar.
+7. **Salud.** El catálogo médico necesita revisión profesional antes de publicar.
+8. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
+9. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
+10. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
+
 
 ## 10. Lo que quedó en la v1.6d y la v1.6e (hecha en v1.7p)
 
