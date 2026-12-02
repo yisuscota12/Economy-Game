@@ -13,8 +13,8 @@ const SCN_MIDATLAS='atlas/edificios_medios_v26s.webp',SCN_MIDW=481,SCN_MIDH=251,
 const SCN_TREEATLAS='atlas/arbol_v26s.webp';
 /* Farolas (Isometric City, cityDetails_005 y _006, CC0): atlas/farola_v26s.webp, dos sprites de 22×46 lado a lado. */
 const SCN_LAMPATLAS='atlas/farola_v26s.webp';
-/* Torres residenciales de 2×2 a 3×4 celdas con cubierta: muros de Retro Urban Kit (Kenney, CC0), renderizados en 3D a isométrico con three.js. Atlas atlas/torres_medias_v26s.webp; [x,y,w,h] de cada torre. */
-const SCN_RMATLAS='atlas/torres_medias_v26s.webp',SCN_RMW=1603,SCN_RMH=331,SCN_RM=[[0,0,156,314],[160,0,140,320],[304,0,126,325],[434,0,114,329],[552,0,105,331],[661,0,126,305],[791,0,116,309],[911,0,108,312],[1023,0,122,328],[1149,0,164,315],[1317,0,140,322],[1461,0,138,306]];
+/* Torres residenciales de 2×2 a 3×4 celdas con cubierta: muros de Retro Urban Kit (Kenney, CC0), renderizados en 3D a isométrico con three.js. Atlas atlas/torres_medias_v26s.webp; [x,y,w,h] de cada torre. Con balcones delante de muros íntegros. */
+const SCN_RMATLAS='atlas/torres_medias_v26s.webp',SCN_RMW=1651,SCN_RMH=324,SCN_RM=[[0,0,158,306],[162,0,141,313],[307,0,131,316],[442,0,120,320],[566,0,110,324],[680,0,130,298],[814,0,121,302],[939,0,112,306],[1055,0,126,322],[1185,0,168,308],[1357,0,144,316],[1505,0,142,302]];
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
 function scnHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
