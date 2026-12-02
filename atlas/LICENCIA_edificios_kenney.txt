@@ -1,0 +1,24 @@
+
+###############################################################################
+
+
+	Isometric Buildings
+	by Kenney Vleugels for Kenney (www.kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these graphics in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://donate.kenney.nl/
+	Request:  http://request.kenney.nl/
+
+
+###############################################################################
+Procedencia: Isometric Buildings, Kenney Vleugels (Kenney.nl). Página: https://opengameart.org/node/32168. Archivo: Isometric Buildings.zip, carpeta PNG (129 PNG RGBA).
+Atlas: atlas/edificios_v26s.webp con índice atlas/edificios_v26s.json (x, y, w, h por PNG).

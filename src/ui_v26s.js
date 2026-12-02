@@ -1,6 +1,7 @@
-/* ----- v2.6s: escena isométrica por bioma en la ficha de provincia; fachadas CC0 del atlas atlas/ciudad_v26s.webp ----- */
-/* Cuadrícula isométrica 2:1; el terreno, las calles, los árboles y las fachadas se ordenan por profundidad (i+j). */
-const SCN_ATLAS='atlas/ciudad_v26s.webp',SCN_AW=1152,SCN_AH=2304,SCN_NCELL=432,SCN_COLS=18;
+/* ----- v2.6s: escena isométrica por bioma en la ficha de provincia; edificios completos CC0 (Kenney, Isometric Buildings) ----- */
+/* Atlas atlas/edificios_v26s.webp; índice [x,y,w,h] de cada PNG. Cuadrícula isométrica 2:1; objetos ordenados por profundidad (i+j). */
+const SCN_BLDATLAS='atlas/edificios_v26s.webp',SCN_BW=1024,SCN_BH=1475;
+const SCN_BLD=[[0,0,132,130],[134,0,132,130],[268,0,132,130],[402,0,132,130],[536,0,132,128],[670,0,132,128],[804,0,132,128],[0,132,132,128],[134,132,133,127],[269,132,132,127],[403,132,132,127],[537,132,132,127],[671,132,132,127],[805,132,132,127],[0,262,132,127],[134,262,132,127],[268,262,132,127],[402,262,132,127],[536,262,132,127],[670,262,132,127],[804,262,133,127],[0,391,132,127],[134,391,132,127],[268,391,132,127],[402,391,133,127],[537,391,132,127],[671,391,133,127],[806,391,133,127],[0,520,132,127],[134,520,133,127],[269,520,133,127],[404,520,133,127],[539,520,132,127],[673,520,133,127],[808,520,133,127],[0,649,132,127],[134,649,133,127],[269,649,133,127],[404,649,132,127],[538,649,132,127],[672,649,132,127],[806,649,133,127],[0,778,133,127],[135,778,132,127],[269,778,132,127],[403,778,133,127],[538,778,132,127],[672,778,132,127],[806,778,132,127],[0,907,99,85],[101,907,99,85],[202,907,99,85],[303,907,99,85],[404,907,99,85],[505,907,99,85],[606,907,99,85],[707,907,99,85],[808,907,99,85],[909,907,100,85],[0,994,99,85],[101,994,99,85],[202,994,100,85],[304,994,99,85],[405,994,100,85],[507,994,99,85],[608,994,100,85],[710,994,99,85],[811,994,100,85],[913,994,99,85],[0,1081,100,85],[102,1081,100,85],[204,1081,99,85],[305,1081,100,85],[407,1081,99,63],[508,1081,99,63],[609,1081,99,63],[710,1081,99,63],[811,1081,99,63],[912,1081,99,63],[0,1168,99,62],[101,1168,99,62],[202,1168,100,62],[304,1168,100,62],[406,1168,99,61],[507,1168,99,61],[608,1168,99,61],[709,1168,99,61],[810,1168,99,61],[911,1168,99,61],[0,1232,99,61],[101,1232,99,61],[202,1232,99,61],[303,1232,99,61],[404,1232,99,60],[505,1232,99,60],[606,1232,99,60],[707,1232,99,60],[808,1232,99,60],[909,1232,99,60],[0,1295,99,60],[101,1295,99,60],[202,1295,99,60],[303,1295,100,60],[405,1295,99,60],[506,1295,99,60],[607,1295,100,60],[709,1295,99,60],[810,1295,99,60],[911,1295,100,60],[0,1357,99,60],[101,1357,99,60],[202,1357,99,56],[303,1357,100,55],[405,1357,100,55],[507,1357,100,55],[609,1357,100,55],[711,1357,99,55],[812,1357,100,55],[914,1357,99,55],[0,1419,99,54],[101,1419,99,54],[202,1419,99,54],[303,1419,99,54],[404,1419,99,54],[505,1419,99,54],[606,1419,99,54],[707,1419,99,54],[808,1419,99,54],[909,1419,13,24]];
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
 function scnHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -30,12 +31,11 @@ function scnSVG(id){
     else if(kind==='low')svg=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#4f7a3e"/>`;
     else svg=`<ellipse cx="${f(sx+1)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2.5*vs)}" fill="#000" opacity=".25"/><circle cx="${f(sx)}" cy="${f(sy-5*vs)}" r="${f(5*vs)}" fill="#24552a"/><circle cx="${f(sx-1.5)}" cy="${f(sy-6.5*vs)}" r="${f(2.6*vs)}" fill="#3f7d35"/>`;
     objs.push({d:p+q,svg});}
-  const nB=pop>0?Math.min(110,Math.round(14+14*lp)):0;
-  for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.6,q=(rnd()+rnd()-1)*G*.6,[sx,sy]=P(p,q),cell=Math.floor(rnd()*SCN_NCELL);
-    const cc=cell%SCN_COLS,cr=Math.floor(cell/SCN_COLS),bw=30,bh=44;
-    const fp=[P(p-.6,q-.6),P(p+.6,q-.6),P(p+.6,q+.6),P(p-.6,q+.6)].map(z=>f(z[0])+','+f(z[1])).join(' ');
-    const sh=`<polygon points="${fp}" fill="#8a8473" opacity=".75"/>`;
-    const sp=`<svg x="${f(sx-bw/2)}" y="${f(sy-bh+2)}" width="${bw}" height="${bh}" viewBox="${cc*64} ${cr*96} 64 96" preserveAspectRatio="none" overflow="hidden"><image href="${SCN_ATLAS}" x="${-cc*64}" y="${-cr*96}" width="${SCN_AW}" height="${SCN_AH}"/></svg>`;
+  const nB=pop>0?Math.min(80,Math.round(10+10*lp)):0;
+  for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.6,q=(rnd()+rnd()-1)*G*.6,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_BLD[Math.floor(rnd()*SCN_BLD.length)];
+    const dw=30,sc=dw/bw,dh=bh*sc;
+    const sh=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(10)}" ry="${f(4)}" fill="#000" opacity=".25"/>`;
+    const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${bx} ${by} ${bw} ${bh}" preserveAspectRatio="none" overflow="hidden"><image href="${SCN_BLDATLAS}" x="${-bx}" y="${-by}" width="${SCN_BW}" height="${SCN_BH}"/></svg>`;
     objs.push({d:p+q,svg:sh+sp});}
   objs.sort((a,b)=>a.d-b.d);
   for(const o of objs)g+=o.svg;
