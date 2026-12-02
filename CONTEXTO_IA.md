@@ -833,9 +833,9 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 
 ### Avance de la ficha (v2.6o, 2 dic 2026)
 - **Bioma y ecorregión (hecho):** `herramientas/ficha/ficha_bioma.py` asigna a cada una de las 3,422 provincias el bioma RESOLVE (14 clases) y el nombre de su ecorregión, a partir de RESOLVE Ecoregions 2017 (Dinerstein et al., 2017; licencia CC BY 4.0 según Google Earth Engine, por verificar en la fuente original). Resultado en `raw/ficha_bioma.json`. Coordenadas: proyección Robinson del mapa invertida con `latfit.json` (precisión ≈0.05° en lon y ≈0.3° en lat). 266 provincias caen fuera de polígono (costa o islas) y reciben la ecorregión más cercana.
-- **Köppen-Geiger (bloqueado):** figshare responde 202 sin contenido desde este entorno; hay que descargar el archivo a mano o intentarlo después.
+- **Köppen-Geiger (hecho):** `herramientas/ficha/ficha_koppen.py` asigna a cada provincia su clase Köppen (30 clases) a partir de Beck et al. (2018), versión presente 0.083°, figshare 6396959, CC BY 4.0 (licencia confirmada en la API de figshare). Resultado en `raw/ficha_koppen.json`. 178 provincias de costa usan el vecindario más cercano y 2 quedan sin dato.
 - **Pendiente de la ficha:** cobertura de suelo (ESA WorldCover, S3 accesible), especies (GBIF), sociedad (Banco Mundial/OWID) y los campos de gobierno y estado.
-- **Red:** se añadieron a la lista permitida de la sesión: naturalearthdata.com, naciscdn.org, figshare.com, api.gbif.org, ecoregions.appspot.com, ourworldindata.org y storage.googleapis.com.
+- **Red:** se añadieron a la lista permitida de la sesión: naturalearthdata.com, naciscdn.org, figshare.com, api.gbif.org, ecoregions.appspot.com, ourworldindata.org, storage.googleapis.com, ndownloader.figshare.com, api.figshare.com y zenodo.org.
 
 ## 10. Lo que quedó en la v1.6d y la v1.6e (hecha en v1.7p)
 
