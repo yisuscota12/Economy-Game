@@ -565,3 +565,5 @@ b386d4	Colorea cada provincia según su grupo climático. Es un dato fijo; no ca
 7e5a08	Colorea cada país según la aprobación de su gobierno en este momento. Sube y baja con las decisiones y las crisis.
 d7ed0c	Colorea cada país según su riesgo sistémico actual. Rojo: riesgo alto; verde: riesgo bajo. Cambia cada mes con la economía y los bancos.
 e5bf12	Colorea cada provincia según las camas hospitalarias de su país. Es un dato fijo; no cambia durante la partida.
+bdc26a	Riesgo de corrupción según el Banco Mundial (indicador de gobernanza WGI, control de la corrupción, invertido a riesgo de 0 a 100). Refleja percepciones de expertos y encuestas sobre el abuso del poder público. Es un dato nacional de un año reciente, no de cada provincia.
+e55317	Colorea cada provincia según el riesgo de corrupción de su país. Es un dato fijo; no cambia durante la partida.
