@@ -154,7 +154,39 @@ function drawGL(){const cv=$('glc');gl.viewport(0,0,cv.width,cv.height);const u=
   gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);
   const tpp=vb.w/cv.width,det=clamp((2.2-tpp)/1.4,0,1);gl.uniform1f(u.det,det);gl.uniform1f(u.vec,GLX.lines?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   if(GLX.roads&&mapRoads()){const rd=clamp((1.5-tpp)/.9,0,1);if(rd>0)drawLines(rd,GLX.roads);}
-  if(GLX.lines)drawLines(det);}
+  if(GLX.lines)drawLines(det);if(mapFx())drawInst(tpp);}
+/* ----- v2.6u: instancing de vegetación (árboles, matorral) y casas (zona construida); solo WebGL con efectos ----- */
+const INST={max:3000,ok:false,pts:null,prog:null,buf:null,data:null,la:0,lk:0,uVB:null,uS:null};
+const INST_VS='attribute vec2 a;attribute float k;uniform vec4 uVB;uniform float uS;varying float vk;void main(){vec2 q=(a-uVB.xy)/uVB.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);gl_PointSize=(k>.5?2.4:3.2)*uS;vk=k;}';
+const INST_FS='precision mediump float;varying float vk;void main(){vec2 d=gl_PointCoord-.5;if(vk>.5){if(abs(d.x)>.4||abs(d.y)>.4)discard;gl_FragColor=vec4(.80,.66,.46,1.);}else{if(dot(d,d)>.22)discard;gl_FragColor=vec4(.16,.44,.18,1.);}}';
+function instBuild(){
+  INST.pts=[];if(typeof FICHA_CUB==='undefined'||typeof FICHA_IDX==='undefined'||!RG)return;
+  let s=12345;const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
+  const want=[];let tot=0;
+  for(const id in RG){const i=FICHA_IDX[id],x=RG[id];if(i===undefined||!x||!x.c||!x.a)continue;const c=FICHA_CUB[i];let k=0,kind=0;
+    if(c===0)k=Math.min(40,Math.sqrt(x.a)/3);else if(c===1)k=Math.min(20,Math.sqrt(x.a)/6);else if(c===4){k=Math.min(30,Math.sqrt(x.a)/3);kind=1;}
+    k=Math.round(k);if(k>0){want.push([x,k,kind]);tot+=k;}}
+  const f=tot>INST.max?INST.max/tot:1;
+  for(const [x,k0,kind] of want){const k=Math.round(k0*f),R=Math.sqrt(x.a/Math.PI)*.7;
+    for(let j=0;j<k;j++){const a=rnd()*6.2832,r=Math.sqrt(rnd())*R;INST.pts.push([x.c[0]+Math.cos(a)*r,x.c[1]+Math.sin(a)*r,kind]);}}
+}
+function instInit(){const pr=gl.createProgram();const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,INST_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,INST_FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('inst');
+  INST.prog=pr;INST.la=gl.getAttribLocation(pr,'a');INST.lk=gl.getAttribLocation(pr,'k');INST.uVB=gl.getUniformLocation(pr,'uVB');INST.uS=gl.getUniformLocation(pr,'uS');
+  INST.buf=gl.createBuffer();INST.data=new Float32Array(INST.max*3);INST.ok=true;}
+function drawInst(tpp){
+  if(!INST.pts)instBuild();
+  if(!INST.ok){if(INST.failed)return;try{instInit();}catch(e){INST.failed=1;return;}}
+  const D=INST.data,x0=vb.x-2,y0=vb.y-2,x1=vb.x+vb.w+2,y1=vb.y+vb.h+2;let n=0;
+  for(const p of INST.pts){if(p[0]<x0||p[0]>x1||p[1]<y0||p[1]>y1)continue;if(p[2]===1&&tpp>1.9)continue;if(n>=INST.max)break;D[n*3]=p[0];D[n*3+1]=p[1];D[n*3+2]=p[2];n++;}
+  if(!n)return;
+  gl.useProgram(INST.prog);gl.bindBuffer(gl.ARRAY_BUFFER,INST.buf);gl.bufferData(gl.ARRAY_BUFFER,D.subarray(0,n*3),gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(INST.la);gl.vertexAttribPointer(INST.la,2,gl.FLOAT,false,12,0);
+  gl.enableVertexAttribArray(INST.lk);gl.vertexAttribPointer(INST.lk,1,gl.FLOAT,false,12,8);
+  gl.uniform4f(INST.uVB,vb.x,vb.y,vb.w,vb.h);gl.uniform1f(INST.uS,mapDpr());
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.POINTS,0,n);gl.disable(gl.BLEND);
+  gl.disableVertexAttribArray(INST.la);gl.disableVertexAttribArray(INST.lk);
+  gl.useProgram(GLX.prog);gl.bindBuffer(gl.ARRAY_BUFFER,GLX.qbuf);gl.enableVertexAttribArray(GLX.pLoc);gl.vertexAttribPointer(GLX.pLoc,2,gl.FLOAT,false,0,0);}
 /* ----- Canvas 2D (modo ligero, media resolución) ----- */
 function decodeIds(){if(IDS||!ID_IMG)return;const c=document.createElement('canvas');c.width=MW;c.height=MH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(ID_IMG,0,0);
   const d=x.getImageData(0,0,MW,MH).data;IDS=new Uint16Array(MW*MH);for(let i=0,j=0;i<IDS.length;i++,j+=4)IDS[i]=d[j]|(d[j+1]<<8);}
