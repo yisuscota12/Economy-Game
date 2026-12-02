@@ -11,6 +11,8 @@ const SCN_BLD=[[0,0,132,130],[134,0,132,130],[268,0,132,130],[402,0,132,130],[53
 const SCN_MIDATLAS='atlas/edificios_medios_v26s.webp',SCN_MIDW=481,SCN_MIDH=251,SCN_MID=[[0,0,253,251],[257,0,220,244]];
 /* Árbol de copa (Isometric City, cityDetails_010, CC0): atlas/arbol_v26s.webp, 32×45. Se usa en la mitad de los árboles de bosque/pradera. */
 const SCN_TREEATLAS='atlas/arbol_v26s.webp';
+/* Farolas (Isometric City, cityDetails_005 y _006, CC0): atlas/farola_v26s.webp, dos sprites de 22×46 lado a lado. */
+const SCN_LAMPATLAS='atlas/farola_v26s.webp';
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
 function scnHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
@@ -41,6 +43,9 @@ function scnSVG(id){
   const RDT=(p,q)=>{const m=(isR(p,q-1)?1:0)|(isR(p+1,q)?2:0)|(isR(p,q+1)?4:0)|(isR(p-1,q)?8:0);const k=RDK[m];if(k===undefined)return '';const [px,py]=P(p,q);return `<svg x="${f(px-11)}" y="${f(py)}" width="22" height="14.3" viewBox="0 0 100 65" preserveAspectRatio="none" overflow="hidden"><image href="atlas/calles_v26s.webp" x="${-k*100}" y="0" width="1500" height="65"/></svg>`;};
   for(const [p,q] of RC)g+=RDT(p,q);
   const objs=[];
+  /* Farolas junto a una parte de las celdas de carretera (la de su centro); se ordenan con el resto por profundidad. */
+  for(const [p,q] of RC){if(rnd()>=.18)continue;const [lx,ly]=P(p+.5,q+.5),k=rnd()<.5?0:1;
+    objs.push({d:p+q+1,svg:`<svg x="${f(lx-4.5)}" y="${f(ly-17)}" width="9" height="19" viewBox="0 0 22 46" preserveAspectRatio="xMidYMax meet"><image href="${SCN_LAMPATLAS}" x="${-k*22}" y="0" width="44" height="46"/></svg>`});}
   const nV=kind==='dun'?8:(kind==='low'?30:(kind==='con'?36:40));
   for(let k=0;k<nV;k++){const p=(rnd()*2-1)*G,q=(rnd()*2-1)*G,[sx,sy]=P(p,q),vs=.7+rnd()*.6;
     if(isR(Math.floor(p),Math.floor(q)))continue;
