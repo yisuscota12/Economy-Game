@@ -149,12 +149,12 @@ function updateLut(){const d=GLX.lutData,w=GLX.ownData,foes=foeSet();for(const i
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,GLX.own);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,w);}
 function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',b.dataset.mm===k));const md=MODES_MAP[k];
   $('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';$('mLeg').style.display=md.lo?'block':'none';refreshMap();}
-function drawGL(){const cv=$('glc');gl.viewport(0,0,cv.width,cv.height);const u=GLX.u;
-  gl.uniform2f(u.view,cv.width,cv.height);gl.uniform4f(u.vb,vb.x,vb.y,vb.w,vb.h);
+function drawGL(){const cv=$('glc');const pb=pixB2Begin(cv);gl.viewport(0,0,pb?pb.w:cv.width,pb?pb.h:cv.height);const u=GLX.u;
+  gl.uniform2f(u.view,pb?pb.w:cv.width,pb?pb.h:cv.height);gl.uniform4f(u.vb,vb.x,vb.y,vb.w,vb.h);
   gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.ut,performance.now()/1000);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);
   const tpp=vb.w/cv.width,det=clamp((2.2-tpp)/1.4,0,1);gl.uniform1f(u.det,det);gl.uniform1f(u.vec,GLX.lines?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   if(GLX.roads&&mapRoads()){const rd=clamp((1.5-tpp)/.9,0,1);if(rd>0)drawLines(rd,GLX.roads);}
-  if(GLX.lines)drawLines(det);if(mapFx())drawInst(tpp);}
+  if(GLX.lines)drawLines(det);if(mapFx())drawInst(tpp);if(pb)pixB2End(pb,cv);}
 /* ----- v2.6u: instancing de vegetación (árboles, matorral) y casas (zona construida); solo WebGL con efectos ----- */
 const INST={max:3000,treeMax:2300,houseMax:700,ok:false,pts:null,prog:null,buf:null,data:null,la:0,lk:0,uVB:null,uS:null};
 const INST_VS='attribute vec2 a;attribute float k;uniform vec4 uVB;uniform float uS;varying float vk;void main(){vec2 q=(a-uVB.xy)/uVB.zw;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);gl_PointSize=(k>.5?2.4:3.2)*uS;vk=k;}';

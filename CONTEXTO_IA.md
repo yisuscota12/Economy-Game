@@ -706,6 +706,8 @@ Un registro por cada una de las 3,422 provincias, calculado una vez offline en P
 - Estimado: 6–10 h (datos 4–6 + lentes 2–4).
 
 ### 2. Bloque A: mapa pintado y ambiente (fase 5b)
+
+- **Estilo pixel B2 (v2.6v, construido):** `src/ui_v26v.js` + dos cambios en `drawGL` de `src/map.js` (`pixB2Begin` / `pixB2End`). El mapa se dibuja en un framebuffer a 1/3 de la resolución del canvas (en iPhone con dpr 2, 1,5 px CSS) y una pasada final aplica el contorno (laplaciano de luminancia, umbral 0,30) y saturación 1,2. Interruptor en Ajustes, `CFG.pixB2` (activo por defecto). Pendiente: medir FPS en iPhone 11 (no se puede desde este entorno) y revisar la paleta con el dueño. Prueba de referencia: `scratchpad/estilo/`.
 - Relieve sombreado, tinte por bioma y ruido de textura, horneado al cargar o en shader.
 - Borde de territorio con brillo interior y nubes en las orillas como niebla de guerra.
 - Vegetación, casas y multitudes con instancing WebGL y nivel de detalle por zoom: ≈3,000 instancias en iPhone y 0 en modo ligero. Solo se dibuja lo visible.

@@ -124,6 +124,8 @@ Para probar el motor sin pantalla: `node sim.js mode=realista n=20 years=300 pol
 - `ui_v18b.js` — v1.8b: **Web Worker de guardado** (`SWK`, `swkInit`, `swkSend`, `saveBg`; `save()` termina en el worker, `slSave1` comprime y escribe la ranura en IndexedDB dentro del worker; `saveNow()` sigue síncrono; respaldo automático si el worker falla o tarda; ajuste «⚙️ Guardado en segundo plano»), **«+1 año» mes por mes** (`advanceYearSteps`, `CLK`: cede la pantalla entre meses, se detiene tocando el botón), avance automático con el redibujo del cierre de mes después de pintar (`autoTick`), mapa diferido al cuadro siguiente dentro de `render` (`MAPQ`) y registro incremental (`renderLog`).
 - `herramientas/pw_18b.py imperio.html [idioma] [cpu]` — v1.8b: worker (guardado rápido igual al de siempre, ranura idéntica a `slPayload`, respuestas viejas descartadas), «+1 año» por meses (detener y completar), registro, mapa diferido, ajuste, y tareas largas con la CPU frenada ×4.
 
+- `src/ui_v26v.js` (v2.6v): estilo pixel B2 del mapa (pasada WebGL a baja resolución con contorno), interruptor `CFG.pixB2` en Ajustes. Se engancha en `drawGL` de `src/map.js`.
+
 ## Plan de mundo vivo (9f)
 - El plan «mundo vivo, cuerpo y crisis» (ficha de provincia, lentes, mapa pintado, escenas, gobierno, crisis y salud) está en `CONTEXTO_IA.md`, sección 9f. Ya hay ficha de provincia y tres lentes en el mapa (Bioma, Clima y Cobertura, v2.6p). Faltan las lentes de Apoyo, Corrupción, Salud y Crisis, que dependen de datos de gobierno y estado.
 
