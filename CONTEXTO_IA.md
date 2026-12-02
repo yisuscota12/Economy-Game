@@ -819,6 +819,8 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 | Traducción a 13 idiomas | en cada versión | 10–18 |
 | **Total** | | **≈116–189 h** (+ Fourier 7–14 h) |
 
+**Decisión del dueño (2 dic 2026): se trabaja con la versión completa (≈116–189 h).** La versión mínima queda como plan B si la beta se retrasa.
+
 **Versión mínima para llegar antes a la beta (≈60–85 h):** ficha + lentes, mapa pintado sin instancing (solo relieve, tinte, brillo y nubes), escenas vectoriales planas por bioma, gobierno provincial, crisis narrativas sin campañas y panel de salud con 10 enfermedades.
 
 **A favor:** casi todo reutiliza sistemas existentes (diálogos, eventos, provincias, Mando, worker, íconos, partículas, sonido), así que el código nuevo es sobre todo datos e interfaz.
@@ -834,7 +836,6 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 8. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
 9. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
 10. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
-11. **Toshiba: conflicto con el encargo.** El encargo pide FPS ≥30 y medición «Más → Prueba de velocidad» en la Toshiba. Esto contradice la retirada de la Toshiba como banco de pruebas (decisión del 2 dic 2026, `CLAUDE.md`). **Recomendación:** mantener la retirada; medir el modo ligero en el navegador y el iPhone 11 cuando haya dispositivo. Pendiente de confirmar con el dueño.
 12. **Hojas 3D (estado).** Las 3.422 imágenes de provincia están empaquetadas en 72 hojas (`herramientas/render3d/hojas.py`), con índice `SCN3D_IDS` en `src/ui_v26s.js`. El artifact ya las incluye (versión 4). Consecuencia para el bloque B: las escenas nuevas deben sumarse a una hoja o a un atlas aparte, nunca al HTML.
 
 
