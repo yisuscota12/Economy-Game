@@ -826,17 +826,24 @@ Un solo motor cenital sirve para tres cosas: (a) crisis tácticas jugables (agen
 **A favor:** casi todo reutiliza sistemas existentes (diálogos, eventos, provincias, Mando, worker, íconos, partículas, sonido), así que el código nuevo es sobre todo datos e interfaz.
 
 ### 10. Choques y decisiones pendientes
-1. **Reglas del proyecto.** `CLAUDE.md` prohíbe abrir navegadores y da por terminada la verificación al compilar. El punto 5 pide capturas en árabe, mediciones de FPS en la Toshiba y publicación del artifact. Hay que decidir si se cambia `CLAUDE.md` o si esas pruebas las hace el dueño.
-2. **FPS de iPhone 11.** No se puede medir desde este entorno. Solo se mide en la Toshiba (con el menú de prueba de velocidad, si existe).
-3. **Fase 5 ya marcada ✅.** La ficha se reabre como 5b.
-4. **Estilo pixel.** El bloque A depende de cuál de las 3 pruebas elija el dueño. Confirmar cuál.
-5. **Licencias.** WHO GHO suele venir con licencia no comercial (CC BY-NC-SA IGO); verificar antes de usarla. RESOLVE: verificar.
-6. **Salud.** El catálogo médico necesita revisión profesional antes de publicar.
-7. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
-8. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
-9. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
-10. **Hojas 3D (estado).** Las 3.422 imágenes de provincia están empaquetadas en 72 hojas (`herramientas/render3d/hojas.py`), con índice `SCN3D_IDS` en `src/ui_v26s.js`. El artifact ya las incluye (versión 4). Consecuencia para el bloque B: las escenas nuevas deben sumarse a una hoja o a un atlas aparte, nunca al HTML.
 
+1. **FPS de iPhone 11.** No se puede medir desde este entorno. Solo se mide en la Toshiba (con el menú de prueba de velocidad, si existe).
+
+2. **Fase 5 ya marcada ✅.** La ficha se reabre como 5b.
+
+3. **Licencias.** WHO GHO suele venir con licencia no comercial (CC BY-NC-SA IGO); verificar antes de usarla. RESOLVE: verificar.
+
+4. **Salud.** El catálogo médico necesita revisión profesional antes de publicar.
+
+5. **Reproducibilidad.** La entrega exige que el zip sin `imperio.html` reconstruya un archivo idéntico. Hay que comprobar que `build.js` no incluya marcas de tiempo.
+
+6. **Encabezado.** El encabezado de este documento dice 2.6m; el código está en 2.6n.
+
+7. **Numeración.** La F1 ya tenía v2.7a; si se usa 2.7a para el gobierno provincial, F1 se renumera.
+
+8. **Hojas 3D (estado).** Las 3.422 imágenes de provincia están empaquetadas en 72 hojas (`herramientas/render3d/hojas.py`), con índice `SCN3D_IDS` en `src/ui_v26s.js`. El artifact ya las incluye (versión 4). Consecuencia para el bloque B: las escenas nuevas deben sumarse a una hoja o a un atlas aparte, nunca al HTML.
+
+**Optimización de costos por tarea (regla vigente).** Cada tarea usa el modelo y los agentes mínimos que la resuelven: ediciones de CSS, interfaz, textos y ajustes puntuales con el modelo estándar; subagente de razonamiento profundo solo para refactorizar lógica del motor (`engine_*`) o arquitectura de varios módulos. Detalle en `CLAUDE.md`, sección 5.
 
 ### Decisiones tomadas (2 dic 2026)
 1. **Atlas y datos pesados fuera del HTML:** archivos separados servidos desde GitHub Pages. Ya está en `CLAUDE.md`. Ningún atlas existe todavía, así que el cambio en `build.js` se hace con el primer atlas (v2.6q).
