@@ -3,7 +3,7 @@ Uso: python3 herramientas/ficha/ficha_cobertura.py [--limite N] [--muestras 16] 
 Fuente: ESA WorldCover 10 m 2020 v100 (Zanaga et al. 2021), licencia CC BY 4.0.
 Método: por cada provincia se toman hasta `muestras` píxeles de raw/id.png (distribuidos de forma determinista)
 y se leen solo esos puntos del GeoTIFF de cada tesela de 3°, por HTTP con rangos (no se descargan los mosaicos).
-La clase de la provincia es la más frecuente entre sus muestras válidas; se guarda también su fracción."""
+La clase de la provincia es la más frecuente entre sus muestras terrestres (sin agua); se guardan también la fracción de esa clase y la fracción de agua."""
 import sys, os, json, time, argparse, collections, urllib.request, urllib.error, numpy as np
 from PIL import Image
 import rasterio
@@ -120,12 +120,17 @@ with ThreadPoolExecutor(max_workers=6) as pool:
         guardar_control(); print('teselas leídas:', len(hechas), flush=True)
 guardar_control()
 
+# clase dominante TERRESTRE (sin agua) y fracción de agua aparte: el mar dentro de una provincia costera no es su cobertura
 res = {}
 for rid, _ in items:
     c = conteo.get(rid)
     if not c: res[rid] = None; continue
-    cl, k = c.most_common(1)[0]
-    res[rid] = [cl, CLASES[cl], round(k / sum(c.values()), 2)]
+    total = sum(c.values()); agua = c.get(80, 0) / total
+    tierra = {k: v for k, v in c.items() if k != 80}
+    if not tierra:
+        res[rid] = [80, CLASES[80], 0.0, round(agua, 2)]; continue
+    cl, k = max(tierra.items(), key=lambda kv: kv[1])
+    res[rid] = [cl, CLASES[cl], round(k / sum(tierra.values()), 2), round(agua, 2)]
 json.dump({'fuente': 'ESA WorldCover 2020 v100 (Zanaga et al. 2021), CC BY 4.0', 'muestras': args.muestras,
            'clases': CLASES, 'provincias': res}, open(args.salida, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('listas:', sum(1 for v in res.values() if v), 'sin dato:', sum(1 for v in res.values() if not v),
