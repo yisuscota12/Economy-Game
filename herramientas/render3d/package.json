@@ -1,0 +1,12 @@
+{
+  "name": "economy-render3d",
+  "private": true,
+  "description": "Render 3D precalculado de provincias secas (atlas/scn3d). Herramienta de construcción, no parte del juego.",
+  "scripts": {
+    "preparar": "sh preparar.sh",
+    "servir": "python3 -m http.server 8765 --bind 127.0.0.1 --directory www"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+provs.json
+www/three.module.js
+www/loaders/
+www/utils/
+www/suelo_v26s.webp
