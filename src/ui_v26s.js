@@ -65,7 +65,9 @@ function scnSVG(id){
     objs.push({d:e[0]+e[1],svg:`<svg x="${f(lx-4.5)}" y="${f(ly-17)}" width="9" height="19" viewBox="0 0 22 46" preserveAspectRatio="xMidYMax meet"><image href="${SCN_LAMPATLAS}" x="${-k*22}" y="0" width="44" height="46"/></svg>`});}
   /* Celdas candidatas: las que tocan carretera se rellenan primero; cada celda aloja como mucho un objeto (edificio, árbol o nada). */
   const used=new Set(),cand=[];
-  for(let p=-G;p<G;p++)for(let q=-G;q<G;q++){
+  /* Cuadrícula entera (las calzadas caen en enteros): con G fraccionaria, las celdas quedaban desfasadas y pisaban calles. */
+  const GI=Math.floor(G);
+  for(let p=-GI;p<GI;p++)for(let q=-GI;q<GI;q++){
     if(isR(p,q))continue;
     const near=isR(p-1,q)||isR(p+1,q)||isR(p,q-1)||isR(p,q+1);
     cand.push({p,q,k:(near?0:1)+rnd()*.9});}
