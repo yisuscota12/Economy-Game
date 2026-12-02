@@ -1,0 +1,4 @@
+Procedencia: "Isometric Road Tiles (updated)", Kenney Vleugels (Kenney.nl), OpenGameArt.
+Página: https://opengameart.org/content/isometric-road-tiles-updated (licencia indicada en la página: CC0).
+Archivo: roadTiles_v2.zip, readme.txt: "You may use these graphics in personal and commercial projects. Credit ... not mandatory."
+Atlas: atlas/calles_v26s.webp (300x65): roadEast, roadNorth, crossroad (100x65 cada una).

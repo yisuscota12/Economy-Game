@@ -25,7 +25,10 @@ function scnSVG(id){
   if(cub===3){for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){if(rnd()<.6)continue;const a=P(p,q),bq=P(p+2,q),cq=P(p+2,q+2),dq=P(p,q+2);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#c9b75e':'#8aa84e'}" opacity=".45"/>`;}}
   const ra=Math.floor(rnd()*5)-2,rb=Math.floor(rnd()*5)-2;
   const roadA=[P(-G,ra),P(G,ra)],roadB=[P(rb,-G),P(rb,G)];
-  for(const r of [roadA,roadB]){const pts=r.map(z=>f(z[0])+','+f(z[1])).join(' ');g+=`<polyline points="${pts}" fill="none" stroke="#6e6a60" stroke-width="5" stroke-linecap="round"/><polyline points="${pts}" fill="none" stroke="#d8d1bd" stroke-width="3" stroke-linecap="round"/>`;}
+  /* Calles con losetas CC0 de Kenney (Isometric Road Tiles): recta en el eje A, recta en el eje B y cruce en la intersección. */
+  const RDIMG=(k,px,py)=>`<svg x="${f(px-11)}" y="${f(py)}" width="22" height="14.3" viewBox="${k*100} 0 100 65" preserveAspectRatio="none"><image href="atlas/calles_v26s.webp" x="${-k*100}" y="0" width="300" height="65"/></svg>`;
+  for(let p=-G;p<G;p++){const [px,py]=P(p,ra);g+=RDIMG(p===rb?2:0,px,py);}
+  for(let q=-G;q<G;q++){if(q===ra)continue;const [px,py]=P(rb,q);g+=RDIMG(1,px,py);}
   const objs=[];
   const nV=kind==='dun'?8:(kind==='low'?30:(kind==='con'?36:40));
   for(let k=0;k<nV;k++){const p=(rnd()*2-1)*G,q=(rnd()*2-1)*G,[sx,sy]=P(p,q),vs=.7+rnd()*.6;
