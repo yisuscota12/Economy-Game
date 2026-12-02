@@ -1,0 +1,4 @@
+Procedencia: "Pixel City", pixel32 (OpenGameArt).
+Página: https://opengameart.org/content/pixel-city (licencia indicada en la página: CC0).
+Archivo: pixel city.png (394x429). Se recortaron 11 torres por componentes conexos (fondo blanco convertido a transparencia).
+Atlas: atlas/torres_v26s.webp con índice atlas/torres_v26s.json ([x,y,w,h] por torre).

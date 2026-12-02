@@ -1,6 +1,8 @@
 /* ----- v2.6s: escena isométrica por bioma en la ficha de provincia; edificios completos CC0 (Kenney, Isometric Buildings) ----- */
 /* Atlas atlas/edificios_v26s.webp; índice [x,y,w,h] de cada PNG. Cuadrícula isométrica 2:1; objetos ordenados por profundidad (i+j). */
 const SCN_BLDATLAS='atlas/edificios_v26s.webp',SCN_BW=1024,SCN_BH=1168;
+/* Torres (nivel alto de desarrollo, provincias de más de 1 M de habitantes): Pixel City, pixel32, CC0. */
+const SCN_TOWATLAS='atlas/torres_v26s.webp',SCN_TOW=[[0, 0, 34, 66], [36, 0, 34, 65], [72, 0, 52, 63], [126, 0, 34, 60], [162, 0, 34, 58], [198, 0, 34, 58], [234, 0, 52, 56], [288, 0, 34, 54], [324, 0, 34, 51], [360, 0, 34, 50], [396, 0, 52, 48]],SCN_TOWW=1024,SCN_TOWH=68;
 const SCN_BLD=[[0,0,132,130],[134,0,132,130],[268,0,132,130],[402,0,132,130],[536,0,132,128],[670,0,132,128],[804,0,132,128],[0,132,132,128],[134,132,133,127],[269,132,132,127],[403,132,132,127],[537,132,132,127],[671,132,132,127],[805,132,132,127],[0,262,132,127],[134,262,132,127],[268,262,132,127],[402,262,132,127],[536,262,132,127],[670,262,132,127],[804,262,133,127],[0,391,132,127],[134,391,132,127],[268,391,132,127],[402,391,133,127],[537,391,132,127],[671,391,133,127],[806,391,133,127],[0,520,132,127],[134,520,133,127],[269,520,133,127],[404,520,133,127],[539,520,132,127],[673,520,133,127],[808,520,133,127],[0,649,132,127],[134,649,133,127],[269,649,133,127],[404,649,132,127],[538,649,132,127],[672,649,132,127],[806,649,133,127],[0,778,133,127],[135,778,132,127],[269,778,132,127],[403,778,133,127],[538,778,132,127],[672,778,132,127],[806,778,132,127],[0,907,99,85],[101,907,99,85],[202,907,99,85],[303,907,99,85],[404,907,99,85],[505,907,99,85],[606,907,99,85],[707,907,99,85],[808,907,99,85],[909,907,100,85],[0,994,99,85],[101,994,99,85],[202,994,100,85],[304,994,99,85],[405,994,100,85],[507,994,99,85],[608,994,100,85],[710,994,99,85],[811,994,100,85],[913,994,99,85],[0,1081,100,85],[102,1081,100,85],[204,1081,99,85],[305,1081,100,85]];
 function scnKind(b){const n=FICHA_BIO_NOM[b]||'';if(/coníferas/i.test(n))return 'con';if(/Desierto/i.test(n))return 'dun';if(/Pastizales|Sabanas|Tundra/i.test(n))return 'low';return 'bro';}
 /* Hash FNV-1a del id de provincia: la misma provincia siempre produce la misma escena. */
@@ -33,9 +35,12 @@ function scnSVG(id){
     objs.push({d:p+q,svg});}
   const nB=pop>0?Math.min(120,Math.round(18+14*lp)):0;
   for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.5,q=(rnd()+rnd()-1)*G*.5,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_BLD[Math.floor(rnd()*SCN_BLD.length)];
-    const dw=38,sc=dw/bw,dh=bh*sc;
+    const tower=lp>=3&&rnd()<.55;
+    let tbx=bx,tby=by,tbw=bw,tbh=bh,tatlas=SCN_BLDATLAS,tW=SCN_BW,tH=SCN_BH;
+    if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
+    const dw=tower?34:38,sc=dw/tbw,dh=tbh*sc;
     const sh=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(10)}" ry="${f(4)}" fill="#000" opacity=".25"/>`;
-    const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${bx} ${by} ${bw} ${bh}" preserveAspectRatio="none" overflow="hidden"><image href="${SCN_BLDATLAS}" x="${-bx}" y="${-by}" width="${SCN_BW}" height="${SCN_BH}"/></svg>`;
+    const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${tbx} ${tby} ${tbw} ${tbh}" preserveAspectRatio="none" overflow="hidden"><image href="${tatlas}" x="${-tbx}" y="${-tby}" width="${tW}" height="${tH}"/></svg>`;
     objs.push({d:p+q,svg:sh+sp});}
   objs.sort((a,b)=>a.d-b.d);
   for(const o of objs)g+=o.svg;
