@@ -11,8 +11,10 @@
 const AG_P={fund:60000,up:40000,fix:1500,fee:.05,share:.0004,capK:3,maxLv:3};
 function agCap(){return AG_P.capK*(P.ag?P.ag.lvl:0);}
 function agCanOpen(){if(typeof P==='undefined'||!P||!P.alive)return 'no';if(P.ag)return 'ya';if(P.dinero<AG_P.fund)return 'dinero';return 'ok';}
-function agOpen(){const k=agCanOpen();if(k!=='ok')return k;P.dinero-=AG_P.fund;P.ag={lvl:1,rep:50,ids:[],ing:0,gas:0};return 'ok';}
-function agUp(){if(!P.ag||P.ag.lvl>=AG_P.maxLv)return 'max';const c=AG_P.up*P.ag.lvl;if(P.dinero<c)return 'dinero';P.dinero-=c;P.ag.lvl++;return 'ok';}
+// elige los envíos que gestiona ahora (sin cobrar); el cobro es mensual
+function agSetIds(){if(!P.ag)return;const me=natOf(P).id;P.ag.ids=lgFlows().filter(f=>!f.dom&&(f.na===me||f.nb===me)).sort((a,b)=>b.v-a.v).slice(0,agCap()).map(f=>f.id);}
+function agOpen(){const k=agCanOpen();if(k!=='ok')return k;P.dinero-=AG_P.fund;P.ag={lvl:1,rep:50,ids:[],ing:0,gas:0};agSetIds();return 'ok';}
+function agUp(){if(!P.ag||P.ag.lvl>=AG_P.maxLv)return 'max';const c=AG_P.up*P.ag.lvl;if(P.dinero<c)return 'dinero';P.dinero-=c;P.ag.lvl++;agSetIds();return 'ok';}
 // cada mes: elige los envíos gestionados, cobra comisión y paga el costo fijo
 function agPlayerMonth(F){if(typeof P==='undefined'||!P||!P.alive||!P.ag)return;const me=natOf(P).id;const A=P.ag;
   const mine=F.filter(f=>!f.dom&&(f.na===me||f.nb===me)).sort((a,b)=>b.v-a.v).slice(0,agCap());

@@ -53,8 +53,8 @@ function lgBizD(i){const B=$('sheetIn');const b=bzList(P)[i];if(!B||!b||!b.v14||
 /* ---------- 🚚 Logística ---------- */
 const LGV={tab:'red'};
 function showLogi(tab){if(!P||!G)return;lgEnsure();lgFlows();if(tab)LGV.tab=tab;const T=LGV.tab;const n=natOf(P);const o=lgNat(n.id);
-  let h=`<h3>🚚 Logística</h3><div class="ntabs">${[['red','Red de tu país'],['emp','Transportistas']].map(([k,t])=>`<button data-lgt="${k}" class="${T===k?'on':''}">${t}</button>`).join('')}</div>`;
-  if(T==='red'){const F=(LGC.byN[n.id]||[]).slice().sort((a,b)=>b.v-a.v);const imp=F.filter(f=>f.nb===n.id&&!f.dom),exp=F.filter(f=>f.na===n.id&&!f.dom),dom=F.filter(f=>f.dom);
+  let h=`<h3>🚚 Logística</h3><div class="ntabs">${[['red','Red de tu país'],['emp','Transportistas'],['ag','Mi agencia']].map(([k,t])=>`<button data-lgt="${k}" class="${T===k?'on':''}">${t}</button>`).join('')}</div>`;
+  if(T==='ag'){h+=agHTML();}else if(T==='red'){const F=(LGC.byN[n.id]||[]).slice().sort((a,b)=>b.v-a.v);const imp=F.filter(f=>f.nb===n.id&&!f.dom),exp=F.filter(f=>f.na===n.id&&!f.dom),dom=F.filter(f=>f.dom);
     h+=`<div class="sect">${flag(n.id,14)} <span>${n.name}</span></div>`+v19Tiles([['Eficiencia de la red',o.n?o.sc+'/100':'—',o.n?'50 = normal':'sin importaciones en la red',o.n?shCol(o.sc):''],
       ['Flete y aranceles de las importaciones',o.n?lgPct(o.tc+lgAr(n.id)):'—',o.n?'normal '+lgPct(o.tc0+lgAr(n.id)):''],['Dependencia de importaciones',Math.round(o.dep*100)+' %','de lo que consume en recursos'],
       ['Envíos',`${imp.length} · ${exp.length} · ${dom.length}`,'llegan · salen · internos']],2);
