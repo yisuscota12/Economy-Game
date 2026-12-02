@@ -45,12 +45,12 @@ function scnSVG(id){
   const nBr=2+Math.floor(lp*1.5);
   for(let k=0;k<nBr;k++){const [bp,bq]=RC[Math.floor(rnd()*RC.length)];walk(bp,bq,Math.floor(rnd()*4),3+Math.floor(rnd()*Math.round(G*.6)));}
   /* Calzada 3D (Retro Urban Kit, CC0): centro de asfalto y, en cada lado sin carretera vecina, lateral con acera.
-     atlas/calles3d_v26t.webp: [centro, acera S, acera E, acera N, acera W], losetas de 256 px; el rombo mide 242 px = 1 celda. */
-  const RT3=(p,q)=>{const [cx,cy]=P(p+.5,q+.5),s=22/242,S=256*s,x0=cx-128*s,y0=cy-128*s;
-    let o=`<svg x="${f(x0)}" y="${f(y0)}" width="${f(S)}" height="${f(S)}" viewBox="0 0 256 256" overflow="hidden"><image href="atlas/calles3d_v26t.webp" x="0" y="0" width="1280" height="256"/></svg>`;
-    const side=[[!isR(p,q+1),1],[!isR(p+1,q),2],[!isR(p,q-1),3],[!isR(p-1,q),4]];
-    for(const [miss,k] of side)if(miss)o+=`<svg x="${f(x0)}" y="${f(y0)}" width="${f(S)}" height="${f(S)}" viewBox="0 0 256 256" overflow="hidden"><image href="atlas/calles3d_v26t.webp" x="${-k*256}" y="0" width="1280" height="256"/></svg>`;
-    return o;};
+     atlas/calles3d_v26t.webp: [centro, acera S, acera E, acera N, acera W, giro SE, NE, NW, SW], losetas de 256 px; los giros sustituyen al centro y a los laterales en celdas con dos brazos contiguos; el rombo mide 242 px = 1 celda. */
+  const RT3=(p,q)=>{const N=isR(p,q-1),E=isR(p+1,q),S=isR(p,q+1),W=isR(p-1,q);const [cx,cy]=P(p+.5,q+.5),sc=22/242,SZ=256*sc,x0=cx-128*sc,y0=cy-128*sc;
+    const mk=k=>`<svg x="${f(x0)}" y="${f(y0)}" width="${f(SZ)}" height="${f(SZ)}" viewBox="0 0 256 256" overflow="hidden"><image href="atlas/calles3d_v26t.webp" x="${-k*256}" y="0" width="2304" height="256"/></svg>`;
+    const arms=(N?1:0)+(E?1:0)+(S?1:0)+(W?1:0);
+    if(arms===2&&!((N&&S)||(E&&W)))return mk(S&&E?5:(N&&E?6:(N&&W?7:8)));
+    let o=mk(0);if(!S)o+=mk(1);if(!E)o+=mk(2);if(!N)o+=mk(3);if(!W)o+=mk(4);return o;};
   for(const [p,q] of RC)g+=RT3(p,q);
   const objs=[];
   /* Farolas en el bordillo: en el punto medio de una arista de la celda de carretera cuyo vecino no es carretera (acera). */
