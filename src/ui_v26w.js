@@ -1,5 +1,5 @@
 /* ----- v2.6w: barra lateral compacta del mapa (apoyo, dinero, población y crisis) con íconos y número.
-   Datos vivos del país del personaje (G.nations[P._cur]) y dinero del personaje (P.dinero); sin datos nuevos (P4).
+   Datos vivos del país del personaje (G.nations[P._cur]): apoyo, población, crisis y tesoro (n.treas); sin datos nuevos (P4).
    No bloquea el mapa (pointer-events:none). Interruptor en Ajustes: CFG.barraNum (1 por defecto). ----- */
 if(CFG.barraNum==null)CFG.barraNum=1;
 const BN_ICO={
@@ -8,7 +8,7 @@ const BN_ICO={
   pob:'<circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3.5 19c.5-3.5 2.7-5 5.5-5s5 1.5 5.5 5zM14 19c.2-2.4 1.5-3.6 3.2-3.6 1.8 0 3.3 1.2 3.3 3.6z"/>',
   cri:'<path d="M12 3.5l9 16H3z"/><path d="M12 9.5v5M12 17v.01" fill="none" stroke="#0b1620" stroke-width="2" stroke-linecap="round"/>'
 };
-const BN_LAB={apo:'Apoyo',din:'Dinero',pob:'Población',cri:'Crisis'};
+const BN_LAB={apo:'Apoyo',din:'Tesoro del país',pob:'Población',cri:'Crisis'};
 function bnBuild(){
   const host=$('glc')&&$('glc').parentElement;if(!host||$('bnBar'))return;
   if(getComputedStyle(host).position==='static')host.style.position='relative';
@@ -31,7 +31,7 @@ function bnUpdate(){
     const n=P&&G.nations[P._cur];if(!n)return;
     const set=(k,t)=>{const e=bar.querySelector('[data-k="'+k+'"] b');if(e)e.textContent=t;};
     set('apo',n.approval==null?'–':Math.round(n.approval)+'%');
-    set('din',typeof P.dinero==='number'?fmt(P.dinero):'–');
+    set('din',fmt(n.treas||0));
     set('pob',n.pop>0?(n.pop/1e6).toFixed(n.pop>=1e8?0:1)+' M':'–');
     const r=criOf(P._cur);set('cri',r==null?'–':Math.round(r)+'%');
   }catch(e){}
@@ -39,6 +39,6 @@ function bnUpdate(){
 setInterval(bnUpdate,1000);
 /* Interruptor en Ajustes (mismo patrón que tinte y pixel B2) */
 {const _ssW=showSettings;showSettings=function(){_ssW();const b=$('sheetIn');if(!b)return;const x=document.createElement('button');x.className='item';
-  x.innerHTML=`<span><div class="t">Barra de cifras del mapa: ${CFG.barraNum?'visible':'oculta'}</div><div class="s">Apoyo, dinero, población y crisis de tu país, en una columna sobre el mapa.</div></span>`;
+  x.innerHTML=`<span><div class="t">Barra de cifras del mapa: ${CFG.barraNum?'visible':'oculta'}</div><div class="s">Apoyo, tesoro, población y crisis de tu país, en una columna sobre el mapa.</div></span>`;
   x.onclick=()=>{CFG.barraNum=CFG.barraNum?0:1;saveCfg();bnUpdate();showSettings();};
   const h3=b.querySelector('h3');if(h3)h3.after(x);};}
