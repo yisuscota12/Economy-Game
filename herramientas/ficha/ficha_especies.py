@@ -90,21 +90,28 @@ def guardar_control():
               open(tmp, 'w', encoding='utf-8'), ensure_ascii=False)
     os.replace(tmp, CKPT)
 
-T0 = time.time()
-for n, (rid, r) in enumerate(items, 1):
-    if args.segundos and time.time() - T0 > args.segundos:
-        guardar_control(); print('pausa con punto de control. provincias:', len(res), flush=True); raise SystemExit(0)
-    if rid in res: continue
+from concurrent.futures import ThreadPoolExecutor
+def procesar(rid, r):
     x0, y0, x1, y1 = r['bb']
     p = [lonlat(x0, y0), lonlat(x1, y0), lonlat(x1, y1), lonlat(x0, y1), lonlat(x0, y0)]
     if any(not all(np.isfinite(v) for v in q) for q in p):
-        res[rid] = None; continue
+        return rid, 'nulo', None
     geo = 'POLYGON((' + ','.join(f'{lo:.4f} {la:.4f}' for lo, la in p) + '))'
     fa, fl = top(1, geo), top(6, geo)
     if fa is None or fl is None:
-        fallos += 1; continue   # no se guarda: se reintenta al retomar
-    res[rid] = {'fauna': fa, 'flora': fl}
-    if n % 25 == 0:
+        return rid, 'fallo', None          # no se guarda: se reintenta al retomar
+    return rid, 'ok', {'fauna': fa, 'flora': fl}
+
+pendientes = [(rid, r) for rid, r in items if rid not in res]
+T0 = time.time()
+with ThreadPoolExecutor(max_workers=6) as pool:
+    for i in range(0, len(pendientes), 24):
+        if args.segundos and time.time() - T0 > args.segundos:
+            guardar_control(); print('pausa con punto de control. provincias:', len(res), flush=True); raise SystemExit(0)
+        for rid, estado, val in pool.map(lambda a: procesar(*a), pendientes[i:i + 24]):
+            if estado == 'nulo': res[rid] = None
+            elif estado == 'ok': res[rid] = val
+            else: fallos += 1
         guardar_control(); print('provincias:', len(res), flush=True)
 guardar_control()
 json.dump({'fuente': 'GBIF (CC0 / CC BY 4.0), conteo de registros en la caja de la provincia',

@@ -101,21 +101,22 @@ def leer_tesela(tesela, pts):
             time.sleep(5 * (intento + 1))
     return None
 
+from concurrent.futures import ThreadPoolExecutor
+pendientes = [(t, pts) for t, pts in sorted(puntos.items()) if t not in hechas]
 T0 = time.time()
-for n, (tesela, pts) in enumerate(sorted(puntos.items()), 1):
-    if args.segundos and time.time() - T0 > args.segundos:
-        guardar_control(); print('pausa con punto de control. teselas leídas:', len(hechas), flush=True); raise SystemExit(0)
-    if tesela in hechas: continue
-    vals_ = leer_tesela(tesela, pts)
-    if vals_ is None:
-        if existe_tesela(BASE.format(tesela)) is False:
-            sin_tesela.append(tesela); hechas.add(tesela)   # océano: no está publicada
-        # en otro caso no se marca como hecha: se reintenta al retomar
-    else:
-        for (rid, _, _), v in zip(pts, vals_):
-            if v in CLASES: conteo[rid][v] += 1
-        hechas.add(tesela)
-    if n % 25 == 0:
+with ThreadPoolExecutor(max_workers=6) as pool:
+    for i in range(0, len(pendientes), 24):
+        if args.segundos and time.time() - T0 > args.segundos:
+            guardar_control(); print('pausa con punto de control. teselas leídas:', len(hechas), flush=True); raise SystemExit(0)
+        lote = pendientes[i:i + 24]
+        for tesela, pts, vals_ in pool.map(lambda tp: (tp[0], tp[1], leer_tesela(tp[0], tp[1])), lote):
+            if vals_ is None:
+                if existe_tesela(BASE.format(tesela)) is False:
+                    sin_tesela.append(tesela); hechas.add(tesela)   # océano: no está publicada
+            else:
+                for (rid, _, _), v in zip(pts, vals_):
+                    if v in CLASES: conteo[rid][v] += 1
+                hechas.add(tesela)
         guardar_control(); print('teselas leídas:', len(hechas), flush=True)
 guardar_control()
 
