@@ -27,13 +27,15 @@ function scnSVG(id){
   const b=FICHA_BIO[i0],kind=scnKind(b),col=FICHA_BIO_COL[b]||'#666',cub=FICHA_CUB?FICHA_CUB[i0]:255;
   const x=RG[id],pop=x&&x.pop>0?x.pop:0,lp=pop>0?Math.log10(Math.max(1,pop/1000)):0;
   let s=scnHash(id);const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};
-  const W=320,H=140,f=v=>v.toFixed(1);
+  const W=320,H=180,f=v=>v.toFixed(1);
   const cx=W/2,cy=H/2+4,hw=11,hh=5.5,G=7+Math.min(lp,4)*1.2;
   const P=(p,q)=>[cx+(p-q)*hw,cy+(p+q)*hh];
   let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true" style="display:block;border-radius:10px;margin:0 0 8px">`;
-  g+=`<rect width="${W}" height="${H}" fill="#1a2430"/>`;
+  g+=`<rect width="${W}" height="${H}" fill="#1a2430"/><defs><filter id="scnGrade" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".8"/></filter></defs><g filter="url(#scnGrade)">`;
   const c0=P(-G,-G),c1=P(G,-G),c2=P(G,G),c3=P(-G,G);
-  const gk=scnGround(b);for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){const tx=P(p,q+2)[0],ty=P(p,q)[1];g+=`<svg x="${f(tx)}" y="${f(ty)}" width="44" height="22" viewBox="0 0 128 64" preserveAspectRatio="none"><image href="${SCN_GRATLAS}" x="${-gk*128}" y="0" width="${SCN_GRW}" height="${SCN_GRH}"/></svg>`;}
+  const gk=scnGround(b);const baseC=['#2b3e2c','#8a7650','#6f6a60'][gk];/* relleno bajo el suelo: tapa las costuras entre losetas */
+  g+=`<polygon points="${[c0,c1,c2,c3].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${baseC}"/>`;
+  for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){const tx=P(p,q+2)[0],ty=P(p,q)[1];g+=`<svg x="${f(tx)}" y="${f(ty)}" width="44" height="22" viewBox="0 0 128 64" preserveAspectRatio="none"><image href="${SCN_GRATLAS}" x="${-gk*128}" y="0" width="${SCN_GRW}" height="${SCN_GRH}"/></svg>`;}
   if(cub===3){for(let p=-G;p<G;p+=2)for(let q=-G;q<G;q+=2){if(rnd()<.6)continue;const a=P(p,q),bq=P(p+2,q),cq=P(p+2,q+2),dq=P(p,q+2);g+=`<polygon points="${[a,bq,cq,dq].map(z=>f(z[0])+','+f(z[1])).join(' ')}" fill="${rnd()>.5?'#c9b75e':'#8aa84e'}" opacity=".45"/>`;}}
   /* Red vial (losetas CC0 de Kenney, 15 piezas por bordes). Paseos aleatorios desde el centro con curvas y ramas; cada celda
      elige su loseta según sus vecinos (bit 1=N, 2=E, 4=S, 8=W). Las celdas de carretera no reciben edificios ni árboles. */
@@ -61,34 +63,49 @@ function scnSVG(id){
     if(!free.length)continue;
     const e=free[Math.floor(rnd()*free.length)],[lx,ly]=P(e[0],e[1]),k=rnd()<.5?0:1;
     objs.push({d:e[0]+e[1],svg:`<svg x="${f(lx-4.5)}" y="${f(ly-17)}" width="9" height="19" viewBox="0 0 22 46" preserveAspectRatio="xMidYMax meet"><image href="${SCN_LAMPATLAS}" x="${-k*22}" y="0" width="44" height="46"/></svg>`});}
-  const nV=kind==='dun'?8:(kind==='low'?30:(kind==='con'?36:40));
-  for(let k=0;k<nV;k++){const p=(rnd()*2-1)*G,q=(rnd()*2-1)*G,[sx,sy]=P(p,q),vs=.7+rnd()*.6;
-    if(isR(Math.floor(p),Math.floor(q)))continue;
-    let svg;
-    if(kind==='con')svg=`<path d="M${f(sx)} ${f(sy-12*vs)} L${f(sx-5*vs)} ${f(sy)} L${f(sx+5*vs)} ${f(sy)}Z" fill="#1e4d2b"/>`;
-    else if(kind==='dun')svg=`<rect x="${f(sx-1.5*vs)}" y="${f(sy-7*vs)}" width="${f(3*vs)}" height="${f(7*vs)}" rx="1.5" fill="#4f7a3a"/>`;
-    else if(kind==='low')svg=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#4f7a3e"/>`;
-    else if(rnd()<.5)svg=`<ellipse cx="${f(sx+2*vs)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2*vs)}" fill="#000" opacity=".28"/><image href="${SCN_TREEATLAS}" x="${f(sx-5*vs)}" y="${f(sy-14*vs)}" width="${f(10*vs)}" height="${f(14*vs)}" preserveAspectRatio="xMidYMax meet"/>`;
-    else svg=`<ellipse cx="${f(sx+1)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2.5*vs)}" fill="#000" opacity=".25"/><circle cx="${f(sx)}" cy="${f(sy-5*vs)}" r="${f(5*vs)}" fill="#24552a"/><circle cx="${f(sx-1.5)}" cy="${f(sy-6.5*vs)}" r="${f(2.6*vs)}" fill="#3f7d35"/>`;
-    objs.push({d:p+q,svg});}
-  const nB=pop>0?Math.min(120,Math.round(18+14*lp)):0;
-  for(let k=0;k<nB;k++){const p=(rnd()+rnd()-1)*G*.5,q=(rnd()+rnd()-1)*G*.5,[sx,sy]=P(p,q),[bx,by,bw,bh]=SCN_LOW[Math.floor(rnd()*SCN_LOW.length)];
-    if(isR(Math.floor(p),Math.floor(q)))continue;
-    const tower=false;/* torres de píxeles retiradas: sustituidas por City Kit y torres residenciales 3D */
-    const c3=!tower&&lp>=3&&rnd()<.3;
-    const retro=!tower&&!c3&&lp>=3&&rnd()<.45;
-    let tbx=bx,tby=by,tbw=bw,tbh=bh,tatlas=SCN_LOWATLAS,tW=SCN_LOWW,tH=SCN_LOWH;
-    if(c3){const cc=SCN_C3[Math.floor(rnd()*SCN_C3.length)];[tbx,tby,tbw,tbh]=cc;tatlas=SCN_C3ATLAS;tW=SCN_C3W;tH=SCN_C3H;}
-    else if(retro){const rc=SCN_RM[Math.floor(rnd()*SCN_RM.length)];[tbx,tby,tbw,tbh]=rc;tatlas=SCN_RMATLAS;tW=SCN_RMW;tH=SCN_RMH;}
-    else if(tower){const tc=SCN_TOW[Math.floor(rnd()*SCN_TOW.length)];[tbx,tby,tbw,tbh]=tc;tatlas=SCN_TOWATLAS;tW=SCN_TOWW;tH=SCN_TOWH;}
-    else if(lp>=2&&rnd()<.4){const cc=SCN_C3[Math.floor(rnd()*SCN_C3.length)];[tbx,tby,tbw,tbh]=cc;tatlas=SCN_C3ATLAS;tW=SCN_C3W;tH=SCN_C3H;}
+  /* Celdas candidatas: las que tocan carretera se rellenan primero; cada celda aloja como mucho un objeto (edificio, árbol o nada). */
+  const used=new Set(),cand=[];
+  for(let p=-G;p<G;p++)for(let q=-G;q<G;q++){
+    if(isR(p,q))continue;
+    const near=isR(p-1,q)||isR(p+1,q)||isR(p,q-1)||isR(p,q+1);
+    cand.push({p,q,k:(near?0:1)+rnd()*.9});}
+  cand.sort((a,b)=>a.k-b.k);
+  const nB=pop>0?Math.min(70,Math.round(10+7*lp)):0;
+  let nb=0;
+  for(const c of cand){
+    if(nb>=nB)break;
+    const {p,q}=c;used.add(rk(p,q));nb++;
+    const [sx,sy]=P(p+.5,q+.5);
+    const c3=lp>=3&&rnd()<.3;
+    const retro=!c3&&lp>=3&&rnd()<.45;
+    let tbx,tby,tbw,tbh,tatlas,tW,tH;
+    if(c3||(lp>=2&&rnd()<.4)){[tbx,tby,tbw,tbh]=SCN_C3[Math.floor(rnd()*SCN_C3.length)];tatlas=SCN_C3ATLAS;tW=SCN_C3W;tH=SCN_C3H;}
+    else if(retro){[tbx,tby,tbw,tbh]=SCN_RM[Math.floor(rnd()*SCN_RM.length)];tatlas=SCN_RMATLAS;tW=SCN_RMW;tH=SCN_RMH;}
+    else{[tbx,tby,tbw,tbh]=SCN_LOW[Math.floor(rnd()*SCN_LOW.length)];tatlas=SCN_LOWATLAS;tW=SCN_LOWW;tH=SCN_LOWH;}
     const dw=tatlas===SCN_LOWATLAS?17:30,sc=dw/tbw,dh=tbh*sc;
-    /* Sombra proyectada: elipse desplazada hacia la derecha de la escena (luz desde la izquierda). */
+    /* Sombra proyectada hacia la derecha (luz desde la izquierda), anclada a la base de la celda. */
     const sh=`<ellipse cx="${f(sx+dw*.3)}" cy="${f(sy+1)}" rx="${f(dw*.6)}" ry="${f(3.5)}" fill="#000" opacity=".3"/>`;
     const sp=`<svg x="${f(sx-dw/2)}" y="${f(sy-dh+4)}" width="${f(dw)}" height="${f(dh)}" viewBox="${tbx} ${tby} ${tbw} ${tbh}" preserveAspectRatio="none" overflow="hidden"><image href="${tatlas}" x="${-tbx}" y="${-tby}" width="${tW}" height="${tH}"/></svg>`;
-    objs.push({d:p+q,svg:sh+sp});}
+    objs.push({d:p+q+1,svg:sh+sp});}
+  /* Árboles y vegetación: una celda libre cada vez. Sin manchas circulares: solo sprites de árbol o formas propias del bioma. */
+  const nV=kind==='dun'?8:(kind==='low'?30:(kind==='con'?36:40));
+  let nv=0;
+  for(const c of cand){
+    if(nv>=nV)break;
+    const {p,q}=c;if(used.has(rk(p,q))||rnd()>.45)continue;
+    used.add(rk(p,q));nv++;
+    const [sx,sy]=P(p+.5+(rnd()-.5)*.3,q+.5+(rnd()-.5)*.3),vs=.8+rnd()*.3;
+    let svg;
+    if(kind==='con')svg=`<ellipse cx="${f(sx+1.5)}" cy="${f(sy+1)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#000" opacity=".28"/><path d="M${f(sx)} ${f(sy-13*vs)} L${f(sx-4.5*vs)} ${f(sy)} L${f(sx+4.5*vs)} ${f(sy)}Z" fill="#1d4a2a"/>`;
+    else if(kind==='dun')svg=`<ellipse cx="${f(sx+1)}" cy="${f(sy+1)}" rx="${f(3*vs)}" ry="${f(1.5*vs)}" fill="#000" opacity=".25"/><rect x="${f(sx-1.5*vs)}" y="${f(sy-8*vs)}" width="${f(3*vs)}" height="${f(8*vs)}" rx="1.5" fill="#6b7f4a"/>`;
+    else if(kind==='low')svg=`<ellipse cx="${f(sx+1)}" cy="${f(sy+1)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#000" opacity=".25"/><ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(4*vs)}" ry="${f(2*vs)}" fill="#6a8a48"/>`;
+    else svg=`<ellipse cx="${f(sx+2*vs)}" cy="${f(sy+1)}" rx="${f(5*vs)}" ry="${f(2*vs)}" fill="#000" opacity=".28"/><image href="${SCN_TREEATLAS}" x="${f(sx-6*vs)}" y="${f(sy-17*vs)}" width="${f(12*vs)}" height="${f(17*vs)}" preserveAspectRatio="xMidYMax meet"/>`;
+    objs.push({d:p+q+1,svg});}
+  /* Farolas (van en el bordillo, ver arriba) se ordenan con el resto de objetos. */
+
   objs.sort((a,b)=>a.d-b.d);
   for(const o of objs)g+=o.svg;
+  g+='</g><defs><radialGradient id="scnVig" cx="50%" cy="50%" r="72%"><stop offset="55%" stop-color="#0b0f14" stop-opacity="0"/><stop offset="100%" stop-color="#0b0f14" stop-opacity=".7"/></radialGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#scnVig)"/>';
   return g+'</svg>';
 }
 /* Se envuelve renderSel (ficha de provincia en #selInfo) sin reemplazarla: la escena se inserta al principio. */
