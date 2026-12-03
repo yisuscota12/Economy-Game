@@ -47,5 +47,15 @@ const HOM_V27A={
  KOR:{FBI:['Agencia Nacional de Policía (KNPA)',false],USCG:['Guardacostas de Corea',false],FEMA:['Agencia Nacional de Bomberos (NFA)',false]},
  CHL:{FBI:['Policía de Investigaciones (PDI)',true],FEMA:['SENAPRED',true]},
  AUS:{FBI:['Policía Federal Australiana (AFP)',true],CBP:['Servicio Fronterizo Australiano (ABF)',true],DEA:['AFP (antidrogas)',false],FEMA:['NEMA',true]},
- MDG:{FBI:['Policía nacional (investigación)',false],FEMA:['BNGRC',true]}
+ MDG:{FBI:['Policía nacional (investigación)',false],FEMA:['BNGRC',true]},
+ THA:{FBI:['Royal Thai Police, división de investigación (CIB)',false],CBP:['Policía de Patrulla Fronteriza (PARU)',true],FEMA:['Departamento de Prevención y Mitigación de Desastres',true]},
+ ZAF:{FBI:['SAPS, Servicios de Detectives',true],CBP:['Autoridad de Gestión de Fronteras (BMA)',true],FEMA:['Gestión de desastres (pendiente)',false]},
+ MMR:{FBI:['Departamento de Investigación Criminal (pendiente)',false],FEMA:['Departamento de Servicios contra Incendios',true]},
+ AGO:{FBI:['Servicio de Investigación Criminal (SIC)',true],CBP:['Servicio de Migración y Extranjería',true],FEMA:['Servicio de Protección Civil y Bomberos',true]},
+ ECU:{FBI:['Policía Nacional (investigación, pendiente)',false],CBP:['Migración (integración pendiente)',false],FEMA:['Servicio Nacional de Gestión de Riesgos y Emergencias',true]},
+ LKA:{FBI:['Policía de Sri Lanka (CID, pendiente)',false],FEMA:['Defensa civil (pendiente)',false]},
+ KAZ:{FBI:['Policía de Kazajistán (investigación, pendiente)',false],USCG:['Servicio Fronterizo del Comité de Seguridad Nacional',true],FEMA:['Ministerio de Situaciones de Emergencia (pendiente)',false]},
+ CMR:{FBI:['Policía Nacional / Gendarmería (investigación, pendiente)',false],FEMA:['Cuerpo Nacional de Sapeurs-Pompiers',true]},
+ NZL:{FBI:['NZ Police (investigación)',true],CBP:['Servicio de Aduanas de Nueva Zelanda',true],USCG:['Autoridad marítima (pendiente)',false],FEMA:['NEMA',true]},
+ ZWE:{FBI:['Policía de la República de Zimbabue (investigación, pendiente)',false],FEMA:['Bomberos y protección civil (pendiente)',false]}
 };
