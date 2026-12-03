@@ -24,7 +24,7 @@ function fichaNBlock(id){
   if(c!==255&&typeof FICHA_CUB_CLASES!=='undefined'&&FICHA_CUB_CLASES[c]!=null)
     nat+=row('Cobertura',FICHA_CUB_NOM[FICHA_CUB_CLASES[c]]||'—');
   if(typeof FICHA_ECO_IDX!=='undefined'&&FICHA_ECO_IDX[i]!=null&&FICHA_ECO_IDX[i]>=0)
-    nat+=row('Ecorregión',FICHA_ECO_NOM[FICHA_ECO_IDX[i]]);
+    {const eo=FICHA_ECO_NOM[FICHA_ECO_IDX[i]];nat+=row('Ecorregión',(typeof FICHA_ECO_ES!=='undefined'&&FICHA_ECO_ES[eo])||eo);}
   let soc='';
   const s=fichaNSoc(id);
   if(s){
