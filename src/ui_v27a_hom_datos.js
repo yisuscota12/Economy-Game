@@ -32,7 +32,7 @@ const HOM_V27A={
  UGA:{FBI:['Policía de Uganda (Dirección de Investigaciones Criminales, CID)',true],CBP:['Dirección de Control de Ciudadanía e Inmigración (DCIC), Ministerio de Asuntos Internos',true],BOP:['Servicio de Prisiones de Uganda',true]},
  IRQ:{FBI:['Policía Federal de Irak',true],USSS:['Comandos especiales de policía',true],CBP:['Fuerzas de Guardia de Fronteras (Ministerio del Interior)',true]},
  DZA:{FBI:['Sûreté Nationale (DGSN, policía civil urbana)',true],FEMA:['Protección civil (Protection civile)',true]},
- AFG:{FBI:['Policía Nacional Afgana (antes de 2021)',false],CBP:['Policía de Fronteras (antes de 2021)',false]},
+ AFG:{FBI:['Policía Nacional Afgana (ANP), Ministerio del Interior, hasta 2021',true],CBP:['Policía de Fronteras (ABP), transferida al Ministerio de Defensa en diciembre de 2017',true]},
  POL:{CBP:['Straż Graniczna (Guardia Fronteriza)',true],FEMA:['Państwowa Straż Pożarna (bomberos y protección civil)',true],FBI:['Policja (Policía nacional)',true]},
  MAR:{FBI:['Dirección General de Seguridad Nacional (DGSN)',true],USSS:['Gendarmería Real (fuerza paramilitar, parte de las FAR)',true]},
  SAU:{FBI:['Dirección General de Seguridad Pública',true],USSS:['Fuerzas Especiales de Seguridad (transferidas a la Presidencia de Seguridad del Estado en 2017)',true],CBP:['Dirección General de Guardias de Fronteras',true]},
