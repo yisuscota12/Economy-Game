@@ -28,8 +28,10 @@ function budY(nid){const t=performance.now();if(t-BY_T>500){BY_C={};BY_T=t;}if(n
   let sumE=0,sumP=0,sumS=0,sumA=0,sumV=0;
   for(const id of provs){const b=tot>0?treas*w[id]/tot:0;const i=FICHA_IDX[id];const cor=(typeof FICHA_COR!=='undefined'&&i!==undefined)?FICHA_COR[i]:255;
     let f=cor===255?0:cor/100;const prev=n._prev&&n._prev[id];if(prev&&prev.termAdm>0)f*=(1-prev.termAdm/100);
-    const fuga=b*f,eff=b-fuga;out.prov[id]={bud:b,fuga,pct:cor===255?null:cor,eff,seg:eff*segShare,adm:eff*admShare,srv:eff*srvShare};
-    const pop=w[id];if(pop>0){sumE+=eff;sumS+=eff*segShare;sumA+=eff*admShare;sumV+=eff*srvShare;sumP+=pop;}}
+    /* Partidas de la provincia: las que eligió el gobernador (n._part, suman 1) o, si no, las de defecto */
+    const pa=n._part&&n._part[id];const sS=pa?pa.seg:segShare,sA=pa?pa.adm:admShare,sV=pa?pa.srv:srvShare;
+    const fuga=b*f,eff=b-fuga;out.prov[id]={bud:b,fuga,pct:cor===255?null:cor,eff,seg:eff*sS,adm:eff*sA,srv:eff*sV,partidas:{seg:sS,adm:sA,srv:sV},ajustada:!!pa};
+    const pop=w[id];if(pop>0){sumE+=eff;sumS+=eff*sS;sumA+=eff*sA;sumV+=eff*sV;sumP+=pop;}}
   /* Medias nacionales por habitante (solo provincias con población) */
   const mE=sumP>0?sumE/sumP:0,mS=sumP>0?sumS/sumP:0,mA=sumP>0?sumA/sumP:0,mV=sumP>0?sumV/sumP:0;
   const crisisNac=typeof criOf==='function'?criOf(nid):null;
@@ -59,6 +61,10 @@ function gobYHTML(id){
   const sg=p.term>=0?'+':'';
   h+=`<div class="gvy-row"><span class="gvy-lab">Apoyo local (presupuesto ${sg}${p.term.toFixed(1)})</span><b>${Math.round(p.apoyo)}%</b></div>`;
   h+=`<div class="gvy-tit">Partidas (gasto efectivo)</div>`;
+  const pp=p.partidas;const ya=p.ajustada&&G.nations[x.o]._part[id].year===G.year;
+  h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad / Administración / Servicios (%)</span><b>${Math.round(pp.seg*100)} / ${Math.round(pp.adm*100)} / ${Math.round(pp.srv*100)}</b></div>`;
+  h+=`<div class="gvy-form"><input id="gvySeg" type="number" min="0" max="100" value="${Math.round(pp.seg*100)}" ${ya?'disabled':''}><input id="gvyAdm" type="number" min="0" max="100" value="${Math.round(pp.adm*100)}" ${ya?'disabled':''}><input id="gvySrv" type="number" min="0" max="100" value="${Math.round(pp.srv*100)}" ${ya?'disabled':''}><button id="gvyBtn" ${ya?'disabled':''} onclick="gvySetPartidas('${x.o}','${id}')">${ya?'Ajustado este año':'Guardar partidas'}</button></div>`;
+  h+=`<div class="gvy-src" id="gvyMsg">${ya?'Ya ajustaste las partidas este año; podrás cambiarlas el próximo.':'Puedes cambiar las partidas una vez al año. Deben sumar 100.'}</div>`;
   h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad (Militar)</span><b>${fmt(p.seg)}</b></div>`;
   h+=`<div class="gvy-row"><span class="gvy-lab">Administración (Civil)</span><b>${fmt(p.adm)}</b></div>`;
   h+=`<div class="gvy-row"><span class="gvy-lab">Servicios</span><b>${fmt(p.srv)}</b></div>`;
@@ -103,3 +109,16 @@ let GVT='res';
   x.innerHTML=`<span><div class="t">Gobernador y presupuesto en la ficha: ${CFG.gobY?'visibles':'ocultos'}</div><div class="s">Nombre y rasgo del gobernador, presupuesto de la provincia y lo que se lleva la corrupción.</div></span>`;
   x.onclick=()=>{CFG.gobY=CFG.gobY?0:1;saveCfg();showSettings();};
   const h3=b.querySelector('h3');if(h3)h3.after(x);};}
+
+/* Guardar las partidas que eligió el gobernador (una vez por año) */
+function gvySetPartidas(nid,id){const n=G.nations[nid];if(!n)return;
+  const v=['gvySeg','gvyAdm','gvySrv'].map(k=>parseFloat(document.getElementById(k).value));
+  const msg=document.getElementById('gvyMsg');
+  if(v.some(x=>!isFinite(x)||x<0)){if(msg)msg.textContent='Los valores deben ser números de 0 a 100.';return;}
+  const sum=v[0]+v[1]+v[2];if(Math.abs(sum-100)>.5){if(msg)msg.textContent='Las partidas suman '+Math.round(sum)+' y deben sumar 100.';return;}
+  if(n._part&&n._part[id]&&n._part[id].year===G.year){if(msg)msg.textContent='Ya ajustaste las partidas este año.';return;}
+  n._part=n._part||{};n._part[id]={seg:v[0]/100,adm:v[1]/100,srv:v[2]/100,year:G.year};
+  BY_C={};BY_T=0;
+  if(typeof renderSel==='function')renderSel();
+}
+{const st=document.createElement('style');st.textContent='.gvy-form{display:flex;gap:6px;align-items:center;margin:6px 0}.gvy-form input{width:58px;padding:5px;border-radius:6px;border:1px solid rgba(245,220,140,.3);background:#0e161e;color:#f2ead6}.gvy-form button{flex:1;padding:6px;border-radius:8px;border:1px solid #f5dc8c;background:rgba(245,220,140,.18);color:#f5dc8c;font:600 12px system-ui,sans-serif}.gvy-form button:disabled{opacity:.5}';document.head.appendChild(st);}
