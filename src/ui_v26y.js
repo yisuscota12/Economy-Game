@@ -62,8 +62,8 @@ function gobYHTML(id){
   h+=`<div class="gvy-row"><span class="gvy-lab">Apoyo local (presupuesto ${sg}${p.term.toFixed(1)})</span><b>${Math.round(p.apoyo)}%</b></div>`;
   h+=`<div class="gvy-tit">Partidas (gasto efectivo)</div>`;
   const pp=p.partidas;const ya=p.ajustada&&G.nations[x.o]._part[id].year===G.year;
-  h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad / Administración / Servicios (%)</span><b>${Math.round(pp.seg*100)} / ${Math.round(pp.adm*100)} / ${Math.round(pp.srv*100)}</b></div>`;
-  h+=`<div class="gvy-form"><input id="gvySeg" type="number" min="0" max="100" value="${Math.round(pp.seg*100)}" ${ya?'disabled':''}><input id="gvyAdm" type="number" min="0" max="100" value="${Math.round(pp.adm*100)}" ${ya?'disabled':''}><input id="gvySrv" type="number" min="0" max="100" value="${Math.round(pp.srv*100)}" ${ya?'disabled':''}><button id="gvyBtn" ${ya?'disabled':''} onclick="gvySetPartidas('${x.o}','${id}')">${ya?'Ajustado este año':'Guardar partidas'}</button></div>`;
+  h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad / Administración / Servicios (%)</span><b>${Math.round(pp.seg*100)} / ${100-Math.round(pp.seg*100)-Math.round(pp.srv*100)} / ${Math.round(pp.srv*100)}</b></div>`;
+  h+=`<div class="gvy-form"><input id="gvySeg" type="number" min="0" max="100" value="${Math.round(pp.seg*100)}" ${ya?'disabled':''}><input id="gvyAdm" type="number" min="0" max="100" value="${100-Math.round(pp.seg*100)-Math.round(pp.srv*100)}" ${ya?'disabled':''}><input id="gvySrv" type="number" min="0" max="100" value="${Math.round(pp.srv*100)}" ${ya?'disabled':''}><button id="gvyBtn" ${ya?'disabled':''} onclick="gvySetPartidas('${x.o}','${id}')">${ya?'Ajustado este año':'Guardar partidas'}</button></div>`;
   h+=`<div class="gvy-src" id="gvyMsg">${ya?'Ya ajustaste las partidas este año; podrás cambiarlas el próximo.':'Puedes cambiar las partidas una vez al año. Deben sumar 100.'}</div>`;
   h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad (Militar)</span><b>${fmt(p.seg)}</b></div>`;
   h+=`<div class="gvy-row"><span class="gvy-lab">Administración (Civil)</span><b>${fmt(p.adm)}</b></div>`;
@@ -112,8 +112,9 @@ let GVT='res';
 
 /* Guardar las partidas que eligió el gobernador (una vez por año) */
 function gvySetPartidas(nid,id){const n=G.nations[nid];if(!n)return;
-  const v=['gvySeg','gvyAdm','gvySrv'].map(k=>parseFloat(document.getElementById(k).value));
-  const msg=document.getElementById('gvyMsg');
+  const q=k=>document.querySelector('#sheetIn #'+k)||document.getElementById(k);
+  const v=['gvySeg','gvyAdm','gvySrv'].map(k=>parseFloat(q(k).value));
+  const msg=q('gvyMsg');
   if(v.some(x=>!isFinite(x)||x<0)){if(msg)msg.textContent='Los valores deben ser números de 0 a 100.';return;}
   const sum=v[0]+v[1]+v[2];if(Math.abs(sum-100)>.5){if(msg)msg.textContent='Las partidas suman '+Math.round(sum)+' y deben sumar 100.';return;}
   if(n._part&&n._part[id]&&n._part[id].year===G.year){if(msg)msg.textContent='Ya ajustaste las partidas este año.';return;}
