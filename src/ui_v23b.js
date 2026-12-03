@@ -22,8 +22,8 @@ function ntPjHTML(rid){const x=G.regions[rid];const mine=x.o===natOf(P).id;const
   h+=`<div class="ntpjs">`+NT_PJK.map(k=>{const J=NT_PJ[k],e=ntPjOf(rid,k),lv=e?e.l:0,left=ntPjLeft(rid,k);const c=ntPjCan(rid,k);let pay=null,why='';
     if(mine){pay=ntPjPay(rid,k);if(!c.ok)why=c.why;else if(!pay.ok)why=pay.why;}else why=c.ok?'Solo puedes construir en provincias de tu país.':c.why;
     const cost=pay&&pay.by==='p'?fmt(pay.loc):fmtN(ntPjCost(rid,k));const who=e&&e.b?{g:'tu gobierno',p:'tú',ia:'el gobierno'}[e.b]:'';
-    return `<div class="ntpj"><div class="ntph"><span class="ntpi">${J.ic}</span><div><b>${J.n}</b><small><span>Nivel</span> ${lv}/${J.max}${left?` · 🏗️ <span>en construcción: faltan</span> ${left} <span>meses</span>`:''}${who&&(lv||left)?` · <span>Pagado por:</span> ${who}`:''}</small></div>${mine?`<button class="btn" data-ntpj="${k}"${why?' disabled':''}>Construir</button>`:''}</div>
-     <div class="ntpd">${J.d}</div><div class="ntpc"><span>Costo</span> <b>${cost}</b>${pay&&pay.by==='p'?' <span>(de tu dinero)</span>':pay&&pay.by==='g'?' <span>(del tesoro)</span>':''} · <span>Tarda</span> <b>${J.m} <span>meses</span></b>${why&&!left?` · <span class="ntpw">${why}</span>`:''}</div></div>`;}).join('')+`</div>`;
+    return `<div class="ntpj"><div class="ntph"><span class="ntpi">${J.ic}</span><div><b>${J.n}</b><small><span>Nivel</span> ${lv}/${J.max}${left?` · 🏗️ <span>en construcción: faltan</span> ${left} <span>meses</span>`:''}${who&&(lv||left)?` · <span>Pagado por:</span> ${who}`:''}</small></div>${mine?`<button class="btn" data-ntpj="${k}"${why?' disabled':''}>Construir</button>`:''}</div>${why&&!left&&mine?`<div class="ntpwy">🔒 ${why}</div>`:''}
+     <div class="ntpd">${J.d}</div><div class="ntpc"><span>Costo</span> <b>${cost}</b>${pay&&pay.by==='p'?' <span>(de tu dinero)</span>':pay&&pay.by==='g'?' <span>(del tesoro)</span>':''} · <span>Tarda</span> <b>${J.m} <span>meses</span></b></div></div>`;}).join('')+`</div>`;
   if(mine)h+=`<div class="hint">${rule?`<span>Gobiernas: las obras se pagan con el tesoro nacional (${fmtN(G.nations[x.o].treas||0)}).</span>`:'<span>No gobiernas: puedes pagarlas tú como inversión privada; rinden cada año (agua y cosechas que se venden). La presa solo la construye el gobierno.</span>'} <span>Los efectos son medidos y pequeños: suben el agua y la tierra cultivable de la provincia, y con eso un poco la autosuficiencia del país.</span></div>`;
   return h;}
 {const _h=ntPlaceHTML;ntPlaceHTML=function(rid){let h=_h(rid);try{const x=G.regions[rid];if(!x||!h)return h;const add=ntSpHTML(rid)+ntPjHTML(rid);
@@ -73,7 +73,7 @@ SABIAS.push(
 .ntpj{border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:8px 10px}
 .ntph{display:flex;align-items:center;gap:8px}.ntph>div{flex:1;display:flex;flex-direction:column;min-width:0}.ntph small{color:var(--mut);font-size:11.5px}
 .ntpi{font-size:22px;line-height:1}.ntph .btn{min-height:44px;padding:0 12px;flex:0 0 auto}.ntph .btn:disabled{opacity:.45}
-.ntpd{font-size:12px;color:var(--mut);margin:4px 0 2px}.ntpc{font-size:12px}.ntpw{color:var(--red)}
+.ntpd{font-size:12px;color:var(--mut);margin:4px 0 2px}.ntpc{font-size:12px}.ntpw{color:var(--red)}.ntpwy{font-size:12px;color:var(--red);margin:4px 0 0;line-height:1.35}
 .ntpt{font-size:12.5px;border:1px dashed var(--line);border-radius:10px;padding:6px 8px;margin:4px 0}
 @media (max-width:360px){.ntsp{grid-template-columns:1fr}}
 `;document.head.appendChild(st);})();
