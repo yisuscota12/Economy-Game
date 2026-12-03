@@ -16,19 +16,34 @@ let BY_C={},BY_T=0;
 /* Reparto del tesoro del país entre sus provincias; cacheado 500 ms (el tesoro cambia despacio) */
 function budY(nid){const t=performance.now();if(t-BY_T>500){BY_C={};BY_T=t;}if(nid in BY_C)return BY_C[nid];
   const n=G.nations&&G.nations[nid];if(!n){BY_C[nid]=null;return null;}
+  /* Memoria anual del país: el efecto de Administración de un año se aplica a la fuga del año siguiente (sin circularidad). */
+  if(n._y!==G.year){n._prev=n._cur||{};n._cur={};n._y=G.year;}
   const provs=Object.keys(G.regions).filter(id=>G.regions[id]&&G.regions[id].o===nid);
   let tot=0;const w={};for(const id of provs){w[id]=(RG[id]&&RG[id].pop)||0;tot+=w[id];}
   const treas=n.treas||0;const out={treas,prov:{}};
-  let sumE=0,sumP=0;
+  /* Reparto por defecto con datos del Banco Mundial: Seguridad = gasto militar / gasto público; Administración y Servicios, a partes iguales del resto */
+  const nd=(typeof NAC_V26Z!=='undefined'&&NAC_V26Z[nid])||null;
+  const segShare=nd&&nd.gasto_mil&&nd.gasto_pub&&nd.gasto_pub[1]>0?clamp(nd.gasto_mil[1]/nd.gasto_pub[1],0,1):1/3;
+  const admShare=(1-segShare)/2,srvShare=admShare;
+  let sumE=0,sumP=0,sumS=0,sumA=0,sumV=0;
   for(const id of provs){const b=tot>0?treas*w[id]/tot:0;const i=FICHA_IDX[id];const cor=(typeof FICHA_COR!=='undefined'&&i!==undefined)?FICHA_COR[i]:255;
-    const f=cor===255?0:cor/100;const fuga=b*f;out.prov[id]={bud:b,fuga,pct:cor===255?null:cor};
-    const pop=w[id];if(pop>0){sumE+=b-fuga;sumP+=pop;}}
-  /* Efecto acotado sobre el apoyo LOCAL (no cambia el apoyo nacional): gasto efectivo por habitante frente a la media nacional.
-     término = 10 × (e/media − 1), limitado a ±5 puntos. Sin tesoro o sin población, término 0. */
-  const media=sumP>0?sumE/sumP:0;
-  for(const id of provs){const o=out.prov[id];const pop=w[id];const e=pop>0?(o.bud-o.fuga)/pop:0;
-    const term=media>0&&pop>0?clamp(10*(e/media-1),-5,5):0;o.term=term;
-    o.apoyo=clamp((n.approval||0)+term,0,100);}
+    let f=cor===255?0:cor/100;const prev=n._prev&&n._prev[id];if(prev&&prev.termAdm>0)f*=(1-prev.termAdm/100);
+    const fuga=b*f,eff=b-fuga;out.prov[id]={bud:b,fuga,pct:cor===255?null:cor,eff,seg:eff*segShare,adm:eff*admShare,srv:eff*srvShare};
+    const pop=w[id];if(pop>0){sumE+=eff;sumS+=eff*segShare;sumA+=eff*admShare;sumV+=eff*srvShare;sumP+=pop;}}
+  /* Medias nacionales por habitante (solo provincias con población) */
+  const mE=sumP>0?sumE/sumP:0,mS=sumP>0?sumS/sumP:0,mA=sumP>0?sumA/sumP:0,mV=sumP>0?sumV/sumP:0;
+  const crisisNac=typeof criOf==='function'?criOf(nid):null;
+  for(const id of provs){const o=out.prov[id];const pop=w[id];
+    const pc=(x)=>pop>0?x/pop:0;
+    const termB=mE>0&&pop>0?clamp(10*(pc(o.eff)/mE-1),-5,5):0;      /* gasto efectivo por habitante (paso B) */
+    const termSrv=mV>0&&pop>0?clamp(10*(pc(o.srv)/mV-1),-5,5):0;     /* Servicios (paso A) */
+    const termAdm=mA>0&&pop>0?clamp(10*(pc(o.adm)/mA-1),-5,5):0;     /* Administración: reduce la fuga del año siguiente */
+    const termSeg=mS>0&&pop>0?clamp(10*(pc(o.seg)/mS-1),-5,5):0;     /* Seguridad: reduce el riesgo de crisis local */
+    o.termB=termB;o.termSrv=termSrv;o.termAdm=termAdm;o.termSeg=termSeg;
+    o.term=clamp(termB+termSrv,-5,5);                                 /* total sobre el apoyo local, acotado a ±5 */
+    o.apoyo=clamp((n.approval||0)+o.term,0,100);
+    o.criLoc=crisisNac==null?null:clamp(crisisNac-termSeg,0,100);
+    n._cur[id]={termAdm};}
   BY_C[nid]=out;return out;}
 /* Ciudades listadas de la provincia: su parte del presupuesto de la provincia, por población (CITIES[i][2]) */
 function budYCiudades(id,bud){if(typeof CITIES==='undefined'||typeof cityRid!=='function')return null;
@@ -43,6 +58,12 @@ function gobYHTML(id){
   h+=`<div class="gvy-row"><span class="gvy-lab">Se lleva la corrupción${p.pct!=null?' ('+Math.round(p.pct)+' %)':''}</span><b>${fmt(p.fuga)}</b></div>`;
   const sg=p.term>=0?'+':'';
   h+=`<div class="gvy-row"><span class="gvy-lab">Apoyo local (presupuesto ${sg}${p.term.toFixed(1)})</span><b>${Math.round(p.apoyo)}%</b></div>`;
+  h+=`<div class="gvy-tit">Partidas (gasto efectivo)</div>`;
+  h+=`<div class="gvy-row"><span class="gvy-lab">Seguridad (Militar)</span><b>${fmt(p.seg)}</b></div>`;
+  h+=`<div class="gvy-row"><span class="gvy-lab">Administración (Civil)</span><b>${fmt(p.adm)}</b></div>`;
+  h+=`<div class="gvy-row"><span class="gvy-lab">Servicios</span><b>${fmt(p.srv)}</b></div>`;
+  if(p.criLoc!=null)h+=`<div class="gvy-row"><span class="gvy-lab">Riesgo de crisis local (efecto Seguridad ${p.termSeg>=0?'+':''}${p.termSeg.toFixed(1)})</span><b>${Math.round(p.criLoc)}%</b></div>`;
+  h+=`<div class="gvy-src">Partidas por defecto: Seguridad = gasto militar ÷ gasto público del país (Banco Mundial); Administración y Servicios, a partes iguales del resto (supuesto). El efecto de Administración sobre la fuga se aplica al año siguiente, con tope del 5 %.</div>`;
   const c=budYCiudades(id,p.bud);
   if(c)h+=`<div class="gvy-src">Ciudades listadas: ${c.n}. Mayores: ${c.top.map(([nm,v])=>nm+' '+fmt(v)).join(', ')}.</div>`;
   h+=`<div class="gvy-src">Tesoro del país repartido por población. El término de apoyo local vale 0 mientras la corrupción sea igual en todas las provincias del país.</div>`;
