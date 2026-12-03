@@ -18,5 +18,14 @@ const HOM_V27A={
  VNM:{CBP:['Guardia Fronteriza (verificar)',false],FEMA:['Policía de prevención de incendios',true],FBI:['Policía Popular (investigación)',false]},
  TUR:{USCG:['Comando de Guardacostas',true],FBI:['Dirección General de Seguridad (Policía Nacional)',false],USSS:['Policía Nacional (protección)',false],FEMA:['Protección civil (pendiente)',false]},
  IRN:{FBI:['Comando General de Aplicación de la Ley (FARAJA)',false],FEMA:['Protección civil (pendiente)',false],USCG:['Guardacostas (pendiente)',false]},
- USA:{}
+ USA:{} ,NGA:{FBI:['Policía de Nigeria (investigación)',false],CBP:['Servicio de Inmigración de Nigeria (NIS)',false],FEMA:['Cuerpo de Seguridad y Defensa Civil (NSCDC)',false]},
+ TZA:{FBI:['Policía de Tanzania (investigación)',false],FEMA:['Fuerza de Bomberos y Rescate',false]},
+ SDN:{FBI:['Policía de Sudán (investigación)',false],USSS:['Fuerzas de Reserva Central (CRP)',false]},
+ KEN:{FBI:['Dirección de Investigaciones Criminales (DCI)',true]},
+ ARG:{FBI:['Policía Federal Argentina (investigaciones complejas)',true],DEA:['Policía Federal Argentina (antidrogas)',false],CBP:['Gendarmería Nacional (fronteras)',false],USCG:['Prefectura Naval Argentina',false],TSA:['Policía de Seguridad Aeroportuaria (PSA)',true]},
+ CAN:{FBI:['Real Policía Montada de Canadá (RCMP)',true],CBP:['Agencia de Servicios Fronterizos (CBSA)',true],USCG:['Guardia Costera Canadiense',true],FEMA:['Public Safety Canada (coordinación)',false]},
+ DEU:{FBI:['Oficina Federal de Investigación Criminal (BKA)',true],CBP:['Policía Federal (Bundespolizei)',true],USCG:['Policía Federal, policía fluvial y marítima (verificar)',false],FEMA:['Oficina Federal de Protección de la Población (BBK)',true],TSA:['Policía Federal (aviación)',false]},
+ FRA:{FBI:['Policía Nacional (investigación)',false],CBP:['Policía de fronteras (pendiente)',false],FEMA:['Sécurité civile',true]},
+ GBR:{FBI:['Agencia Nacional contra el Crimen (NCA)',true],CBP:['Border Force',true],USCG:['HM Coastguard',true],FEMA:['Civil Contingencies (dependencia pendiente)',false]},
+ ITA:{FBI:['Polizia di Stato (investigación)',false],DEA:['Guardia di Finanza (narcotráfico y finanzas)',false],FEMA:['Dipartimento della Protezione Civile',false]}
 };
