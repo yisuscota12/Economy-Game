@@ -57,5 +57,6 @@ const HOM_V27A={
  KAZ:{FBI:['Policía de Kazajistán (investigación, pendiente)',false],USCG:['Servicio Fronterizo del Comité de Seguridad Nacional',true],FEMA:['Ministerio de Situaciones de Emergencia (pendiente)',false]},
  CMR:{FBI:['Policía Nacional / Gendarmería (investigación, pendiente)',false],FEMA:['Cuerpo Nacional de Sapeurs-Pompiers',true]},
  NZL:{FBI:['NZ Police (investigación)',true],CBP:['Servicio de Aduanas de Nueva Zelanda',true],USCG:['Autoridad marítima (pendiente)',false],FEMA:['NEMA',true]},
- ZWE:{FBI:['Policía de la República de Zimbabue (investigación, pendiente)',false],FEMA:['Bomberos y protección civil (pendiente)',false]}
+ ZWE:{FBI:['Policía de la República de Zimbabue (investigación, pendiente)',false],FEMA:['Bomberos y protección civil (pendiente)',false]},
+ TWN:{FBI:['Agencia Nacional de Policía, Oficina de Investigación Criminal (CIB)',true],DEA:['Agencia Nacional de Policía, unidad antidrogas (pendiente)',false],CBP:['Agencia Nacional de Inmigración (NIA)',true],USCG:['Administración de Guardacostas (CGA)',false],FEMA:['Agencia Nacional de Bomberos (NFA), gestión de desastres',true]}
 };
