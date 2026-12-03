@@ -56,8 +56,8 @@ function gobYHTML(id){
   /* Pestañas de la ficha (paso C): Resumen · Gobierno · Civil · Militar. Civil y Militar aún no tienen datos en el juego. */
   const vacio=t=>`<div class="gvy gvy-vacio">${t}</div>`;
   const pan={res:gx,gob:y.innerHTML?y:document.createElement('div'),civ:document.createElement('div'),mil:document.createElement('div')};
-  pan.civ.innerHTML=vacio('Civil: sin datos todavía en el juego (censo, empleo y servicios por provincia).');
-  pan.mil.innerHTML=vacio('Militar: sin datos todavía en el juego (guarnición y bases por provincia).');
+  pan.civ.innerHTML=civHTML(id);
+  pan.mil.innerHTML=milHTML(id);
   pan.gob.dataset.p='gob';pan.civ.dataset.p='civ';pan.mil.dataset.p='mil';
   gx.dataset.p='res';
   [pan.civ,pan.mil].forEach(d=>gx.after(d));

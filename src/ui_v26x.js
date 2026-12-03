@@ -12,7 +12,7 @@ function fichaXGob(id){
   if(n&&n.approval!=null)h+=fichaXBar('Apoyo',n.approval,'#e0b040',Math.round(n.approval)+'%');
   if(n&&n.infl!=null)h+=fichaXBar('Inflación',Math.min(100,n.infl/15*100),n.infl>=15?'#d05040':'#6ea86e',n.infl.toFixed(1)+'%');
   if(cor!==255)h+=fichaXBar('Corrupción',cor,'#c06a3a',Math.round(cor)+'%');
-  h+='<div class="gvx-src">Apoyo e inflación: del país. Corrupción: de la provincia (Banco Mundial, WGI, invertido a riesgo).</div>';
+  h+='<div class="gvx-src">Apoyo e inflación: del país. Corrupción: '+(corFuente(id)==='regional'?'regional, Subnational Corruption Database 2022 (CC0), '+SCD_V26Z[id][1]+'.':'nacional, Banco Mundial (WGI).')+'</div>';
   return h;
 }
 function fichaXFau(id){
