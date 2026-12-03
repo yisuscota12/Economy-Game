@@ -27,5 +27,15 @@ const HOM_V27A={
  DEU:{FBI:['Oficina Federal de Investigación Criminal (BKA)',true],CBP:['Policía Federal (Bundespolizei)',true],USCG:['Policía Federal, policía fluvial y marítima (verificar)',false],FEMA:['Oficina Federal de Protección de la Población (BBK)',true],TSA:['Policía Federal (aviación)',false]},
  FRA:{FBI:['Policía Nacional (investigación)',false],CBP:['Policía de fronteras (pendiente)',false],FEMA:['Sécurité civile',true]},
  GBR:{FBI:['Agencia Nacional contra el Crimen (NCA)',true],CBP:['Border Force',true],USCG:['HM Coastguard',true],FEMA:['Civil Contingencies (dependencia pendiente)',false]},
- ITA:{FBI:['Polizia di Stato (investigación)',false],DEA:['Guardia di Finanza (narcotráfico y finanzas)',false],FEMA:['Dipartimento della Protezione Civile',false]}
+ ITA:{FBI:['Polizia di Stato (investigación)',false],DEA:['Guardia di Finanza (narcotráfico y finanzas)',false],FEMA:['Dipartimento della Protezione Civile',false]},
+ COL:{FBI:['DIJIN (Dirección de Investigación Criminal e INTERPOL)',false],DEA:['Policía Nacional (antidrogas)',false],CBP:['Migración Colombia (fronteras)',false],FEMA:['UNGRD (pendiente)',false],USCG:['Armada de Colombia',false]},
+ UGA:{FBI:['Policía de Uganda (investigación)',false],CBP:['Dirección de Control de Ciudadanía e Inmigración',false],BOP:['Servicio de Prisiones de Uganda',true]},
+ IRQ:{FBI:['Servicio de Policía iraquí (investigación)',false],USSS:['Comandos especiales de policía',false],CBP:['Guardia de fronteras (pendiente)',false]},
+ DZA:{FBI:['Sûreté Nationale (investigación)',false],FEMA:['Protección civil (Protection civile)',true]},
+ AFG:{FBI:['Policía Nacional Afgana (antes de 2021)',false],CBP:['Policía de Fronteras (antes de 2021)',false]},
+ POL:{CBP:['Straż Graniczna (Guardia Fronteriza)',true],FEMA:['Państwowa Straż Pożarna (bomberos)',false],FBI:['Policja (Policía)',false]},
+ MAR:{FBI:['Dirección General de Seguridad Nacional (DGSN)',false],USSS:['Gendarmería Real',false]},
+ SAU:{FBI:['Dirección General de Seguridad Pública',false],USSS:['Fuerzas Especiales de Seguridad y Protección',false],CBP:['Dirección General de Guardias de Fronteras',false]},
+ ESP:{FBI:['Cuerpo Nacional de Policía (Brigada de Investigación)',false],DEA:['Guardia Civil (antidrogas)',false],CBP:['Cuerpo Nacional de Policía (fronteras)',false],USCG:['Servicio de Vigilancia Aduanera (verificar)',false],FEMA:['Dirección General de Protección Civil y Emergencias',true]},
+ UKR:{FBI:['Policía Nacional de Ucrania (investigación)',false],USSS:['Guardia Nacional de Ucrania',false],CBP:['Servicio Estatal de Guardia Fronteriza',true],FEMA:['Servicio Estatal de Emergencias',true]}
 };
