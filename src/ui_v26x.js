@@ -29,8 +29,8 @@ function fichaXFau(id){
   fauLoad().then(()=>{ if(G.sel!==id||!x.isConnected)return; x.querySelector('.gvx-fau').innerHTML=fichaXFau(id); });
 }catch(e){}};}
 {const st=document.createElement('style');st.textContent=
-  '.gvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(14,22,30,.6);border:1px solid rgba(245,220,140,.18);color:#f2ead6;font:500 12px/1.35 system-ui,-apple-system,sans-serif}'+
-  '.gvx-tit{font-weight:700;color:#f5dc8c;margin-bottom:4px}'+
+  '.gvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(14,22,30,.6);border:1px solid rgba(10,132,255,.18);color:#f2ead6;font:500 12px/1.35 system-ui,-apple-system,sans-serif}'+
+  '.gvx-tit{font-weight:700;color:#0a84ff;margin-bottom:4px}'+
   '.gvx-row{display:flex;align-items:center;gap:8px;margin:3px 0}.gvx-lab{width:78px;flex:none}.gvx-bar{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.gvx-bar i{display:block;height:100%}.gvx-row b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}'+
   '.gvx-sp{display:flex;gap:6px;margin:2px 0}.gvx-sp span{opacity:.8;flex:1}.gvx-sp b{font-variant-numeric:tabular-nums}'+
   '.gvx-src{margin-top:5px;font-size:10.5px;opacity:.6}';

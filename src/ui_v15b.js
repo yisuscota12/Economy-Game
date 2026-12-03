@@ -1,6 +1,6 @@
 /* ===== v1.5b: bancos y fondos para personas, tu banco, sistema financiero del país y gabinete (secretarías) ===== */
 (function(){const st=document.createElement('style');st.textContent=`.bnk{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px 11px;margin:6px 0}.bnk .h{display:flex;justify-content:space-between;gap:8px}.bnk .h b{font-size:14px}.bnk .s{font-size:12px;color:var(--mut)}
-.tier{font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:1px 6px;border-radius:6px;border:1px solid var(--line);margin-left:4px}.tier.giga{color:#f2c14e;border-color:#f2c14e}.tier.mega{color:#5aa2f0;border-color:#5aa2f0}.tier.privada{color:#c084fc;border-color:#c084fc}
+.tier{font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:1px 6px;border-radius:6px;border:1px solid var(--line);margin-left:4px}.tier.giga{color:#0a84ff;border-color:#0a84ff}.tier.mega{color:#5aa2f0;border-color:#5aa2f0}.tier.privada{color:#c084fc;border-color:#c084fc}
 .mn{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 10px;margin:6px 0}.mn .ic{font-size:22px}.mn .tt{flex:1}.mn .tt b{display:block;font-size:13.5px}.mn .tt span{font-size:11.5px;color:var(--mut)}
 .mb{display:inline-block;width:46px;height:5px;border-radius:3px;background:#0e141c;overflow:hidden;vertical-align:middle;margin:0 4px 0 2px}.mb i{display:block;height:100%}`;document.head.appendChild(st);})();
 const BKV={tab:'acc',amt:.2,yrs:5,bid:null};

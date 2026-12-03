@@ -97,11 +97,11 @@ function gobYHTML(id){
 }catch(e){}};}
 let GVT='res';
 {const st=document.createElement('style');st.textContent=
-  '.gvy{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(14,22,30,.6);border:1px solid rgba(245,220,140,.18);color:#f2ead6;font:500 12px/1.35 system-ui,-apple-system,sans-serif}'+
-  '.gvy-tit{font-weight:700;color:#f5dc8c;margin:4px 0 2px}.gvy-row{display:flex;justify-content:space-between;gap:8px;margin:2px 0}.gvy-row b{font-variant-numeric:tabular-nums;text-align:right}'+
+  '.gvy{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(14,22,30,.6);border:1px solid rgba(10,132,255,.18);color:#f2ead6;font:500 12px/1.35 system-ui,-apple-system,sans-serif}'+
+  '.gvy-tit{font-weight:700;color:#0a84ff;margin:4px 0 2px}.gvy-row{display:flex;justify-content:space-between;gap:8px;margin:2px 0}.gvy-row b{font-variant-numeric:tabular-nums;text-align:right}'+
   '.gvy-src{margin-top:4px;font-size:10.5px;opacity:.6}'+
-  '.gvt{display:flex;gap:4px;margin:0 0 8px}.gvt button{flex:1;padding:6px 4px;border-radius:8px;border:1px solid rgba(245,220,140,.22);background:rgba(14,22,30,.6);color:#f2ead6;font:600 12px system-ui,-apple-system,sans-serif}'+
-  '.gvt button.on{background:rgba(245,220,140,.22);border-color:#f5dc8c;color:#f5dc8c}'+
+  '.gvt{display:flex;gap:4px;margin:0 0 8px}.gvt button{flex:1;padding:6px 4px;border-radius:8px;border:1px solid rgba(10,132,255,.22);background:rgba(14,22,30,.6);color:#f2ead6;font:600 12px system-ui,-apple-system,sans-serif}'+
+  '.gvt button.on{background:rgba(10,132,255,.22);border-color:#0a84ff;color:#0a84ff}'+
   '.gvy-vacio{opacity:.75;font-style:italic}';
   document.head.appendChild(st);}
 /* Interruptor en Ajustes */
@@ -122,4 +122,4 @@ function gvySetPartidas(nid,id){const n=G.nations[nid];if(!n)return;
   BY_C={};BY_T=0;
   if(typeof renderSel==='function')renderSel();
 }
-{const st=document.createElement('style');st.textContent='.gvy-form{display:flex;gap:6px;align-items:center;margin:6px 0}.gvy-form input{width:58px;padding:5px;border-radius:6px;border:1px solid rgba(245,220,140,.3);background:#0e161e;color:#f2ead6}.gvy-form button{flex:1;padding:6px;border-radius:8px;border:1px solid #f5dc8c;background:rgba(245,220,140,.18);color:#f5dc8c;font:600 12px system-ui,sans-serif}.gvy-form button:disabled{opacity:.5}';document.head.appendChild(st);}
+{const st=document.createElement('style');st.textContent='.gvy-form{display:flex;gap:6px;align-items:center;margin:6px 0}.gvy-form input{width:58px;padding:5px;border-radius:6px;border:1px solid rgba(10,132,255,.3);background:#0e161e;color:#f2ead6}.gvy-form button{flex:1;padding:6px;border-radius:8px;border:1px solid #0a84ff;background:rgba(10,132,255,.18);color:#0a84ff;font:600 12px system-ui,sans-serif}.gvy-form button:disabled{opacity:.5}';document.head.appendChild(st);}

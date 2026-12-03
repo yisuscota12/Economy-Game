@@ -178,14 +178,14 @@ function showMandoPrompt(){if(!G.offer&&!(G.calls&&G.calls.length)&&!G.mhelp){sh
     showModal(`<div class="evh"><span class="evi" style="color:#f0565d;border-color:#f0565d">${ico('sword',26)}</span><h2>Llamado a las armas</h2></div><p class="evt">${F.name} atacó a ${A.name}, ${c.kind==='vas'?'tu vasallo':c.kind==='ally'?'tu aliado':'a quien garantizaste su independencia'}. ¿Entras a la guerra?</p><button class="opt" id="gY">Defender a ${A.name}</button><button class="opt" id="gN">No intervenir (−5 estabilidad, todos desconfían)</button>`,
       m=>{m.querySelector('#gY').onclick=()=>{log(answerCall(0,true),'big');save();hideModal();render();};m.querySelector('#gN').onclick=()=>{log(answerCall(0,false),'bad');save();hideModal();render();};});return;}
   const o=G.offer;if(!o)return;o.rs=o.rs||[];const F=G.nations[o.foe];if(!F){G.offer=null;return;}const names=o.rs.slice(0,8).map(r=>RG[r].nm).join(', ')+(o.rs.length>8?'…':'');
-  if(o.kind==='capit'){showModal(`<div class="evh"><span class="evi" style="color:#f2c14e;border-color:#f2c14e">${ico('crown',26)}</span><h2>${F.name} capitula</h2></div><p class="evt">Su gobierno se rinde. Tú decides las condiciones de la paz.</p><button class="opt" id="oC">Abrir la conferencia de paz</button>`,
+  if(o.kind==='capit'){showModal(`<div class="evh"><span class="evi" style="color:#0a84ff;border-color:#0a84ff">${ico('crown',26)}</span><h2>${F.name} capitula</h2></div><p class="evt">Su gobierno se rinde. Tú decides las condiciones de la paz.</p><button class="opt" id="oC">Abrir la conferencia de paz</button>`,
     m=>m.querySelector('#oC').onclick=()=>{const w=warByKey(o.war);G.offer=null;hideModal();if(w)conference(w,o.foe,true);else render();});return;}
   const txt=o.kind==='cede'?`${F.name} ofrece la paz y te cede las ${o.rs.length} provincia(s) que ocupas: ${names}.`:o.kind==='demand'?`${F.name} exige las ${o.rs.length} provincia(s) que ocupa a cambio de la paz: ${names}.`:`${F.name} propone una paz blanca: cada quien conserva su territorio y las ocupaciones se devuelven.`;
   showModal(`<div class="evh"><span class="evi" style="color:#5aa2f0;border-color:#5aa2f0">${ico('globe',26)}</span><h2>Propuesta de paz</h2></div><p class="evt">${txt}</p><button class="opt" id="oY">Aceptar</button><button class="opt" id="oN">Seguir la guerra</button>`,
     m=>{m.querySelector('#oY').onclick=()=>{log(acceptOffer(),'big');syncMando();save();hideModal();render();pulseConquests();};m.querySelector('#oN').onclick=()=>{log(rejectOffer());save();hideModal();render();};});}
 
 /* ----- primera vez en Mando ----- */
-function showMandoHelp(){showModal(`<div class="evh"><span class="evi" style="color:#f2c14e;border-color:#f2c14e">${ico('sword',26)}</span><h2>Capa Mando</h2></div>
+function showMandoHelp(){showModal(`<div class="evh"><span class="evi" style="color:#0a84ff;border-color:#0a84ff">${ico('sword',26)}</span><h2>Capa Mando</h2></div>
   <p class="evt">Mientras dure la guerra, cada turno es <b>un mes</b>.</p>
   <div class="fin stack"><div class="frow"><span>🪖 Tus ejércitos</span><span>Toca una provincia con tus tropas para verlas; 🎯 Mover y luego toca el destino. Por mar viajan solos si la ruta es costera.</span></div>
   <div class="frow"><span>🤖 Automático</span><span>Los ejércitos sin órdenes pelean solos. Al darle una orden a uno, pasa a tu control.</span></div>

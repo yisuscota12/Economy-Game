@@ -13,7 +13,7 @@ function bnBuild(){
   const host=$('glc')&&$('glc').parentElement;if(!host||$('bnBar'))return;
   if(getComputedStyle(host).position==='static')host.style.position='relative';
   const st=document.createElement('style');
-  st.textContent='#bnBar{position:absolute;top:44px;right:8px;z-index:5;display:flex;flex-direction:column;gap:5px;padding:6px 8px;border-radius:12px;background:rgba(14,22,30,.82);border:1px solid rgba(245,220,140,.28);box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}'+
+  st.textContent='#bnBar{position:absolute;top:44px;right:8px;z-index:5;display:flex;flex-direction:column;gap:5px;padding:6px 8px;border-radius:12px;background:rgba(14,22,30,.82);border:1px solid rgba(10,132,255,.28);box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none}'+
     '#bnBar .bn{display:flex;align-items:center;gap:6px;color:#f2ead6;font:600 13px/1 system-ui,-apple-system,sans-serif;white-space:nowrap}'+
     '#bnBar svg{width:16px;height:16px;fill:#f5dc8c;flex:none}'+
     '#bnBar .bn b{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}';

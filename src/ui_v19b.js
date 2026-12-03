@@ -155,8 +155,8 @@ html,body{font-size:var(--fs-4);line-height:1.45;-webkit-font-smoothing:antialia
 .card{box-shadow:var(--sh-1)}.modal,.sheet{box-shadow:var(--sh-2)}
 .lg.bad{color:var(--red)}.lg.good{color:var(--green)}
 /* tarjeta «¿Sabías que…?» de la portada */
-.cv-fact{display:grid;gap:3px;width:100%;text-align:left;padding:10px 13px 9px;border-radius:var(--r-m);border:1px solid rgba(242,193,78,.35);background:rgba(10,16,24,.72);color:#e8eef6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.35);margin-bottom:2px;min-height:86px}
-.cv-fl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#f2c14e}.cv-ft{font-size:14px;line-height:1.38}.cv-fs{font-size:11.5px;color:#a9b6c6}.cv-fs span+span{margin-inline-start:.35em}html[lang^=zh] .cv-fs span+span,html[lang=ja] .cv-fs span+span{margin-inline-start:.1em}
+.cv-fact{display:grid;gap:3px;width:100%;text-align:left;padding:10px 13px 9px;border-radius:var(--r-m);border:1px solid rgba(10,132,255,.35);background:rgba(10,16,24,.72);color:#e8eef6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.35);margin-bottom:2px;min-height:86px}
+.cv-fl{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#0a84ff}.cv-ft{font-size:14px;line-height:1.38}.cv-fs{font-size:11.5px;color:#a9b6c6}.cv-fs span+span{margin-inline-start:.35em}html[lang^=zh] .cv-fs span+span,html[lang=ja] .cv-fs span+span{margin-inline-start:.1em}
 .cv-planeta .cv-fact{border-color:rgba(120,190,255,.35)}.cv-planeta .cv-fl{color:#8fc8ff}.cv-mercados .cv-fact{border-color:rgba(76,200,115,.4)}.cv-mercados .cv-fl{color:#6be38f}
 .cv-atlas .cv-fact{background:rgba(250,240,214,.86);border-color:#a8792a;color:#2c1d0b;box-shadow:0 4px 14px rgba(60,40,10,.25)}.cv-atlas .cv-fl{color:#7a4a06}.cv-atlas .cv-fs{color:#5f4a2f}
 /* vista horizontal: el mapa ocupa el alto disponible (la ficha de abajo se desplaza por dentro) y la barra de abajo cabe completa */

@@ -9,16 +9,16 @@ body:has(.sheet.on) .bottom{background:var(--bg);padding-top:8px;border-top:1px 
 .nav.on{border-color:var(--gold);background:#2a2412;color:var(--gold)}
 .nav,#ageBtn{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .ib{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1px solid #4b5d75;color:#9fb3cc;font:700 11px/1 Georgia,serif;font-style:italic;margin-left:6px;vertical-align:middle;cursor:pointer;flex:none;background:#101824;text-transform:none;letter-spacing:0}
-.ib:active{background:#f2c14e;color:#1a1405;border-color:#f2c14e}
+.ib:active{background:#0a84ff;color:#1a1405;border-color:#0a84ff}
 .item .ib{margin:0 0 0 8px;width:20px;height:20px;font-size:12px}
 .kv span.hx,.stat .lab span.hx{text-decoration:underline dotted #5b6f88;text-underline-offset:3px;cursor:help}
 .ibrow{display:flex;justify-content:flex-end;margin:-4px 0 4px}.ibrow .ib{margin:0}
-#hlp{position:fixed;z-index:95;left:8px;right:8px;max-width:440px;margin:0 auto;background:#101a27;border:1px solid #f2c14e;border-radius:14px;padding:12px 14px 10px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;font-size:13.5px;line-height:1.45}
-#hlp.on{display:block}#hlp h4{margin:0 0 6px;font-size:15px;color:#f2c14e;padding-right:26px}#hlp .w{margin:0 0 6px}#hlp .g{margin:0;color:#c9d6e6}#hlp .w b,#hlp .g b{color:#e6edf6}
+#hlp{position:fixed;z-index:95;left:8px;right:8px;max-width:440px;margin:0 auto;background:#101a27;border:1px solid #0a84ff;border-radius:14px;padding:12px 14px 10px;box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;font-size:13.5px;line-height:1.45}
+#hlp.on{display:block}#hlp h4{margin:0 0 6px;font-size:15px;color:#0a84ff;padding-right:26px}#hlp .w{margin:0 0 6px}#hlp .g{margin:0;color:#c9d6e6}#hlp .w b,#hlp .g b{color:#e6edf6}
 #hlp .x{position:absolute;right:8px;top:6px;border:0;background:transparent;color:#9fb3cc;font-size:20px;padding:2px 6px}
 .fbar{height:8px;border-radius:5px;background:#0e141c;overflow:hidden;margin:3px 0 8px}.fbar i{display:block;height:100%;border-radius:5px}
 .fterr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.fterr div{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 8px;text-align:center}.fterr b{display:block;font-size:15px}.fterr span{font-size:11px;color:var(--mut)}
-.fch{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid #f2c14e;color:#f2c14e;font-size:11.5px;font-weight:700;margin-left:4px}`;document.head.appendChild(st);})();
+.fch{display:inline-block;padding:1px 7px;border-radius:999px;border:1px solid #0a84ff;color:#0a84ff;font-size:11.5px;font-weight:700;margin-left:4px}`;document.head.appendChild(st);})();
 
 /* ----- barra de navegación persistente ----- */
 const NAVS={k:null,root:false,click:false};
@@ -71,7 +71,7 @@ function fmtUSD(v){return fmt(toInt(v,'USD'));}
 function showFame(){const p=P;const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;if(!p||!p.fc){toast('⭐','Aún no tienes una carrera de fama. Empieza una en Carrera → Fama y espectáculo.');return;}const f=p.fc,C=FC[f.k];const tier=fcTier(f),fama=fcFama(f);const blk=fcCanAct(p);
   const days=t=>{const c=actCost(t);return (c===1?`⏳ ${c} día`:`⏳ ${c} días`);};const can=t=>!blk&&!p.event&&canAfford(t);
   let h=`<h3>${C.ic} ${C.n}<span class="fch">${FTIT[tier]}</span></h3>`;
-  h+=`<div class="hint">Fama ${fama}/100<div class="fbar"><i style="width:${fama}%;background:linear-gradient(90deg,#f2c14e,#e88a3a)"></i></div>${fcFull(p)?'Te dedicas de <b>tiempo completo</b>: cada actividad toma la mitad de días.':'Tienes otro trabajo o estudias: cada actividad toma el doble de días que si te dedicaras de tiempo completo.'} Tiempo libre: ${Math.floor(p.ft||0)} días.${blk?`<br><b style="color:var(--red)">${blk}</b>`:''}</div>`;
+  h+=`<div class="hint">Fama ${fama}/100<div class="fbar"><i style="width:${fama}%;background:linear-gradient(90deg,#0a84ff,#e88a3a)"></i></div>${fcFull(p)?'Te dedicas de <b>tiempo completo</b>: cada actividad toma la mitad de días.':'Tienes otro trabajo o estudias: cada actividad toma el doble de días que si te dedicaras de tiempo completo.'} Tiempo libre: ${Math.floor(p.ft||0)} días.${blk?`<br><b style="color:var(--red)">${blk}</b>`:''}</div>`;
   h+=`<div class="sect">Fans</div><div class="fterr"><div><b>${fmtK(f.fans.loc)}</b><span>en ${RG[p.r].nm}</span></div><div><b>${fmtK(f.fans.nac)}</b><span>en ${natOf(p).name}</span></div><div><b>${fmtK(f.fans.int)}</b><span>en el mundo</span></div></div>`;
   h+=`<div class="kv">${kv('Nivel',`${f.sk.toFixed(1)}/100`)+kv('Talento natural',`×${f.tal}`)+kv('Imagen',`${Math.round(f.img)}/100`)+kv('Ingreso del año pasado',fmtUSD(f.earnY||0))+kv('Contrato',f.ct?`${f.ct.who.split(' (')[0]} · ${f.ct.yrs-(G.year-f.ct.y)} año(s)`:'Independiente')+kv('Premios',String(f.aw.length))}${C.sp===2?kv('Récord',`${f.rec[0]}-${f.rec[1]} (${f.rec[2]} KO)`)+kv('Ranking mundial','#'+f.rk):''}${C.sp===1?kv('Equipo',fcTeam(p))+kv('Selección',f.sel===G.year?'Convocado':'—'):''}</div>`;
   const it=(code,t,s,ok,lab)=>`<button class="item" data-fa="${code}" ${ok?'':'disabled'}><span><div class="t">${lab||t}</div><div class="s">${s}</div></span></button>`;

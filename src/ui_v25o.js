@@ -52,8 +52,8 @@ html.v3m body.land .bottom>.in>.nav::before,html.v3m body.land .bottom>.in>.nav:
 html.v3m body.land .bottom>.in>.nav .ic{font-size:18px!important}
 html.v3m body.land .bottom>.in>.nav .badge{top:1px!important;right:2px!important}
 html.v3m body.land .bottom>.in>.nav:active{background:rgba(255,255,255,.1)!important;transform:scale(.95)!important}
-html.v3m body.land .bottom>.in>.nav.on{transform:none!important;color:var(--ink)!important;background:rgba(242,193,78,.2)!important;box-shadow:inset 0 0 0 1px var(--v4on),inset 0 1px 0 rgba(255,255,255,.3)!important}
-@supports (background:color-mix(in srgb,red 50%,transparent)){html.v3m body.land .bottom>.in>.nav.on,html.v3m body.land #v5per>button.on{background:color-mix(in srgb,var(--act,#f2c14e) 24%,transparent)!important}}
+html.v3m body.land .bottom>.in>.nav.on{transform:none!important;color:var(--ink)!important;background:rgba(10,132,255,.2)!important;box-shadow:inset 0 0 0 1px var(--v4on),inset 0 1px 0 rgba(255,255,255,.3)!important}
+@supports (background:color-mix(in srgb,red 50%,transparent)){html.v3m body.land .bottom>.in>.nav.on,html.v3m body.land #v5per>button.on{background:color-mix(in srgb,var(--act,#0a84ff) 24%,transparent)!important}}
 /* 4) periodos: rejilla de 2×3 entre separadores finos */
 html.v3m:not(.v3rc) body.land #v5per{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:3px 0;padding:4px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
 html.v3m body.land #v5per>button{height:38px;min-height:38px;margin:0;padding:1px 0 0;border:0;border-radius:10px;background:rgba(255,255,255,.05);color:var(--ink2,var(--ink));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
@@ -61,7 +61,7 @@ html.v3m body.land #v5per>button{height:38px;min-height:38px;margin:0;padding:1p
 html.v3m body.land #v5per>button b{font-size:14px;line-height:1;font-weight:800}
 html.v3m body.land #v5per>button small{font-size:8.5px;max-width:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 html.v3m body.land #v5per>button:active{transform:scale(.94)}
-html.v3m body.land #v5per>button.on{color:var(--ink);background:rgba(242,193,78,.22);box-shadow:inset 0 0 0 1px var(--v4on),0 0 8px var(--v4glow)}
+html.v3m body.land #v5per>button.on{color:var(--ink);background:rgba(10,132,255,.22);box-shadow:inset 0 0 0 1px var(--v4on),0 0 8px var(--v4glow)}
 html.v3m body.land #v5per>button.on small{opacity:1}
 /* botón de avanzar integrado al pie de la barra (siempre visible: pegado abajo si la barra se desplaza) */
 html.v3m:not(.v3rc) body.land .bottom>.in>#ageBtn{width:auto!important;min-height:46px;margin:0!important;border-radius:16px;position:sticky;bottom:0;z-index:1;

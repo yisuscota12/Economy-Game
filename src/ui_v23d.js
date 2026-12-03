@@ -26,7 +26,7 @@
 /* barra de cotizaciones dentro de la Bolsa */
 .mtk{margin:2px 0 8px;border:1px solid var(--line);border-radius:10px;background:#070c12;overflow:hidden;white-space:nowrap;font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d7dee8;position:relative;height:44px;cursor:pointer}
 .mtk .lb{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;background:#0f5132;color:#d1fae5;font:800 10.5px system-ui;padding:0 9px;letter-spacing:.06em}
-.mtk .rl{display:inline-block;padding:14px 0 0 100%;animation:tk 55s linear infinite}.mtk .rl span{margin-right:22px}.mtk .u{color:#3ccf8e}.mtk .d{color:#f0565d}.mtk .nw{color:#f2c14e}
+.mtk .rl{display:inline-block;padding:14px 0 0 100%;animation:tk 55s linear infinite}.mtk .rl span{margin-right:22px}.mtk .u{color:#3ccf8e}.mtk .d{color:#f0565d}.mtk .nw{color:#0a84ff}
 @media (prefers-reduced-motion:reduce){.mtk .rl{animation:none;padding-left:120px}}
 /* burbuja de activos elegidos (pantalla principal) */
 #v3stk[hidden]{display:none!important}

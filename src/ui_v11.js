@@ -1,14 +1,14 @@
 /* ===== v1.1: Dinastía y herencia · Guía · Tutorial guiado ===== */
 (function(){const st=document.createElement('style');st.textContent=`
 .tutDim{position:fixed;inset:0;z-index:90;pointer-events:auto}
-.tutHole{position:fixed;z-index:91;border-radius:12px;box-shadow:0 0 0 9999px rgba(4,8,14,.72);border:2px solid #f2c14e;transition:all .25s;pointer-events:none}
-.tutBox{position:fixed;z-index:92;left:12px;right:12px;max-width:420px;margin:0 auto;background:#121b27;border:1px solid #f2c14e;border-radius:14px;padding:14px 14px 10px;color:#eef2f6;box-shadow:0 8px 30px rgba(0,0,0,.5)}
-.tutBox h4{margin:0 0 6px;font-size:16px;color:#f2c14e}.tutBox p{margin:0 0 10px;font-size:14px;line-height:1.4}
+.tutHole{position:fixed;z-index:91;border-radius:12px;box-shadow:0 0 0 9999px rgba(4,8,14,.72);border:2px solid #0a84ff;transition:all .25s;pointer-events:none}
+.tutBox{position:fixed;z-index:92;left:12px;right:12px;max-width:420px;margin:0 auto;background:#121b27;border:1px solid #0a84ff;border-radius:14px;padding:14px 14px 10px;color:#eef2f6;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.tutBox h4{margin:0 0 6px;font-size:16px;color:#0a84ff}.tutBox p{margin:0 0 10px;font-size:14px;line-height:1.4}
 .tutBox .row{display:flex;gap:8px;justify-content:space-between;align-items:center}.tutBox .row span{font-size:12px;opacity:.7}
-.tutBox button{background:#f2c14e;color:#1a1405;border:0;border-radius:10px;padding:8px 14px;font-weight:700}.tutBox button.sk{background:transparent;color:#cbd5e1;border:1px solid #334155}
+.tutBox button{background:#0a84ff;color:#1a1405;border:0;border-radius:10px;padding:8px 14px;font-weight:700}.tutBox button.sk{background:transparent;color:#cbd5e1;border:1px solid #334155}
 .guia details{border:1px solid #243244;border-radius:12px;margin:8px 0;background:#0f1722}.guia summary{padding:12px;font-weight:700;cursor:pointer;list-style:none}.guia summary::-webkit-details-marker{display:none}
-.guia details[open] summary{border-bottom:1px solid #243244}.guia .gb{padding:10px 12px;font-size:14px;line-height:1.45}.guia .gb b{color:#f2c14e}.guia .gb ul{margin:6px 0;padding-left:18px}.guia .gb li{margin:3px 0}
-.dynk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dynk button{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #334155;background:#0f1722;color:#e2e8f0}.dynk button.on{border-color:#f2c14e;color:#f2c14e}`;document.head.appendChild(st);})();
+.guia details[open] summary{border-bottom:1px solid #243244}.guia .gb{padding:10px 12px;font-size:14px;line-height:1.45}.guia .gb b{color:#0a84ff}.guia .gb ul{margin:6px 0;padding-left:18px}.guia .gb li{margin:3px 0}
+.dynk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dynk button{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #334155;background:#0f1722;color:#e2e8f0}.dynk button.on{border-color:#0a84ff;color:#0a84ff}`;document.head.appendChild(st);})();
 
 /* ----- Dinastía ----- */
 function showDynasty(){const p=P;(p.children||[]).forEach(c=>kidInit(c,p));const d=p.dyn||{name:'Casa '+p.surname,prest:0,tree:[],law:'igual'};const n=natOf(p),h=heir(p),inh=INH[n.id];

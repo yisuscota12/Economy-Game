@@ -50,9 +50,9 @@ html[data-px="p2"] h2,html[data-px="p2"] h3,html[data-px="p2"] .sect{font-family
 .v26f-row .lb{flex:0 0 64px;font-size:12px;opacity:.85}
 .v26f-sw{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;color:#fff;font-size:10px;line-height:1}
 .v26f-sw.auto{background:linear-gradient(135deg,#888 49%,#333 51%)}
-.v26f-sw.on{outline:2px solid #f2c14e;outline-offset:2px}
+.v26f-sw.on{outline:2px solid #0a84ff;outline-offset:2px}
 .v26f-tx{min-width:34px;height:26px;padding:0 6px;border-radius:13px;border:1px solid rgba(255,255,255,.35);background:rgba(10,16,26,.6);color:#eef3f8;font-size:12px;font-weight:700}
-.v26f-tx.on{border-color:#f2c14e;color:#f2c14e}
+.v26f-tx.on{border-color:#0a84ff;color:#0a84ff}
 .v26f-prev{display:flex;justify-content:center;margin:4px 0}
 .v26f-prev svg{width:64px;height:64px}
 `;

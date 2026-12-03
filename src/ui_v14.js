@@ -2,10 +2,10 @@
 (function(){const st=document.createElement('style');st.textContent=`
 .bzc{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;margin:6px 0}
 .bzc .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.bzc .h b{font-size:15px}.bzc .s{font-size:12px;color:var(--mut);margin-top:2px}
-.ubar{height:6px;border-radius:4px;background:#0e141c;overflow:hidden;margin-top:6px}.ubar i{display:block;height:100%;background:linear-gradient(90deg,#3fb6a8,#f2c14e,#f0565d)}
+.ubar{height:6px;border-radius:4px;background:#0e141c;overflow:hidden;margin-top:6px}.ubar i{display:block;height:100%;background:linear-gradient(90deg,#3fb6a8,#0a84ff,#f0565d)}
 .ist{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:6px 0}.ist td{padding:4px 4px;border-bottom:1px solid #1e2a3a;text-align:right}.ist td:first-child{text-align:left;color:var(--mut)}
 .ist tr.tot td{color:var(--ink);font-weight:700;border-top:1px solid #33465e}.ist tr.sub td{color:var(--ink);font-weight:600}.ist th{font-size:11px;color:var(--mut);text-align:right;font-weight:600;padding:4px}.ist th:first-child{text-align:left}
-.dec{margin:6px 0}.dec .lb{font-size:12px;color:var(--mut);margin-bottom:2px}.tip2{font-size:12.5px;border-left:3px solid var(--gold);padding:4px 8px;margin:6px 0;background:rgba(242,193,78,.06);border-radius:0 8px 8px 0}
+.dec{margin:6px 0}.dec .lb{font-size:12px;color:var(--mut);margin-bottom:2px}.tip2{font-size:12.5px;border-left:3px solid var(--gold);padding:4px 8px;margin:6px 0;background:rgba(10,132,255,.06);border-radius:0 8px 8px 0}
 .rsr{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:8px 10px;margin:5px 0}.rsr .ic{font-size:20px;width:26px;text-align:center}.rsr .nm{flex:1}.rsr .nm b{display:block;font-size:13.5px}.rsr .nm span{font-size:11.5px;color:var(--mut)}.rsr .px{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}`;document.head.appendChild(st);})();
 const SEGB=(lab,key,opts,cur)=>`<div class="dec"><div class="lb">${lab}</div><div class="seg">${opts.map(([v,t])=>`<button data-bz="${key}:${v}" class="${cur===v?'on':''}">${t}</button>`).join('')}</div></div>`;
 function drawBars(wrap,rows,cols,fmtV){const cv=wrap.querySelector('canvas'),tip=wrap.querySelector('.tip');const dpr=Math.min(2,window.devicePixelRatio||1);const W=wrap.clientWidth||320,H=170;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';

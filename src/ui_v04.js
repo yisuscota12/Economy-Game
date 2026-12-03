@@ -57,7 +57,7 @@ function showPaper(){const pp=P._paper;const n=natOf(P);const sec=(t,arr)=>arr.l
    ${sec('NACIONAL',pp.nat)}${sec('MUNDO',pp.world)}</div><button class="opt" id="npOk">Continuar</button>`,m=>{m.querySelector('#npOk').onclick=()=>{P._paper=null;render();};});sfx('paper');}
 const paperDue=()=>P&&P.alive&&P._paper&&CFG.paper!=='nunca'&&(CFG.paper==='siempre'||P._paper.imp);
 /* ----- personas ----- */
-function relBar(v){return `<span class="rb"><i style="width:${clamp(v||0,0,100)}%;background:${v>=60?'#47c26b':v>=30?'#f2c14e':'#f0565d'}"></i></span>`;}
+function relBar(v){return `<span class="rb"><i style="width:${clamp(v||0,0,100)}%;background:${v>=60?'#47c26b':v>=30?'#0a84ff':'#f0565d'}"></i></span>`;}
 const KLAB={padre:'Padre',madre:'Madre',pareja:'Pareja',hijo:'Hijo/a',hermano:'Hermano/a',amigo:'Amigo',rival:'Rival',jefe:'Jefe',maestro:'Maestro',mentor:'Mentor'};
 function showPeople(){const p=P;const all=allPeople(p);const grp=[['Familia',['padre','madre','hermano']],['Pareja e hijos',['pareja','hijo']],['Amigos y mentores',['amigo','mentor','maestro']],['Rivales',['rival']],['Trabajo',['jefe']]];
   let h=`<h3>Personas</h3><div class="hint"><span>Toca a alguien para interactuar (una vez al año por persona).</span> <span>Las relaciones altas abren favores, préstamos y trabajos, y los rivales pueden sabotearte.</span></div>`;

@@ -22,7 +22,7 @@ body :is(.ntabs,.mkt,.nwt) button:not(.on):active{color:var(--ink)!important}
 /* subpestañas: pequeñas y ligeras */
 body .chips:not(.ivs){position:relative;gap:5px;margin:2px 0 8px;padding:1px 0 3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 body .chips:not(.ivs) button{min-height:34px;padding:0 10px;border:1px solid var(--line);background:transparent;border-radius:999px;font-size:12px;font-weight:600;color:var(--mut)}
-body .chips:not(.ivs) button.on{color:var(--ink);border-color:var(--act,var(--gold));background:color-mix(in srgb,var(--act,#f2c14e) 13%,transparent)}
+body .chips:not(.ivs) button.on{color:var(--ink);border-color:var(--act,var(--gold));background:color-mix(in srgb,var(--act,#0a84ff) 13%,transparent)}
 body .tfs{position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:3px}
 body .tfs::-webkit-scrollbar,body .chips::-webkit-scrollbar{display:none}
 body .tfs button{flex:none;min-height:32px;padding:0 9px;border-color:transparent;background:transparent;font-size:11.5px;color:var(--mut)}
@@ -30,7 +30,7 @@ body .tfs button.on{color:var(--ink);border-color:transparent;box-shadow:inset 0
 /* opciones (.seg) y Personaje/País (.vtabs): grupo con tinte leve, sin relleno pesado */
 body :is(.seg,.vtabs){gap:2px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--card2)}
 body :is(.seg,.vtabs) button{min-height:40px;border:0!important;border-radius:9px;background:transparent!important;color:var(--mut)!important;box-shadow:none}
-body :is(.seg,.vtabs) button.on{background:color-mix(in srgb,var(--act,#f2c14e) 17%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--act,var(--gold))!important}
+body :is(.seg,.vtabs) button.on{background:color-mix(in srgb,var(--act,#0a84ff) 17%,transparent)!important;color:var(--ink)!important;box-shadow:inset 0 -2px 0 var(--act,var(--gold))!important}
 body .seg button.on.sell{background:color-mix(in srgb,var(--red,#f0565d) 18%,transparent)!important;box-shadow:inset 0 -2px 0 var(--red,#f0565d)!important}
 body .seg button:disabled{opacity:.35}
 /* la fila que no cabe: desvanecido a la derecha mientras quede algo por ver */

@@ -193,5 +193,5 @@ if(typeof shWrapAll==='function')shWrapAll();
 .v21sr .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.v21sr .s{font-size:12px;color:var(--mut);margin-top:3px}
 button.v21sr .v21cs{display:none}button.v21sr.open .v21cs{display:flex}.v21eq{color:var(--mut)}
 .v21cc{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}.v21cc select{max-width:120px;border-radius:14px;background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:3px 6px}
-.v21lg{margin-top:4px}.v21mk{display:inline-block;border:1.5px solid #f2c14e;border-radius:5px;padding:0 3px;font-size:11px}
+.v21lg{margin-top:4px}.v21mk{display:inline-block;border:1.5px solid #0a84ff;border-radius:5px;padding:0 3px;font-size:11px}
 `;document.head.appendChild(st);})();
