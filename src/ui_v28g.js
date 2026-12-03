@@ -10,6 +10,7 @@ html body .shx button,html body.land .shx .hm,html.v3m body.land .shx button{bac
 html.v3m body.land :is(.sheet,.app) :is(.ntabs,.mkt,.nwt) button{background:var(--card2)!important;background-image:none!important;border:.5px solid var(--line)!important;box-shadow:none!important}
 html.v3m body.land :is(.sheet,.app) :is(.ntabs,.mkt,.nwt) button.on{background:var(--gold)!important;color:#fff!important;border-color:var(--gold)!important}
 body:has(.sheet.on) #v4dr{display:none!important}
+html.v3m body.land .v4m,html.v3m body.land #sheetIn .v4m{background:var(--card2)!important;background-image:none!important;border:.5px solid var(--line)!important;box-shadow:none!important;color:var(--ink)!important}
 html.v3m body.land #sheetIn .plt,html.v3m body.land .sheet .plt{background:var(--card2)!important;background-image:none!important;border:.5px solid var(--line)!important;box-shadow:none!important}
 html.v3m body.land .shx{background:none!important;border:0!important;box-shadow:none!important;background-image:none!important}
 html.v3m body.land :is(.sheet,.app) :is(.ntabs,.mkt,.nwt) button.on{box-shadow:none!important}
