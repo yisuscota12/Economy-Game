@@ -672,6 +672,8 @@ Visión completa ≈ **410–650 h** con lo que falta de la 9d. Riesgo: que el a
 
 **Estado: solo registro.** El orden no cambia: v2.1c → 3 pruebas de estilo pixel (✅ v2.2a–d) → fases 5, 6 y 7 → beta cerrada. Este bloque se integra en esas fases; cada punto dice en qué versión va. Las versiones son **tentativas** y empiezan en la 2.6o (la 2.6n ya está en `src/engine.js`). El bloque F (Fourier) sigue como está en la sección 9e.
 
+**Fase 5b (v2.7b, diciembre de 2026):** bloque «Naturaleza y sociedad» en la ficha de provincia (`src/ui_v27b.js`, datos en `src/ficha_nat_data.js`): clima Köppen, cobertura dominante, ecorregión (RESOLVE) y, a nivel nacional con su año, urbanización, agua potable y PM2.5 (Banco Mundial). El bioma ya estaba en la pestaña 🌿 Naturaleza. **Pendiente de la 5b:** ríos y lagos (sin fuente preparada); flora (espera revisión botánica); camas hospitalarias (codificadas, sin mostrar); traducción a 13 idiomas; revisión visual en el móvil (el bloque queda debajo del panel de acciones: verificado en el DOM y el texto, no en pantalla). Prueba: `scratchpad/smoke_ficha_nat.js` (Node Playwright).
+
 **Ajuste al estado de la fase 5:** la fase 5 figura como ✅ (v2.3a–c: naturaleza y recursos). La ficha de provincia (bioma, Köppen, ecorregión, especies, semilla) **no** está hecha, así que se reabre como **5b** y debe cerrarse antes de terminar la fase 6.
 
 ### 0. Visión y principios (aplican a todo el bloque)
