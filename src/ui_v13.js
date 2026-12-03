@@ -47,7 +47,7 @@ function drawChart(wrap,C,o){const cv=wrap.querySelector('canvas'),tip=wrap.quer
     mas.forEach(([m,col])=>{g.beginPath();let st=false;m.forEach((v,i)=>{if(v==null)return;if(!st){g.moveTo(X(i),Y(v));st=true;}else g.lineTo(X(i),Y(v));});g.strokeStyle=col;g.lineWidth=1.3;g.stroke();});
     if(o.vol){const vm=Math.max(...C.map(c=>c.v))||1;C.forEach((c,i)=>{g.fillStyle=c.c>=c.o?'rgba(60,207,142,.45)':'rgba(240,86,93,.45)';const h=c.v/vm*vH;g.fillRect(X(i)-bw/2,vT+vH-h,bw,h);});
       g.fillStyle='#8d98a8';g.fillText('Volumen',W-padR+4,vT+10);}
-    const last=closes[n-1];g.fillStyle='#f2c14e';g.fillRect(W-padR+1,Y(last)-8,padR-2,16);g.fillStyle='#1a1405';g.font='bold 10.5px system-ui';g.fillText(o.fp(last),W-padR+4,Y(last)+4);}
+    const last=closes[n-1];g.fillStyle='#0a84ff';g.fillRect(W-padR+1,Y(last)-8,padR-2,16);g.fillStyle='#ffffff';g.font='bold 10.5px system-ui';g.fillText(o.fp(last),W-padR+4,Y(last)+4);}
   base();tip.textContent=o.label(C[n-1],n-1);
   const mv=e=>{const r=cv.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const i=clamp(Math.floor(x/((W-padR)/n)),0,n-1);base();
     g.strokeStyle='rgba(255,255,255,.35)';g.setLineDash([3,3]);g.beginPath();g.moveTo(X(i),0);g.lineTo(X(i),H);g.stroke();g.setLineDash([]);tip.textContent=o.label(C[i],i);};
