@@ -37,5 +37,15 @@ const HOM_V27A={
  MAR:{FBI:['Dirección General de Seguridad Nacional (DGSN)',false],USSS:['Gendarmería Real',false]},
  SAU:{FBI:['Dirección General de Seguridad Pública',false],USSS:['Fuerzas Especiales de Seguridad y Protección',false],CBP:['Dirección General de Guardias de Fronteras',false]},
  ESP:{FBI:['Cuerpo Nacional de Policía (Brigada de Investigación)',false],DEA:['Guardia Civil (antidrogas)',false],CBP:['Cuerpo Nacional de Policía (fronteras)',false],USCG:['Servicio de Vigilancia Aduanera (verificar)',false],FEMA:['Dirección General de Protección Civil y Emergencias',true]},
- UKR:{FBI:['Policía Nacional de Ucrania (investigación)',false],USSS:['Guardia Nacional de Ucrania',false],CBP:['Servicio Estatal de Guardia Fronteriza',true],FEMA:['Servicio Estatal de Emergencias',true]}
+ UKR:{FBI:['Policía Nacional de Ucrania (investigación)',false],USSS:['Guardia Nacional de Ucrania',false],CBP:['Servicio Estatal de Guardia Fronteriza',true],FEMA:['Servicio Estatal de Emergencias',true]},
+ VEN:{FBI:['CICPC (investigación criminal)',false],CBP:['Guardia Nacional Bolivariana (fronteras)',false],FEMA:['Dirección de Protección Civil',false]},
+ PER:{FBI:['Policía Nacional del Perú (investigación)',false],CBP:['Superintendencia de Migraciones (control migratorio)',false],FEMA:['INDECI (pendiente)',false]},
+ MYS:{FBI:['Royal Malaysia Police (investigación)',false],USCG:['Malaysian Maritime Enforcement Agency (MMEA)',false],FEMA:['Malaysia Civil Defence Force (APM)',false]},
+ NPL:{FBI:['Nepal Police (investigación)',false],FEMA:['Cuerpo de bomberos (pendiente)',false]},
+ GHA:{FBI:['Ghana Police Service (investigación)',false],CBP:['Ghana Immigration Service',false],FEMA:['NADMO (gestión de desastres)',true]},
+ MOZ:{FBI:['SERNIC (investigación criminal)',true],CBP:['Policía de Fronteras',false],FEMA:['INGC (pendiente)',false]},
+ KOR:{FBI:['Agencia Nacional de Policía (KNPA)',false],USCG:['Guardacostas de Corea',false],FEMA:['Agencia Nacional de Bomberos (NFA)',false]},
+ CHL:{FBI:['Policía de Investigaciones (PDI)',true],FEMA:['SENAPRED',true]},
+ AUS:{FBI:['Policía Federal Australiana (AFP)',true],CBP:['Servicio Fronterizo Australiano (ABF)',true],DEA:['AFP (antidrogas)',false],FEMA:['NEMA',true]},
+ MDG:{FBI:['Policía nacional (investigación)',false],FEMA:['BNGRC',true]}
 };
