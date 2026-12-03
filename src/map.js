@@ -169,7 +169,7 @@ function instBuild(){
   const ft=tt>INST.treeMax?INST.treeMax/tt:1,fh=th>INST.houseMax?INST.houseMax/th:1;
   const emit=(L,f,kind)=>{for(const [x,k0] of L){const k=Math.floor(k0*f+rnd()),R=Math.sqrt(x.a/Math.PI)*.7;for(let j=0;j<k;j++){const a=rnd()*6.2832,r=Math.sqrt(rnd())*R;INST.pts.push([x.c[0]+Math.cos(a)*r,x.c[1]+Math.sin(a)*r,kind]);}}};
   /* v2.8c: los árboles (kind 0) se quitaron del mapa; las casas (kind 1) siguen. */
-  emit(H,fh,1);
+  /* v2.8j: las casas (kind 1) también se quitaron del mapa. */
 }
 function instInit(){const pr=gl.createProgram();const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,INST_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,INST_FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error('inst');
