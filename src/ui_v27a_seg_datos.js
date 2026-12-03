@@ -39,10 +39,10 @@ const SEC_V27A={
     ['Federal · DHS','U.S. Customs and Border Protection (CBP)',true],['Federal · DHS','U.S. Immigration and Customs Enforcement (ICE)',true],['Federal · DHS','U.S. Secret Service',true],['Federal · DHS','U.S. Coast Guard (fuerza armada; única rama militar dentro del DHS)',true],['Federal · DHS','Transportation Security Administration (TSA)',true],['Federal · DHS','FEMA (protección civil federal)',true],
     ['Federal · Interior','Bureau of Indian Affairs (policía en tierras tribales)',true],['Federal · Interior','U.S. Park Police (verificar)',false],['Federal · Tesoro','IRS Criminal Investigation (verificar)',false],['Federal · Legislativo','U.S. Capitol Police',true],['Federal · Correos','U.S. Postal Inspection Service (verificar)',false],
     ['Estatal','Policía estatal o patrulla de carreteras (nombre varía por estado: state police, state highway patrol, state troopers)',true],
-    ['Condado','Oficina del sheriff del condado (aprox. 3.000 en 2004, según BJS)',true],
-    ['Municipal','Departamentos de policía locales (aprox. 12.766 en 2004, según BJS)',true],
-    ['Especial','Agencias de jurisdicción especial (aprox. 1.481 en 2004, según BJS)',true],
-    ['Texas','Constables de Texas (aprox. 513 en 2004, según BJS)',true]
+    ['Condado','Oficina del sheriff del condado (3.051 en 2018, según BJS, censo de 2018, NCJ 302187)',true],
+    ['Municipal','Departamentos de policía locales (11.824 en 2018, según BJS, censo de 2018, NCJ 302187)',true],
+    ['Especial','Agencias de jurisdicción especial (1.753 en 2018, según BJS, censo de 2018, NCJ 302187)',true],
+    ['Constables y marshals','Oficinas de constables y marshals (647 en 2018, según BJS; el cuadro no las desglosa por estado)',true]
    ]} ,NGA:{sec:'Ministerio del Interior (Federal Ministry of Interior)',fuente:'https://interior.gov.ng/about-the-ministry-of-interior/',
    fuerzas:[['Fuerza nacional','Policía de Nigeria (Nigeria Police Force)',true],['Protección civil','Cuerpo de Seguridad y Defensa Civil (NSCDC)',true],['Bomberos','Servicio Federal de Bomberos (Federal Fire Service)',true],['Vialidad','Cuerpo Federal de Seguridad Vial (FRSC)',true],['Inmigración','Servicio de Inmigración de Nigeria (NIS)',true],['Policía municipal','Sin policía municipal separada (verificar)',false]]},
  TZA:{sec:'Ministerio del Interior (Ministry of Home Affairs)',fuente:'https://en.wikipedia.org/wiki/Tanzania_Police_Force',
