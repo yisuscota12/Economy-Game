@@ -4,7 +4,7 @@
    desarrollo y terreno TRN) y dibuja un barrio con semilla fija, así la misma provincia siempre se ve igual.
    · v2.3d: «🏙️ Ciudad» (antes «Ciudad pixel») en la ficha de abajo del mapa (#selInfo) abre la pestaña de ciudades de la ficha del lugar
      (showPlace(rid,'ci'), la misma que al tocar una ciudad); la vista pixel se abre desde ahí («🧱 Vista pixel», ui_v23d.js).
-     Ajustes → «🏙️ Vista ciudad pixel (prueba 3)» oculta ese botón (CFG.px3=0); el acceso «🏙️ Ciudad» queda siempre.
+     Ajustes → «🏙️ Vista de la ciudad en pixel» oculta ese botón (CFG.px3=0); el acceso «🏙️ Ciudad» queda siempre.
    · Dibujo: Canvas 2D a baja resolución (sin suavizado), escalado entero en píxeles del equipo con image-rendering:pixelated → nítido en iPhone 11.
    · Capas precalculadas (suelo, edificios, luces) y animación ligera (autos, humo, agua) a ~10 cuadros por segundo.
      Con el mapa ligero (Toshiba), «reducir movimiento» o Animaciones = No se dibuja una sola imagen fija.
@@ -110,11 +110,11 @@ function ctyFit(){const c=$('ctyC'),S=CTY.st;if(!c||!S)return;const box=c.parent
 function ctyKind(I){const rich=Math.log10(Math.max(300,I.pc)/800)/2.1;return rich>.6?'rascacielos y avenidas':rich>.3?'edificios de departamentos y casas':'casas y viviendas humildes';}
 function ctyShow(rid,ci){if(!G||!P||!rid||!RG[rid]||!G.regions[rid])return;ctyStop();const I=ctyInfo(rid,ci);
   const draw=()=>{CTY.st=ctyBuild(I,CTY.var);const c=$('ctyC');if(!c)return;c.width=CTY.st.W;c.height=CTY.st.Hh;ctyFit();ctyStop();ctyFrame();};
-  showModal(`<h2>🏙️ <span data-noi18n>${I.name}</span></h2><div class="s" style="opacity:.8;margin-bottom:6px">Vista ciudad · prueba 3 de estilo pixel (isométrico)</div>
+  showModal(`<h2>🏙️ <span data-noi18n>${I.name}</span></h2><div class="s" style="opacity:.8;margin-bottom:6px">Vista de la ciudad en pixel (isométrica)</div>
     <div class="ctyBox"><canvas id="ctyC" role="img" aria-label="Ciudad en pixel art"></canvas></div>
     <div class="s" style="margin:6px 0">👥 <b>${fmtPop(I.pop)}</b> · 💰 <b>${fmtN(I.pc)}</b> por persona · 😊 <b>${Math.round(I.hap)}</b><br>Se ve: ${ctyKind(I)}${I.river?', río':''}. Más ingreso → edificios más altos; más felicidad → más parques; más población → barrio más grande.</div>
     <div class="mini-actions"><button class="btn" id="ctyN">${CTY.night?'☀️ Día':'🌙 Noche'}</button><button class="btn" id="ctyV">🔄 Otro barrio</button><button class="btn" id="ctyX">Cerrar</button></div>
-    <div class="s" style="opacity:.7;margin-top:6px">Prueba de estilo: se genera con código desde los datos de la provincia; todavía no se juega aquí. Elige en el issue cuál de las 3 pruebas te gusta.</div>`,
+    <div class="s" style="opacity:.7;margin-top:6px">Se dibuja con los datos de la provincia. Solo es para ver la ciudad; aquí todavía no se juega.</div>`,
     m=>{m.querySelector('#ctyX').onclick=()=>{ctyStop();hideModal();};
       m.querySelector('#ctyN').onclick=e=>{CTY.night=!CTY.night;e.currentTarget.textContent=CTY.night?'☀️ Día':'🌙 Noche';ctyStop();ctyFrame();};
       m.querySelector('#ctyV').onclick=()=>{CTY.var=(CTY.var+1)%9;draw();};});
@@ -133,6 +133,6 @@ document.addEventListener('visibilitychange',()=>{try{if(document.hidden)ctyStop
 /* Ajustes: mostrar u ocultar el botón de la prueba 3 */
 {const _ss=showSettings;showSettings=function(){_ss();try{const b=$('sheetIn');if(!b||b.querySelector('[data-px3]'))return;const on=CFG.px3!==0;
   const x=document.createElement('div');x.className='item';x.style.display='block';
-  x.innerHTML=`<div class="t">🏙️ Vista ciudad pixel (prueba 3)</div><div class="s">Barrio en pixel isométrico generado con los datos de cada provincia. Se abre desde «🏙️ Ciudad» debajo del mapa, en la pestaña de ciudades.</div><div class="chips" style="margin-top:6px"><button data-px3="1" class="${on?'on':''}">Mostrar</button><button data-px3="0" class="${on?'':'on'}">Ocultar</button></div>`;
+  x.innerHTML=`<div class="t">🏙️ Vista de la ciudad en pixel</div><div class="s">Barrio en pixel isométrico generado con los datos de cada provincia. Se abre desde «🏙️ Ciudad» debajo del mapa, en la pestaña de ciudades.</div><div class="chips" style="margin-top:6px"><button data-px3="1" class="${on?'on':''}">Mostrar</button><button data-px3="0" class="${on?'':'on'}">Ocultar</button></div>`;
   const ref=b.querySelector('#cfPxUI')||b.querySelector('#sMfx');(ref?ref.after(x):b.appendChild(x));
   x.querySelectorAll('[data-px3]').forEach(y=>y.onclick=()=>{CFG.px3=+y.dataset.px3;saveCfg();try{renderSel();}catch(e){}showSettings();});}catch(e){console.warn('v22d ajustes',e);}};}
