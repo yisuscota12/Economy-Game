@@ -38,16 +38,16 @@ const V29A_DRAW={
 };
 // Órganos en coordenadas del cuerpo (x,y) con escala sc.
 const V29A_ORG=[
-  {k:'brain',sys:'nervioso',d:'brain',x:120,y:36,sc:1,v:'f',slow:1},
+  {k:'brain',sys:'nervioso',d:'brain',x:120,y:36,sc:1,v:'f',spr:'brain',w:46,h:32},
   {k:'thyroid',sys:'endocrino',d:'thyroid',x:120,y:72,sc:1,v:'f',slow:1},
-  {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:108,sc:1,v:'f',breath:1},
-  {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:108,sc:1,v:'f',breath:1},
-  {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',beat:1},
+  {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
+  {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
+  {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:34,h:42},
   {k:'stomach',sys:'digestivo',d:'stomach',x:108,y:158,sc:1,v:'f'},
   {k:'liver',sys:'digestivo',d:'liver',x:150,y:152,sc:1,v:'f'},
   {k:'spleen',sys:'inmune',d:'spleen',x:92,y:152,sc:1,v:'f'},
   {k:'pancreas',sys:'endocrino',d:'pancreas',x:124,y:168,sc:1,v:'f'},
-  {k:'gut',sys:'digestivo',d:'gut',x:120,y:186,sc:1,v:'f',wave:1},
+  {k:'gut',sys:'digestivo',d:'gut',x:120,y:186,sc:1,v:'f',spr:'intestines',w:56,h:56},
   {k:'pecL',sys:'muscular',d:'pecs',x:108,y:96,sc:1,v:'f'},
   {k:'pecR',sys:'muscular',d:'pecs',x:132,y:96,sc:-1,v:'f'},
   {k:'trap',sys:'muscular',d:'traps',x:120,y:84,sc:1,v:'b'},
@@ -83,8 +83,29 @@ function v29aDrawBody(ctx){
   rr(60,78,22,120,10);rr(158,78,22,120,10);
   rr(96,196,22,112,10);rr(122,196,22,112,10);
 }
+// Sprites por cuadro (anat_spr_v29c.js), teñidos según la salud del sistema.
+const V29C_CACHE={};const V29C_TMP=document.createElement('canvas');
+function v29cImg(name,i){const k=name+i;if(!V29C_CACHE[k]){const im=new Image();im.src=V29C_SPR[name][i];V29C_CACHE[k]=im;}return V29C_CACHE[k];}
+function v29cDraw(ctx,name,frame,x,y,w,h,val,flip){
+  const im=v29cImg(name,frame);if(!im.complete||!im.naturalWidth)return false;
+  const tc=V29C_TMP;tc.width=im.naturalWidth;tc.height=im.naturalHeight;const tx=tc.getContext('2d');
+  tx.clearRect(0,0,tc.width,tc.height);tx.drawImage(im,0,0);
+  tx.globalCompositeOperation='source-atop';tx.globalAlpha=0.9;tx.fillStyle=v29aHealthCol(val);tx.fillRect(0,0,tc.width,tc.height);
+  tx.globalAlpha=1;tx.globalCompositeOperation='source-over';
+  ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);ctx.drawImage(tc,-w/2,-h/2,w,h);ctx.restore();
+  return true;
+}
 function v29aOrgan(ctx,o,val,t,hb){
   const col=V29A_SYS_COL[o.sys]||'#fff';
+  if(o.spr){
+    let fr=0,sc=1;
+    if(o.spr==='heart'){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;fr=Math.floor(ph*10)%10;const p=Math.max(0,1-ph*4);sc=1+0.08*p;}
+    else if(o.spr==='lung'){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;fr=Math.floor(ph*10)%10;}
+    else if(o.spr==='brain'){fr=Math.floor(t/150)%8;}
+    else if(o.spr==='intestines'){fr=Math.floor(t/200)%10;}
+    v29cDraw(ctx,o.spr,fr,o.x,o.y,o.w*sc,o.h*sc,val,!!o.flip);
+    return;
+  }
   let sx=o.sc||1,sy=1,alpha=0.45+0.5*(val/100);
   if(o.beat){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);sx*=1+0.12*p;sy=1+0.12*p;}
   if(o.breath){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*ph);sx*=1+0.05*br;sy=1+0.05*br;}
@@ -125,6 +146,7 @@ function v29aInsert(b){
   wrap.innerHTML=`<div style="display:flex;gap:8px;justify-content:center;margin-bottom:6px">`
     +`<button class="btn" data-v29aview="f">Frente</button><button class="btn" data-v29aview="b">Espalda</button></div>`
     +`<canvas id="v29aCanvas" width="${260*dpr}" height="${300*dpr}" data-dpr="${dpr}" style="display:block;margin:0 auto;width:260px;height:300px;max-width:100%"></canvas>`;
+  wrap.insertAdjacentHTML('beforeend','<div class="hint" style="margin-top:6px;font-size:11px">Órganos (corazón, pulmones, intestino y cerebro): Mathijs, CC BY 4.0.</div>');
   h3.insertAdjacentElement('afterend',wrap);
   wrap.querySelectorAll('[data-v29aview]').forEach(x=>x.onclick=()=>{V29A.view=x.dataset.v29aview;});
   v29aLoop(wrap.querySelector('#v29aCanvas'));

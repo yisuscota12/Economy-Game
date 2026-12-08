@@ -11,3 +11,8 @@
 - Reducción: se quitaron metadatos y se redondearon coordenadas a enteros para bajar el peso del archivo único. La forma no cambia.
 
 No usar arte anatómico con licencia CC BY-SA.
+
+## Sprites de órganos (corazón, pulmones, intestino y cerebro)
+- Origen: «Organs and virus», Mathijs. Página: https://opengameart.org/content/organs-and-virus
+- Licencia: **CC BY 4.0**. Crédito obligatorio: «Mathijs, CC BY 4.0» (ya visible en la hoja «Tu cuerpo»).
+- Archivos incluidos: `sprites/brain.svg`, `sprites/heart.svg`, `sprites/lung.svg`, `sprites/intestines.svg` (hojas de animación originales). En el juego se usan como cuadros PNG (`src/anat_spr_v29c.js`), cortados de esas hojas.
