@@ -9,10 +9,12 @@ function v28eYear(p){
   p.dz=p.dz||[];
   for(const d of p.dz){
     const c=v28eCat(d.id);if(!c)continue;
-    const dmg=c.dmg*(1+Math.max(0,p.age-40)*0.01)*(d.tr?(1-c.red):1)*(typeof v28fFactor==='function'?v28fFactor(c.sys,p):1);
+    const act=d.tr&&!(d.wait>0);
+    const dmg=c.dmg*(1+Math.max(0,p.age-40)*0.01)*(act?(1-c.red):1)*(typeof v28fFactor==='function'?v28fFactor(c.sys,p):1);
     p.s.salud-=dmg;
     if(d.tr){
-      const cost=c.cost*U(p);
+      if(d.wait>0)d.wait--;
+      const cost=c.cost*U(p)*(d.inst==='pub'?0.5:1);
       if(p.dinero>=cost){p.dinero-=cost;}
       else{d.tr=false;log(`No puedes pagar el tratamiento de ${c.n.toLowerCase()}: sin tratamiento.`,'bad');}
     }
