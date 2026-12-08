@@ -13,7 +13,7 @@ function v28fFactor(sys,p){
   const keys=V28F_DEP[sys];if(!keys||!keys.length)return 1;
   const h=v28fHab(p);const avg=keys.reduce((a,k)=>a+(h[k]??50),0)/keys.length;
   // Beneficio (por encima de 50) más fuerte que el castigo (por debajo de 50): cuidarse debe notarse.
-  const k=avg>50?1.0:0.6;
+  const k=avg>50?1.0:0.8;
   return Math.max(0.3,1+(50-avg)/50*k);
 }
 function v28fSet(p,k,v){const h=v28fHab(p);h[k]=clamp(Math.round(v),0,100);}
