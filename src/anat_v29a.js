@@ -49,7 +49,8 @@ adrenal:[".dddd.","dmmmmd","dmlmmd","dmmmmd",".dmmd.","..dd.."],
 thyroid:["dmmmd..dmmmd","dmlmd..dmlmd","..dmmmmmmd.."],
 traps:["......dddd......","....ddmmmmdd....","..ddmlmmmmmmdd..",".ddmlmmmmmmmmdd.","ddmmmmmmmmmmmmdd","dmmmmmmmmmmmmmmd",".dmmmmmmmmmmmmd.","..dmmmmmmmmmmd..","....dmmmmmmd...."],
 lat:["ddddd.....","dmmmmmd...","dmlmmmmd..","dmlmmmmmd.","dmlmmmmmmd","dmmmmmmmmd",".dmmmmmmmd","..dmmmmmmd","...dmmmmd.","....dmmd..",".....dd..."],
-aorta:["..ddddd..",".dmmmmmd.","dmmd.dmmd","dmd...dmd","dmd...dmd","dmd...dmd","dd.....dd"],
+vena:["dmmd", "dlmd", "dmmd", "dmmd", "dmmd", "dmmd", "dmmd", "dmmd", "dmmd", "dmmd", "dmmd", "dddd"],
+aorta:["...ddddddd...", "..dmmmmmmmd..", ".dmmd...dmmd.", ".dmd.....dmd.", "dmd.......dmd", "dmd.......dmd", "dmd.......dmd", "dmd.......dmd", "dd.........dd"],
 pec:["dddddddddd..","dmmmmmmmmmd.","dmlmmmmmmmmd","dmmmmmmmmmmd","dmmmmmmmmmd.",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd..."]
 };
 function v29pDraw(ctx,o,val,t,hb){
@@ -111,7 +112,8 @@ const V29A_ORG=[
   {k:'lungL',sys:'respiratorio',px:'lung',cell:V29P_U,x:98,y:116,v:'f',breath:true,pal:['#5a2630','#b8606e','#f0b8bf']},
   {k:'lungR',sys:'respiratorio',px:'lung',cell:V29P_U,x:142,y:116,v:'f',breath:true,flip:1,pal:['#5a2630','#b8606e','#f0b8bf']},
   {k:'heart',sys:'circulatorio',px:'heart',cell:V29P_U,x:126,y:128,v:'f',beat:true,healthDom:true,pal:['#4a0f14','#a8232c','#f0707a']},
-  {k:'aorta',sys:'circulatorio',px:'aorta',cell:V29P_U,x:126,y:104,v:'f',healthDom:true,flow:true,pal:['#4a0f14','#a8232c','#f0707a']},
+  {k:'aorta',sys:'circulatorio',px:'aorta',cell:V29P_U,x:126,y:98,v:'f',healthDom:true,flow:true,pal:['#4a0f14','#a8232c','#f0707a']},
+  {k:'vena',sys:'circulatorio',px:'vena',cell:V29P_U,x:107,y:124,v:'f',flow:true,pal:['#0d1f3a','#2f5fa8','#8fb8f0']},
   {k:'stomach',sys:'digestivo',px:'stomach',cell:V29P_U,x:110,y:166,v:'f',pal:['#7a4a3a','#e09a8a','#fbd9cf']},
   {k:'liver',sys:'digestivo',px:'liver',cell:V29P_U,x:94,y:158,v:'f',pal:['#4d2418','#9c4a32','#e08a6a']},
   {k:'spleen',sys:'inmune',px:'spleen',cell:V29P_U,x:148,y:146,v:'f',pal:['#4a2540','#8f4f80','#d9a8cc']},
