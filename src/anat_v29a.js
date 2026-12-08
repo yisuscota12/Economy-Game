@@ -9,6 +9,8 @@ function v29aHealthCol(v){return v>=60?'#4cd964':v>=30?'#f2b233':'#e0524d';}
 const V29A_BODY_FILL='#16202c';
 function v29aPath(ctx,fn){ctx.beginPath();fn(ctx);}
 const V29A_DRAW={
+  liver(ctx){ctx.beginPath();ctx.moveTo(90,152);ctx.bezierCurveTo(94,138,118,136,124,146);ctx.bezierCurveTo(128,158,118,166,102,168);ctx.bezierCurveTo(92,170,88,162,90,152);ctx.closePath();},
+  spleen(ctx){ctx.beginPath();ctx.moveTo(146,146);ctx.bezierCurveTo(156,144,160,162,150,166);ctx.bezierCurveTo(146,160,144,152,146,146);ctx.closePath();},
   brain(ctx){ctx.beginPath();ctx.ellipse(-7,0,11,15,0,0,Math.PI*2);ctx.ellipse(7,0,11,15,0,0,Math.PI*2);ctx.moveTo(0,-14);ctx.lineTo(0,14);
     ctx.moveTo(-14,-4);ctx.quadraticCurveTo(-8,-1,-12,6);ctx.moveTo(14,-4);ctx.quadraticCurveTo(8,-1,12,6);},
   thyroid(ctx){ctx.beginPath();ctx.ellipse(-7,0,6,4,-0.3,0,Math.PI*2);ctx.ellipse(7,0,6,4,0.3,0,Math.PI*2);ctx.rect(-2,-3,4,6);},
@@ -20,9 +22,6 @@ const V29A_DRAW={
     ctx.moveTo(0,-10);ctx.lineTo(0,18);ctx.moveTo(-14,2);ctx.lineTo(14,2);},
   aorta(ctx){ctx.beginPath();ctx.moveTo(-3,0);ctx.bezierCurveTo(-4,-18,8,-26,14,-14);ctx.lineTo(18,-12);ctx.moveTo(-3,0);ctx.bezierCurveTo(-5,6,-4,14,-2,20);},
   stomach(ctx){ctx.beginPath();ctx.moveTo(110,164);ctx.bezierCurveTo(118,156,136,156,146,164);ctx.bezierCurveTo(152,172,150,186,140,188);ctx.bezierCurveTo(132,190,124,186,122,182);ctx.bezierCurveTo(118,178,112,176,110,164);ctx.closePath();},
-  liver(ctx){ctx.beginPath();ctx.moveTo(-18,-4);ctx.bezierCurveTo(-10,-12,12,-12,18,-4);ctx.bezierCurveTo(22,4,12,12,0,10);ctx.bezierCurveTo(-8,12,-18,6,-18,-4);ctx.closePath();
-    ctx.moveTo(-2,-10);ctx.lineTo(-4,10);},
-  spleen(ctx){ctx.beginPath();ctx.moveTo(-4,-9);ctx.bezierCurveTo(6,-10,6,8,-4,9);ctx.bezierCurveTo(-1,4,-1,-4,-4,-9);ctx.closePath();},
   pancreas(ctx){ctx.beginPath();ctx.moveTo(-14,-3);ctx.bezierCurveTo(-4,-7,6,-6,14,-1);ctx.bezierCurveTo(6,2,-4,2,-14,-3);ctx.closePath();},
   gut(ctx,t){ctx.beginPath();const cols=[[-18,-4],[-6,-4],[6,-4],[18,-4],[-18,6],[-6,6],[6,6],[18,6]];
     cols.forEach(([x,y],i)=>{ctx.moveTo(x+4,y);ctx.arc(x,y,4,0,Math.PI*2);});
@@ -44,8 +43,8 @@ const V29A_ORG=[
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
   {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:34,h:42},
   {k:'stomach',sys:'digestivo',d:'stomach',x:0,y:0,sc:1,v:'f'},
-  {k:'liver',sys:'digestivo',d:'liver',x:150,y:152,sc:1,v:'f'},
-  {k:'spleen',sys:'inmune',d:'spleen',x:92,y:152,sc:1,v:'f'},
+  {k:'liver',sys:'digestivo',d:'liver',x:0,y:0,sc:1,v:'f'},
+  {k:'spleen',sys:'inmune',d:'spleen',x:0,y:0,sc:1,v:'f'},
   {k:'pancreas',sys:'endocrino',d:'pancreas',x:124,y:168,sc:1,v:'f'},
   {k:'gut',sys:'digestivo',d:'gut',x:120,y:186,sc:1,v:'f',spr:'intestines',w:56,h:56},
   {k:'pecL',sys:'muscular',d:'pecs',x:108,y:96,sc:1,v:'f'},
