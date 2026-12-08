@@ -1,20 +1,35 @@
-/* ===== v2.8e — estilo neutro, paso 1: paleta y tokens (solo aspecto) =====
-   Superficies grises neutras, texto casi blanco y un solo acento azul de sistema (#0A84FF) en lugar del dorado,
-   en botones principales, pestañas y selecciones. Los colores de estado (rojo, verde) se mantienen.
-   Los temas (claro, medieval, pixel) conservan sus propios colores. No cambia reglas, datos, ids ni textos. */
-{const st=document.createElement('style');st.id='v28eStyle';st.textContent=`
-:root,html[data-theme=noche]{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--line:rgba(255,255,255,.12);--ink:#f5f5f7;--mut:rgba(235,235,245,.6);--gold:#0a84ff;--act:#0a84ff;--act-ink:#fff;--teal:#64d2ff;--red:#ff453a;--green:#30d158;--blue:#0a84ff;--sel-bg:rgba(10,132,255,.16);--sel-line:#0a84ff}
-.btn.gold,#ageBtn,.cv-b.gold{background:var(--gold);color:#fff;border-color:var(--gold);box-shadow:none}
-.ntabs button.on,.vtabs button.on,.seg button.on,.chips button.on,.mkt button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
-.ntabs button.on{box-shadow:none}
-.mpa button:first-child{border-color:var(--gold);color:var(--gold)}
-.title-chip.ruler{border-color:var(--gold);color:var(--gold)}
-.mode.on,.item.mine{border-color:var(--gold)}
-#sheetIn .pltabs button.on{background:#3a3a3c!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.35)!important;border:0!important}
-#sheetIn .plx.on{background:rgba(10,132,255,.22);color:#64d2ff}
-html.v3m body.land #ageBtn{background:var(--gold);color:#fff}
-html.v3m body.land .v5per button.on,html.v3m body.land .v5per .on{border-color:var(--gold);color:var(--ink);background:rgba(10,132,255,.18)}
-html.v3m body.land .v3bb[class*=on],html.v3m body.land .v3bb.on{border-color:var(--gold)}
-html.v3m body.land .shx button,html.v3m body.land .shx .btn{background:var(--card2);border:.5px solid var(--line);color:var(--ink)}
-html.v3m .shx button,html.v3m body.land .shx .hm{background:var(--card2);border:.5px solid var(--line);color:var(--ink)}
-`;document.head.appendChild(st);}
+/* ===== v2.8e: tratamiento de enfermedades en la hoja «Tu cuerpo» (solo Realista) ===== */
+function v28eToggle(i){
+  const d=P.dz[i];if(!d)return;const c=v28eCat(d.id);if(!c)return;
+  if(d.tr){d.tr=false;log(`Dejas el tratamiento de ${c.n.toLowerCase()}.`,'bad');showBody();return;}
+  const cost=c.cost*U(P);
+  v28uModal('Tratamiento',
+    v28uRow('Enfermedad',c.n)+v28uRow('Costo por año',fmt(cost))+v28uRow('Te queda en efectivo',fmt(P.dinero-cost),P.dinero-cost<0?'tot':'')
+    +v28uRow('Daño evitado',Math.round(c.red*100)+' %'),
+    ()=>{if(P.dinero<cost){toast('⚠️','No te alcanza para este tratamiento.');return;}d.tr=true;log(`Empiezas tratamiento de ${c.n.toLowerCase()}.`,'good');showBody();});
+}
+{const _v28eOS=openSheet;openSheet=function(h,bind){_v28eOS(h,b=>{if(bind)bind(b);try{
+  if(typeof h==='string'&&h.indexOf('<h3>Tu cuerpo</h3>')>=0&&isReal()&&P.dz&&P.dz.length&&!b.querySelector('[data-v28e]')){
+    const sec=document.createElement('div');sec.dataset.v28e='1';sec.style.marginTop='12px';
+    sec.innerHTML='<div class="sect">Enfermedades</div>'+P.dz.map((d,i)=>{const c=v28eCat(d.id);if(!c)return'';
+      const cost=c.cost*U(P);
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div><b>${c.n}</b><div class="hint" style="margin:2px 0 0">${d.tr?'En tratamiento · evita '+Math.round(c.red*100)+' % del daño':'Sin tratar · empeora cada año'} · ${fmt(cost)} al año</div></div><button class="btn" data-v28etog="${i}">${d.tr?'Dejar':'Tratarme'}</button></div>`;}).join('')
+      +`<div class="hint" style="margin-top:8px">Contenido educativo, no consejo médico.</div>`;
+    b.appendChild(sec);
+    sec.querySelectorAll('[data-v28etog]').forEach(x=>x.onclick=()=>v28eToggle(+x.dataset.v28etog));
+  }}catch(e){console.warn('v28e ui',e);}});};}
+/* ----- hábitos (v2.8f): solo Realista, dentro de «Tu cuerpo» ----- */
+const V28F_TXT={sue:'Dormir bien baja el daño de la depresión, la ansiedad y el insomnio.',act:'Moverse baja el daño cardiovascular, respiratorio y muscular.',ali:'Comer bien baja el daño de la diabetes, la hipertensión y la digestión.',alc:'Tomar con moderación protege el hígado y los riñones.',tab:'No fumar baja el daño del corazón, los pulmones y la circulación.',est:'Manejar el estrés baja el daño nervioso e inmune.'};
+function v28fAdjust(k,d){v28fSet(P,k,v28fHab(P)[k]+d);showBody();}
+{const _v28fOS=openSheet;openSheet=function(h,bind){_v28fOS(h,b=>{if(bind)bind(b);try{
+  if(typeof h==='string'&&h.indexOf('<h3>Tu cuerpo</h3>')>=0&&isReal()&&!b.querySelector('[data-v28fhab]')){
+    const hab=v28fHab(P);const sec=document.createElement('div');sec.dataset.v28fhab='1';sec.style.marginTop='12px';
+    sec.innerHTML='<div class="sect">Hábitos del año</div>'+V28F_HAB.map(([k,label,icon])=>{const v=hab[k];
+      return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)">`
+        +`<span style="width:22px">${icon}</span><div style="flex:1"><b>${label}</b> <small style="opacity:.7">${v} / 100</small><div class="hint" style="margin:2px 0 0">${V28F_TXT[k]}</div></div>`
+        +`<button class="btn" data-v28fdec="${k}">−</button><button class="btn" data-v28finc="${k}">+</button></div>`;}).join('')
+      +`<div class="hint" style="margin-top:8px">Los hábitos no cuestan dinero, pero se notan en la salud con el tiempo. Contenido educativo, no consejo médico.</div>`;
+    b.appendChild(sec);
+    sec.querySelectorAll('[data-v28fdec]').forEach(x=>x.onclick=()=>v28fAdjust(x.dataset.v28fdec,-10));
+    sec.querySelectorAll('[data-v28finc]').forEach(x=>x.onclick=()=>v28fAdjust(x.dataset.v28finc,10));
+  }}catch(e){console.warn('v28f ui',e);}});};}
