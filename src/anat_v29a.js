@@ -47,6 +47,8 @@ gut:["dddddddddddd","dmmmdmmmdmmd","dmmmdmmmdmmd","dddddddddddd","dmmmdmmmdmmd",
 kidney:["..dddd..",".dmmmmd.","dmlmmmmd","dmlmmmmd","dmmmmmmd","dmmmmmmd","dmmmmmmd","dmmmmmmd",".dmmmmd.","..dddd.."],
 adrenal:[".dddd.","dmmmmd","dmlmmd","dmmmmd",".dmmd.","..dd.."],
 thyroid:["dmmmd..dmmmd","dmlmd..dmlmd","..dmmmmmmd.."],
+traps:["......dddd......","....ddmmmmdd....","..ddmlmmmmmmdd..",".ddmlmmmmmmmmdd.","ddmmmmmmmmmmmmdd","dmmmmmmmmmmmmmmd",".dmmmmmmmmmmmmd.","..dmmmmmmmmmmd..","....dmmmmmmd...."],
+lat:["ddddd.....","dmmmmmd...","dmlmmmmd..","dmlmmmmmd.","dmlmmmmmmd","dmmmmmmmmd",".dmmmmmmmd","..dmmmmmmd","...dmmmmd.","....dmmd..",".....dd..."],
 pec:["dddddddddd..","dmmmmmmmmmd.","dmlmmmmmmmmd","dmmmmmmmmmmd","dmmmmmmmmmd.",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd..."]
 };
 function v29pRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
@@ -77,9 +79,9 @@ const V29A_ORG=[
   {k:'gut',sys:'digestivo',px:'gut',cell:2.6,x:120,y:196,v:'f'},
   {k:'pecL',sys:'muscular',px:'pec',cell:2.4,x:106,y:86,v:'f'},
   {k:'pecR',sys:'muscular',px:'pec',cell:2.4,x:134,y:86,v:'f',flip:1},
-  {k:'trap',sys:'muscular',d:'traps',x:0,y:0,sc:1,v:'b'},
-  {k:'latL',sys:'muscular',d:'latsL',x:0,y:0,sc:1,v:'b'},
-  {k:'latR',sys:'muscular',d:'latsR',x:0,y:0,sc:1,v:'b'},
+  {k:'trap',sys:'muscular',px:'traps',cell:2.4,x:120,y:80,v:'b'},
+  {k:'latL',sys:'muscular',px:'lat',cell:3,x:100,y:116,v:'b'},
+  {k:'latR',sys:'muscular',px:'lat',cell:3,x:140,y:116,v:'b',flip:1},
   {k:'kidL',sys:'renal',px:'kidney',cell:2.6,x:101,y:134,v:'b',slow:1},
   {k:'kidR',sys:'renal',px:'kidney',cell:2.6,x:134,y:136,v:'b',slow:1,flip:1},
   {k:'adrL',sys:'endocrino',px:'adrenal',cell:2.6,x:98,y:118,v:'b',slow:1},
