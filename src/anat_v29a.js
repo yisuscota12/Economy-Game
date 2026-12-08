@@ -19,7 +19,7 @@ const V29A_DRAW={
   heart(ctx){ctx.beginPath();ctx.moveTo(0,-10);ctx.bezierCurveTo(10,-14,16,-4,14,4);ctx.bezierCurveTo(12,12,4,18,0,22);ctx.bezierCurveTo(-4,18,-12,12,-14,4);ctx.bezierCurveTo(-16,-4,-10,-14,0,-10);ctx.closePath();
     ctx.moveTo(0,-10);ctx.lineTo(0,18);ctx.moveTo(-14,2);ctx.lineTo(14,2);},
   aorta(ctx){ctx.beginPath();ctx.moveTo(-3,0);ctx.bezierCurveTo(-4,-18,8,-26,14,-14);ctx.lineTo(18,-12);ctx.moveTo(-3,0);ctx.bezierCurveTo(-5,6,-4,14,-2,20);},
-  stomach(ctx){ctx.beginPath();ctx.moveTo(-10,-8);ctx.bezierCurveTo(4,-14,14,-2,12,8);ctx.bezierCurveTo(10,16,2,16,-2,10);ctx.bezierCurveTo(-6,6,-8,2,-10,-8);ctx.closePath();},
+  stomach(ctx){ctx.beginPath();ctx.moveTo(110,164);ctx.bezierCurveTo(118,156,136,156,146,164);ctx.bezierCurveTo(152,172,150,186,140,188);ctx.bezierCurveTo(132,190,124,186,122,182);ctx.bezierCurveTo(118,178,112,176,110,164);ctx.closePath();},
   liver(ctx){ctx.beginPath();ctx.moveTo(-18,-4);ctx.bezierCurveTo(-10,-12,12,-12,18,-4);ctx.bezierCurveTo(22,4,12,12,0,10);ctx.bezierCurveTo(-8,12,-18,6,-18,-4);ctx.closePath();
     ctx.moveTo(-2,-10);ctx.lineTo(-4,10);},
   spleen(ctx){ctx.beginPath();ctx.moveTo(-4,-9);ctx.bezierCurveTo(6,-10,6,8,-4,9);ctx.bezierCurveTo(-1,4,-1,-4,-4,-9);ctx.closePath();},
@@ -43,7 +43,7 @@ const V29A_ORG=[
   {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
   {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:34,h:42},
-  {k:'stomach',sys:'digestivo',d:'stomach',x:108,y:158,sc:1,v:'f'},
+  {k:'stomach',sys:'digestivo',d:'stomach',x:0,y:0,sc:1,v:'f'},
   {k:'liver',sys:'digestivo',d:'liver',x:150,y:152,sc:1,v:'f'},
   {k:'spleen',sys:'inmune',d:'spleen',x:92,y:152,sc:1,v:'f'},
   {k:'pancreas',sys:'endocrino',d:'pancreas',x:124,y:168,sc:1,v:'f'},
