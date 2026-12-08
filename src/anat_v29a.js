@@ -43,7 +43,7 @@ const V29A_ORG=[
   {k:'thyroid',sys:'endocrino',d:'thyroid',x:0,y:0,sc:1,v:'f',slow:1},
   {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
-  {k:'heart',sys:'circulatorio',d:'heart',x:0,y:0,sc:1,v:'f',beat:true},
+  {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:38,h:46},
   {k:'stomach',sys:'digestivo',d:'stomach',x:0,y:0,sc:1,v:'f'},
   {k:'liver',sys:'digestivo',d:'liver',x:0,y:0,sc:1,v:'f'},
   {k:'spleen',sys:'inmune',d:'spleen',x:0,y:0,sc:1,v:'f'},
