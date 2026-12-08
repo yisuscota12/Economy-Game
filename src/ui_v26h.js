@@ -104,35 +104,25 @@ function bodySVG(look,sex){
   hideModal=function(){const m=document.getElementById('modal');if(m)m.classList.remove('v26g-full');return _hm.apply(this,arguments);};
 })();
 
-/* ---------- 3) recorrido guiado: 23 tarjetas, una idea por tarjeta ----------
+/* ---------- 3) recorrido guiado: 13 tarjetas, una idea por tarjeta ----------
    Orden: observar (mapa, personaje) → actuar (tiempo, acciones, carrera) → ritmo (periodos, avanzar, noticias)
    → decidir (zoom, país, ejército) → explorar (Más: familia, economía, guía) → cierre.
    «Saltar» termina el recorrido en cualquier momento; «Guía» en Más lo repite. Se aplica después de fixTour (ui_v25g.js).
    Durante el recorrido, Acciones y Carrera quedan visibles en el riel para que no cambie la forma de la pantalla. */
 const V26J_STEPS=[
- [null,'Bienvenido a ECONOMY','Vives año por año en el mundo real de 2026. Este recorrido es corto: puedes saltarlo.'],
- [null,'Tu objetivo','Vivir bien y, si quieres, llegar al poder. Cada decisión suma o resta.'],
+ [null,'Bienvenido a ECONOMY','Vives año por año en el mundo real de 2026. Tu objetivo: vivir bien y, si quieres, llegar al poder. Puedes saltar este recorrido.'],
  ['#mapWrap','Mueve el mapa','Arrastra para moverte y pellizca para acercar.'],
  ['#mapWrap','Toca una provincia','Verás su población, su economía y las acciones posibles allí.'],
  ['.mmodes','Modos de mapa','Cambian lo que ves: política, terreno, riqueza, población o felicidad.'],
- ['#topCard','Tu personaje','Nombre, edad, dinero y año.'],
- ['#topCard','Tus atributos','Salud, felicidad, inteligencia, apariencia e influencia. Cuídalos: abren o cierran opciones.'],
- ['#nAct','Tu tiempo libre','Cada año tienes 120 días. Cada acción gasta días; se recuperan unos 10 al mes.'],
- ['#nAct','Acciones','Estudiar cuesta unos 30 días; una cita, unos 5; una campaña, unos 45. Repetir una acción el mismo año rinde menos.'],
+ ['#topCard','Tu personaje','Nombre, edad, dinero y año. Salud, felicidad e inteligencia abren o cierran opciones. Cada año tienes 120 días libres para actuar.'],
  ['#nCar','Carrera','Empleos, estudios y trayectorias: política, militar, empresa o fama.'],
  ['#v5per','Cuánto avanzar','Elige hora, día, semana, mes, año o 5 años.'],
  ['#ageBtn','Avanzar','Pulsa para avanzar el periodo elegido. Envejeces al cerrar cada año.'],
- ['#v5per','Qué corre cada día','Tu tiempo libre y las noticias avanzan a diario. La economía y la guerra cierran al final del mes o del año.'],
  ['#tick','Noticias','Titulares en vivo. Tócalos para abrir el portal regional, nacional o internacional.'],
- ['#v5per','El reloj se detiene','Solo se para ante decisiones importantes. Responde con calma: no hay prisa.'],
- ['#zIn','Zoom','Acerca para ver ciudades, carreteras e iconos de edificios.'],
  ['#v26jPais','País','Provincias, economía, diplomacia y poder. Se vuelve central cuando gobiernas.'],
- ['#v26jPais','Ejército y guerra','Divisiones, armamento y conflictos. Cada decisión militar tiene costo político.'],
- ['.v26h-mas','Más','Personas, bienes, finanzas, dinastía y ajustes.'],
+ ['.v26h-mas','Más','Personas, bienes, finanzas, economía y empresas, dinastía y ajustes. Repite este recorrido desde Más → Guía.'],
  ['.v26h-mas','Familia y patrimonio','Tu red de personas, tus bienes y tus deudas viven aquí.'],
- ['.v26h-mas','Economía y empresas','Bolsa, empresas y precios. Tu dinero puede trabajar o costarte.'],
- ['.v26h-mas','Guía','Repite este recorrido desde Más → Guía cuando quieras.'],
- [null,'¡Listo!','Ya conoces lo básico. Tu vida empieza ahora.']
+ [null,'Tu partida se guarda','El juego guarda tu avance en este dispositivo mientras juegas. Si cierras la página, puedes seguir desde «Continuar partida».']
 ];
 (function(){
   if(typeof startTour!=='function'||typeof TOUR==='undefined'||typeof tourShow!=='function')return;
