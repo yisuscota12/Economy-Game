@@ -9,7 +9,7 @@ function v29aHealthCol(v){return v>=60?'#4cd964':v>=30?'#f2b233':'#e0524d';}
 const V29A_BODY_FILL='#16202c';
 function v29aPath(ctx,fn){ctx.beginPath();fn(ctx);}
 const V29A_DRAW={
-  thyroid(ctx){ctx.beginPath();ctx.moveTo(120,66);ctx.bezierCurveTo(112,62,106,68,108,74);ctx.bezierCurveTo(110,78,116,76,120,74);ctx.bezierCurveTo(124,76,130,78,132,74);ctx.bezierCurveTo(134,68,128,62,120,66);ctx.closePath();},
+  thyroid(ctx){ctx.beginPath();ctx.moveTo(120,52);ctx.bezierCurveTo(116,50,112,53,113,57);ctx.bezierCurveTo(114,60,117,59,120,57);ctx.bezierCurveTo(123,59,126,60,127,57);ctx.bezierCurveTo(128,53,124,50,120,52);ctx.closePath();},
   adrenalL(ctx){ctx.beginPath();ctx.moveTo(98,116);ctx.lineTo(104,114);ctx.lineTo(102,122);ctx.lineTo(96,124);ctx.closePath();},
   adrenalR(ctx){ctx.beginPath();ctx.moveTo(142,116);ctx.lineTo(136,114);ctx.lineTo(138,122);ctx.lineTo(144,124);ctx.closePath();},
   liver(ctx){ctx.beginPath();ctx.moveTo(90,152);ctx.bezierCurveTo(94,138,118,136,124,146);ctx.bezierCurveTo(128,158,118,166,102,168);ctx.bezierCurveTo(92,170,88,162,90,152);ctx.closePath();},
