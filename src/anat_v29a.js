@@ -20,8 +20,7 @@ const V29A_DRAW={
     ctx.bezierCurveTo(-18,10,-18,-14,-6,-28);ctx.closePath();ctx.moveTo(-14,-2);ctx.lineTo(4,-4);ctx.moveTo(-12,12);ctx.lineTo(6,10);},
   lungR(ctx){ctx.beginPath();ctx.moveTo(6,-28);ctx.bezierCurveTo(-10,-30,-18,-16,-17,2);ctx.bezierCurveTo(-16,18,-10,28,-2,29);ctx.bezierCurveTo(6,29,12,26,14,20);
     ctx.bezierCurveTo(18,10,18,-14,6,-28);ctx.closePath();ctx.moveTo(14,-2);ctx.lineTo(-4,-4);ctx.moveTo(12,12);ctx.lineTo(-6,10);},
-  heart(ctx){ctx.beginPath();ctx.moveTo(0,-10);ctx.bezierCurveTo(10,-14,16,-4,14,4);ctx.bezierCurveTo(12,12,4,18,0,22);ctx.bezierCurveTo(-4,18,-12,12,-14,4);ctx.bezierCurveTo(-16,-4,-10,-14,0,-10);ctx.closePath();
-    ctx.moveTo(0,-10);ctx.lineTo(0,18);ctx.moveTo(-14,2);ctx.lineTo(14,2);},
+  heart(ctx){ctx.beginPath();ctx.moveTo(124,110);ctx.bezierCurveTo(112,100,106,112,110,124);ctx.bezierCurveTo(114,134,120,140,126,146);ctx.bezierCurveTo(134,140,138,130,138,122);ctx.bezierCurveTo(138,110,130,102,124,110);ctx.closePath();ctx.moveTo(124,110);ctx.lineTo(124,100);},
   aorta(ctx){ctx.beginPath();ctx.moveTo(-3,0);ctx.bezierCurveTo(-4,-18,8,-26,14,-14);ctx.lineTo(18,-12);ctx.moveTo(-3,0);ctx.bezierCurveTo(-5,6,-4,14,-2,20);},
   stomach(ctx){ctx.beginPath();ctx.moveTo(110,164);ctx.bezierCurveTo(118,156,136,156,146,164);ctx.bezierCurveTo(152,172,150,186,140,188);ctx.bezierCurveTo(132,190,124,186,122,182);ctx.bezierCurveTo(118,178,112,176,110,164);ctx.closePath();},
   pancreas(ctx){ctx.beginPath();ctx.moveTo(110,184);ctx.bezierCurveTo(118,178,132,178,146,182);ctx.bezierCurveTo(148,186,140,190,128,190);ctx.bezierCurveTo(118,190,112,188,110,184);ctx.closePath();},
@@ -44,7 +43,7 @@ const V29A_ORG=[
   {k:'thyroid',sys:'endocrino',d:'thyroid',x:0,y:0,sc:1,v:'f',slow:1},
   {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
-  {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:34,h:42},
+  {k:'heart',sys:'circulatorio',d:'heart',x:0,y:0,sc:1,v:'f',beat:true},
   {k:'stomach',sys:'digestivo',d:'stomach',x:0,y:0,sc:1,v:'f'},
   {k:'liver',sys:'digestivo',d:'liver',x:0,y:0,sc:1,v:'f'},
   {k:'spleen',sys:'inmune',d:'spleen',x:0,y:0,sc:1,v:'f'},
