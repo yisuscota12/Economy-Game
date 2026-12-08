@@ -51,41 +51,54 @@ traps:["......dddd......","....ddmmmmdd....","..ddmlmmmmmmdd..",".ddmlmmmmmmmmdd
 lat:["ddddd.....","dmmmmmd...","dmlmmmmd..","dmlmmmmmd.","dmlmmmmmmd","dmmmmmmmmd",".dmmmmmmmd","..dmmmmmmd","...dmmmmd.","....dmmd..",".....dd..."],
 pec:["dddddddddd..","dmmmmmmmmmd.","dmlmmmmmmmmd","dmmmmmmmmmmd","dmmmmmmmmmd.",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd..."]
 };
-function v29pRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
 function v29pDraw(ctx,o,val,t,hb){
   const g=V29P[o.px];const cols=Math.max(...g.map(r=>r.length));
-  const hc=v29pRGB(v29aHealthCol(val));
-  const shade=gr=>'rgb('+Math.round(gr*hc[0]/255)+','+Math.round(gr*hc[1]/255)+','+Math.round(gr*hc[2]/255)+')';
-  const C={d:shade(72),m:shade(165),l:shade(236)};
+  const hc=v29pHex(v29aHealthCol(val));
+  const base=(o.pal||['#505050','#909090','#e0e0e0']).map(v29pHex);
+  // Color base * tinte de salud (70% salud, 30% base): el tono del órgano se conserva y la salud se lee.
+  const mul=(c,k)=>'rgb('+c.map((v,n)=>Math.min(255,Math.round(v*(0.3+0.7*hc[n]/255)*k))).join(',')+')';
+  const C={d:[mul(base[0],1),mul(base[0],1.1)],m:[mul(base[1],1),mul(base[1],1.12)],l:[mul(base[2],1),mul(base[2],1.05)]};
   let sc=1;
   if(o.beat){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);sc=1+0.08*p;}
   if(o.breath){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*ph);sc=1+0.05*br;}
+  if(o.idle)sc*=1+0.012*Math.sin(t/900);
   const w=cols*o.cell,h=g.length*o.cell;
   ctx.save();ctx.translate(o.x,o.y);ctx.scale(sc,sc);if(o.flip)ctx.scale(-1,1);
   ctx.globalAlpha=Math.min(1,0.5+0.5*(val/100));
-  for(let j=0;j<g.length;j++){const r=g[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!C[ch])continue;ctx.fillStyle=C[ch];ctx.fillRect(-w/2+i*o.cell,-h/2+j*o.cell,o.cell+0.4,o.cell+0.4);}}
+  for(let j=0;j<g.length;j++){
+    const r=g[j];
+    const dx=o.wave?Math.round(Math.sin(t/450+j*0.9))*o.cell:0; // peristalsis: filas que se desplazan a pasos de píxel
+    for(let i=0;i<r.length;i++){
+      const ch=r[i];if(ch==='.'||!C[ch])continue;
+      const v=(ch==='m'&&((i+j)&1))?1:0; // tramado: un píxel sí y otro no, más claro
+      ctx.fillStyle=C[ch][v];
+      ctx.fillRect(-w/2+i*o.cell+dx,-h/2+j*o.cell,o.cell+0.4,o.cell+0.4);
+    }
+  }
   ctx.restore();
 }
+function v29pHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+const V29P_U=2.4; // unidad de píxel común a esqueleto y órganos
 const V29A_ORG=[
-  {k:'brain',sys:'nervioso',px:'brain',cell:2.2,x:120,y:6,v:'f'},
-  {k:'thyroid',sys:'endocrino',px:'thyroid',cell:2.2,x:120,y:56,v:'f'},
-  {k:'lungL',sys:'respiratorio',px:'lung',cell:2.9,x:98,y:116,v:'f',breath:true},
-  {k:'lungR',sys:'respiratorio',px:'lung',cell:2.9,x:142,y:116,v:'f',breath:true,flip:1},
-  {k:'heart',sys:'circulatorio',px:'heart',cell:2.6,x:126,y:128,v:'f',beat:true},
-  {k:'stomach',sys:'digestivo',px:'stomach',cell:2.6,x:110,y:166,v:'f'},
-  {k:'liver',sys:'digestivo',px:'liver',cell:2.9,x:94,y:158,v:'f'},
-  {k:'spleen',sys:'inmune',px:'spleen',cell:2.6,x:148,y:146,v:'f'},
-  {k:'pancreas',sys:'endocrino',px:'pancreas',cell:2.6,x:112,y:184,v:'f'},
-  {k:'gut',sys:'digestivo',px:'gut',cell:2.6,x:120,y:196,v:'f'},
-  {k:'pecL',sys:'muscular',px:'pec',cell:2.4,x:106,y:86,v:'f'},
-  {k:'pecR',sys:'muscular',px:'pec',cell:2.4,x:134,y:86,v:'f',flip:1},
-  {k:'trap',sys:'muscular',px:'traps',cell:2.4,x:120,y:80,v:'b'},
-  {k:'latL',sys:'muscular',px:'lat',cell:3,x:100,y:116,v:'b'},
-  {k:'latR',sys:'muscular',px:'lat',cell:3,x:140,y:116,v:'b',flip:1},
-  {k:'kidL',sys:'renal',px:'kidney',cell:2.6,x:101,y:134,v:'b',slow:1},
-  {k:'kidR',sys:'renal',px:'kidney',cell:2.6,x:134,y:136,v:'b',slow:1,flip:1},
-  {k:'adrL',sys:'endocrino',px:'adrenal',cell:2.6,x:98,y:118,v:'b',slow:1},
-  {k:'adrR',sys:'endocrino',px:'adrenal',cell:2.6,x:142,y:118,v:'b',slow:1,flip:1},
+  {k:'brain',sys:'nervioso',px:'brain',cell:V29P_U,x:120,y:6,v:'f',idle:true,pal:['#6b4a5e','#c98aa0','#f4d6e0']},
+  {k:'thyroid',sys:'endocrino',px:'thyroid',cell:V29P_U,x:120,y:56,v:'f',pal:['#7a3b1e','#d9825a','#f5c9a8']},
+  {k:'lungL',sys:'respiratorio',px:'lung',cell:V29P_U,x:98,y:116,v:'f',breath:true,pal:['#5a2630','#b8606e','#f0b8bf']},
+  {k:'lungR',sys:'respiratorio',px:'lung',cell:V29P_U,x:142,y:116,v:'f',breath:true,flip:1,pal:['#5a2630','#b8606e','#f0b8bf']},
+  {k:'heart',sys:'circulatorio',px:'heart',cell:V29P_U,x:126,y:128,v:'f',beat:true,pal:['#4a0f14','#a8232c','#f0707a']},
+  {k:'stomach',sys:'digestivo',px:'stomach',cell:V29P_U,x:110,y:166,v:'f',pal:['#7a4a3a','#e09a8a','#fbd9cf']},
+  {k:'liver',sys:'digestivo',px:'liver',cell:V29P_U,x:94,y:158,v:'f',pal:['#4d2418','#9c4a32','#e08a6a']},
+  {k:'spleen',sys:'inmune',px:'spleen',cell:V29P_U,x:148,y:146,v:'f',pal:['#4a2540','#8f4f80','#d9a8cc']},
+  {k:'pancreas',sys:'endocrino',px:'pancreas',cell:V29P_U,x:112,y:184,v:'f',pal:['#7a5a2a','#e0b060','#f8e4b0']},
+  {k:'gut',sys:'digestivo',px:'gut',cell:V29P_U,x:120,y:196,v:'f',wave:true,pal:['#7a3a4a','#e88aa0','#ffd0dc']},
+  {k:'pecL',sys:'muscular',px:'pec',cell:V29P_U,x:106,y:86,v:'f',pal:['#4a1414','#a83a3a','#e88a8a']},
+  {k:'pecR',sys:'muscular',px:'pec',cell:V29P_U,x:134,y:86,v:'f',flip:1,pal:['#4a1414','#a83a3a','#e88a8a']},
+  {k:'trap',sys:'muscular',px:'traps',cell:V29P_U,x:120,y:80,v:'b',pal:['#3a1a10','#8a3a2a','#d88a70']},
+  {k:'latL',sys:'muscular',px:'lat',cell:V29P_U,x:100,y:116,v:'b',pal:['#3a1a10','#7a3024','#c97a62']},
+  {k:'latR',sys:'muscular',px:'lat',cell:V29P_U,x:140,y:116,v:'b',flip:1,pal:['#3a1a10','#7a3024','#c97a62']},
+  {k:'kidL',sys:'renal',px:'kidney',cell:V29P_U,x:101,y:134,v:'b',slow:1,pal:['#3a1410','#8a2e22','#d86a50']},
+  {k:'kidR',sys:'renal',px:'kidney',cell:V29P_U,x:134,y:136,v:'b',slow:1,flip:1,pal:['#3a1410','#8a2e22','#d86a50']},
+  {k:'adrL',sys:'endocrino',px:'adrenal',cell:V29P_U,x:98,y:118,v:'b',slow:1,pal:['#6a5a10','#e0c040','#fbf0a0']},
+  {k:'adrR',sys:'endocrino',px:'adrenal',cell:V29P_U,x:142,y:118,v:'b',slow:1,flip:1,pal:['#6a5a10','#e0c040','#fbf0a0']},
 ];
 // Esqueleto de dominio público (anat_svg_v29a.js), teñido según la salud del sistema óseo.
 V29A.img={f:null,b:null};
@@ -94,14 +107,15 @@ function v29aSkeleton(ctx,dpr,val){
   const im=v29aLoadImg(V29A.view==='b'?'b':'f',V29A.view==='b'?V29A_SVG_BACK:V29A_SVG_FRONT);
   if(!im.complete||!im.naturalWidth)return false;
   const dh=300,dw=435.687*dh/841.89,x0=(260-dw)/2;
+  const gw=Math.round(260/V29P_U),gh=Math.round(300/V29P_U),k=gw/260;
   const off=V29A.off||(V29A.off=document.createElement('canvas'));
-  off.width=Math.round(260*dpr);off.height=Math.round(300*dpr);
-  const o=off.getContext('2d');o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,260,300);
-  o.drawImage(im,x0,0,dw,dh);
-  o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,260,300);
-  o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,260,300);
+  off.width=gw;off.height=gh;
+  const o=off.getContext('2d');o.clearRect(0,0,gw,gh);
+  o.drawImage(im,x0*k,0,dw*k,dh*k);
+  o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,gw,gh);
+  o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,gw,gh);
   o.globalAlpha=1;o.globalCompositeOperation='source-over';
-  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
   return true;
 }
 function v29aDrawBody(ctx){
