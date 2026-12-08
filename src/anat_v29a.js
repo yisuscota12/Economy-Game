@@ -57,9 +57,24 @@ const V29A_ORG=[
   {k:'kidR',sys:'renal',d:'kidney',x:134,y:164,sc:-1,v:'b',slow:1},
   {k:'adrL',sys:'endocrino',d:'adrenal',x:100,y:150,sc:1,v:'b',slow:1},
   {k:'adrR',sys:'endocrino',d:'adrenal',x:140,y:150,sc:-1,v:'b',slow:1},
-  {k:'spine',sys:'esqueletico',d:'spine',x:120,y:120,sc:1,v:'b',line:1},
-  {k:'ribs',sys:'esqueletico',d:'ribs',x:120,y:96,sc:1,v:'f',line:1}
 ];
+// Esqueleto de dominio público (anat_svg_v29a.js), teñido según la salud del sistema óseo.
+V29A.img={f:null,b:null};
+function v29aLoadImg(key,svg){if(V29A.img[key])return V29A.img[key];const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);V29A.img[key]=im;return im;}
+function v29aSkeleton(ctx,dpr,val){
+  const im=v29aLoadImg(V29A.view==='b'?'b':'f',V29A.view==='b'?V29A_SVG_BACK:V29A_SVG_FRONT);
+  if(!im.complete||!im.naturalWidth)return false;
+  const dh=300,dw=435.687*dh/841.89,x0=(260-dw)/2;
+  const off=V29A.off||(V29A.off=document.createElement('canvas'));
+  off.width=Math.round(260*dpr);off.height=Math.round(300*dpr);
+  const o=off.getContext('2d');o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,260,300);
+  o.drawImage(im,x0,0,dw,dh);
+  o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,260,300);
+  o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,260,300);
+  o.globalAlpha=1;o.globalCompositeOperation='source-over';
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
+  return true;
+}
 function v29aDrawBody(ctx){
   ctx.fillStyle=V29A_BODY_FILL;ctx.strokeStyle='#3c5a7a';ctx.lineWidth=1.5;
   const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.fill();ctx.stroke();};
@@ -84,10 +99,10 @@ function v29aOrgan(ctx,o,val,t,hb){
   ctx.restore();
 }
 function v29aFrame(canvas,t){
-  const ctx=canvas.getContext('2d');const dpr=canvas.dataset.dpr||1;const k=0.9;
-  ctx.setTransform(dpr*k,0,0,dpr*k,dpr*(260-260*k)/2,dpr*(300-300*k)/2);ctx.clearRect(0,0,260,300);
+  const ctx=canvas.getContext('2d');const dpr=Number(canvas.dataset.dpr)||1;const k=0.9;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.setTransform(dpr*k,0,0,dpr*k,dpr*(260-260*k)/2,dpr*(300-300*k)/2);
   const sys=v28adSystems(P);const hb=v28fHab(P);
-  v29aDrawBody(ctx);
+  if(!v29aSkeleton(ctx,dpr,sys.esqueletico??50))v29aDrawBody(ctx);
   for(const o of V29A_ORG){
     if(o.v!=='fb'&&o.v!==V29A.view.charAt(0))continue;
     v29aOrgan(ctx,o,sys[o.sys]??50,t,{est:hb.est,resp:sys.respiratorio});
