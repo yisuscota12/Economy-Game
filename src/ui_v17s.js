@@ -77,7 +77,7 @@ function ftcBuyHTML(){const W=FTW();const e=ftcCanOwn(P);const Ls=Object.values(
   if(e)h+=`<div class="hint" style="color:var(--red)">${e}</div>`;
   h+=`<div class="chips" style="margin-bottom:8px">${Ls.map(L=>`<button data-lg7="${L.i}" class="${FT7.lg===L.i?'on':''}">${flag(L.c,11)} ${L.n}</button>`).join('')}</div>`;
   const L=W.L[FT7.lg];h+=L.cl.map(x=>W.C[x]).sort((a,b)=>b.r-a.r).map(c=>{const pr=toInt(ftcAsk(c),'USD');return `<div class="cb7card"><div class="tp" style="display:flex;gap:8px;align-items:center"><span data-ftc="${c.i}">${crest(c.i,true)}</span><div style="flex:1"><b data-ftc="${c.i}">${c.n}</b><div class="s"><span>Fuerza</span> <b>${Math.round(c.r)}</b> · <span>${(FT_MO[c.mo]||FT_MO.equ)[0]}</span> · <span>Estadio (lugares)</span> <b>${fmtK(c.st)}</b></div></div></div>
-    <button class="btn" data-f7="buy:${c.i}" style="width:100%;margin-top:6px;padding:8px" ${!e&&P.dinero>=pr?'':'disabled'}>💼 Comprar · ${fmt(pr)}</button></div>`;}).join('');
+    <button class="btn" data-f7="buy:${c.i}" style="width:100%;margin-top:6px;padding:8px" ${!e&&P.dinero>=pr?'':'disabled'}>💼 Comprar · ${fmt(pr)}</button>${!e&&P.dinero<pr?`<div class="hint" style="margin:4px 0 0;font-size:12px">Te faltan ${fmt(pr-P.dinero)} para comprarlo.</div>`:''}</div>`;}).join('');
   return h;}
 function ftcFoundHTML(){const W=FTW();const e=ftcCanOwn(P);const nid=natOf(P).id;const L=ftcLowest(nid);const k=ftcFoundCost(nid);const tot=toInt(k.reg+k.cap,'USD');
   let h=`<div class="hint">Fundas un club en tu ciudad. Empieza en la liga regional con un campo municipal rentado; para entrar a la liga profesional necesitas seis meses de competencia y la licencia (un estadio con suficientes lugares y, en primera división, un centro de entrenamiento).</div>`;
