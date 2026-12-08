@@ -33,26 +33,57 @@ const V29A_DRAW={
   ribs(ctx){ctx.beginPath();for(let i=0;i<4;i++){const yy=i*12;ctx.moveTo(-24,yy);ctx.quadraticCurveTo(0,yy+8,24,yy);}}
 };
 // Órganos en coordenadas del cuerpo (x,y) con escala sc.
+// Órganos en pixel art propio (cuadrícula dibujada a mano, no copiada). Paleta en grises:
+// el color de salud se multiplica encima, así el sombreado se conserva.
+const V29P={
+heart:["..dd....dd..",".dmmd..dmmd.","dmlmmddmmmmd","dmlmmmmmmmmd","dmmmmmmmmmmd",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd...","....dmmd....",".....dd....."],
+brain:["...dddddd...",".ddmlmmmmdd.","dmmmlmmmmmmd","dmmddmmdmmmd","dmmmmmdmmmmd","dmmdddmmdmmd",".dmmmmmmmmd.","..dddddddd.."],
+lung:["..dddddd..",".dmlllmmd.","dmllmmmmmd","dmlmmmmmmd","dmmmmmmmmd","dmmmmmmmmd","dmmmmmmmmd",".dmmmmmmd..",".dmmmmmmd..","..dmmmmd..","...dddd..."],
+stomach:["..dddddd..",".dmlllmmd.","dmllmmmmmd","dmlmmmmmmd","dmmmmmmmmd","dmmmmmmmmd",".dmmmmmmmd","..dmmmmmd.","...ddddd.."],
+liver:["..ddddddd...",".dmmmmmmmmd..","dmllmmmmmmmd.","dmlmmmmmmmmdd","dmmmmmmmmmmmd",".dmmmmmmmmmmd","..dmmmmmmmmd.","...dddddddd.."],
+spleen:[".dmmd.","dmlmmd","dmlmmd","dmmmmd",".dmmd.","..dd.."],
+pancreas:["dmmmmmmmmmmd","dmlllmmmmmmd","dmmmmmmmmmmd","ddddddddddd."],
+gut:["dddddddddddd","dmmmdmmmdmmd","dmmmdmmmdmmd","dddddddddddd","dmmmdmmmdmmd","dmmmdmmmdmmd","dddddddddddd"],
+kidney:["..dddd..",".dmmmmd.","dmlmmmmd","dmlmmmmd","dmmmmmmd","dmmmmmmd","dmmmmmmd","dmmmmmmd",".dmmmmd.","..dddd.."],
+adrenal:[".dddd.","dmmmmd","dmlmmd","dmmmmd",".dmmd.","..dd.."],
+thyroid:["dmmmd..dmmmd","dmlmd..dmlmd","..dmmmmmmd.."],
+pec:["dddddddddd..","dmmmmmmmmmd.","dmlmmmmmmmmd","dmmmmmmmmmmd","dmmmmmmmmmd.",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd..."]
+};
+function v29pRGB(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+function v29pDraw(ctx,o,val,t,hb){
+  const g=V29P[o.px];const cols=Math.max(...g.map(r=>r.length));
+  const hc=v29pRGB(v29aHealthCol(val));
+  const shade=gr=>'rgb('+Math.round(gr*hc[0]/255)+','+Math.round(gr*hc[1]/255)+','+Math.round(gr*hc[2]/255)+')';
+  const C={d:shade(72),m:shade(165),l:shade(236)};
+  let sc=1;
+  if(o.beat){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);sc=1+0.08*p;}
+  if(o.breath){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*ph);sc=1+0.05*br;}
+  const w=cols*o.cell,h=g.length*o.cell;
+  ctx.save();ctx.translate(o.x,o.y);ctx.scale(sc,sc);if(o.flip)ctx.scale(-1,1);
+  ctx.globalAlpha=Math.min(1,0.5+0.5*(val/100));
+  for(let j=0;j<g.length;j++){const r=g[j];for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.'||!C[ch])continue;ctx.fillStyle=C[ch];ctx.fillRect(-w/2+i*o.cell,-h/2+j*o.cell,o.cell+0.4,o.cell+0.4);}}
+  ctx.restore();
+}
 const V29A_ORG=[
-  {k:'brain',sys:'nervioso',d:'brain',x:0,y:0,sc:1,v:'f'},
-  {k:'thyroid',sys:'endocrino',d:'thyroid',x:0,y:0,sc:1,v:'f',slow:1},
-  {k:'lungL',sys:'respiratorio',d:'lungL',x:0,y:0,sc:1,v:'f'},
-  {k:'lungR',sys:'respiratorio',d:'lungR',x:0,y:0,sc:1,v:'f'},
-  {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:38,h:46},
-  {k:'stomach',sys:'digestivo',d:'stomach',x:0,y:0,sc:1,v:'f'},
-  {k:'liver',sys:'digestivo',d:'liver',x:0,y:0,sc:1,v:'f'},
-  {k:'spleen',sys:'inmune',d:'spleen',x:0,y:0,sc:1,v:'f'},
-  {k:'pancreas',sys:'endocrino',d:'pancreas',x:0,y:0,sc:1,v:'f'},
-  {k:'gut',sys:'digestivo',d:'gut',x:0,y:0,sc:1,v:'f'},
-  {k:'pecL',sys:'muscular',d:'pecL',x:0,y:0,sc:1,v:'f'},
-  {k:'pecR',sys:'muscular',d:'pecR',x:0,y:0,sc:1,v:'f'},
+  {k:'brain',sys:'nervioso',px:'brain',cell:2.2,x:120,y:6,v:'f'},
+  {k:'thyroid',sys:'endocrino',px:'thyroid',cell:2.2,x:120,y:56,v:'f'},
+  {k:'lungL',sys:'respiratorio',px:'lung',cell:2.9,x:98,y:116,v:'f',breath:true},
+  {k:'lungR',sys:'respiratorio',px:'lung',cell:2.9,x:142,y:116,v:'f',breath:true,flip:1},
+  {k:'heart',sys:'circulatorio',px:'heart',cell:2.6,x:126,y:128,v:'f',beat:true},
+  {k:'stomach',sys:'digestivo',px:'stomach',cell:2.6,x:110,y:166,v:'f'},
+  {k:'liver',sys:'digestivo',px:'liver',cell:2.9,x:94,y:158,v:'f'},
+  {k:'spleen',sys:'inmune',px:'spleen',cell:2.6,x:148,y:146,v:'f'},
+  {k:'pancreas',sys:'endocrino',px:'pancreas',cell:2.6,x:112,y:184,v:'f'},
+  {k:'gut',sys:'digestivo',px:'gut',cell:2.6,x:120,y:196,v:'f'},
+  {k:'pecL',sys:'muscular',px:'pec',cell:2.4,x:106,y:86,v:'f'},
+  {k:'pecR',sys:'muscular',px:'pec',cell:2.4,x:134,y:86,v:'f',flip:1},
   {k:'trap',sys:'muscular',d:'traps',x:0,y:0,sc:1,v:'b'},
   {k:'latL',sys:'muscular',d:'latsL',x:0,y:0,sc:1,v:'b'},
   {k:'latR',sys:'muscular',d:'latsR',x:0,y:0,sc:1,v:'b'},
-  {k:'kidL',sys:'renal',d:'kidneyL',x:0,y:0,sc:1,v:'b',slow:1},
-  {k:'kidR',sys:'renal',d:'kidneyR',x:0,y:0,sc:1,v:'b',slow:1},
-  {k:'adrL',sys:'endocrino',d:'adrenalL',x:0,y:0,sc:1,v:'b',slow:1},
-  {k:'adrR',sys:'endocrino',d:'adrenalR',x:0,y:0,sc:1,v:'b',slow:1},
+  {k:'kidL',sys:'renal',px:'kidney',cell:2.6,x:101,y:134,v:'b',slow:1},
+  {k:'kidR',sys:'renal',px:'kidney',cell:2.6,x:134,y:136,v:'b',slow:1,flip:1},
+  {k:'adrL',sys:'endocrino',px:'adrenal',cell:2.6,x:98,y:118,v:'b',slow:1},
+  {k:'adrR',sys:'endocrino',px:'adrenal',cell:2.6,x:142,y:118,v:'b',slow:1,flip:1},
 ];
 // Esqueleto de dominio público (anat_svg_v29a.js), teñido según la salud del sistema óseo.
 V29A.img={f:null,b:null};
@@ -93,6 +124,7 @@ function v29cDraw(ctx,name,frame,x,y,w,h,val,flip){
   return true;
 }
 function v29aOrgan(ctx,o,val,t,hb){
+  if(o.px){v29pDraw(ctx,o,val,t,hb);return;}
   const col=V29A_SYS_COL[o.sys]||'#fff';
   if(o.spr){
     let fr=0,sc=1;
