@@ -26,7 +26,8 @@ const V29A_DRAW={
   gut(ctx,t){ctx.beginPath();const cols=[[-18,-4],[-6,-4],[6,-4],[18,-4],[-18,6],[-6,6],[6,6],[18,6]];
     cols.forEach(([x,y],i)=>{ctx.moveTo(x+4,y);ctx.arc(x,y,4,0,Math.PI*2);});
     ctx.moveTo(-22,0);ctx.bezierCurveTo(-22,-12,22,-12,22,0);ctx.bezierCurveTo(22,12,-22,12,-22,0);},
-  kidney(ctx){ctx.beginPath();ctx.moveTo(-2,-11);ctx.bezierCurveTo(8,-12,9,10,-1,11);ctx.bezierCurveTo(-7,12,-9,-10,-2,-11);ctx.closePath();},
+  kidneyL(ctx){ctx.beginPath();ctx.moveTo(100,122);ctx.bezierCurveTo(108,118,110,142,102,144);ctx.bezierCurveTo(96,146,94,126,100,122);ctx.closePath();ctx.moveTo(104,128);ctx.lineTo(102,136);},
+  kidneyR(ctx){ctx.beginPath();ctx.moveTo(132,126);ctx.bezierCurveTo(140,122,142,146,134,148);ctx.bezierCurveTo(128,150,126,130,132,126);ctx.closePath();ctx.moveTo(136,132);ctx.lineTo(134,140);},
   adrenal(ctx){ctx.beginPath();ctx.moveTo(-4,-4);ctx.lineTo(0,-6);ctx.lineTo(4,-4);ctx.lineTo(3,4);ctx.lineTo(0,6);ctx.lineTo(-3,4);ctx.closePath();},
   pecs(ctx){ctx.beginPath();ctx.moveTo(0,-6);ctx.bezierCurveTo(-8,-10,-16,-6,-16,2);ctx.bezierCurveTo(-14,8,-6,10,0,6);ctx.closePath();
     ctx.moveTo(-12,-2);ctx.lineTo(-4,2);ctx.moveTo(-10,3);ctx.lineTo(-4,5);},
@@ -52,8 +53,8 @@ const V29A_ORG=[
   {k:'trap',sys:'muscular',d:'traps',x:120,y:84,sc:1,v:'b'},
   {k:'latL',sys:'muscular',d:'lats',x:100,y:126,sc:1,v:'b'},
   {k:'latR',sys:'muscular',d:'lats',x:140,y:126,sc:-1,v:'b'},
-  {k:'kidL',sys:'renal',d:'kidney',x:106,y:164,sc:1,v:'b',slow:1},
-  {k:'kidR',sys:'renal',d:'kidney',x:134,y:164,sc:-1,v:'b',slow:1},
+  {k:'kidL',sys:'renal',d:'kidneyL',x:0,y:0,sc:1,v:'b',slow:1},
+  {k:'kidR',sys:'renal',d:'kidneyR',x:0,y:0,sc:1,v:'b',slow:1},
   {k:'adrL',sys:'endocrino',d:'adrenal',x:100,y:150,sc:1,v:'b',slow:1},
   {k:'adrR',sys:'endocrino',d:'adrenal',x:140,y:150,sc:-1,v:'b',slow:1},
 ];
