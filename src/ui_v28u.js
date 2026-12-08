@@ -65,17 +65,36 @@ function v28uWire(b){
     el.onclick=e=>{if(car)v28uCarConfirm(car,()=>orig.call(el,e));else v28uConfirm(txt,()=>orig.call(el,e));};
   });
 }
-// Envuelve el clic de «Abrir con mi dinero» / «Con crédito» en la hoja de negocio
+// Sucursal nueva (mismos cálculos que bzBranch: primero la caja de la empresa, luego tu dinero)
+function v28uBranchConfirm(b,go){
+  const T=bzT(b),c=T.K*bzRv(T,b.r)*bzU(b.r),fromCo=Math.min(b.cash,c),pocket=Math.max(0,c-b.cash),after=P.dinero-pocket;
+  const rows=v28uRow('Sucursal',`${b.br+1} de ${T.mx}`)
+    +v28uRow('Costo total',fmt(c))
+    +v28uRow('Pagas con la caja de la empresa',fmt(fromCo))
+    +v28uRow('Pagas de tu bolsillo',fmt(pocket))
+    +v28uRow('Te queda en efectivo',fmt(after),after<0?'tot':'')
+    +v28uRow('Empleados nuevos','+'+T.st);
+  v28uModal('Confirmar sucursal',rows,go);
+}
+// Envuelve el clic de «Abrir con mi dinero» / «Con crédito» en la hoja de negocio, y «Abrir sucursal» en su detalle
 function v28uWireBiz(B){
   B.querySelectorAll('.bzc [data-op]').forEach(x=>{
     if(x.disabled||!x.onclick)return;
     const orig=x.onclick,[k,l]=x.dataset.op.split(':');
     x.onclick=e=>v28uBizConfirm(k,l,()=>orig.call(x,e));
   });
+  B.querySelectorAll('[data-ac="br:1"]').forEach(x=>{
+    if(x.disabled||!x.onclick)return;
+    const orig=x.onclick;
+    x.onclick=e=>{const b=bzList(P)[window.V28U_BZI];if(!b){orig.call(x,e);return;}v28uBranchConfirm(b,()=>orig.call(x,e));};
+  });
 }
-// Guarda la región de la hoja de negocio
+// Guarda la región de la hoja de negocio y el índice del negocio abierto
 const _v28uSBN=showBizNew;
 showBizNew=function(r){window.V28U_BZR=r;return _v28uSBN(r);};
+window.V28U_BZI=0;
+const _v28uBD=showBizD;
+showBizD=function(i){window.V28U_BZI=i;return _v28uBD(i);};
 const _v28uOS=openSheet;
 openSheet=function(h,bind){_v28uOS(h,b=>{if(bind)bind(b);v28uWire(b);});};
 const _v28uOSR=openSheetRaw;
