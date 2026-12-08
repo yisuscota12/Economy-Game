@@ -14,8 +14,7 @@ const V29A_DRAW={
   adrenalR(ctx){ctx.beginPath();ctx.moveTo(142,116);ctx.lineTo(136,114);ctx.lineTo(138,122);ctx.lineTo(144,124);ctx.closePath();},
   liver(ctx){ctx.beginPath();ctx.moveTo(90,152);ctx.bezierCurveTo(94,138,118,136,124,146);ctx.bezierCurveTo(128,158,118,166,102,168);ctx.bezierCurveTo(92,170,88,162,90,152);ctx.closePath();},
   spleen(ctx){ctx.beginPath();ctx.moveTo(146,146);ctx.bezierCurveTo(156,144,160,162,150,166);ctx.bezierCurveTo(146,160,144,152,146,146);ctx.closePath();},
-  brain(ctx){ctx.beginPath();ctx.ellipse(-7,0,11,15,0,0,Math.PI*2);ctx.ellipse(7,0,11,15,0,0,Math.PI*2);ctx.moveTo(0,-14);ctx.lineTo(0,14);
-    ctx.moveTo(-14,-4);ctx.quadraticCurveTo(-8,-1,-12,6);ctx.moveTo(14,-4);ctx.quadraticCurveTo(8,-1,12,6);},
+  brain(ctx){ctx.beginPath();ctx.moveTo(120,-4);ctx.bezierCurveTo(129,-6,134,2,133,8);ctx.bezierCurveTo(134,14,129,18,123,17);ctx.lineTo(117,17);ctx.bezierCurveTo(111,18,106,14,107,8);ctx.bezierCurveTo(106,2,111,-6,120,-4);ctx.closePath();ctx.moveTo(120,-4);ctx.lineTo(120,17);ctx.moveTo(111,2);ctx.quadraticCurveTo(115,5,112,9);ctx.moveTo(129,2);ctx.quadraticCurveTo(125,5,128,9);ctx.moveTo(116,17);ctx.quadraticCurveTo(120,19,124,17);},
   lungL(ctx){ctx.beginPath();ctx.moveTo(-6,-28);ctx.bezierCurveTo(10,-30,18,-16,17,2);ctx.bezierCurveTo(16,18,10,28,2,29);ctx.bezierCurveTo(-6,29,-12,26,-14,20);
     ctx.bezierCurveTo(-18,10,-18,-14,-6,-28);ctx.closePath();ctx.moveTo(-14,-2);ctx.lineTo(4,-4);ctx.moveTo(-12,12);ctx.lineTo(6,10);},
   lungR(ctx){ctx.beginPath();ctx.moveTo(6,-28);ctx.bezierCurveTo(-10,-30,-18,-16,-17,2);ctx.bezierCurveTo(-16,18,-10,28,-2,29);ctx.bezierCurveTo(6,29,12,26,14,20);
@@ -39,7 +38,7 @@ const V29A_DRAW={
 };
 // Órganos en coordenadas del cuerpo (x,y) con escala sc.
 const V29A_ORG=[
-  {k:'brain',sys:'nervioso',d:'brain',x:120,y:36,sc:1,v:'f',spr:'brain',w:46,h:32},
+  {k:'brain',sys:'nervioso',d:'brain',x:0,y:0,sc:1,v:'f'},
   {k:'thyroid',sys:'endocrino',d:'thyroid',x:0,y:0,sc:1,v:'f',slow:1},
   {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
