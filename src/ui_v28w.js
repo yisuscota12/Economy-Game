@@ -2,7 +2,9 @@
    memoria de provincias, estación del año, ambiente sonoro y epitafio ===== */
 function v28wS(){if(!G)return null;G.v28w=G.v28w||{diary:[],visits:{},pending:0};const w=G.v28w;w.diary=w.diary||[];w.visits=w.visits||{};return w;}
 const V28W_SEASONS=[['❄️','invierno',500],['🌱','primavera',900],['☀️','verano',1400],['🍂','otoño',700]];
-function v28wSeason(){const d=(G&&G.mk&&G.mk.doy)||0;return V28W_SEASONS[Math.min(3,Math.floor(d/91.25))];}
+// Países cuyo territorio está mayormente al sur del ecuador (códigos del juego). Sus estaciones van al revés.
+const V28W_SOUTH=new Set(['ARG','AUS','BOL','BRA','BWA','CHL','MDG','MOZ','NAM','NZL','PER','PRY','URY','ZAF','ZMB','ZWE','AGO','PNG']);
+function v28wSeason(nid){const d=(G&&G.mk&&G.mk.doy)||0;const i=Math.min(3,Math.floor(d/91.25));const id=nid||(P&&natOf(P)?natOf(P).id:'');return V28W_SEASONS[V28W_SOUTH.has(id)?(i+2)%4:i];}
 const _v28wSig=s=>(s>=0?'+':'−')+fmt(Math.abs(s));
 
 /* 1) Diario del año + 2) voces + 3) cartas: al cambiar de año */
