@@ -29,7 +29,7 @@ function showBizNew(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id
     return `<div class="bzc"><div class="h"><b>${T.ic} ${T.n}</b><span>${fmt(tot)}</span></div><div class="s">Ventas ~${fmt(rv)}/año · margen típico ${mg} % · ${T.st} empleados · ${SECT[T.sec][0]}${T.in&&T.in.length?' · insumos: '+T.in.map(([k])=>RES0[k][0].toLowerCase()).join(', '):''}${T.out?' · vende a precio mundial':''}${T.rc===1?' · resiste recesiones':T.rc===-1?' · sufre en recesiones':''}</div>
       ${err?`<div class="s" style="color:#ff9aa0">${err}</div>`:`<div class="mpb"><button data-op="${T.k}:0" ${P.dinero>=tot?'':'disabled'}>Abrir con mi dinero</button><button data-op="${T.k}:1" ${P.dinero>=tot*.5&&P.age>=18?'':'disabled'}>Con crédito (${fmt(tot*.5)})</button></div>`}</div>`;}).join('');
   openSheetRaw(h,B=>{B.querySelector('#bkB').onclick=showBiz;B.querySelectorAll('[data-op]').forEach(x=>x.onclick=()=>{const [k,l]=x.dataset.op.split(':');
-    const go=()=>{const r2=bzOpen(P,k,r,l==='1');log(r2,/Abres/.test(r2)?'good':'bad');sfx('coin');fix(P);save();render();if(/Abres/.test(r2))showBizD(bzList(P).length-1);else toast('⚠️',r2);};
+    const go=()=>{const r2=bzOpen(P,k,r,l==='1');log(r2,/Abres/.test(r2)?'good':'bad');sfx('coin');fix(P);save();render();if(/Abres/.test(r2)){try{toast('🏪',r2);}catch(e){}showBizD(bzList(P).length-1);}else toast('⚠️',r2);};
     if(typeof useAct==='function'&&typeof actCost==='function'&&!canAfford('negocio')){toast('⏳ Sin tiempo libre','Abrir un negocio toma 10 días de tu tiempo.');return;}
     if(typeof useAct==='function')useAct(()=>{go();return null;},'Abrir negocio');else go();});});}
 /* ----- detalle de una empresa ----- */

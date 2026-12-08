@@ -120,6 +120,7 @@ function gvySetPartidas(nid,id){const n=G.nations[nid];if(!n)return;
   if(n._part&&n._part[id]&&n._part[id].year===G.year){if(msg)msg.textContent='Ya ajustaste las partidas este año.';return;}
   n._part=n._part||{};n._part[id]={seg:v[0]/100,adm:v[1]/100,srv:v[2]/100,year:G.year};
   BY_C={};BY_T=0;
+  try{toast('✅','Partidas guardadas para este año.');}catch(e){}
   if(typeof renderSel==='function')renderSel();
 }
 {const st=document.createElement('style');st.textContent='.gvy-form{display:flex;gap:6px;align-items:center;margin:6px 0}.gvy-form input{width:58px;padding:5px;border-radius:6px;border:1px solid rgba(10,132,255,.3);background:#0e161e;color:#f2ead6}.gvy-form button{flex:1;padding:6px;border-radius:8px;border:1px solid #0a84ff;background:rgba(10,132,255,.18);color:#0a84ff;font:600 12px system-ui,sans-serif}.gvy-form button:disabled{opacity:.5}';document.head.appendChild(st);}
