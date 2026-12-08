@@ -4,7 +4,13 @@ function v28wS(){if(!G)return null;G.v28w=G.v28w||{diary:[],visits:{},pending:0}
 const V28W_SEASONS=[['❄️','invierno',500],['🌱','primavera',900],['☀️','verano',1400],['🍂','otoño',700]];
 // Países cuyo territorio está mayormente al sur del ecuador (códigos del juego). Sus estaciones van al revés.
 const V28W_SOUTH=new Set(['ARG','AUS','BOL','BRA','BWA','CHL','MDG','MOZ','NAM','NZL','PER','PRY','URY','ZAF','ZMB','ZWE','AGO','PNG']);
-function v28wSeason(nid){const d=(G&&G.mk&&G.mk.doy)||0;const i=Math.min(3,Math.floor(d/91.25));const id=nid||(P&&natOf(P)?natOf(P).id:'');return V28W_SEASONS[V28W_SOUTH.has(id)?(i+2)%4:i];}
+// Estación según la latitud y el clima de la provincia (TERR, de terreno). Tropical: lluvias / seca.
+const V28W_TROP=[['🌧️','temporada de lluvias',700],['☀️','temporada seca',1400]];
+function v28wSeason(rid){const d=(G&&G.mk&&G.mk.doy)||0;const i=Math.min(3,Math.floor(d/91.25));
+  const r=rid||(P&&P.r);const t=TRN(r);const lat=t[3]||0;
+  if(!t[3]&&!t[0]&&!t[1]&&!t[2]){const nid=P&&natOf(P)?natOf(P).id:'';return V28W_SEASONS[V28W_SOUTH.has(nid)?(i+2)%4:i];}
+  if(Math.abs(lat)<=23.5){const wet=(d>=120&&d<=300)!==(lat<0);return V28W_TROP[wet?0:1];}
+  return V28W_SEASONS[lat<0?(i+2)%4:i];}
 const _v28wSig=s=>(s>=0?'+':'−')+fmt(Math.abs(s));
 
 /* 1) Diario del año + 2) voces + 3) cartas: al cambiar de año */
@@ -75,7 +81,7 @@ function v28wAmbUpdate(){
       for(let i=0;i<d.length;i++){last=(last+(Math.random()*2-1)*0.05)*0.995;d[i]=last*3;}
       const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;src.loop=true;f.type='lowpass';g.gain.value=0.035;
       src.connect(f);f.connect(g);g.connect(c.destination);src.start();V28W_AMB={src,f};}
-    V28W_AMB.f.frequency.value=v28wSeason()[2];
+    const cl=TRN(P&&P.r)[1];V28W_AMB.f.frequency.value=cl==='d'?2200:cl==='f'?380:v28wSeason()[2];
   }catch(e){}
 }
 /* Entrada «Diario de tu vida» en el menú Más */
