@@ -16,7 +16,7 @@ function v28eToggle(i,inst){
     sec.innerHTML='<div class="sect">Enfermedades</div>'+P.dz.map((d,i)=>{const c=v28eCat(d.id);if(!c)return'';
       const cost=c.cost*U(P);
       return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)"><div><b>${c.n}</b><div class="hint" style="margin:2px 0 0">${d.tr?((d.inst==='pub'?'Pública':'Privada')+(d.wait>0?' · empieza el próximo año':' · en tratamiento')+' · evita '+Math.round(c.red*100)+' % del daño'):'Sin tratar · empeora cada año'} · ${fmt(d.tr&&d.inst==='pub'?cost*0.5:cost)} al año</div></div>${d.tr?`<button class="btn" data-v28etog="${i}" data-v28einst="">Dejar</button>`:`<button class="btn" data-v28etog="${i}" data-v28einst="pub">Pública · ${fmt(cost*0.5)}</button><button class="btn" data-v28etog="${i}" data-v28einst="priv">Privada · ${fmt(cost)}</button>`}</div>`;}).join('')
-      +`<div class="hint" style="margin-top:8px">Contenido educativo, no consejo médico.</div>`;
+      +(P.partner?`<div class="hint" style="margin-top:8px">Tu pareja ayuda en casa: el daño baja 10 %.</div>`:'')+`<div class="hint" style="margin-top:8px">La atención pública estresa mientras esperas. Contenido educativo, no consejo médico.</div>`;
     b.appendChild(sec);
     sec.querySelectorAll('[data-v28etog]').forEach(x=>x.onclick=()=>v28eToggle(+x.dataset.v28etog,x.dataset.v28einst));
   }}catch(e){console.warn('v28e ui',e);}});};}
