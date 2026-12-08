@@ -57,7 +57,11 @@ function v29pDraw(ctx,o,val,t,hb){
   const base=(o.pal||['#505050','#909090','#e0e0e0']).map(v29pHex);
   // Color base * tinte de salud (70% salud, 30% base): el tono del órgano se conserva y la salud se lee.
   const mul=(c,k)=>'rgb('+c.map((v,n)=>Math.min(255,Math.round(v*(0.3+0.7*hc[n]/255)*k))).join(',')+')';
-  const C={d:[mul(base[0],1),mul(base[0],1.1)],m:[mul(base[1],1),mul(base[1],1.12)],l:[mul(base[2],1),mul(base[2],1.05)]};
+  // healthDom: el color de salud es el dominante y la luminancia de la paleta da el sombreado.
+  const lumOf=c=>0.3*c[0]+0.59*c[1]+0.11*c[2];const Lmax=lumOf(base[2])||1;
+  const hd=(c,k)=>'rgb('+hc.map(h=>Math.min(255,Math.round(h*Math.min(1,lumOf(c)/Lmax)*k))).join(',')+')';
+  const C=o.healthDom?{d:[hd(base[0],1),hd(base[0],1.1)],m:[hd(base[1],1),hd(base[1],1.12)],l:[hd(base[2],1),hd(base[2],1.05)]}
+    :{d:[mul(base[0],1),mul(base[0],1.1)],m:[mul(base[1],1),mul(base[1],1.12)],l:[mul(base[2],1),mul(base[2],1.05)]};
   let sc=1;
   if(o.beat){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);sc=1+0.08*p;}
   if(o.breath){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*ph);sc=1+0.05*br;}
@@ -84,7 +88,7 @@ const V29A_ORG=[
   {k:'thyroid',sys:'endocrino',px:'thyroid',cell:V29P_U,x:120,y:56,v:'f',pal:['#7a3b1e','#d9825a','#f5c9a8']},
   {k:'lungL',sys:'respiratorio',px:'lung',cell:V29P_U,x:98,y:116,v:'f',breath:true,pal:['#5a2630','#b8606e','#f0b8bf']},
   {k:'lungR',sys:'respiratorio',px:'lung',cell:V29P_U,x:142,y:116,v:'f',breath:true,flip:1,pal:['#5a2630','#b8606e','#f0b8bf']},
-  {k:'heart',sys:'circulatorio',px:'heart',cell:V29P_U,x:126,y:128,v:'f',beat:true,pal:['#4a0f14','#a8232c','#f0707a']},
+  {k:'heart',sys:'circulatorio',px:'heart',cell:V29P_U,x:126,y:128,v:'f',beat:true,healthDom:true,pal:['#4a0f14','#a8232c','#f0707a']},
   {k:'stomach',sys:'digestivo',px:'stomach',cell:V29P_U,x:110,y:166,v:'f',pal:['#7a4a3a','#e09a8a','#fbd9cf']},
   {k:'liver',sys:'digestivo',px:'liver',cell:V29P_U,x:94,y:158,v:'f',pal:['#4d2418','#9c4a32','#e08a6a']},
   {k:'spleen',sys:'inmune',px:'spleen',cell:V29P_U,x:148,y:146,v:'f',pal:['#4a2540','#8f4f80','#d9a8cc']},
