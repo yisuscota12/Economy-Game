@@ -17,13 +17,11 @@ const V29A_DRAW={
   brain(ctx){ctx.beginPath();ctx.moveTo(120,-4);ctx.bezierCurveTo(129,-6,134,2,133,8);ctx.bezierCurveTo(134,14,129,18,123,17);ctx.lineTo(117,17);ctx.bezierCurveTo(111,18,106,14,107,8);ctx.bezierCurveTo(106,2,111,-6,120,-4);ctx.closePath();ctx.moveTo(120,-4);ctx.lineTo(120,17);ctx.moveTo(111,2);ctx.quadraticCurveTo(115,5,112,9);ctx.moveTo(129,2);ctx.quadraticCurveTo(125,5,128,9);ctx.moveTo(116,17);ctx.quadraticCurveTo(120,19,124,17);},
   lungL(ctx){ctx.beginPath();ctx.moveTo(116,88);ctx.bezierCurveTo(104,84,94,94,92,112);ctx.bezierCurveTo(90,128,96,144,108,146);ctx.bezierCurveTo(114,146,118,138,118,126);ctx.lineTo(118,96);ctx.bezierCurveTo(118,90,117,89,116,88);ctx.closePath();ctx.moveTo(96,118);ctx.quadraticCurveTo(104,116,114,120);},
   lungR(ctx){ctx.beginPath();ctx.moveTo(124,88);ctx.bezierCurveTo(136,84,146,94,148,112);ctx.bezierCurveTo(150,128,144,144,132,146);ctx.bezierCurveTo(126,146,122,138,122,126);ctx.lineTo(122,96);ctx.bezierCurveTo(122,90,123,89,124,88);ctx.closePath();ctx.moveTo(144,118);ctx.quadraticCurveTo(136,116,126,120);},
+  gut(ctx){ctx.beginPath();ctx.moveTo(112,178);ctx.ellipse(104,178,9,6,0.3,0,Math.PI*2);ctx.moveTo(128,172);ctx.ellipse(120,172,9,6,-0.2,0,Math.PI*2);ctx.moveTo(144,178);ctx.ellipse(136,178,8,6,0.2,0,Math.PI*2);ctx.moveTo(119,192);ctx.ellipse(110,192,9,6,0,0,Math.PI*2);ctx.moveTo(137,194);ctx.ellipse(128,194,9,6,0,0,Math.PI*2);ctx.moveTo(126,206);ctx.ellipse(118,206,8,5,0,0,Math.PI*2);},
   heart(ctx){ctx.beginPath();ctx.moveTo(124,110);ctx.bezierCurveTo(112,100,106,112,110,124);ctx.bezierCurveTo(114,134,120,140,126,146);ctx.bezierCurveTo(134,140,138,130,138,122);ctx.bezierCurveTo(138,110,130,102,124,110);ctx.closePath();ctx.moveTo(124,110);ctx.lineTo(124,100);ctx.moveTo(122,100);ctx.quadraticCurveTo(130,90,140,96);ctx.moveTo(116,122);ctx.quadraticCurveTo(124,126,134,122);ctx.moveTo(124,116);ctx.quadraticCurveTo(127,130,125,142);},
   aorta(ctx){ctx.beginPath();ctx.moveTo(-3,0);ctx.bezierCurveTo(-4,-18,8,-26,14,-14);ctx.lineTo(18,-12);ctx.moveTo(-3,0);ctx.bezierCurveTo(-5,6,-4,14,-2,20);},
   stomach(ctx){ctx.beginPath();ctx.moveTo(110,164);ctx.bezierCurveTo(118,156,136,156,146,164);ctx.bezierCurveTo(152,172,150,186,140,188);ctx.bezierCurveTo(132,190,124,186,122,182);ctx.bezierCurveTo(118,178,112,176,110,164);ctx.closePath();},
   pancreas(ctx){ctx.beginPath();ctx.moveTo(110,184);ctx.bezierCurveTo(118,178,132,178,146,182);ctx.bezierCurveTo(148,186,140,190,128,190);ctx.bezierCurveTo(118,190,112,188,110,184);ctx.closePath();},
-  gut(ctx,t){ctx.beginPath();const cols=[[-18,-4],[-6,-4],[6,-4],[18,-4],[-18,6],[-6,6],[6,6],[18,6]];
-    cols.forEach(([x,y],i)=>{ctx.moveTo(x+4,y);ctx.arc(x,y,4,0,Math.PI*2);});
-    ctx.moveTo(-22,0);ctx.bezierCurveTo(-22,-12,22,-12,22,0);ctx.bezierCurveTo(22,12,-22,12,-22,0);},
   kidneyL(ctx){ctx.beginPath();ctx.moveTo(100,122);ctx.bezierCurveTo(108,118,110,142,102,144);ctx.bezierCurveTo(96,146,94,126,100,122);ctx.closePath();ctx.moveTo(104,128);ctx.lineTo(102,136);},
   kidneyR(ctx){ctx.beginPath();ctx.moveTo(132,126);ctx.bezierCurveTo(140,122,142,146,134,148);ctx.bezierCurveTo(128,150,126,130,132,126);ctx.closePath();ctx.moveTo(136,132);ctx.lineTo(134,140);},
   pecL(ctx){ctx.beginPath();ctx.moveTo(119,68);ctx.bezierCurveTo(112,64,102,70,98,82);ctx.bezierCurveTo(96,92,104,102,116,102);ctx.lineTo(119,100);ctx.closePath();ctx.moveTo(112,80);ctx.lineTo(106,86);ctx.moveTo(110,90);ctx.lineTo(104,94);},
@@ -45,7 +43,7 @@ const V29A_ORG=[
   {k:'liver',sys:'digestivo',d:'liver',x:0,y:0,sc:1,v:'f'},
   {k:'spleen',sys:'inmune',d:'spleen',x:0,y:0,sc:1,v:'f'},
   {k:'pancreas',sys:'endocrino',d:'pancreas',x:0,y:0,sc:1,v:'f'},
-  {k:'gut',sys:'digestivo',d:'gut',x:120,y:186,sc:1,v:'f',spr:'intestines',w:56,h:56},
+  {k:'gut',sys:'digestivo',d:'gut',x:0,y:0,sc:1,v:'f'},
   {k:'pecL',sys:'muscular',d:'pecL',x:0,y:0,sc:1,v:'f'},
   {k:'pecR',sys:'muscular',d:'pecR',x:0,y:0,sc:1,v:'f'},
   {k:'trap',sys:'muscular',d:'traps',x:0,y:0,sc:1,v:'b'},
