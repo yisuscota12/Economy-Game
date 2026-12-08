@@ -32,8 +32,9 @@ const V29A_DRAW={
   kidneyR(ctx){ctx.beginPath();ctx.moveTo(132,126);ctx.bezierCurveTo(140,122,142,146,134,148);ctx.bezierCurveTo(128,150,126,130,132,126);ctx.closePath();ctx.moveTo(136,132);ctx.lineTo(134,140);},
   pecL(ctx){ctx.beginPath();ctx.moveTo(119,68);ctx.bezierCurveTo(112,64,102,70,98,82);ctx.bezierCurveTo(96,92,104,102,116,102);ctx.lineTo(119,100);ctx.closePath();ctx.moveTo(112,80);ctx.lineTo(106,86);ctx.moveTo(110,90);ctx.lineTo(104,94);},
   pecR(ctx){ctx.beginPath();ctx.moveTo(121,68);ctx.bezierCurveTo(128,64,138,70,142,82);ctx.bezierCurveTo(144,92,136,102,124,102);ctx.lineTo(121,100);ctx.closePath();ctx.moveTo(128,80);ctx.lineTo(134,86);ctx.moveTo(130,90);ctx.lineTo(136,94);},
-  traps(ctx){ctx.beginPath();ctx.moveTo(-28,-4);ctx.bezierCurveTo(-14,-10,14,-10,28,-4);ctx.bezierCurveTo(14,4,-14,4,-28,-4);ctx.closePath();},
-  lats(ctx){ctx.beginPath();ctx.moveTo(0,-14);ctx.bezierCurveTo(-8,-6,-10,10,-4,28);ctx.lineTo(4,28);ctx.bezierCurveTo(6,10,4,-6,0,-14);ctx.closePath();},
+  traps(ctx){ctx.beginPath();ctx.moveTo(120,56);ctx.quadraticCurveTo(104,64,94,76);ctx.lineTo(104,84);ctx.quadraticCurveTo(114,98,120,118);ctx.quadraticCurveTo(126,98,136,84);ctx.lineTo(146,76);ctx.quadraticCurveTo(136,64,120,56);ctx.closePath();},
+  latsL(ctx){ctx.beginPath();ctx.moveTo(96,92);ctx.quadraticCurveTo(86,112,96,132);ctx.quadraticCurveTo(104,144,116,138);ctx.lineTo(116,112);ctx.quadraticCurveTo(108,100,96,92);ctx.closePath();},
+  latsR(ctx){ctx.beginPath();ctx.moveTo(144,92);ctx.quadraticCurveTo(154,112,144,132);ctx.quadraticCurveTo(136,144,124,138);ctx.lineTo(124,112);ctx.quadraticCurveTo(132,100,144,92);ctx.closePath();},
   spine(ctx){ctx.beginPath();for(let i=0;i<12;i++){const y=-60+i*11;ctx.rect(-4,y,8,6);}ctx.moveTo(0,-62);ctx.lineTo(0,70);},
   ribs(ctx){ctx.beginPath();for(let i=0;i<4;i++){const yy=i*12;ctx.moveTo(-24,yy);ctx.quadraticCurveTo(0,yy+8,24,yy);}}
 };
@@ -51,9 +52,9 @@ const V29A_ORG=[
   {k:'gut',sys:'digestivo',d:'gut',x:120,y:186,sc:1,v:'f',spr:'intestines',w:56,h:56},
   {k:'pecL',sys:'muscular',d:'pecL',x:0,y:0,sc:1,v:'f'},
   {k:'pecR',sys:'muscular',d:'pecR',x:0,y:0,sc:1,v:'f'},
-  {k:'trap',sys:'muscular',d:'traps',x:120,y:84,sc:1,v:'b'},
-  {k:'latL',sys:'muscular',d:'lats',x:100,y:126,sc:1,v:'b'},
-  {k:'latR',sys:'muscular',d:'lats',x:140,y:126,sc:-1,v:'b'},
+  {k:'trap',sys:'muscular',d:'traps',x:0,y:0,sc:1,v:'b'},
+  {k:'latL',sys:'muscular',d:'latsL',x:0,y:0,sc:1,v:'b'},
+  {k:'latR',sys:'muscular',d:'latsR',x:0,y:0,sc:1,v:'b'},
   {k:'kidL',sys:'renal',d:'kidneyL',x:0,y:0,sc:1,v:'b',slow:1},
   {k:'kidR',sys:'renal',d:'kidneyR',x:0,y:0,sc:1,v:'b',slow:1},
   {k:'adrL',sys:'endocrino',d:'adrenalL',x:0,y:0,sc:1,v:'b',slow:1},
@@ -86,6 +87,7 @@ function v29aDrawBody(ctx){
 }
 // Sprites por cuadro (anat_spr_v29c.js), teñidos según la salud del sistema.
 const V29C_CACHE={};const V29C_TMP=document.createElement('canvas');
+function v29cPreload(){for(const n of Object.keys(V29C_SPR))for(let i=0;i<V29C_SPR[n].length;i++)v29cImg(n,i);}
 function v29cImg(name,i){const k=name+i;if(!V29C_CACHE[k]){const im=new Image();im.src=V29C_SPR[name][i];V29C_CACHE[k]=im;}return V29C_CACHE[k];}
 function v29cDraw(ctx,name,frame,x,y,w,h,val,flip){
   const im=v29cImg(name,frame);if(!im.complete||!im.naturalWidth)return false;
@@ -141,6 +143,7 @@ function v29aLoop(canvas){
   cancelAnimationFrame(V29A.raf);V29A.raf=requestAnimationFrame(step);
 }
 function v29aInsert(b){
+  v29cPreload();
   const h3=b.querySelector('h3');if(!h3)return;
   const wrap=document.createElement('div');wrap.dataset.v29a='1';wrap.style.margin='8px 0';
   const dpr=Math.min(2,window.devicePixelRatio||1);
