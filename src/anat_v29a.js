@@ -69,9 +69,23 @@ function v29pDraw(ctx,o,val,t,hb){
   const w=cols*o.cell,h=g.length*o.cell;
   ctx.save();ctx.translate(o.x,o.y);ctx.scale(sc,sc);if(o.flip)ctx.scale(-1,1);
   ctx.globalAlpha=Math.min(1,0.5+0.5*(val/100));
+  const rowDx=j=>o.wave?Math.round(Math.sin(t/450+j*0.9))*o.cell:0; // peristalsis: filas que se desplazan a pasos de píxel
+  const filled=(jj,ii)=>jj>=0&&jj<g.length&&ii>=0&&ii<g[jj].length&&g[jj][ii]!=='.';
+  // Contorno: un píxel oscuro en cada borde exterior de la silueta, para separarla del esqueleto y de otros órganos.
+  ctx.fillStyle='#14161c';
   for(let j=0;j<g.length;j++){
-    const r=g[j];
-    const dx=o.wave?Math.round(Math.sin(t/450+j*0.9))*o.cell:0; // peristalsis: filas que se desplazan a pasos de píxel
+    const r=g[j];const dx=rowDx(j);
+    for(let i=0;i<r.length;i++){
+      if(!filled(j,i))continue;
+      const x=-w/2+i*o.cell+dx,y=-h/2+j*o.cell;
+      if(!filled(j-1,i))ctx.fillRect(x,y-o.cell,o.cell+0.4,o.cell);
+      if(!filled(j+1,i))ctx.fillRect(x,y+o.cell,o.cell+0.4,o.cell);
+      if(!filled(j,i-1))ctx.fillRect(x-o.cell,y,o.cell,o.cell+0.4);
+      if(!filled(j,i+1))ctx.fillRect(x+o.cell,y,o.cell,o.cell+0.4);
+    }
+  }
+  for(let j=0;j<g.length;j++){
+    const r=g[j];const dx=rowDx(j);
     for(let i=0;i<r.length;i++){
       const ch=r[i];if(ch==='.'||!C[ch])continue;
       const v=(ch==='m'&&((i+j)&1))?1:0; // tramado: un píxel sí y otro no, más claro
