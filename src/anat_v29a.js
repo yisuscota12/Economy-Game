@@ -49,6 +49,7 @@ adrenal:[".dddd.","dmmmmd","dmlmmd","dmmmmd",".dmmd.","..dd.."],
 thyroid:["dmmmd..dmmmd","dmlmd..dmlmd","..dmmmmmmd.."],
 traps:["......dddd......","....ddmmmmdd....","..ddmlmmmmmmdd..",".ddmlmmmmmmmmdd.","ddmmmmmmmmmmmmdd","dmmmmmmmmmmmmmmd",".dmmmmmmmmmmmmd.","..dmmmmmmmmmmd..","....dmmmmmmd...."],
 lat:["ddddd.....","dmmmmmd...","dmlmmmmd..","dmlmmmmmd.","dmlmmmmmmd","dmmmmmmmmd",".dmmmmmmmd","..dmmmmmmd","...dmmmmd.","....dmmd..",".....dd..."],
+aorta:["..ddddd..",".dmmmmmd.","dmmd.dmmd","dmd...dmd","dmd...dmd","dmd...dmd","dd.....dd"],
 pec:["dddddddddd..","dmmmmmmmmmd.","dmlmmmmmmmmd","dmmmmmmmmmmd","dmmmmmmmmmd.",".dmmmmmmmmd.","..dmmmmmmd..","...dmmmmd..."]
 };
 function v29pDraw(ctx,o,val,t,hb){
@@ -69,6 +70,8 @@ function v29pDraw(ctx,o,val,t,hb){
   const w=cols*o.cell,h=g.length*o.cell;
   ctx.save();ctx.translate(o.x,o.y);ctx.scale(sc,sc);if(o.flip)ctx.scale(-1,1);
   ctx.globalAlpha=Math.min(1,0.5+0.5*(val/100));
+  // Sombra suave bajo el órgano (da volumen sobre el esqueleto)
+  ctx.fillStyle='rgba(0,0,0,0.28)';ctx.beginPath();ctx.ellipse(o.flip?0:0,h/2+o.cell*0.6,w*0.42,o.cell*0.9,0,0,Math.PI*2);ctx.fill();
   const rowDx=j=>o.wave?Math.round(Math.sin(t/450+j*0.9))*o.cell:0; // peristalsis: filas que se desplazan a pasos de píxel
   const filled=(jj,ii)=>jj>=0&&jj<g.length&&ii>=0&&ii<g[jj].length&&g[jj][ii]!=='.';
   // Contorno: un píxel oscuro en cada borde exterior de la silueta, para separarla del esqueleto y de otros órganos.
@@ -84,15 +87,20 @@ function v29pDraw(ctx,o,val,t,hb){
       if(!filled(j,i+1))ctx.fillRect(x+o.cell,y,o.cell,o.cell+0.4);
     }
   }
+  let hl=null;
   for(let j=0;j<g.length;j++){
     const r=g[j];const dx=rowDx(j);
     for(let i=0;i<r.length;i++){
       const ch=r[i];if(ch==='.'||!C[ch])continue;
-      const v=(ch==='m'&&((i+j)&1))?1:0; // tramado: un píxel sí y otro no, más claro
-      ctx.fillStyle=C[ch][v];
+      if(ch==='l'&&!hl)hl=[-w/2+i*o.cell+dx,-h/2+j*o.cell];
+      let v=(ch==='m'&&((i+j)&1))?1:0; // tramado: un píxel sí y otro no, más claro
+      if(o.flow&&((i+Math.floor(t/140))%4===0))v=0; // flujo: banda clara que avanza por el vaso
+      const col=(o.flow&&((i+Math.floor(t/140))%4===0))?C.l[0]:C[ch][v];
+      ctx.fillStyle=col;
       ctx.fillRect(-w/2+i*o.cell+dx,-h/2+j*o.cell,o.cell+0.4,o.cell+0.4);
     }
   }
+  if(hl){ctx.fillStyle='#ffffff';ctx.globalAlpha=Math.min(1,0.9*ctx.globalAlpha);ctx.fillRect(hl[0]+o.cell*0.15,hl[1]+o.cell*0.15,o.cell*0.5,o.cell*0.5);}
   ctx.restore();
 }
 function v29pHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
@@ -103,6 +111,7 @@ const V29A_ORG=[
   {k:'lungL',sys:'respiratorio',px:'lung',cell:V29P_U,x:98,y:116,v:'f',breath:true,pal:['#5a2630','#b8606e','#f0b8bf']},
   {k:'lungR',sys:'respiratorio',px:'lung',cell:V29P_U,x:142,y:116,v:'f',breath:true,flip:1,pal:['#5a2630','#b8606e','#f0b8bf']},
   {k:'heart',sys:'circulatorio',px:'heart',cell:V29P_U,x:126,y:128,v:'f',beat:true,healthDom:true,pal:['#4a0f14','#a8232c','#f0707a']},
+  {k:'aorta',sys:'circulatorio',px:'aorta',cell:V29P_U,x:126,y:104,v:'f',healthDom:true,flow:true,pal:['#4a0f14','#a8232c','#f0707a']},
   {k:'stomach',sys:'digestivo',px:'stomach',cell:V29P_U,x:110,y:166,v:'f',pal:['#7a4a3a','#e09a8a','#fbd9cf']},
   {k:'liver',sys:'digestivo',px:'liver',cell:V29P_U,x:94,y:158,v:'f',pal:['#4d2418','#9c4a32','#e08a6a']},
   {k:'spleen',sys:'inmune',px:'spleen',cell:V29P_U,x:148,y:146,v:'f',pal:['#4a2540','#8f4f80','#d9a8cc']},
@@ -133,7 +142,7 @@ function v29aSkeleton(ctx,dpr,val){
   o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,gw,gh);
   o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,gw,gh);
   o.globalAlpha=1;o.globalCompositeOperation='source-over';
-  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.shadowColor='rgba(0,0,0,0.6)';ctx.shadowBlur=0;ctx.shadowOffsetX=2*dpr;ctx.shadowOffsetY=2*dpr;ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
   return true;
 }
 function v29aDrawBody(ctx){
