@@ -105,10 +105,10 @@ function ezScr(h){const i=h.indexOf('<h3');if(i<0||i>400)return null;const j=h.i
 function ezSabias(th){if(typeof SABIAS==='undefined')return null;const L=SABIAS.map((f,i)=>[f,i]).filter(x=>x[0][2]===th);if(!L.length)return null;const z=ezEnsure();z.sb=(z.sb||0)+1;return L[z.sb%L.length][0];}
 {const _or=openSheetRaw;openSheetRaw=function(h,bd){let card=null;try{if(ezOn()&&typeof h==='string'){const z=ezEnsure();const e=ezScr(h);
       if(e&&z.tips&&(!z.seen[e[0]]||V20.cur===e[0])){z.seen[e[0]]=1;V20.cur=e[0];const f=ezSabias(e[2]);
-        card=`<div class="ezc" id="ezc"><div class="ezh"><span>🌱 Primera vez aquí</span><button class="ezx" data-ezok aria-label="Entendido">✕</button></div><p>${e[3]}</p>${f?`<div class="ezsb"><span>💡 </span><span>¿Sabías que…?</span> <span>${f[0]}</span> <small><span>Fuente:</span> <span>${f[1]}</span></small></div>`:''}<button class="btn" data-ezok>Entendido</button></div>`;
+        card=`<div class="ezc" id="ezc"><div class="ezh" data-ezt style="cursor:pointer"><span>🌱 Primera vez aquí ▾</span><button class="ezx" data-ezok aria-label="Entendido">✕</button></div><div class="ezbd" style="display:none"><p>${e[3]}</p>${f?`<div class="ezsb"><span>💡 </span><span>¿Sabías que…?</span> <span>${f[0]}</span> <small><span>Fuente:</span> <span>${f[1]}</span></small></div>`:''}<button class="btn" data-ezok>Entendido</button></div></div>`;
         const k=h.indexOf('</h3>');h=k>=0?h.slice(0,k+5)+card+h.slice(k+5):card+h;}else if(!e||V20.cur!==e[0])V20.cur=null;}}catch(x){console.warn('v20 tarjeta',x);}
     const r=_or(h,bd);
-    if(card){const b=$('sheetIn');b.querySelectorAll('[data-ezok]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();V20.cur=null;const c=$('ezc');if(c)c.remove();save();});}
+    if(card){const b=$('sheetIn');b.querySelectorAll('[data-ezok]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();V20.cur=null;const c=$('ezc');if(c)c.remove();save();});b.querySelectorAll('[data-ezt]').forEach(x=>x.onclick=()=>{const c=$('ezc');if(!c)return;const bd=c.querySelector('.ezbd');const open=bd.style.display==='none';bd.style.display=open?'':'none';x.querySelector('span').textContent='🌱 Primera vez aquí '+(open?'▴':'▾');});}
     if(ezOn())setTimeout(()=>{try{glsMark($('sheetIn'),h);}catch(x){}},40);
     return r;};}
 {const _cs=closeSheet;closeSheet=function(){V20.cur=null;return _cs();};}
