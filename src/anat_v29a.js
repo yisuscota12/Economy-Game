@@ -9,11 +9,13 @@ function v29aHealthCol(v){return v>=60?'#4cd964':v>=30?'#f2b233':'#e0524d';}
 const V29A_BODY_FILL='#16202c';
 function v29aPath(ctx,fn){ctx.beginPath();fn(ctx);}
 const V29A_DRAW={
+  thyroid(ctx){ctx.beginPath();ctx.moveTo(120,66);ctx.bezierCurveTo(112,62,106,68,108,74);ctx.bezierCurveTo(110,78,116,76,120,74);ctx.bezierCurveTo(124,76,130,78,132,74);ctx.bezierCurveTo(134,68,128,62,120,66);ctx.closePath();},
+  adrenalL(ctx){ctx.beginPath();ctx.moveTo(98,116);ctx.lineTo(104,114);ctx.lineTo(102,122);ctx.lineTo(96,124);ctx.closePath();},
+  adrenalR(ctx){ctx.beginPath();ctx.moveTo(142,116);ctx.lineTo(136,114);ctx.lineTo(138,122);ctx.lineTo(144,124);ctx.closePath();},
   liver(ctx){ctx.beginPath();ctx.moveTo(90,152);ctx.bezierCurveTo(94,138,118,136,124,146);ctx.bezierCurveTo(128,158,118,166,102,168);ctx.bezierCurveTo(92,170,88,162,90,152);ctx.closePath();},
   spleen(ctx){ctx.beginPath();ctx.moveTo(146,146);ctx.bezierCurveTo(156,144,160,162,150,166);ctx.bezierCurveTo(146,160,144,152,146,146);ctx.closePath();},
   brain(ctx){ctx.beginPath();ctx.ellipse(-7,0,11,15,0,0,Math.PI*2);ctx.ellipse(7,0,11,15,0,0,Math.PI*2);ctx.moveTo(0,-14);ctx.lineTo(0,14);
     ctx.moveTo(-14,-4);ctx.quadraticCurveTo(-8,-1,-12,6);ctx.moveTo(14,-4);ctx.quadraticCurveTo(8,-1,12,6);},
-  thyroid(ctx){ctx.beginPath();ctx.ellipse(-7,0,6,4,-0.3,0,Math.PI*2);ctx.ellipse(7,0,6,4,0.3,0,Math.PI*2);ctx.rect(-2,-3,4,6);},
   lungL(ctx){ctx.beginPath();ctx.moveTo(-6,-28);ctx.bezierCurveTo(10,-30,18,-16,17,2);ctx.bezierCurveTo(16,18,10,28,2,29);ctx.bezierCurveTo(-6,29,-12,26,-14,20);
     ctx.bezierCurveTo(-18,10,-18,-14,-6,-28);ctx.closePath();ctx.moveTo(-14,-2);ctx.lineTo(4,-4);ctx.moveTo(-12,12);ctx.lineTo(6,10);},
   lungR(ctx){ctx.beginPath();ctx.moveTo(6,-28);ctx.bezierCurveTo(-10,-30,-18,-16,-17,2);ctx.bezierCurveTo(-16,18,-10,28,-2,29);ctx.bezierCurveTo(6,29,12,26,14,20);
@@ -28,7 +30,6 @@ const V29A_DRAW={
     ctx.moveTo(-22,0);ctx.bezierCurveTo(-22,-12,22,-12,22,0);ctx.bezierCurveTo(22,12,-22,12,-22,0);},
   kidneyL(ctx){ctx.beginPath();ctx.moveTo(100,122);ctx.bezierCurveTo(108,118,110,142,102,144);ctx.bezierCurveTo(96,146,94,126,100,122);ctx.closePath();ctx.moveTo(104,128);ctx.lineTo(102,136);},
   kidneyR(ctx){ctx.beginPath();ctx.moveTo(132,126);ctx.bezierCurveTo(140,122,142,146,134,148);ctx.bezierCurveTo(128,150,126,130,132,126);ctx.closePath();ctx.moveTo(136,132);ctx.lineTo(134,140);},
-  adrenal(ctx){ctx.beginPath();ctx.moveTo(-4,-4);ctx.lineTo(0,-6);ctx.lineTo(4,-4);ctx.lineTo(3,4);ctx.lineTo(0,6);ctx.lineTo(-3,4);ctx.closePath();},
   pecs(ctx){ctx.beginPath();ctx.moveTo(0,-6);ctx.bezierCurveTo(-8,-10,-16,-6,-16,2);ctx.bezierCurveTo(-14,8,-6,10,0,6);ctx.closePath();
     ctx.moveTo(-12,-2);ctx.lineTo(-4,2);ctx.moveTo(-10,3);ctx.lineTo(-4,5);},
   traps(ctx){ctx.beginPath();ctx.moveTo(-28,-4);ctx.bezierCurveTo(-14,-10,14,-10,28,-4);ctx.bezierCurveTo(14,4,-14,4,-28,-4);ctx.closePath();},
@@ -39,7 +40,7 @@ const V29A_DRAW={
 // Órganos en coordenadas del cuerpo (x,y) con escala sc.
 const V29A_ORG=[
   {k:'brain',sys:'nervioso',d:'brain',x:120,y:36,sc:1,v:'f',spr:'brain',w:46,h:32},
-  {k:'thyroid',sys:'endocrino',d:'thyroid',x:120,y:72,sc:1,v:'f',slow:1},
+  {k:'thyroid',sys:'endocrino',d:'thyroid',x:0,y:0,sc:1,v:'f',slow:1},
   {k:'lungL',sys:'respiratorio',d:'lungL',x:100,y:118,sc:1,v:'f',spr:'lung',w:84,h:64},
   {k:'lungR',sys:'respiratorio',d:'lungR',x:140,y:118,sc:1,v:'f',spr:'lung',w:84,h:64,flip:1},
   {k:'heart',sys:'circulatorio',d:'heart',x:126,y:126,sc:1,v:'f',spr:'heart',w:34,h:42},
@@ -55,8 +56,8 @@ const V29A_ORG=[
   {k:'latR',sys:'muscular',d:'lats',x:140,y:126,sc:-1,v:'b'},
   {k:'kidL',sys:'renal',d:'kidneyL',x:0,y:0,sc:1,v:'b',slow:1},
   {k:'kidR',sys:'renal',d:'kidneyR',x:0,y:0,sc:1,v:'b',slow:1},
-  {k:'adrL',sys:'endocrino',d:'adrenal',x:100,y:150,sc:1,v:'b',slow:1},
-  {k:'adrR',sys:'endocrino',d:'adrenal',x:140,y:150,sc:-1,v:'b',slow:1},
+  {k:'adrL',sys:'endocrino',d:'adrenalL',x:0,y:0,sc:1,v:'b',slow:1},
+  {k:'adrR',sys:'endocrino',d:'adrenalR',x:0,y:0,sc:1,v:'b',slow:1},
 ];
 // Esqueleto de dominio público (anat_svg_v29a.js), teñido según la salud del sistema óseo.
 V29A.img={f:null,b:null};
