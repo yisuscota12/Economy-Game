@@ -111,6 +111,16 @@ async function v29xLoadSkel(T){
   if(V29X.SK&&V29X.SK.parent)V29X.SK.parent.remove(V29X.SK);
   V29X.G.add(grp);
 }
+// Pulmón real (NIH 3D 3DPX-021008, Visible Human, CC BY 4.0): se usa un lado y su reflejo para el otro.
+async function v29xLoadLungs(T){
+  const gltf=await v29xParseB64(T,'V29X_LUNGS_B64','./three/lungs_b64.js');
+  const {grp,k}=v29xFit(T,gltf,0.44,[-0.12,0.9,0]);
+  for(const n of ['lungL','lungR']){const o=V29X.organs[n];if(o&&o.m.parent)o.m.parent.remove(o.m);delete V29X.organs[n];}
+  const right=grp.clone();right.position.x=0.12;right.scale.x=-k;
+  V29X.G.add(grp);V29X.G.add(right);
+  V29X.organs.lungL={m:grp,base:new T.Color(0xc76b76),s:[k,k,k]};
+  V29X.organs.lungR={m:right,base:new T.Color(0xc76b76),s:[-k,k,k]};
+}
 function v29xFrame(t){
   const T=V29X.THREE,val=v29xVal();
   const hb=(typeof P!=='undefined'&&P&&P.s)?{est:P.s.est??50,resp:P.s.resp??val}:{est:50,resp:val};
@@ -121,7 +131,7 @@ function v29xFrame(t){
   const bpm=62+(100-val)*0.4+(100-hb.est)*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);
   const hs=hb2.s;hb2.m.scale.set(hs[0]*(1+0.08*p),hs[1]*(1+0.08*p),hs[2]*(1+0.08*p));
   const rate=14+(100-hb.resp)*0.12;const phr=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*phr);
-  for(const k of ['lungL','lungR']){const o=V29X.organs[k];o.m.scale.set(o.s[0]*(1+0.04*br),o.s[1]*(1+0.05*br),o.s[2]*(1+0.04*br));}
+  for(const k of ['lungL','lungR']){const o=V29X.organs[k];if(!o)continue;o.m.scale.set(o.s[0]*(1+0.04*br),o.s[1]*(1+0.05*br),o.s[2]*(1+0.04*br));}
   v29xColorize(T);
   V29X.renderer.render(V29X.S,V29X.cam);
 }
@@ -154,6 +164,7 @@ async function v29xShow(){
     window.addEventListener('pointerup',()=>{V29X.drag=null;});
     v29xLoadHeart(T).catch(()=>{});
     v29xLoadSkel(T).catch(()=>{});
+    v29xLoadLungs(T).catch(()=>{});
     cv.style.display='none';V29X.running=true;requestAnimationFrame(v29xLoop);
     if(b)b.textContent='Vista 2D';
   }catch(err){
