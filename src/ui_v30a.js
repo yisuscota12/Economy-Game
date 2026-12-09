@@ -1,0 +1,36 @@
+// Interfaz v30: sin desenfoque (causa de bloqueos y pantallas negras en iPhone), sin barras de desplazamiento visibles
+// y secciones de las hojas plegables (menús desplegables). El contenido sigue deslizándose con el dedo.
+(function v30Style(){
+  const s=document.createElement('style');s.id='v30ui';
+  s.textContent=`
+  #ov,.overlay,#sheet,#modal,.sheet,.card,.mapcard,.app,.bottom{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  #sheet,#modal{overflow-y:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-height:94vh;}
+  #sheet::-webkit-scrollbar,#modal::-webkit-scrollbar,#sheetIn::-webkit-scrollbar{display:none;width:0}
+  details.v30{margin:8px 0;border-radius:14px;background:rgba(255,255,255,.05);overflow:hidden}
+  details.v30>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+  details.v30>summary::-webkit-details-marker{display:none}
+  details.v30>summary::after{content:'▾';opacity:.7;transition:transform .2s;font-size:14px}
+  details.v30[open]>summary::after{transform:rotate(180deg)}
+  details.v30>.v30b{padding:0 14px 12px}`;
+  document.head.appendChild(s);
+})();
+// Agrupa cada <h3> y lo que le sigue en un bloque plegable; el primero queda abierto.
+function v30Fold(root){
+  if(!root)return;
+  const kids=[...root.children];
+  if(!kids.some(k=>k.tagName==='H3'))return;
+  let cur=null,first=true;
+  const frag=document.createDocumentFragment();
+  for(const k of kids){
+    if(k.tagName==='H3'){
+      cur=document.createElement('details');cur.className='v30';if(first)cur.open=true;first=false;
+      const sm=document.createElement('summary');sm.textContent=k.textContent;cur.appendChild(sm);
+      const body=document.createElement('div');body.className='v30b';cur.appendChild(body);
+      frag.appendChild(cur);
+    }else if(cur){cur.lastChild.appendChild(k);}
+    else{frag.appendChild(k);}
+  }
+  root.innerHTML='';root.appendChild(frag);
+}
+const _v30Open=openSheetRaw;
+openSheetRaw=function(html,bind){_v30Open(html,bind);try{v30Fold($('sheetIn'));}catch(e){}};
