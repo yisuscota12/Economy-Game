@@ -47,3 +47,19 @@ function v30FoldSel(){
 }
 const _v30Sel=renderSel;
 renderSel=function(){_v30Sel();try{v30FoldSel();}catch(e){}};
+
+// Mapa WebGL en iPhone: un lienzo demasiado grande agota la memoria de la GPU y el navegador pierde el contexto
+// (la pantalla queda negra). Se limita la cantidad de píxeles y, si el contexto se pierde, se recarga la página:
+// el mapa vuelve a arrancar y el modo ligero queda activo para la siguiente carga.
+function mapDpr(){
+  const base=(typeof pxOn==='function'&&pxOn())?1:Math.min(2,window.devicePixelRatio||1);
+  const w=wrap();const css=w.clientWidth*w.clientHeight;
+  const cap=2200000;
+  return css*base*base>cap?Math.sqrt(cap/Math.max(1,css)):base;
+}
+function v30Guard(){
+  const c=$('glc');if(!c||c._v30)return;c._v30=1;
+  c.addEventListener('webglcontextlost',()=>{try{localStorage.setItem('imperioLite','1');}catch(_){}setTimeout(()=>location.reload(),400);},false);
+}
+const _v30Fit=fitCanvas;
+fitCanvas=function(){v30Guard();_v30Fit();};
