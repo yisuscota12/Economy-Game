@@ -12,7 +12,7 @@ function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onl
 const RGBC={};
 function rgbOf(hsl){if(RGBC[hsl])return RGBC[hsl];const m=hsl.match(/([\d.]+)\D+([\d.]+)%\D+([\d.]+)%/);let h=+m[1]/360,s=+m[2]/100,l=+m[3]/100;
   const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))));};return RGBC[hsl]=[f(0),f(8),f(4)];}
-function liteWanted(){try{return localStorage.getItem('imperioLite')==='1';}catch(e){return false;}}
+function liteWanted(){try{return localStorage.getItem('imperioLite')!=='0';}catch(e){return true;}}   // ligero por defecto; 'detallado' solo si el usuario lo elige (imperioLite=0)
 
 async function initMap(){
   const [idImg,relImg,coastImg]=await Promise.all([loadImg(ID_PNG),loadImg(REL_IMG),typeof COAST_PNG!=='undefined'?loadImg(COAST_PNG).catch(()=>null):null,loadFlags()]);GLX.coastImg=coastImg;
