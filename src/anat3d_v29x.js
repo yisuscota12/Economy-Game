@@ -35,36 +35,37 @@ function v29xBuild(T){
   V29X.organs={};
   const V=(x,y,z)=>new T.Vector3(x,y,z);
   const boneM=new T.MeshStandardMaterial({color:0xd9d2b8,roughness:0.85,metalness:0});
+  const SK=new T.Group();G.add(SK);V29X.SK=SK;
   // Esqueleto: cráneo, columna, clavículas, pelvis, costillas y extremidades
-  const skull=new T.Mesh(new T.SphereGeometry(0.13,24,18),boneM);skull.scale.set(0.9,1.1,1);skull.position.set(0,1.5,0);G.add(skull);
-  G.add(v29xBone(T,V(0,1.36,0),V(0,1.22,0),0.035,boneM));
-  G.add(v29xBone(T,V(0,1.22,0),V(0,-0.2,0),0.03,boneM));
-  G.add(v29xBone(T,V(-0.28,1.2,0.02),V(0.28,1.2,0.02),0.02,boneM));
-  const pelvis=new T.Mesh(new T.SphereGeometry(0.2,20,14),boneM);pelvis.scale.set(1.1,0.6,0.6);pelvis.position.set(0,0.02,0);G.add(pelvis);
+  const skull=new T.Mesh(new T.SphereGeometry(0.13,24,18),boneM);skull.scale.set(0.9,1.1,1);skull.position.set(0,1.5,0);SK.add(skull);
+  SK.add(v29xBone(T,V(0,1.36,0),V(0,1.22,0),0.035,boneM));
+  SK.add(v29xBone(T,V(0,1.22,0),V(0,-0.2,0),0.03,boneM));
+  SK.add(v29xBone(T,V(-0.28,1.2,0.02),V(0.28,1.2,0.02),0.02,boneM));
+  const pelvis=new T.Mesh(new T.SphereGeometry(0.2,20,14),boneM);pelvis.scale.set(1.1,0.6,0.6);pelvis.position.set(0,0.02,0);SK.add(pelvis);
   for(let k=0;k<6;k++){
     const ring=new T.Mesh(new T.TorusGeometry(0.2-k*0.004,0.011,6,40),boneM);
-    ring.rotation.x=Math.PI/2;ring.scale.set(1,1,0.72);ring.position.set(0,1.02-k*0.1,0);G.add(ring);
+    ring.rotation.x=Math.PI/2;ring.scale.set(1,1,0.72);ring.position.set(0,1.02-k*0.1,0);SK.add(ring);
   }
   for(const sx of [-1,1]){
-    G.add(v29xBone(T,V(sx*0.2,1.2,0),V(sx*0.42,0.8,0),0.035,boneM));
-    G.add(v29xBone(T,V(sx*0.42,0.8,0),V(sx*0.52,0.45,0),0.03,boneM));
-    G.add(v29xBone(T,V(sx*0.1,0,0),V(sx*0.12,-0.7,0),0.05,boneM));
-    G.add(v29xBone(T,V(sx*0.12,-0.7,0),V(sx*0.12,-1.3,0),0.04,boneM));
+    SK.add(v29xBone(T,V(sx*0.2,1.2,0),V(sx*0.42,0.8,0),0.035,boneM));
+    SK.add(v29xBone(T,V(sx*0.42,0.8,0),V(sx*0.52,0.45,0),0.03,boneM));
+    SK.add(v29xBone(T,V(sx*0.1,0,0),V(sx*0.12,-0.7,0),0.05,boneM));
+    SK.add(v29xBone(T,V(sx*0.12,-0.7,0),V(sx*0.12,-1.3,0),0.04,boneM));
   }
   // Órganos (posiciones derivadas de la vista 2D: X=(x-120)/100, Y=(150-y)/100)
   const sph=(r,w,h)=>new T.SphereGeometry(r,w,h);
-  v29xOrgan(T,G,'brain',sph(0.5,24,18),0xc98aa0,[0,1.44,0],[0.2,0.14,0.18]);
-  v29xOrgan(T,G,'thyroid',sph(0.5,16,10),0xd9825a,[0,0.94,0.1],[0.13,0.04,0.04]);
-  v29xOrgan(T,G,'lungL',sph(0.5,24,20),0xc76b76,[-0.22,0.34,0],[0.17,0.3,0.12]);
-  v29xOrgan(T,G,'lungR',sph(0.5,24,20),0xc76b76,[0.22,0.34,0],[0.17,0.3,0.12]);
-  v29xOrgan(T,G,'heart',sph(0.5,28,22),0xa8232c,[0.06,0.22,0.05],[0.16,0.18,0.13]);
-  v29xOrgan(T,G,'stomach',sph(0.5,24,18),0xd99a8a,[-0.1,-0.16,0.05],[0.12,0.1,0.09]);
-  v29xOrgan(T,G,'liver',sph(0.5,24,18),0x8a4a32,[-0.26,-0.08,0.03],[0.22,0.1,0.12]);
-  v29xOrgan(T,G,'spleen',sph(0.5,16,14),0x8f4f80,[0.28,-0.08,0],[0.07,0.1,0.06]);
-  v29xOrgan(T,G,'kidL',sph(0.5,18,14),0x8a2e22,[-0.19,0.16,-0.04],[0.08,0.15,0.05]);
-  v29xOrgan(T,G,'kidR',sph(0.5,18,14),0x8a2e22,[0.14,0.14,-0.04],[0.08,0.15,0.05]);
+  v29xOrgan(T,G,'brain',sph(0.5,24,18),0xc98aa0,[0,1.5,0],[0.13,0.1,0.12]);
+  v29xOrgan(T,G,'thyroid',sph(0.5,16,10),0xd9825a,[0,1.28,0.08],[0.09,0.03,0.03]);
+  v29xOrgan(T,G,'lungL',sph(0.5,24,20),0xc76b76,[-0.15,0.95,0],[0.13,0.26,0.11]);
+  v29xOrgan(T,G,'lungR',sph(0.5,24,20),0xc76b76,[0.15,0.95,0],[0.13,0.26,0.11]);
+  v29xOrgan(T,G,'heart',sph(0.5,28,22),0xa8232c,[0.04,0.82,0.06],[0.12,0.14,0.1]);
+  v29xOrgan(T,G,'stomach',sph(0.5,24,18),0xd99a8a,[-0.05,0.42,0.06],[0.11,0.09,0.09]);
+  v29xOrgan(T,G,'liver',sph(0.5,24,18),0x8a4a32,[-0.2,0.5,0.03],[0.2,0.12,0.12]);
+  v29xOrgan(T,G,'spleen',sph(0.5,16,14),0x8f4f80,[0.22,0.52,0],[0.06,0.09,0.05]);
+  v29xOrgan(T,G,'kidL',sph(0.5,18,14),0x8a2e22,[-0.13,0.3,-0.05],[0.06,0.11,0.05]);
+  v29xOrgan(T,G,'kidR',sph(0.5,18,14),0x8a2e22,[0.12,0.3,-0.05],[0.06,0.11,0.05]);
   // Intestino: tubo en asas
-  const pts=[];for(let i=0;i<=12;i++){const th=i/12*Math.PI*3;pts.push(V(0.13*Math.cos(th)*(1-i/26),-0.36+0.03*Math.sin(th*2),0.05+0.02*Math.sin(th)));}
+  const pts=[];for(let i=0;i<=12;i++){const th=i/12*Math.PI*3;pts.push(V(0.13*Math.cos(th)*(1-i/26),0.0+0.03*Math.sin(th*2),0.05+0.02*Math.sin(th)));}
   const gut=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),90,0.03,8,false),new T.MeshStandardMaterial({color:0xe88aa0,roughness:0.5}));
   G.add(gut);V29X.organs.gut={m:gut,base:new T.Color(0xe88aa0),s:[1,1,1]};
   V29X.S=S;V29X.cam=cam;V29X.G=G;
@@ -74,25 +75,41 @@ function v29xColorize(T){
   const hc=new T.Color(v29aHealthCol(v29xVal()));
   for(const k in V29X.organs){const o=V29X.organs[k];o.m.traverse(c=>{if(c.isMesh&&c.material)c.material.color.copy(o.base).lerp(hc,0.6);});}
 }
-// Corazón real (NIH 3D, dominio público; ver assets en three/heart.glb). Si falla, queda el corazón generado.
-async function v29xLoadHeart(T){
+// Carga un GLB embebido en base64 (three/<name>_b64.js) con GLTFLoader y decodificador meshopt.
+async function v29xParseB64(T,varName,file){
   const L=await import('./three/GLTFLoader.js');
   const md=await import('./three/meshopt_decoder.module.js');
   const loader=new L.GLTFLoader();loader.setMeshoptDecoder(md.MeshoptDecoder);
-  // El modelo va en un .js (base64) porque el artefacto no admite .glb como archivo adjunto.
-  if(!window.V29X_HEART_B64){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='./three/heart_b64.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
-  const bin=Uint8Array.from(atob(window.V29X_HEART_B64),c=>c.charCodeAt(0));
-  const gltf=await new Promise((res,rej)=>loader.parse(bin.buffer,'',res,rej));
+  if(!window[varName]){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=file;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+  const bin=Uint8Array.from(atob(window[varName]),c=>c.charCodeAt(0));
+  return new Promise((res,rej)=>loader.parse(bin.buffer,'',res,rej));
+}
+// Normaliza un modelo a una altura objetivo y lo centra en 'at'.
+function v29xFit(T,gltf,h,at){
   const box=new T.Box3().setFromObject(gltf.scene);
   const size=box.getSize(new T.Vector3());const center=box.getCenter(new T.Vector3());
-  const k=0.34/Math.max(size.x,size.y,size.z);
+  const k=h/Math.max(size.x,size.y,size.z);
   const grp=new T.Group();grp.add(gltf.scene);
   grp.scale.setScalar(k);
-  grp.position.set(0.06,0.22,0.05).sub(center.multiplyScalar(k));
+  grp.position.set(at[0],at[1],at[2]).sub(center.multiplyScalar(k));
+  return {grp,k};
+}
+// Corazón real (NIH 3D, dominio público). Si falla, queda el corazón generado.
+async function v29xLoadHeart(T){
+  const gltf=await v29xParseB64(T,'V29X_HEART_B64','./three/heart_b64.js');
+  const {grp,k}=v29xFit(T,gltf,0.26,[0.04,0.82,0.06]);
   const old=V29X.organs.heart;
   if(old&&old.m.parent)old.m.parent.remove(old.m);
   V29X.G.add(grp);
   V29X.organs.heart={m:grp,base:new T.Color(0xa8232c),s:[k,k,k]};
+}
+// Esqueleto real (NIH 3D 3DPX-016838, CC BY 4.0). Reemplaza los huesos generados por código.
+async function v29xLoadSkel(T){
+  const gltf=await v29xParseB64(T,'V29X_SKEL_B64','./three/skeleton_b64.js');
+  const {grp}=v29xFit(T,gltf,3.0,[0,0.15,0]);
+  grp.traverse(c=>{if(c.isMesh&&c.material){c.material=c.material.clone();c.material.color.set(0xd9d2b8);}});
+  if(V29X.SK&&V29X.SK.parent)V29X.SK.parent.remove(V29X.SK);
+  V29X.G.add(grp);
 }
 function v29xFrame(t){
   const T=V29X.THREE,val=v29xVal();
@@ -136,6 +153,7 @@ async function v29xShow(){
     window.addEventListener('pointermove',e=>{if(V29X.drag){V29X.rot+=(e.clientX-V29X.drag.x)*0.01;V29X.drag.x=e.clientX;}});
     window.addEventListener('pointerup',()=>{V29X.drag=null;});
     v29xLoadHeart(T).catch(()=>{});
+    v29xLoadSkel(T).catch(()=>{});
     cv.style.display='none';V29X.running=true;requestAnimationFrame(v29xLoop);
     if(b)b.textContent='Vista 2D';
   }catch(err){
