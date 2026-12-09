@@ -8,13 +8,6 @@ async function v29xLoad(){
   V29X.THREE=await import('./three/three.module.min.js');
   return V29X.THREE;
 }
-function v29xBone(T,a,b,r,mat){
-  const d=new T.Vector3().subVectors(b,a);const len=d.length();
-  const m=new T.Mesh(new T.CylinderGeometry(r,r,len,10),mat);
-  m.position.copy(a).add(b).multiplyScalar(0.5);
-  m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());
-  return m;
-}
 function v29xOrgan(T,G,name,geo,hex,pos,sc){
   const mat=new T.MeshStandardMaterial({color:hex,roughness:0.5,metalness:0});
   const m=new T.Mesh(geo,mat);
@@ -34,25 +27,6 @@ function v29xBuild(T){
   const G=new T.Group();S.add(G);
   V29X.organs={};
   const V=(x,y,z)=>new T.Vector3(x,y,z);
-  const boneM=new T.MeshStandardMaterial({color:0xd9d2b8,roughness:0.85,metalness:0});
-  const SK=new T.Group();G.add(SK);V29X.SK=SK;
-  // Esqueleto: cráneo, columna, clavículas, pelvis, costillas y extremidades
-  const skull=new T.Mesh(new T.SphereGeometry(0.13,24,18),boneM);skull.scale.set(0.9,1.1,1);skull.position.set(0,1.5,0);SK.add(skull);
-  SK.add(v29xBone(T,V(0,1.36,0),V(0,1.22,0),0.035,boneM));
-  SK.add(v29xBone(T,V(0,1.22,0),V(0,-0.2,0),0.03,boneM));
-  SK.add(v29xBone(T,V(-0.28,1.2,0.02),V(0.28,1.2,0.02),0.02,boneM));
-  const pelvis=new T.Mesh(new T.SphereGeometry(0.2,20,14),boneM);pelvis.scale.set(1.1,0.6,0.6);pelvis.position.set(0,0.02,0);SK.add(pelvis);
-  for(let k=0;k<6;k++){
-    const ring=new T.Mesh(new T.TorusGeometry(0.2-k*0.004,0.011,6,40),boneM);
-    ring.rotation.x=Math.PI/2;ring.scale.set(1,1,0.72);ring.position.set(0,1.02-k*0.1,0);SK.add(ring);
-  }
-  for(const sx of [-1,1]){
-    SK.add(v29xBone(T,V(sx*0.2,1.2,0),V(sx*0.42,0.8,0),0.035,boneM));
-    SK.add(v29xBone(T,V(sx*0.42,0.8,0),V(sx*0.52,0.45,0),0.03,boneM));
-    SK.add(v29xBone(T,V(sx*0.1,0,0),V(sx*0.12,-0.7,0),0.05,boneM));
-    SK.add(v29xBone(T,V(sx*0.12,-0.7,0),V(sx*0.12,-1.3,0),0.04,boneM));
-  }
-  // Órganos (posiciones derivadas de la vista 2D: X=(x-120)/100, Y=(150-y)/100)
   const sph=(r,w,h)=>new T.SphereGeometry(r,w,h);
   // Posiciones y tamaños aproximados de un adulto de 1.75 m (1 m = 1.71 unidades; el esqueleto mide 3.0).
   // La escala de una esfera de radio 0.5 es 2 × radio. Colores de tejido sano; el tinte de salud se aplica encima.
@@ -109,14 +83,6 @@ async function v29xLoadHeart(T){
   V29X.G.add(grp);
   V29X.organs.heart={m:grp,base:new T.Color(0xa8232c),s:[k,k,k]};
 }
-// Esqueleto real (NIH 3D 3DPX-016838, CC BY 4.0). Reemplaza los huesos generados por código.
-async function v29xLoadSkel(T){
-  const gltf=await v29xParseB64(T,'V29X_SKEL_B64','./three/skeleton_b64.js');
-  const {grp}=v29xFit(T,gltf,3.0,[0,0.15,0]);
-  grp.traverse(c=>{if(c.isMesh&&c.material){c.material=c.material.clone();c.material.color.set(0xd9d2b8);}});
-  if(V29X.SK&&V29X.SK.parent)V29X.SK.parent.remove(V29X.SK);
-  V29X.G.add(grp);
-}
 // Pulmón real (NIH 3D 3DPX-021008, Visible Human, CC BY 4.0): se usa un lado y su reflejo para el otro.
 async function v29xLoadLungs(T){
   const gltf=await v29xParseB64(T,'V29X_LUNGS_B64','./three/lungs_b64.js');
@@ -169,7 +135,6 @@ async function v29xShow(){
     window.addEventListener('pointermove',e=>{if(V29X.drag){V29X.rot+=(e.clientX-V29X.drag.x)*0.01;V29X.drag.x=e.clientX;}});
     window.addEventListener('pointerup',()=>{V29X.drag=null;});
     v29xLoadHeart(T).catch(()=>{});
-    v29xLoadSkel(T).catch(()=>{});
     v29xLoadLungs(T).catch(()=>{});
     cv.style.display='none';V29X.running=true;requestAnimationFrame(v29xLoop);
     if(b)b.textContent='Vista 2D';
