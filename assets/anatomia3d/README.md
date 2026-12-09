@@ -10,3 +10,8 @@
 - Copyright del proyecto three.js. Ver https://github.com/mrdoob/three.js/blob/r160/LICENSE
 
 Los demás órganos y el esqueleto de la vista 3D son geometría generada por código, sin modelos de terceros.
+
+## skeleton.glb (esqueleto)
+- Fuente: NIH 3D, entrada 3DPX-016838 (https://3d.nih.gov/entries/3DPX-016838), creado con My Segmenter.
+- Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Crédito obligatorio: "Esqueleto: NIH 3D, 3DPX-016838, CC BY 4.0".
+- Procesado: compresión meshopt con `@gltf-transform/cli`; el original pesa 44.7 MB.
