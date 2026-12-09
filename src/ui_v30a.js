@@ -19,6 +19,7 @@ function v30Fold(root){
   if(!root)return;
   const kids=[...root.children];
   if(!kids.some(k=>k.tagName==='H3'))return;
+  if(root.querySelector('#mFam'))return; // el menú «Más» es una lista de botones: no se pliega (otros módulos insertan junto a ellos)
   let cur=null,first=true;
   const frag=document.createDocumentFragment();
   for(const k of kids){
