@@ -64,8 +64,9 @@ function v29pDraw(ctx,o,val,t,hb){
   // healthDom: el color de salud es el dominante y la luminancia de la paleta da el sombreado.
   const lumOf=c=>0.3*c[0]+0.59*c[1]+0.11*c[2];const Lmax=lumOf(base[2])||1;
   const hd=(c,k)=>'rgb('+hc.map(h=>Math.min(255,Math.round(h*Math.min(1,lumOf(c)/Lmax)*k))).join(',')+')';
-  const C=o.healthDom?{d:[hd(base[0],1),hd(base[0],1.1)],m:[hd(base[1],1),hd(base[1],1.12)],l:[hd(base[2],1),hd(base[2],1.05)]}
-    :{d:[mul(base[0],1),mul(base[0],1.1)],m:[mul(base[1],1),mul(base[1],1.12)],l:[mul(base[2],1),mul(base[2],1.05)]};
+  // Tres tonos por nivel: [0] base, [1] luz (arriba/izquierda), [2] sombra (abajo/derecha).
+  const mk=(c,k)=>o.healthDom?hd(c,k):mul(c,k);
+  const C={d:[mk(base[0],1),mk(base[0],1.12),mk(base[0],0.78)],m:[mk(base[1],1),mk(base[1],1.12),mk(base[1],0.8)],l:[mk(base[2],1),mk(base[2],1.06),mk(base[2],0.85)]};
   let sc=1;
   if(o.beat){const bpm=62+(100-val)*0.4+(100-(hb.est??50))*0.2;const ph=(t/60000*bpm)%1;const p=Math.max(0,1-ph*4);sc=1+0.08*p;}
   if(o.breath){const rate=14+(100-(hb.resp??val))*0.12;const ph=(t/60000*rate)%1;const br=0.5-0.5*Math.cos(2*Math.PI*ph);sc=1+0.05*br;}
@@ -96,9 +97,11 @@ function v29pDraw(ctx,o,val,t,hb){
     for(let i=0;i<r.length;i++){
       const ch=r[i];if(ch==='.'||!C[ch])continue;
       if(ch==='l'&&!hl)hl=[-w/2+i*o.cell+dx,-h/2+j*o.cell];
-      let v=(ch==='m'&&((i+j)&1))?1:0; // tramado: un píxel sí y otro no, más claro
-      if(o.flow&&((i+Math.floor(t/140))%4===0))v=0; // flujo: banda clara que avanza por el vaso
-      const col=(o.flow&&((i+Math.floor(t/140))%4===0))?C.l[0]:C[ch][v];
+      // Bisel: borde superior/izquierdo con luz, inferior/derecho con sombra; tramado en 'm'.
+      let mode=!filled(j-1,i)?1:(!filled(j+1,i)?2:0);
+      if(mode===0&&ch==='m'&&((i+j)&1))mode=1;
+      const flowBand=o.flow&&((i+Math.floor(t/140))%4===0); // flujo: banda clara que avanza por el vaso
+      const col=flowBand?C.l[0]:C[ch][mode];
       ctx.fillStyle=col;
       ctx.fillRect(-w/2+i*o.cell+dx,-h/2+j*o.cell,o.cell+0.4,o.cell+0.4);
     }
@@ -136,19 +139,39 @@ const V29A_ORG=[
 // Esqueleto de dominio público (anat_svg_v29a.js), teñido según la salud del sistema óseo.
 V29A.img={f:null,b:null};
 function v29aLoadImg(key,svg){if(V29A.img[key])return V29A.img[key];const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);V29A.img[key]=im;return im;}
+// Bisel por píxel: borde superior/izquierdo más claro (luz), inferior/derecho más oscuro (sombra).
+function v29aBevel(c,gw,gh){
+  const id=c.getImageData(0,0,gw,gh),d=id.data,src=new Uint8ClampedArray(d);
+  const A=(x,y)=>(x<0||y<0||x>=gw||y>=gh)?0:src[(y*gw+x)*4+3];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){
+    const p=(y*gw+x)*4;if(!src[p+3])continue;
+    const up=!A(x,y-1),lf=!A(x-1,y),dn=!A(x,y+1),rt=!A(x+1,y);
+    let f=1;
+    if(up||lf)f=1.2;
+    if(dn||rt)f=0.74;
+    if((up||lf)&&(dn||rt))f=0.95;
+    for(let n=0;n<3;n++)d[p+n]=Math.min(255,Math.round(src[p+n]*f));
+  }
+  c.putImageData(id,0,0);
+}
 function v29aSkeleton(ctx,dpr,val){
   const im=v29aLoadImg(V29A.view==='b'?'b':'f',V29A.view==='b'?V29A_SVG_BACK:V29A_SVG_FRONT);
   if(!im.complete||!im.naturalWidth)return false;
-  const dh=300,dw=435.687*dh/841.89,x0=(260-dw)/2;
-  const gw=Math.round(260/V29P_U),gh=Math.round(300/V29P_U),k=gw/260;
-  const off=V29A.off||(V29A.off=document.createElement('canvas'));
-  off.width=gw;off.height=gh;
-  const o=off.getContext('2d');o.clearRect(0,0,gw,gh);
-  o.drawImage(im,x0*k,0,dw*k,dh*k);
-  o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,gw,gh);
-  o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,gw,gh);
-  o.globalAlpha=1;o.globalCompositeOperation='source-over';
-  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.shadowColor='rgba(0,0,0,0.6)';ctx.shadowBlur=0;ctx.shadowOffsetX=2*dpr;ctx.shadowOffsetY=2*dpr;ctx.globalAlpha=0.9;ctx.drawImage(off,0,0,260,300);ctx.restore();
+  // Caché: el resultado solo cambia con la vista y con la salud (en pasos de 5)
+  const key=V29A.view+':'+Math.round(val/5);
+  if(V29A.skelKey!==key||!V29A.skelC){
+    const dh=300,dw=435.687*dh/841.89,x0=(260-dw)/2;
+    const gw=Math.round(260/V29P_U),gh=Math.round(300/V29P_U),k=gw/260;
+    const off=document.createElement('canvas');off.width=gw;off.height=gh;
+    const o=off.getContext('2d');
+    o.drawImage(im,x0*k,0,dw*k,dh*k);
+    o.globalCompositeOperation='source-in';o.globalAlpha=1;o.fillStyle='#d9d2b8';o.fillRect(0,0,gw,gh);
+    o.globalCompositeOperation='source-atop';o.globalAlpha=0.1+0.22*(1-val/100);o.fillStyle=v29aHealthCol(val);o.fillRect(0,0,gw,gh);
+    o.globalAlpha=1;o.globalCompositeOperation='source-over';
+    v29aBevel(o,gw,gh);
+    V29A.skelC=off;V29A.skelKey=key;
+  }
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;ctx.shadowColor='rgba(0,0,0,0.6)';ctx.shadowBlur=0;ctx.shadowOffsetX=2*dpr;ctx.shadowOffsetY=2*dpr;ctx.globalAlpha=0.9;ctx.drawImage(V29A.skelC,0,0,260,300);ctx.restore();
   return true;
 }
 function v29aDrawBody(ctx){
