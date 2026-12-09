@@ -54,26 +54,32 @@ function v29xBuild(T){
   }
   // Órganos (posiciones derivadas de la vista 2D: X=(x-120)/100, Y=(150-y)/100)
   const sph=(r,w,h)=>new T.SphereGeometry(r,w,h);
-  v29xOrgan(T,G,'brain',sph(0.5,24,18),0xc98aa0,[0,1.5,0],[0.13,0.1,0.12]);
-  v29xOrgan(T,G,'thyroid',sph(0.5,16,10),0xd9825a,[0,1.28,0.08],[0.09,0.03,0.03]);
+  // Posiciones y tamaños aproximados de un adulto de 1.75 m (1 m = 1.71 unidades; el esqueleto mide 3.0).
+  // La escala de una esfera de radio 0.5 es 2 × radio. Colores de tejido sano; el tinte de salud se aplica encima.
+  v29xOrgan(T,G,'brain',sph(0.5,24,18),0xe3b8c0,[0,1.47,-0.01],[0.22,0.18,0.2]);
+  v29xOrgan(T,G,'thyroid',sph(0.5,16,10),0x8c3b2e,[0,1.13,0.05],[0.09,0.04,0.04]);
   v29xOrgan(T,G,'lungL',sph(0.5,24,20),0xc76b76,[-0.15,0.95,0],[0.13,0.26,0.11]);
   v29xOrgan(T,G,'lungR',sph(0.5,24,20),0xc76b76,[0.15,0.95,0],[0.13,0.26,0.11]);
-  v29xOrgan(T,G,'heart',sph(0.5,28,22),0xa8232c,[0.04,0.82,0.06],[0.12,0.14,0.1]);
-  v29xOrgan(T,G,'stomach',sph(0.5,24,18),0xd99a8a,[-0.05,0.42,0.06],[0.11,0.09,0.09]);
-  v29xOrgan(T,G,'liver',sph(0.5,24,18),0x8a4a32,[-0.2,0.5,0.03],[0.2,0.12,0.12]);
-  v29xOrgan(T,G,'spleen',sph(0.5,16,14),0x8f4f80,[0.22,0.52,0],[0.06,0.09,0.05]);
-  v29xOrgan(T,G,'kidL',sph(0.5,18,14),0x8a2e22,[-0.13,0.3,-0.05],[0.06,0.11,0.05]);
-  v29xOrgan(T,G,'kidR',sph(0.5,18,14),0x8a2e22,[0.12,0.3,-0.05],[0.06,0.11,0.05]);
-  // Intestino: tubo en asas
-  const pts=[];for(let i=0;i<=12;i++){const th=i/12*Math.PI*3;pts.push(V(0.13*Math.cos(th)*(1-i/26),0.0+0.03*Math.sin(th*2),0.05+0.02*Math.sin(th)));}
-  const gut=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),90,0.03,8,false),new T.MeshStandardMaterial({color:0xe88aa0,roughness:0.5}));
-  G.add(gut);V29X.organs.gut={m:gut,base:new T.Color(0xe88aa0),s:[1,1,1]};
+  v29xOrgan(T,G,'heart',sph(0.5,28,22),0xa8232c,[0.05,0.79,0.04],[0.2,0.2,0.16]);
+  v29xOrgan(T,G,'stomach',sph(0.5,24,18),0xd9a79f,[0.14,0.45,0.05],[0.34,0.16,0.14]);
+  v29xOrgan(T,G,'liver',sph(0.5,24,18),0x6b2e22,[-0.17,0.54,0.02],[0.42,0.26,0.24]);
+  v29xOrgan(T,G,'spleen',sph(0.5,16,14),0x6e2b3f,[0.25,0.52,-0.06],[0.19,0.1,0.07]);
+  v29xOrgan(T,G,'pancreas',sph(0.5,20,12),0xe3c79a,[0.02,0.36,-0.02],[0.26,0.07,0.06]);
+  v29xOrgan(T,G,'kidL',sph(0.5,18,14),0x7a2b1d,[-0.086,0.36,-0.06],[0.07,0.18,0.1]);
+  v29xOrgan(T,G,'kidR',sph(0.5,18,14),0x7a2b1d,[0.086,0.36,-0.06],[0.07,0.18,0.1]);
+  v29xOrgan(T,G,'adrL',sph(0.5,12,8),0xd9b44a,[-0.075,0.46,-0.05],[0.05,0.07,0.03]);
+  v29xOrgan(T,G,'adrR',sph(0.5,12,8),0xd9b44a,[0.075,0.46,-0.05],[0.05,0.07,0.03]);
+  v29xOrgan(T,G,'bladder',sph(0.5,16,12),0xe6dca0,[0,-0.07,0.02],[0.12,0.1,0.1]);
+  // Intestino delgado y colon: asas en zigzag dentro del abdomen inferior
+  const pts=[];for(let i=0;i<=36;i++){const t=i/36;pts.push(V(0.18*Math.sin(t*Math.PI*3),0.2+0.06*Math.cos(t*Math.PI*5),0.06));}
+  const gut=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),160,0.035,8,false),new T.MeshStandardMaterial({color:0xe9b3ab,roughness:0.5}));
+  G.add(gut);V29X.organs.gut={m:gut,base:new T.Color(0xe9b3ab),s:[1,1,1]};
   V29X.S=S;V29X.cam=cam;V29X.G=G;
   return {S,cam,G};
 }
 function v29xColorize(T){
   const hc=new T.Color(v29aHealthCol(v29xVal()));
-  for(const k in V29X.organs){const o=V29X.organs[k];o.m.traverse(c=>{if(c.isMesh&&c.material)c.material.color.copy(o.base).lerp(hc,0.6);});}
+  for(const k in V29X.organs){const o=V29X.organs[k];o.m.traverse(c=>{if(c.isMesh&&c.material)c.material.color.copy(o.base).lerp(hc,0.18);});}
 }
 // Carga un GLB embebido en base64 (three/<name>_b64.js) con GLTFLoader y decodificador meshopt.
 async function v29xParseB64(T,varName,file){
@@ -97,7 +103,7 @@ function v29xFit(T,gltf,h,at){
 // Corazón real (NIH 3D, dominio público). Si falla, queda el corazón generado.
 async function v29xLoadHeart(T){
   const gltf=await v29xParseB64(T,'V29X_HEART_B64','./three/heart_b64.js');
-  const {grp,k}=v29xFit(T,gltf,0.26,[0.04,0.82,0.06]);
+  const {grp,k}=v29xFit(T,gltf,0.21,[0.05,0.79,0.04]);
   const old=V29X.organs.heart;
   if(old&&old.m.parent)old.m.parent.remove(old.m);
   V29X.G.add(grp);
@@ -114,7 +120,7 @@ async function v29xLoadSkel(T){
 // Pulmón real (NIH 3D 3DPX-021008, Visible Human, CC BY 4.0): se usa un lado y su reflejo para el otro.
 async function v29xLoadLungs(T){
   const gltf=await v29xParseB64(T,'V29X_LUNGS_B64','./three/lungs_b64.js');
-  const {grp,k}=v29xFit(T,gltf,0.44,[-0.12,0.9,0]);
+  const {grp,k}=v29xFit(T,gltf,0.44,[-0.09,0.8,0]);
   for(const n of ['lungL','lungR']){const o=V29X.organs[n];if(o&&o.m.parent)o.m.parent.remove(o.m);delete V29X.organs[n];}
   const right=grp.clone();right.position.x=0.12;right.scale.x=-k;
   V29X.G.add(grp);V29X.G.add(right);
