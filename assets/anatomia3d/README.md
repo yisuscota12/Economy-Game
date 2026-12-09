@@ -21,3 +21,6 @@ Los demás órganos y el esqueleto de la vista 3D son geometría generada por c�
 - Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Crédito obligatorio: "Pulmón: NIH 3D, 3DPX-021008, Visible Human (NLM), CC BY 4.0".
 - Procesado: compresión meshopt con `@gltf-transform/cli`; el original pesa 21.3 MB. Se usa un lado y su reflejo para el otro.
 - Descartado: 3DPX-021148 (árbol bronquial sin tejido pulmonar).
+
+### Modificación del esqueleto (CC BY 4.0)
+- El archivo skeleton.glb de arriba está modificado respecto al original del NIH: los antebrazos y las manos se giraron alrededor de los codos para que los brazos queden junto al cuerpo (postura anatómica aproximada). La malla es de una sola pieza, sin huesos articulados.
