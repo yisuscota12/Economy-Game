@@ -72,7 +72,24 @@ function v29xBuild(T){
 }
 function v29xColorize(T){
   const hc=new T.Color(v29aHealthCol(v29xVal()));
-  for(const k in V29X.organs){const o=V29X.organs[k];o.m.material.color.copy(o.base).lerp(hc,0.6);}
+  for(const k in V29X.organs){const o=V29X.organs[k];o.m.traverse(c=>{if(c.isMesh&&c.material)c.material.color.copy(o.base).lerp(hc,0.6);});}
+}
+// Corazón real (NIH 3D, dominio público; ver assets en three/heart.glb). Si falla, queda el corazón generado.
+async function v29xLoadHeart(T){
+  const L=await import('./three/GLTFLoader.js');
+  const md=await import('./three/meshopt_decoder.module.js');
+  const loader=new L.GLTFLoader();loader.setMeshoptDecoder(md.MeshoptDecoder);
+  const gltf=await new Promise((res,rej)=>loader.load('./three/heart.glb',res,undefined,rej));
+  const box=new T.Box3().setFromObject(gltf.scene);
+  const size=box.getSize(new T.Vector3());const center=box.getCenter(new T.Vector3());
+  const k=0.34/Math.max(size.x,size.y,size.z);
+  const grp=new T.Group();grp.add(gltf.scene);
+  grp.scale.setScalar(k);
+  grp.position.set(0.06,0.22,0.05).sub(center.multiplyScalar(k));
+  const old=V29X.organs.heart;
+  if(old&&old.m.parent)old.m.parent.remove(old.m);
+  V29X.G.add(grp);
+  V29X.organs.heart={m:grp,base:new T.Color(0xa8232c),s:[k,k,k]};
 }
 function v29xFrame(t){
   const T=V29X.THREE,val=v29xVal();
@@ -115,6 +132,7 @@ async function v29xShow(){
     box.addEventListener('pointerdown',e=>{V29X.drag={x:e.clientX};});
     window.addEventListener('pointermove',e=>{if(V29X.drag){V29X.rot+=(e.clientX-V29X.drag.x)*0.01;V29X.drag.x=e.clientX;}});
     window.addEventListener('pointerup',()=>{V29X.drag=null;});
+    v29xLoadHeart(T).catch(()=>{});
     cv.style.display='none';V29X.running=true;requestAnimationFrame(v29xLoop);
     if(b)b.textContent='Vista 2D';
   }catch(err){
