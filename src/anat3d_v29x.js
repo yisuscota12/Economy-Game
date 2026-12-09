@@ -79,7 +79,10 @@ async function v29xLoadHeart(T){
   const L=await import('./three/GLTFLoader.js');
   const md=await import('./three/meshopt_decoder.module.js');
   const loader=new L.GLTFLoader();loader.setMeshoptDecoder(md.MeshoptDecoder);
-  const gltf=await new Promise((res,rej)=>loader.load('./three/heart.glb',res,undefined,rej));
+  // El modelo va en un .js (base64) porque el artefacto no admite .glb como archivo adjunto.
+  if(!window.V29X_HEART_B64){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='./three/heart_b64.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+  const bin=Uint8Array.from(atob(window.V29X_HEART_B64),c=>c.charCodeAt(0));
+  const gltf=await new Promise((res,rej)=>loader.parse(bin.buffer,'',res,rej));
   const box=new T.Box3().setFromObject(gltf.scene);
   const size=box.getSize(new T.Vector3());const center=box.getCenter(new T.Vector3());
   const k=0.34/Math.max(size.x,size.y,size.z);

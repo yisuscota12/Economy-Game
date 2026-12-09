@@ -3,7 +3,7 @@
 ## heart.glb (corazón)
 - Fuente: NIH 3D, entrada 3DPX-001549 (https://3d.nih.gov/entries/3DPX-001549).
 - Licencia: dominio público (según la propia entrada del NIH 3D).
-- Procesado: simplificación y compresión meshopt con `@gltf-transform/cli`; el modelo original pesa 29 MB.
+- Procesado: compresión meshopt con `@gltf-transform/cli`; el modelo original pesa 29 MB. En el artefacto va como three/heart_b64.js (base64), porque .glb no se admite como archivo adjunto.
 
 ## Librerías de three.js (carpeta three/ del artefacto)
 - three.module.min.js, GLTFLoader.js, BufferGeometryUtils.js, meshopt_decoder.module.js: three.js r160, licencia MIT.
