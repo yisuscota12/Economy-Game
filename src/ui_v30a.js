@@ -34,3 +34,16 @@ function v30Fold(root){
 }
 const _v30Open=openSheetRaw;
 openSheetRaw=function(html,bind){_v30Open(html,bind);try{v30Fold($('sheetIn'));}catch(e){}};
+
+// La ficha de la provincia (panel inferior) también se pliega: su título es el nombre de la provincia.
+function v30FoldSel(){
+  const box=$('selInfo');
+  if(!box||!G||!G.sel||!RG[G.sel]||box.querySelector('details.v30'))return;
+  const d=document.createElement('details');d.className='v30';d.open=true;
+  const sm=document.createElement('summary');sm.textContent=RG[G.sel].nm;d.appendChild(sm);
+  const b=document.createElement('div');b.className='v30b';
+  while(box.firstChild)b.appendChild(box.firstChild);
+  d.appendChild(b);box.appendChild(d);
+}
+const _v30Sel=renderSel;
+renderSel=function(){_v30Sel();try{v30FoldSel();}catch(e){}};
