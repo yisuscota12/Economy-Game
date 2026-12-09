@@ -15,3 +15,9 @@ Los demás órganos y el esqueleto de la vista 3D son geometría generada por c�
 - Fuente: NIH 3D, entrada 3DPX-016838 (https://3d.nih.gov/entries/3DPX-016838), creado con My Segmenter.
 - Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Crédito obligatorio: "Esqueleto: NIH 3D, 3DPX-016838, CC BY 4.0".
 - Procesado: compresión meshopt con `@gltf-transform/cli`; el original pesa 44.7 MB.
+
+## lung_vh.glb (pulmón)
+- Fuente: NIH 3D, entrada 3DPX-021008 (https://3d.nih.gov/entries/3DPX-021008), a partir de datos Visible Human de la National Library of Medicine.
+- Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Crédito obligatorio: "Pulmón: NIH 3D, 3DPX-021008, Visible Human (NLM), CC BY 4.0".
+- Procesado: compresión meshopt con `@gltf-transform/cli`; el original pesa 21.3 MB. Se usa un lado y su reflejo para el otro.
+- Descartado: 3DPX-021148 (árbol bronquial sin tejido pulmonar).
