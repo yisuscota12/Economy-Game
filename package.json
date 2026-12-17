@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.js",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "envolturas": "node comprobar_envolturas.js"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
