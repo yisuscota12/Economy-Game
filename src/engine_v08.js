@@ -72,7 +72,7 @@ const TAXL={'-1':{n:'Bajos',k:.75,g:.4,ap:4},'0':{n:'Normales',k:1,g:0,ap:0},'1'
 function tradeBonus(nid){if(!G.dip||!G.dip.tr)return 0;let b=0;const n=G.nations[nid];for(const k in G.dip.tr){if(G.dip.tr[k]<=G.year)continue;const [x,y]=k.split('|');if(x!==nid&&y!==nid)continue;const o=G.nations[x===nid?y:x];if(!o||!o.alive)continue;b+=Math.min(.6,2*o.gdp/(n.gdp+o.gdp))*.5;}return Math.min(1.5,b);}
 function embargoHit(nid){if(!G.dip||!G.dip.emb)return 0;let h=0;const n=G.nations[nid];for(const k in G.dip.emb){const [x,y]=k.split('>');const o=G.nations[x===nid?y:x];if(!o||!o.alive)continue;
   if(y===nid)h+=Math.min(1,o.gdp/(n.gdp+o.gdp))*1.2;else if(x===nid)h+=Math.min(.4,o.gdp/(n.gdp+o.gdp))*.4;}return Math.min(2.5,h);}
-function ecoBonus(n){ensureEco(n);let b=.25*n.tech.c+TAXL[n.taxL].g+tradeBonus(n.id)-embargoHit(n.id);if(n.debtR>1.2)b-=(n.debtR-1.2)*.6;return b;}
+
 const techQ=nid=>{const n=G.nations[nid];return (1+.06*((n&&n.tech&&n.tech.m)||0))*(typeof ideoMil==='function'?ideoMil(nid):1);};
 function bondRate(n){ensureEco(n);return Math.max(1,n.rate)/100*(1+Math.max(0,n.debtR-.9)*1.5);}
 function researchCost(n,k){ensureEco(n);return n.gdp*.0015*(1+n.tech[k]*.5);}
@@ -87,7 +87,7 @@ function issueBonds(n){ensureEco(n);const amt=n.gdp*.01;n.treas=(n.treas||0)+amt
 function repayBonds(n){ensureEco(n);const amt=Math.min(n.bonds,Math.max(0,n.treas||0));n.treas-=amt;n.bonds-=amt;n.debtR=Math.max(0,n.debtR-amt/Math.max(1,n.gdp));return `Pagas ${fmtN(amt)} de bonos.`;}
 function research(n,k){const c=researchCost(n,k);n.treas-=c;n.tech[k]=Math.min(10,Math.floor(n.tech[k])+1);if(k==='m')armiesOf(n.id).forEach(a=>a.q=qualOf(n.id));return (k==='m'?`Tu país alcanza el nivel ${n.tech[k]} de tecnología militar (${fmt(c)}).`:`Tu país alcanza el nivel ${n.tech[k]} de tecnología civil (${fmt(c)}).`);}
 // treasuryIncome (v0.4) con el nivel de impuestos
-function treasuryIncome(n){ensureEco(n);return n.gdp*.006*(isReal()?clamp(N0[n.id].tax/15,.5,1.6):1)*TAXL[n.taxL].k;}
+
 
 /* ----- diplomacia ampliada: comercio y embargos ----- */
 function dipActionsV8(t){const a=dipActionsBase(t);const me=natOf(P).id,T=G.nations[t];ensureV07();G.dip.tr=G.dip.tr||{};G.dip.emb=G.dip.emb||{};

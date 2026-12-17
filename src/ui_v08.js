@@ -123,9 +123,7 @@ function showEconomyV(){if(!P||!P.ruler)return;const n=natOf(P),me=n.id;ensureEc
   openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const it=items[+x.dataset.i];if(!it.can)return;if(it.nat){useNat({t:it.t,vote:1,fn:it.fn});}else{log(it.fn(),'good');save();render();}showEconomy();}));}
 
 /* ----- leyenda del mapa militar ----- */
-function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',b.dataset.mm===k));const md=MODES_MAP[k];
-  if(k==='mil'){$('mLeg').innerHTML=`<span>${md.n}</span>`+[['#6eaf5a','llano'],['#cdb45a','colinas'],['#8c5f3c','montaña'],['#dec478','desierto'],['#1e6e32','selva'],['#e1ebf5','frío']].map(([c,t])=>`<span class="mlk"><i style="background:${c}"></i>${t}</span>`).join('');$('mLeg').style.display='block';}
-  else{$('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';$('mLeg').style.display=md.lo?'block':'none';}refreshMap();}
+
 
 /* ----- prueba de velocidad (para la Toshiba) ----- */
 function speedTest(){if(!G||!P)return;const snap=JSON.stringify({G:packG(G),P:Object.assign({},P,{_paper:null})});const g0=G,p0=P;let res=null;

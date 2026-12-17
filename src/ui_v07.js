@@ -8,62 +8,18 @@ const opCol=v=>v>=30?'#47c26b':v>=-10?'#f2c14e':'#f0565d';
 
 /* ----- avanzar: mes durante la guerra, año en paz ----- */
 function blockedTurn(){return !P||P.event||G.offer||(G.calls&&G.calls.length);}
-function advanceTurn(){if(!P)return;if(!P.alive){showDeath();return;}if(blockedTurn()){render();return;}
-  if(mandoActive()){const res=monthTick(false);afterMonth(res);return;}
-  ageUp();syncMando();save();sfx(P.event?'bad':'year');render();pulseConquests();}
-function afterMonth(res){MO.rep=res.rep.filter(x=>x.big).slice(-4);const war=res.rep.some(x=>x.big&&/Batalla/.test(x.t));
-  if(res.yearEnd&&P.alive&&!G.offer){ageUp();syncMando();pulseConquests();}
-  if(MO.sel&&!armyById(MO.sel))MO.sel=null;save();sfx(war?'war':'click');render();
-  const cap=res.rep.find(x=>x.big&&/capital|capitula|destruido/.test(x.t));if(cap)toast('⚔️ '+MES[(G.month+11)%12],cap.t);}
-function autoRest(){if(!P||!P.alive||blockedTurn())return;let n=0;
-  while(mandoActive()&&G.month<12&&P.alive&&!G.offer&&!(G.calls&&G.calls.length)&&n<12){const r=monthTick(true);MO.rep=r.rep.filter(x=>x.big).slice(-4);n++;}
-  if(P.alive&&!G.offer&&!(G.calls&&G.calls.length)){ageUp();syncMando();}
-  save();sfx('year');render();pulseConquests();}
-function fastForward(n){if(!P||!P.alive||blockedTurn())return;let last=null;
-  for(let i=0;i<n;i++){let k=0;while(mandoActive()&&G.month<12&&P.alive&&!G.offer&&!(G.calls&&G.calls.length)&&k<12){monthTick(true);k++;}
-    if(!P.alive||G.offer||(G.calls&&G.calls.length))break;ageUp();syncMando();if(P._paper&&P._paper.imp)last=P._paper;
-    if(P.event&&CFG.ff!=='todo'){const e=EV.find(x=>x.id===P.event.id);if(e&&!e.prio&&P.event.id!=='diagnostico'){resolveEvent(Math.floor(Math.random()*P.event.opts.length),'Avance rápido');if(P._dx&&P.alive)setEvent(P,EV.find(x=>x.id==='diagnostico'));}}
-    if(!P.alive||P.event)break;}
-  P._paper=P.event||!P.alive?null:last;save();sfx('year');render();pulseConquests();}
+
+
+
+
 
 /* ----- barra de Mando ----- */
-function renderCmd(){const box=$('cmdBar');if(!box)return;if(!P||!hasCommand(P)){box.innerHTML='';box.style.display='none';return;}box.style.display='block';
-  const me=natOf(P).id,n=natOf(P),wars=warsOf(me).filter(w=>w.mando);const mine=armiesOf(me);ensureMP(n);
-  let h=`<div class="cmd-h">${ico('sword',15,'#f2c14e')} <b>Mando</b> · ${P.ruler?careerTitle(P):'General'} · ${mandoActive()?`${MES[G.month%12]} ${G.year}`+' · '+`mes ${G.month+1} de 12`:'en paz'}</div>`;
-  if(wars.length)h+=wars.map(w=>{const foe=enemyIn(w,me),s=w.a===me?w.score:-w.score;const fs=soldiersOf(foe);
-    return `<div class="cmd-w"><span>vs ${flag(foe,11)} <b>${G.nations[foe].name}</b></span><span class="${s>=0?'pos':'neg'}">frente ${s>0?'+':''}${Math.round(s)}</span>
-      <div class="cmd-bar"><i style="width:${clamp(50+s/2,0,100)}%"></i></div>
-      <div class="cmd-s">Tus tropas ${fmtK(soldiersOf(me))} · enemigo ${fmtK(fs)} · ocupas ${occBy(me,foe).length} · te ocupan ${occBy(foe,me).length} prov.</div></div>`;}).join('');
-  else h+=`<div class="cmd-s">${mine.length} ejército(s) · ${fmtK(soldiersOf(me))} soldados · reserva ${fmtK(n.mp||0)}${P.ruler?` · tesoro ${fmtN(n.treas||0)}`:''}. Las guerras se juegan mes a mes con tus ejércitos.</div>`;
-  if(MO.ord){const a=armyById(MO.ord);h+=`<div class="cmd-ord">🎯 Toca en el mapa la provincia destino del ejército de ${a?RG[a.r].nm:''}. <button class="btn" id="cOrdX">Cancelar</button></div>`;}
-  if(MO.rep.length&&mandoActive())h+=`<div class="cmd-rep">${MO.rep.map(x=>`<div class="${x.c}">${x.t}</div>`).join('')}</div>`;
-  h+=`<div class="mini-actions"><button class="btn" id="cArm">🪖 Ejércitos</button>${P.ruler?`<button class="btn" id="cDip">🤝 Diplomacia <span class="badge2">${P.dip||0}</span></button>`:''}${mandoActive()?`<button class="btn" id="cAuto" ${blockedTurn()?'disabled':''}>⏩ Resto del año (IA)</button>`:''}</div>`;
-  box.innerHTML=h;
-  box.querySelector('#cArm').onclick=showArmies;if(P.ruler)box.querySelector('#cDip').onclick=showDiplomacy;
-  const au=box.querySelector('#cAuto');if(au)au.onclick=autoRest;const ox=box.querySelector('#cOrdX');if(ox)ox.onclick=()=>{MO.ord=null;render();};}
+
 
 /* ----- ejércitos en el mapa ----- */
-function drawArmies(ov,u){if(!G||!G.armies||!G.armies.length)return;const me=cmdNat();const groups={};
-  G.armies.forEach(a=>{const k=a.sea?'s'+a.id:a.r;(groups[k]||(groups[k]=[])).push(a);});
-  const sel=armyById(MO.sel);
-  if(sel&&!sel.sea&&(sel.path.length||sel.nav)){const pts=[sel.r].concat(sel.path).map(r=>RG[r].c);
-    if(sel.path.length)el('polyline',{points:pts.map(c=>c.join(',')).join(' '),fill:'none',stroke:'#f2c14e','stroke-width':2.2*u,'stroke-dasharray':`${5*u} ${3*u}`,'stroke-linecap':'round'},ov);
-    if(sel.nav){const c0=RG[sel.r].c,c1=RG[sel.nav.to].c;el('line',{x1:c0[0],y1:c0[1],x2:c1[0],y2:c1[1],stroke:'#7cc4ff','stroke-width':2*u,'stroke-dasharray':`${2*u} ${4*u}`},ov);}
-    const d=sel.nav?RG[sel.nav.to].c:pts[pts.length-1];el('circle',{cx:d[0],cy:d[1],r:5*u,fill:'none',stroke:'#f2c14e','stroke-width':2*u},ov);}
-  // asedios en curso
-  for(const r in (G.sg||{})){const c=RG[r]&&RG[r].c;if(!c)continue;el('circle',{cx:c[0],cy:c[1],r:9*u,fill:'none',stroke:'#ff8a5c','stroke-width':1.6*u,'stroke-dasharray':`${3*u} ${2*u}`},ov);}
-  for(const k in groups){const L=groups[k];L.forEach((a,i)=>{let c=RG[a.r].c;
-      if(a.sea){const t=a.sea.t||a.sea.eta+1,f=clamp(1-a.sea.eta/t,0,1),c1=RG[a.sea.to].c;c=[c[0]+(c1[0]-c[0])*f,c[1]+(c1[1]-c[1])*f];}
-      const w=32*u,h=13*u,x=c[0]-w/2,y=c[1]-h*1.6-i*h*1.25;const mineA=a.o===me,host=me&&hostile(me,a.o),isSel=a.id===MO.sel;
-      const col=rgbOf(G.nations[a.o].color).map(v=>Math.round(v*.55));
-      el('rect',{x,y,width:w,height:h,rx:3*u,fill:`rgb(${col})`,stroke:isSel?'#fff':mineA?'#f2c14e':host?'#ff5050':'#0b1118','stroke-width':(isSel?2.4:1.3)*u},ov);
-      el('rect',{x:x+1.5*u,y:y+h-2.4*u,width:(w-3*u)*clamp(a.m,0,1),height:1.6*u,fill:a.m>.6?'#47c26b':a.m>.3?'#f2c14e':'#f0565d'},ov);
-      const t=el('text',{x:c[0],y:y+h*.68,'text-anchor':'middle','font-size':8.6*u,'font-weight':700,fill:'#fff'},ov);
-      t.textContent=(a.sea?'⛵':a.train>0?'⏳':P&&P.lead===a.id?'★':'')+kShort(a.n);});}}
+
 /* ----- tocar el mapa: órdenes y selección ----- */
-function onMapPick(id){if(MO.ord){const a=armyById(MO.ord);MO.ord=null;if(a){const r=orderMove(a,id);MO.rep=[{t:r,c:/No hay|Sin ruta|Solo/.test(r)?'bad':'good'}];MO.sel=a.id;}G.sel=id;save();render();return true;}
-  const mine=myArmies().filter(a=>a.r===id&&!a.sea);if(mine.length){const i=mine.findIndex(a=>a.id===MO.sel);MO.sel=G.sel===id&&i>=0?mine[(i+1)%mine.length].id:mine[0].id;}
-  return false;}
+
 
 /* ----- panel de la provincia: ejércitos y relaciones ----- */
 function armyLine(a,me){const st=a.sea?`⛵ en el mar, llega a ${RG[a.sea.to].nm} en ${a.sea.eta} mes(es)`:a.nav?`embarcará hacia ${RG[a.nav.to].nm}`:a.train>0?`⏳ entrenando (${a.train} mes(es))`:a.path.length?`en marcha a ${RG[a.path[a.path.length-1]].nm} (${a.path.length} prov.)`:G.sg[a.r]&&G.sg[a.r].by===a.o?'asediando':'en posición';
@@ -153,25 +109,7 @@ function doPeace(t){useNat({fn:()=>{const me=natOf(P).id,w=warBetween(me,t);if(!
   const rs=w.mando?occBy(t,me):[];if(rs.length){G.offer={kind:'demand',foe:t,rs,war:pk(w.a,w.b)};return `${T.name} acepta la paz si le cedes las ${rs.length} provincia(s) que ocupa.`;}
   makePeace(w);natOf(P).stab+=3;return `${T.name} acepta la paz. No obtienes territorio.`;}});}
 // Conferencia de paz: las provincias que ocupas se pueden reclamar sin importar dónde estén
-function conference(w,foe,capit){const me=natOf(P).id;const occ=w.mando?occBy(me,foe):[];const s=w.a===me?w.score:-w.score;
-  const budget=capit?999:Math.max(peaceBudget(w,me),occ.length);const chosen=[];let vas=false;const canVas=capit||s>=60;
-  const draw=()=>{const occL=occ.filter(r=>!chosen.includes(r)&&G.regions[r].o===foe);const adj=claimable(me,foe,chosen).filter(r=>!occ.includes(r)).sort((a,b)=>G.regions[b].pop-G.regions[a].pop).slice(0,30);const opts=occL.concat(adj);
-    const full=chosen.length>=budget;
-    openSheet(`<h3>Conferencia de paz con ${flag(foe,16)} ${G.nations[foe].name}</h3><div class="hint">${capit?'<b>El enemigo capituló:</b> puedes tomar todo lo que ocupas y más.':`Puedes reclamar ${budget} provincia(s); llevas ${chosen.length}.`} Las provincias que ocupas (⚑) se reclaman sin importar dónde estén; las demás deben tocar tu territorio. La capital enemiga cuesta estabilidad.</div>`+
-     (chosen.length?`<div class="sect">Elegidas</div>`+chosen.map(r=>`<div class="item"><span><div class="t">✓ ${RG[r].nm}</div><div class="s">${fmtPop(G.regions[r].pop)} hab.</div></span></div>`).join(''):'')+
-     (vas?`<div class="hint">👑 ${G.nations[foe].name} será tu vasallo.</div>`:'')+
-     `<button class="btn gold" id="cfOk" style="width:100%;margin:6px 0">Firmar la paz${chosen.length?' y anexar '+chosen.length:''}${vas?' + vasallaje':''}</button>`+
-     (occL.length>1&&!full?`<button class="btn" id="cfAll" style="width:100%;margin:0 0 6px">Tomar todas las ocupadas (${Math.min(occL.length,budget-chosen.length)})</button>`:'')+
-     (canVas&&!vas?`<button class="btn" id="cfVas" style="width:100%;margin:0 0 10px">👑 Convertirlo en vasallo</button>`:'')+
-     `<div class="sect">Provincias disponibles</div>`+opts.map((r,i)=>`<button class="item" data-i="${i}" ${full?'disabled':''}><span><div class="t">${occ.includes(r)?'⚑ ':''}${RG[r].nm}${RG[r].cap&&RG[r].n===foe?' ★ capital':''}</div><div class="s">${fmtPop(G.regions[r].pop)} hab. · PIB ${fmtN(G.regions[r].gdp)}</div></span></button>`).join(''),
-     b=>{b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const r=opts[+x.dataset.i];chosen.push(r);G.sel=r;centerOn(r,Math.min(vb.w,1400));draw();});
-      const all=b.querySelector('#cfAll');if(all)all.onclick=()=>{occL.slice(0,budget-chosen.length).forEach(r=>chosen.push(r));draw();};
-      const vb_=b.querySelector('#cfVas');if(vb_)vb_.onclick=()=>{vas=true;draw();};
-      b.querySelector('#cfOk').onclick=()=>{const L=G.nations[foe];chosen.forEach(r=>{if(RG[r].cap&&r===capitalOf(foe))L.stab-=10;transfer(r,me);});checkGone(foe);
-        if(vas&&L.alive)makeVassal(foe,me);if(G.wars.includes(w))makePeace(w,true);
-        log((chosen.length?`Firmas la paz con ${L.name} y anexas ${chosen.length} provincia(s): ${chosen.map(r=>RG[r].nm).join(', ')}.`:`Firmas la paz con ${L.name} sin anexar territorio.`)+(vas&&L.alive?` ${L.name} queda como tu vasallo.`:''),'big');
-        natOf(P).stab+=chosen.length?2:4;addOp(foe,-10);flushNews();syncMando();save();closeSheet();render();};});};
-  draw();}
+
 
 /* ----- avisos: ofertas de paz, capitulación, garantías ----- */
 function showMandoPrompt(){if(!G.offer&&!(G.calls&&G.calls.length)&&!G.mhelp){showMandoHelp();return;}if(G.calls&&G.calls.length){const c=G.calls[0];const A=G.nations[c.ally],F=G.nations[c.foe];

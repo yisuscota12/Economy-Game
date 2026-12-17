@@ -115,6 +115,4 @@ function showSettings(){openSheet(`<h3>Ajustes</h3>
   b.querySelector('#sFf').onclick=()=>{CFG.ff=CFG.ff==='todo'?'imp':'todo';saveCfg();showSettings();};
   b.querySelector('#sPap').onclick=()=>{CFG.paper={imp:'siempre',siempre:'nunca',nunca:'imp'}[CFG.paper];saveCfg();showSettings();};});}
 /* ----- avanzar varios años ----- */
-function fastForward(n){if(!P||!P.alive||P.event)return;let last=null;for(let i=0;i<n;i++){ageUp();if(P._paper&&P._paper.imp)last=P._paper;
-    if(P.event&&CFG.ff!=='todo'){const e=EV.find(x=>x.id===P.event.id);if(e&&!e.prio&&P.event.id!=='diagnostico'){resolveEvent(Math.floor(Math.random()*P.event.opts.length),'Avance rápido');if(P._dx&&P.alive)setEvent(P,EV.find(x=>x.id==='diagnostico'));}}
-    if(!P.alive||P.event)break;}P._paper=P.event||!P.alive?null:last;save();sfx('year');render();pulseConquests();}
+

@@ -30,25 +30,7 @@ function V26G_FLOATERS(){
 
 /* ---------- 3) cuerpo completo (vista previa) ---------- */
 // look: bh altura (0 baja, 1 media, 2 alta), bk complexión (0 delgada, 1 media, 2 robusta), bm musculatura (0 baja, 1 media, 2 alta)
-function bodySVG(look,sex){
-  const L=look||{},F=(sex==='F');
-  const sk=(L.sk!=null&&typeof V26F_PAL!=='undefined'&&V26F_PAL.sk[L.sk])?V26F_PAL.sk[L.sk]:'#c98a5b';
-  const sh=(L.sh!=null&&typeof V26F_PAL!=='undefined'&&V26F_PAL.sh[L.sh])?V26F_PAL.sh[L.sh]:'#3d6ea8';
-  const bh=L.bh!=null?L.bh:1, bk=L.bk!=null?L.bk:1, bm=L.bm!=null?L.bm:1;
-  const hs=[0.9,1,1.08][bh], kb=[0.86,1,1.16][bk], mu=[0,3.5,7][bm];
-  const S=(F?15:19)*kb+mu, W=(F?10:12)*kb, H=(F?15.5:13.5)*kb, A=(4.2+mu*0.25)*kb, Lw=(F?6.2:7)*kb;
-  const pants='#2b3445';
-  return `<svg class="v26g-body" viewBox="0 0 100 200" aria-hidden="true"><g transform="translate(50 200) scale(1 ${hs}) translate(-50 -200)">`+
-    `<rect x="45" y="33" width="10" height="9" fill="${sk}"/>`+
-    `<ellipse cx="50" cy="23" rx="10.5" ry="12.5" fill="${sk}"/>`+
-    `<path d="M${50-S} 44 Q${50-S} 40 ${50-S+3} 40 L${50+S-3} 40 Q${50+S} 40 ${50+S} 44 L${50+S-2} 58 Q${50+W+2} 80 ${50+H} 118 L${50-H} 118 Q${50-W-2} 80 ${50-S+2} 58 Z" fill="${sh}"/>`+
-    `<line x1="${50-S+1}" y1="50" x2="${50-S-3}" y2="112" stroke="${sk}" stroke-width="${A}" stroke-linecap="round"/>`+
-    `<line x1="${50+S-1}" y1="50" x2="${50+S+3}" y2="112" stroke="${sk}" stroke-width="${A}" stroke-linecap="round"/>`+
-    `<line x1="${50-H*0.5}" y1="116" x2="${50-H*0.45}" y2="190" stroke="${pants}" stroke-width="${Lw*2}" stroke-linecap="round"/>`+
-    `<line x1="${50+H*0.5}" y1="116" x2="${50+H*0.45}" y2="190" stroke="${pants}" stroke-width="${Lw*2}" stroke-linecap="round"/>`+
-    `<ellipse cx="${50-H*0.45}" cy="194" rx="7" ry="3.5" fill="#222"/><ellipse cx="${50+H*0.45}" cy="194" rx="7" ry="3.5" fill="#222"/>`+
-    `</g></svg>`;
-}
+
 
 (function(){
   const css=`

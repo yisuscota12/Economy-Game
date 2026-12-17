@@ -35,3 +35,10 @@ Las cuatro intencionales (`bzCanOpen`, `conference`, `afterMonth`, `drawArmies`)
 ## Qué sigue
 
 Como las anteriores no se ejecutan nunca, **borrarlas no cambia el comportamiento**. Eso queda para una fase aparte, con la misma prueba de equivalencia que usamos antes: comparar la función activa antes y después, y las pruebas deterministas. No se borra nada en esta revisión.
+
+## Resultado de la eliminación
+
+- **Borradas 20 declaraciones muertas** en 9 archivos (`engine_v04`, `engine_v07`, `engine_v08`, `map.js`, `ui.js`, `ui_v04`, `ui_v07`, `ui_v08`, `ui_v26g`). Se verificó con el AST: 4.272 sentencias de nivel superior iguales en los 5 `<script>` del build, 20 quitadas, 0 agregadas.
+- **Conservada una: `bzCanOpen` en `engine_v14.js`.** En el build completo está muerta (la activa es `engine_v21a.js`), pero `bztest.js` carga solo hasta `engine_v16` y ahí es la única definición. Al quitarla, `bztest` fallaba con `ReferenceError`. Para no cambiar las expectativas de esa prueba, se dejó. Otra opción es que `bztest` cargue el build completo; eso cambia lo que prueba, así que no lo hice sin preguntar.
+- Pruebas: Vitest 2/2; `ec21test` y `nat23test` iguales a su salida guardada; todas las pruebas deterministas iguales salvo tiempos (`bztest` igual tras restaurar su función); `nk26test` sigue fallando igual que antes.
+- **Prueba de toque en iPhone:** falló de forma intermitente (3 veces en unas 14 corridas, en distintos momentos, incluida una tras reconstruir). En 5 corridas seguidas pasó. No se capturó la fila que falló, así que no está diagnosticado; hay que hacer que la prueba registre el toque que falla.

@@ -70,22 +70,11 @@ function useNat(it){if(P.nat<=0||!P.ruler||P.event)return;P.nat--;const n=natOf(
   if(isReal()&&it.vote&&n.gov==='democracia'&&!chance(congressVote(n))){r=`El congreso rechaza tu propuesta: “${it.t}”. (Apoyo en el congreso: ${Math.round(n.congress)} %)`;log(r,'bad');}
   else{r=it.fn();if(r)log(r);}
   n.stab=clamp(n.stab,0,100);n.approval=clamp(n.approval,3,95);fix(P);flushNews();save();render();}
-function doDeclare(t){useNat({fn:()=>{const n=natOf(P);declareWar(n.id,t);n.stab-=5;if(isReal())n.approval-=4;return null;}});}
+
 function doAlliance(t){useNat({fn:()=>{const n=natOf(P),T=G.nations[t];const c=clamp(.35+(power(n.id)>power(t)?.2:0)+P.s.influencia/400,.05,.9);if(chance(c)){n.allies.push(t);T.allies.push(n.id);return `${T.name} acepta la alianza.`;}return `${T.name} rechaza la alianza.`;}});}
-function doPeace(t){useNat({fn:()=>{const n=natOf(P),w=warBetween(n.id,t);if(!w)return null;const s=w.a===n.id?w.score:-w.score;const c=clamp(.3+s/200+.1*w.years,.05,.95);
-  if(chance(c)){if(s>=-20&&regionsOf(t).length){setTimeout(()=>conference(w,t),0);return `${G.nations[t].name} acepta negociar la paz.`;}makePeace(w);n.stab+=3;return `${G.nations[t].name} acepta la paz. No obtienes territorio.`;}return `${G.nations[t].name} rechaza la paz.`;}});}
+
 // Conferencia de paz: eliges qué provincias te quedas (deben tocar tu territorio o lo que ya elegiste)
-function conference(w,foe){const me=natOf(P).id,budget=peaceBudget(w,me);const chosen=[];
-  const draw=()=>{const opts=claimable(me,foe,chosen).sort((a,b)=>G.regions[b].pop-G.regions[a].pop).slice(0,40);
-    openSheet(`<h3>Conferencia de paz con ${G.nations[foe].name}</h3><div class="hint">Puedes reclamar ${budget} provincia(s); llevas ${chosen.length}. Solo provincias que toquen tu territorio o lo que ya elegiste. La capital enemiga cuesta estabilidad.</div>`+
-     (chosen.length?`<div class="sect">Elegidas</div>`+chosen.map(r=>`<div class="item"><span><div class="t">✓ ${RG[r].nm}</div><div class="s">${fmtPop(G.regions[r].pop)} hab.</div></span></div>`).join(''):'')+
-     `<button class="btn gold" id="cfOk" style="width:100%;margin:6px 0 10px">Firmar la paz${chosen.length?' y anexar '+chosen.length:''}</button>`+
-     `<div class="sect">Provincias disponibles</div>`+opts.map((r,i)=>`<button class="item" data-i="${i}" ${chosen.length>=budget?'disabled':''}><span><div class="t">${RG[r].nm}${RG[r].cap&&RG[r].n===foe?' ★ capital':''}</div><div class="s">${fmtPop(G.regions[r].pop)} hab. · PIB ${fmtN(G.regions[r].gdp)}</div></span></button>`).join(''),
-     b=>{b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const r=opts[+x.dataset.i];chosen.push(r);G.sel=r;centerOn(r,Math.min(vb.w,1400));draw();});
-      b.querySelector('#cfOk').onclick=()=>{const L=G.nations[foe];chosen.forEach(r=>{if(RG[r].cap&&r===capitalOf(foe))L.stab-=10;transfer(r,me);});checkGone(foe);if(G.wars.includes(w))makePeace(w,true);
-        log(chosen.length?`Firmas la paz con ${L.name} y anexas ${chosen.length} provincia(s): ${chosen.map(r=>RG[r].nm).join(', ')}.`:`Firmas la paz con ${L.name} sin anexar territorio.`,'big');
-        natOf(P).stab+=chosen.length?2:4;flushNews();save();closeSheet();render();};});};
-  draw();}
+
 
 /* ----- hojas ----- */
 function openSheetRaw(html,bind){$('sheetIn').innerHTML=html;$('ov').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;if(bind)bind($('sheetIn'));}

@@ -63,7 +63,7 @@ const fieldOf=nid=>{const n=G.nations[nid],d=N0[nid];if(!d)return 20000;return M
 const armiesOf=nid=>(G.armies||[]).filter(a=>a.o===nid);
 const soldiersOf=nid=>armiesOf(nid).reduce((s,a)=>s+a.n,0);
 const armyStr=a=>a.n*a.q*(.35+.65*a.m)*(.5+.5*a.s);
-function mpCap(n){return n.pop*(isReal()?.012:.02);}
+
 function ensureMP(n){if(n.mp==null)n.mp=mpCap(n)*.5;}
 function newArmy(nid,r,n,o){const a={id:G.aid++,o:nid,r,n:Math.round(n),max:Math.round(n),m:o&&o.m!=null?o.m:1,s:1,q:qualOf(nid),path:[],from:null};if(o&&o.train)a.train=o.train;G.armies.push(a);return a;}
 function spawnArmies(nid,foe){const n=G.nations[nid];if(!n||!n.alive)return;const tot=fieldOf(nid);ensureMP(n);

@@ -26,7 +26,7 @@ async function initMap(){
 /* v2.2b estilo pixel integral (Prueba 2): el lienzo del mapa se dibuja a 1 px por px CSS y el navegador lo agranda sin suavizar
    (image-rendering:pixelated). El grosor de las fronteras sigue igual en px CSS (uDpr usa el mismo factor). CFG.pxui='p2' lo activa. */
 function pxOn(){try{return CFG.pxui==='p2';}catch(e){return false;}}
-function mapDpr(){return pxOn()?1:Math.min(2,window.devicePixelRatio||1);}
+
 const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;
 uniform sampler2D uId,uRel,uLut,uOwn,uCoast;uniform float uFx;uniform vec2 uTex,uLutN,uView;uniform vec4 uVB;uniform float uSel,uMe,uDetail,uMix,uVec,uPulse,uRiv,uRlv,uT;varying vec2 v;
@@ -147,8 +147,7 @@ function updateLut(){const d=GLX.lutData,w=GLX.ownData,foes=foeSet();for(const i
   d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=foes.has(o)&&MMODE==='pol'?200:0;w[j]=ni&255;w[j+1]=ni>>8;w[j+2]=x.cq!=null&&G.year-x.cq<=1?255:(G.occ&&G.occ[id]?140:0);w[j+3]=255;}
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,GLX.lut);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,d);
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,GLX.own);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,w);}
-function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',/** @type {HTMLElement} */(b).dataset.mm===k));const md=MODES_MAP[k];
-  $('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';$('mLeg').style.display=md.lo?'block':'none';refreshMap();}
+
 function drawGL(){const cv=/** @type {HTMLCanvasElement} */($('glc'));const pb=pixB2Begin(cv);gl.viewport(0,0,pb?pb.w:cv.width,pb?pb.h:cv.height);const u=GLX.u;
   gl.uniform2f(u.view,pb?pb.w:cv.width,pb?pb.h:cv.height);gl.uniform4f(u.vb,vb.x,vb.y,vb.w,vb.h);
   gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.ut,performance.now()/1000);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);

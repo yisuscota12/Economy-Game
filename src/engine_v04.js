@@ -15,7 +15,7 @@ const provBonus=r=>{const x=G.regions[r];if(!x)return 0;let b=x.b?(.5*(x.b.carr|
 function canBuild(r,k){return bl(r,k)<BLD[k].max&&(!BLD[k].coast||RG[r].co);}
 function build(r,k){const x=G.regions[r];x.b=x.b||{};x.b[k]=(x.b[k]||0)+1;if(k==='hosp'||k==='esc')G.nations[x.o].stab=clamp(G.nations[x.o].stab+.5,0,100);}
 function aiBuild(n){if(playerRules(n.id)||!chance(.35))return;const rs=regionsOf(n.id);if(!rs.length)return;const r=pick(rs);const k=pick(Object.keys(BLD));if(canBuild(r,k))build(r,k);}
-function treasuryIncome(n){return n.gdp*.006*(isReal()?clamp(N0[n.id].tax/15,.5,1.6):1);}
+
 
 /* ----- inversiones personales y negocio propio ----- */
 const INV={neg:{n:'Negocio local (socio)',d:'Rinde según la economía de la provincia; 4 % de riesgo anual de quiebra'},inm:{n:'Propiedad / terreno',d:'Se revaloriza con la provincia y deja 3 % de renta al año'}};
