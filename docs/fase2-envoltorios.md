@@ -47,6 +47,8 @@ Cada versión envuelve la función anterior con una asignación `nombre = functi
 - No se editó ningún archivo de envoltorios.
 - Para eliminar estos errores habrá que elegir una estrategia (por ejemplo, declarar los nombres como `var` con tipo de función en `types/globals.d.ts`, o convertir cada cadena en un único objeto `hooks`). Eso se decide en el siguiente paso, con prueba de carga del juego.
 
-## Efecto colateral medido en el paso 2
+## Tipo de `$` (decisión final del paso 2)
 
-Al tipar `$` como `(id: string) => any` (en `src/ui.js`), desaparecen errores también en otros archivos, porque `$()` ya no devuelve `HTMLElement`. Total: 1,446 → 1,256 (−190). Desglose por código: TS2339 −138 (−15 en `ui.js`, −123 en otros archivos), TS2488 −31, TS2554 −15, TS2538 −2 (uno en `ui.js`), TS2345 −2, TS2322 −1, TS2363 −1 (en `ui.js`). Los −18 de `ui.js` son los que se corrigieron; los otros −172 vienen del cambio de `$`. Es una pérdida de comprobación en esos sitios, no un arreglo: si se quiere, se puede volver a tipar `$` como `HTMLElement` y anotar caso por caso.
+Primero se tipó `$` como `any`: `ui.js` quedó en 0, pero el total bajó 190 y 172 de esas bajas eran errores ajenos silenciados. Se revirtió. Ahora `$` es `HTMLElement & { [k: string]: any, disabled?: boolean }`: las propiedades expando y `disabled` siguen aceptadas, y el resto de la comprobación queda activa.
+
+Resultado: 1.446 → 1.387 (−59). Desglose: `ui.js` −18 (TS2339 −15, TS2538 −2, TS2363 −1); otros archivos −41 TS2339 (propiedades que el índice `[k: string]` aún admite). Ese −41 sigue siendo una pequeña pérdida de comprobación, aceptada a propósito.

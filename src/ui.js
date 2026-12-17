@@ -1,5 +1,5 @@
 /* ===== UI ===== */
-/** @type {(id: string) => any} */
+/** @type {(id: string) => HTMLElement & { [k: string]: any, disabled?: boolean }} */
 const $=id=>document.getElementById(id);
 const SAVE_KEY='imperioVida_v3';
 let lastR=null;
