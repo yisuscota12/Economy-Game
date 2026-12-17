@@ -1,6 +1,6 @@
 # Investigación: error insertBefore al abrir Ajustes
 
-Estado: 17 dic 2026. Solo documentación; no hay cambios en `src/`.
+Estado: 17 dic 2026. Corrección aplicada en `src/ui_v12b.js` (ver «Aplicada» al final).
 
 ## Síntoma
 
@@ -31,3 +31,7 @@ Inserta junto al primer `.item` dentro de su propio grupo. Probada en una copia:
 
 - El mismo patrón (`insertBefore` con referencia de `querySelector`) no aparece en otro sitio. Hay 30 usos de `insertBefore`; no todos se revisaron.
 - El cambio en `ui_v30a.js` (plegar) rompió supuestos de otros módulos que insertan junto a elementos de la hoja. Vale la pena revisar qué otras hojas se pliegan y qué insertan.
+
+## Aplicada
+
+Se cambió la línea de `ui_v12b.js` por la corrección propuesta. Verificación en el build real: Ajustes muestra 25 opciones y 0 errores; Vitest 2/2; prueba de toque en iPhone correcta; comparación estructural: solo cambia esa sentencia; chequeo de envolturas sin cambios (519). El orden de las opciones cambió (ahora cada una queda junto a las de su grupo); si se quiere otro orden, es una decisión de diseño aparte.

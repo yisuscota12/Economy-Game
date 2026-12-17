@@ -28,4 +28,4 @@ function showDialog(){const p=P;const V=dlgNode(p);if(!V){render();return;}const
 // ajuste: frecuencia de diálogos
 {const _ss=showSettings;showSettings=function(){_ss();const b=$('sheetIn');const x=document.createElement('button');x.className='item';const L={baja:'baja (~4 al año)',normal:'normal (~8 al año)',alta:'alta (~14 al año)'};
   x.innerHTML=`<span><div class="t">Diálogos con causa: ${L[CFG.dlg||'normal']}</div><div class="s">Cuántas conversaciones y situaciones interrumpen el reloj. Las causas (tu vida, tu país, tu historia con cada persona) deciden cuáles aparecen.</div></span>`;
-  x.onclick=()=>{CFG.dlg={baja:'normal',normal:'alta',alta:'baja'}[CFG.dlg||'normal'];saveCfg();showSettings();};const f=b.querySelector('.item');if(f)b.insertBefore(x,f);else b.append(x);};}
+  x.onclick=()=>{CFG.dlg={baja:'normal',normal:'alta',alta:'baja'}[CFG.dlg||'normal'];saveCfg();showSettings();};const f=b.querySelector('.item');if(f&&f.parentNode)f.parentNode.insertBefore(x,f);else b.append(x);};}
