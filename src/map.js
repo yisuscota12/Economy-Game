@@ -69,7 +69,7 @@ void main(){vec2 m=uVB.xy+v*uVB.zw;float px=uVB.z/uView.x;vec3 rel=texture2D(uRe
  if(me>0.)c=mix(c,vec3(1.,.78,.2),me);
  gl_FragColor=vec4(c,1.);}`;
 function initGL(idImg,relImg){
-  const cv=$('glc');gl=cv.getContext('webgl',{antialias:false,alpha:false})||cv.getContext('experimental-webgl');if(!gl)return false;
+  const cv=/** @type {HTMLCanvasElement} */($('glc'));gl=/** @type {WebGLRenderingContext} */(cv.getContext('webgl',{antialias:false,alpha:false})||cv.getContext('experimental-webgl'));if(!gl)return false;
   if(gl.getParameter(gl.MAX_TEXTURE_SIZE)<MW)return false;
   const hp=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!hp||hp.precision<20)return false;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
@@ -119,7 +119,7 @@ function updLines(L){if(!L)return;const foes=foeSet(),me=P&&P.alive?natOf(P).id:
   for(let i=0;i<L.A.length;i++){let k=0;const b=L.B[i];if(!b)k=2;else{const oa=G.regions[IDX2RID[L.A[i]]],ob=G.regions[IDX2RID[b]];if(oa&&ob&&oa.o!==ob.o)k=(me&&((oa.o===me&&foes.has(ob.o))||(ob.o===me&&foes.has(oa.o))))?3:1;}
     L.kinds.fill(k,L.start[i],L.start[i+1]);}
   gl.bindBuffer(gl.ARRAY_BUFFER,L.bK);gl.bufferSubData(gl.ARRAY_BUFFER,0,L.kinds);}
-function drawLines(det,L0){const cv=$('glc');const L=L0||((vb.w/cv.width>1.25&&GLX.linesLo)?GLX.linesLo:GLX.lines);if(!L)return;gl.useProgram(L.pr);gl.disableVertexAttribArray(GLX.pLoc);
+function drawLines(det,L0){const cv=/** @type {HTMLCanvasElement} */($('glc'));const L=L0||((vb.w/cv.width>1.25&&GLX.linesLo)?GLX.linesLo:GLX.lines);if(!L)return;gl.useProgram(L.pr);gl.disableVertexAttribArray(GLX.pLoc);
   gl.bindBuffer(gl.ARRAY_BUFFER,L.bPQ);gl.enableVertexAttribArray(L.lPQ);gl.vertexAttribPointer(L.lPQ,4,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,L.bS);gl.enableVertexAttribArray(L.lS);gl.vertexAttribPointer(L.lS,1,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,L.bK);gl.enableVertexAttribArray(L.lK);gl.vertexAttribPointer(L.lK,1,gl.FLOAT,false,0,0);
@@ -147,9 +147,9 @@ function updateLut(){const d=GLX.lutData,w=GLX.ownData,foes=foeSet();for(const i
   d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=foes.has(o)&&MMODE==='pol'?200:0;w[j]=ni&255;w[j+1]=ni>>8;w[j+2]=x.cq!=null&&G.year-x.cq<=1?255:(G.occ&&G.occ[id]?140:0);w[j+3]=255;}
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,GLX.lut);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,d);
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,GLX.own);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,w);}
-function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',b.dataset.mm===k));const md=MODES_MAP[k];
+function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',/** @type {HTMLElement} */(b).dataset.mm===k));const md=MODES_MAP[k];
   $('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';$('mLeg').style.display=md.lo?'block':'none';refreshMap();}
-function drawGL(){const cv=$('glc');const pb=pixB2Begin(cv);gl.viewport(0,0,pb?pb.w:cv.width,pb?pb.h:cv.height);const u=GLX.u;
+function drawGL(){const cv=/** @type {HTMLCanvasElement} */($('glc'));const pb=pixB2Begin(cv);gl.viewport(0,0,pb?pb.w:cv.width,pb?pb.h:cv.height);const u=GLX.u;
   gl.uniform2f(u.view,pb?pb.w:cv.width,pb?pb.h:cv.height);gl.uniform4f(u.vb,vb.x,vb.y,vb.w,vb.h);
   gl.uniform1f(u.mix,MODES_MAP[MMODE].mix);gl.uniform1f(u.riv,MMODE==='nat'?1:0);gl.uniform1f(u.fx,mapFx()&&GLX.coastImg?1:0);gl.uniform1f(u.rlv,mapFx()?1:0);gl.uniform1f(u.ut,performance.now()/1000);gl.uniform1f(u.pulse,PULSE.v);gl.uniform1f(u.sel,G.sel&&RG[G.sel]?RG[G.sel].i:-1);gl.uniform1f(u.me,P&&RG[P.r]?RG[P.r].i:-1);
   const tpp=vb.w/cv.width,det=clamp((2.2-tpp)/1.4,0,1);gl.uniform1f(u.det,det);gl.uniform1f(u.vec,GLX.lines?1:0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
@@ -210,7 +210,7 @@ function composeLite(){const {w,h,ids,rel,img}=LITE,o=img.data,foes=foeSet();con
     else if(nr!==id||nd!==id){r*=.8;g*=.8;b*=.8;}
     o[j]=r;o[j+1]=g;o[j+2]=b;o[j+3]=255;}
   LITE.off.getContext('2d').putImageData(img,0,0);}
-function drawLite(){const cv=$('lc'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#08141f';x.fillRect(0,0,cv.width,cv.height);
+function drawLite(){const cv=/** @type {HTMLCanvasElement} */($('lc')),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#08141f';x.fillRect(0,0,cv.width,cv.height);
   // recorta el rectángulo fuente a la imagen (Safari no acepta rectángulos fuera de rango)
   const sx0=Math.max(0,vb.x),sy0=Math.max(0,vb.y),sx1=Math.min(MW,vb.x+vb.w),sy1=Math.min(MH,vb.y+vb.h);if(sx1<=sx0||sy1<=sy0)return;
   const k=cv.width/vb.w;x.drawImage(LITE.off,sx0/2,sy0/2,(sx1-sx0)/2,(sy1-sy0)/2,(sx0-vb.x)*k,(sy0-vb.y)*k,(sx1-sx0)*k,(sy1-sy0)*k);
@@ -223,7 +223,7 @@ function decodeRoads(){const s=atob(ROADS_B64),u8=new Uint8Array(s.length);for(l
   for(let i=0;i<nA;i++){const p=new Float32Array(N[i]*2);let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let j=0;j<N[i];j++){const X=P[(q+j)*2]/16,Y=P[(q+j)*2+1]/16;p[j*2]=X;p[j*2+1]=Y;if(X<a)a=X;if(X>c)c=X;if(Y<b)b=Y;if(Y>d)d=Y;}q+=N[i];out.push({k:A[i],p,b:[a,b,c,d]});}return out;}
 /* ----- común ----- */
 function fitCanvas(){const w=wrap(),dpr=mapDpr();const cw=Math.round(w.clientWidth*dpr),ch=Math.round(w.clientHeight*dpr);
-  ['glc','lc'].forEach(id=>{const c=$(id);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}});
+  ['glc','lc'].forEach(id=>{const c=/** @type {HTMLCanvasElement} */($(id));if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}});
   const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;vb.h=vb.w*w.clientHeight/Math.max(1,w.clientWidth);vb.y=cy-vb.h/2;vb.x=cx-vb.w/2;}
 function setVB(){vb.w=clamp(vb.w,ZMIN,MW*1.1);vb.h=vb.w*wrap().clientHeight/Math.max(1,wrap().clientWidth);
   vb.x=clamp(vb.x,-vb.w*.4,MW-vb.w*.6);vb.y=clamp(vb.y,-vb.h*.4,MH-vb.h*.6);$('mapOv').setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);requestDraw();}
@@ -268,7 +268,7 @@ function drawOverlay(){
   const placed=[];
   const defs=el('defs',{},ov),gN=el('g',{},ov),gP=el('g',{},ov),gR=el('g',{},ov),gC=el('g',{},ov);let li=0;
   // nombres de país
-  const labs=natLabels().slice().sort((a,b)=>(b.o===me)-(a.o===me)||b.A-a.A);
+  const labs=natLabels().slice().sort((a,b)=>Number(b.o===me)-Number(a.o===me)||b.A-a.A);
   for(const lb of labs){const n=G.nations[lb.o];const name=n.name.split(' (')[0].toUpperCase(),nc=name.length;
     let f=Math.min(lb.wid*.42,lb.len/(nc*.78));const sc=f/u;if(sc<8.5){if(lb.o!==me)continue;f=8.5*u;}
     if(lb.len>vb.w*1.15)continue;const big=Math.min(f,64*u);const bx=lb.pts.map(p=>p[0]),by=lb.pts.map(p=>p[1]);const mnx=Math.min(...bx)-big*.5,mxx=Math.max(...bx)+big*.5,mny=Math.min(...by)-big*.6,mxy=Math.max(...by)+big*.6;
@@ -317,7 +317,7 @@ function mapWorld(cx,cy){const b=wrap().getBoundingClientRect();return {x:vb.x+(
   // ancla del arrastre: el punto del mundo bajo el dedo se queda bajo el dedo
   const anchor=p=>{anc={x:p.x,y:p.y,vx:vb.x,vy:vb.y};smp=[{t:performance.now(),x:p.x,y:p.y}];};
   const pinchStart=()=>{const [a,b]=[...pts.values()];const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;const m=mapWorld(cx,cy);pinch={d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),w:vb.w,mx:m.x,my:m.y};};
-  w.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom,.mmodes,.mleg,.mpop'))return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  w.addEventListener('pointerdown',e=>{if(/** @type {Element} */(e.target).closest('.zoom,.mmodes,.mleg,.mpop'))return;if(e.pointerType==='mouse'&&e.button!==0)return;
     mapInrStop();if(TW){cancelAnimationFrame(TW);TW=null;}pts.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});try{w.setPointerCapture(e.pointerId);}catch(_){}
     if(pts.size===1){mode='tap';anchor(pts.get(e.pointerId));}
     else if(pts.size===2){mode='pinch';pinchStart();}});
@@ -355,5 +355,5 @@ function mapWorld(cx,cy){const b=wrap().getBoundingClientRect();return {x:vb.x+(
 function zoomBy(f,anim){const cx=vb.x+vb.w/2,cy=vb.y+vb.h/2;const w=clamp(vb.w*f,ZMIN,MW*1.1),h=w*wrap().clientHeight/wrap().clientWidth;if(anim){tweenVB(cx-w/2,cy-h/2,w,240);return;}vb.w=w;vb.h=h;vb.x=cx-vb.w/2;vb.y=cy-vb.h/2;setVB();drawOverlay();}
 $('zIn').onclick=()=>zoomBy(.7,1);$('zOut').onclick=()=>zoomBy(1/.7,1);
 $('zReset').onclick=()=>{if(P)centerOn(P.r,1100,1);else tweenVB(0,0,MW);};
-document.querySelectorAll('.mmodes button').forEach(b=>b.onclick=e=>{e.stopPropagation();setMapMode(b.dataset.mm);});
+document.querySelectorAll('.mmodes button').forEach(b=>/** @type {HTMLElement} */(b).onclick=e=>{e.stopPropagation();setMapMode(/** @type {HTMLElement} */(b).dataset.mm);});
 $('zFull').onclick=()=>{document.body.classList.toggle('mapfull');fitCanvas();setVB();drawOverlay();};

@@ -5,7 +5,8 @@
   "description": "ECONOMY: simulador de vida y economía",
   "scripts": {
     "build": "node build.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
