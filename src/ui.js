@@ -1,4 +1,5 @@
 /* ===== UI ===== */
+/** @type {(id: string) => any} */
 const $=id=>document.getElementById(id);
 const SAVE_KEY='imperioVida_v3';
 let lastR=null;
@@ -28,7 +29,7 @@ function renderSel(){
   h+=(typeof provNatHTML==='function'?provNatHTML(G.sel):'')+natSelHTML(nat)+armySelHTML(G.sel);
   box.innerHTML=h;
   bindSel(box,nat);
-  box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>provAction(G.sel,b.dataset.pa));
+  /** @type {NodeListOf<HTMLElement>} */(box.querySelectorAll('[data-pa]')).forEach(b=>b.onclick=()=>provAction(G.sel,b.dataset.pa));
 }
 const STAT_UI=[['salud','Salud','#47c26b'],['felicidad','Felicidad','#f2c14e'],['inteligencia','Inteligencia','#5aa2f0'],['apariencia','Apariencia','#e07ad8'],['influencia','Influencia','#f08a4b']];
 const LG={ref:null,n:0};
@@ -63,7 +64,7 @@ function render(){
 }
 
 /* ----- acciones ----- */
-function useAct(fn,t){if(P.event||!P.alive)return;let dim=1,s0=null;if(typeof actCost==='function'){const c=actCost(t);if(!canAfford(t)){toast('⏳ Sin tiempo libre',`Esto toma ${c} días y te quedan ${Math.floor(P.ft)}. Avanza el reloj para recuperar tiempo.`);return;}P.ft-=c;syncActs(P);dim=actDim(P,t);s0=Object.assign({},P.s);}else{if(P.actions<=0)return;P.actions--;}const r=fn();if(s0&&dim<1)for(const k in s0)if(typeof P.s[k]==='number')P.s[k]=s0[k]+(P.s[k]-s0[k])*dim;if(r)log(r);fix(P);if(P.s.salud<=0)die(P.deathCause||'por problemas de salud');
+function useAct(fn,t){if(P.event||!P.alive)return;let dim=1,s0=null;if(typeof actCost==='function'){const c=actCost(t);if(!canAfford(t)){toast('⏳ Sin tiempo libre',`Esto toma ${c} días y te quedan ${Math.floor(P.ft)}. Avanza el reloj para recuperar tiempo.`);return;}P.ft-=/** @type {number} */(c);syncActs(P);dim=actDim(P,t);s0=Object.assign({},P.s);}else{if(P.actions<=0)return;P.actions--;}const r=fn();if(s0&&dim<1)for(const k in s0)if(typeof P.s[k]==='number')P.s[k]=s0[k]+(P.s[k]-s0[k])*dim;if(r)log(r);fix(P);if(P.s.salud<=0)die(P.deathCause||'por problemas de salud');
   if(P._dx&&!P.event){const e=EV.find(x=>x.id==='diagnostico');setEvent(P,e);}save();render();}
 function useNat(it){if(P.nat<=0||!P.ruler||P.event)return;P.nat--;const n=natOf(P);let r;
   if(isReal()&&it.vote&&n.gov==='democracia'&&!chance(congressVote(n))){r=`El congreso rechaza tu propuesta: “${it.t}”. (Apoyo en el congreso: ${Math.round(n.congress)} %)`;log(r,'bad');}
@@ -122,7 +123,7 @@ $('nMore').onclick=()=>{const real=isReal();openSheet(`<h3>Más</h3>
   <button class="item" id="mNew"><span><div class="t">Nueva partida</div><div class="s">Borra la partida guardada</div></span></button>`,b=>{
   b.querySelector('#mFam').onclick=showPeople;b.querySelector('#mAss').onclick=showAssets;b.querySelector('#mAch').onclick=showAch;b.querySelector('#mCfg').onclick=showSettings;b.querySelector('#mFin').onclick=showFinance;b.querySelector('#mSrc').onclick=showSources;b.querySelector('#mNew').onclick=()=>{closeSheet();showStart(true);};b.querySelector('#mLite').onclick=()=>{try{localStorage.setItem('imperioLite',mapMode==='gl'?'1':'0');}catch(e){}save();location.reload();};});};
 function achHTML(p){const got=ACH.filter(a=>p.ach.includes(a[0]));return `<div class="sect">Legado: ${legacy(p)} puntos</div>`+(p.amb?`<div class="hint">Ambición: ${AMB[p.amb].n} — ${p.ambOk?'cumplida en '+p.ambOk+' ✓':'no cumplida'}</div>`:'')+(got.length?`<div class="achs">${got.map(a=>`<span class="ach">🏅 ${a[1]}</span>`).join('')}</div>`:'<div class="hint">Sin logros en esta vida.</div>');}
-function showAch(){const p=P;openSheet(`<h3>Ambición y logros</h3>`+achHTML(p)+`<div class="sect">Todos los logros</div>`+ACH.map(a=>`<div class="item"><span><div class="t">${p.ach.includes(a[0])?'🏅':(G.ach&&G.ach[a[0]]?'🥈':'⬜')} ${a[1]}</div><div class="s">${a[2]}${!p.ach.includes(a[0])&&G.ach&&G.ach[a[0]]?' · lo logró un antepasado':''}</div></span></div>`).join(''));}
+function showAch(){const p=P;openSheet(`<h3>Ambición y logros</h3>`+achHTML(p)+`<div class="sect">Todos los logros</div>`+ACH.map(a=>`<div class="item"><span><div class="t">${p.ach.includes(a[0])?'🏅':(G.ach&&G.ach[/** @type {string} */(a[0])]?'🥈':'⬜')} ${a[1]}</div><div class="s">${a[2]}${!p.ach.includes(a[0])&&G.ach&&G.ach[/** @type {string} */(a[0])]?' · lo logró un antepasado':''}</div></span></div>`).join(''));}
 function showFamily(){const p=P;const row=(t,s,r)=>`<div class="item"><span><div class="t">${t}</div><div class="s">${s}</div></span>${r!=null?`<span class="r">Relación ${Math.round(r)}</span>`:''}</div>`;
   let h='<h3>Familia</h3>';
   h+='<div class="sect">Padres</div>'+(p.parents.map(x=>row(x.name,`${x.role} · ${x.alive?x.age+' años':'fallecido'}`,x.alive?x.rel:null)).join('')||'<div class="hint">—</div>');
