@@ -82,10 +82,7 @@ function bzMigrate(p){bzList(p).forEach(b=>{if(!b.r||!G.regions[b.r])b.r=p.r;if(
   Object.assign(b,{v14:1,k,t:bzTi(k),n:b.n||`${T.n} ${p.surname}`,br,st:T.st*br,pr:0,q:0,wg:0,mk:2,py:60,rep:50+((b.luck||1)-1)*40,cash:rv*.08*br,debt:0,assets:T.K*rv*br*.7,lc:0,comp:1,m:[],ya:[],_lv:b.lvl||0,luck:1});});}
 function bzDep(r,cat){const d=DEP[r];if(!d)return null;let best=null,bv=0;for(const k in d){if(RES0[k][5]!==cat&&!(cat==='met'&&(RES0[k][5]==='pre'||k==='coal'||k==='uran'))&&!(cat==='ene'&&(k==='oil'||k==='gas')))continue;
   if(cat==='ene'&&k!=='oil'&&k!=='gas')continue;const v=d[k]*resVal(k);if(v>bv){bv=v;best=k;}}return best;}
-function bzCanOpen(p,k,r){const T=BZ[BZK[k]];if(p.age<(k==='comida'?16:18))return 'Necesitas 18 años (16 para un puesto de comida).';if(p.prison)return 'Desde prisión no puedes abrir negocios.';
-  if(bzList(p).length>=MAXBZ)return `Ya tienes ${MAXBZ} empresas: vende o cierra una primero.`;if(T.ed&&!(p.edu&&(p.edu.degree||(p.edu.degrees||[]).length)))return 'Requiere estudios universitarios.';
-  if(T.out==='met'&&!bzDep(r,'met'))return 'En esta provincia no hay yacimientos minerales. Busca una con ⛏️ en el mapa de recursos.';
-  if(T.out==='ene'&&!bzDep(r,'ene'))return 'En esta provincia no hay petróleo ni gas.';if(warBetween(G.regions[r].o,natOf(p).id))return 'No puedes invertir en un país con el que estás en guerra.';return null;}
+
 function bzOpenCost(k,r){const T=BZ[BZK[k]];const rv=bzRv(T,r)*bzU(r);return {cap:T.K*rv,wc:rv*((1-T.gm)*1.5+T.L*2+T.rs)/12};}
 function bzOpen(p,k,r,loan){const err=bzCanOpen(p,k,r);if(err)return err;const T=BZ[BZK[k]];const {cap,wc}=bzOpenCost(k,r);const tot=cap+wc;const debt=loan?tot*.5:0;if(p.dinero<tot-debt)return `Te faltan ${fmt(tot-debt-p.dinero)}.`;
   p.dinero-=tot-debt;const res=T.out==='agr'?bzDep(r,'agr')||'corn':T.out?bzDep(r,T.out):null;
