@@ -35,3 +35,19 @@ Inserta junto al primer `.item` dentro de su propio grupo. Probada en una copia:
 ## Aplicada
 
 Se cambió la línea de `ui_v12b.js` por la corrección propuesta. Verificación en el build real: Ajustes muestra 25 opciones y 0 errores; Vitest 2/2; prueba de toque en iPhone correcta; comparación estructural: solo cambia esa sentencia; chequeo de envolturas sin cambios (519). El orden de las opciones cambió (ahora cada una queda junto a las de su grupo); si se quiere otro orden, es una decisión de diseño aparte.
+
+## Revisión de los otros usos de insertBefore (30 llamadas)
+
+Se clasificó cada llamada por la referencia que usa, y después se ejecutó en el build real.
+
+**Seguros** (la referencia es hijo del mismo padre, o el padre es el de la referencia): `firstChild`, `nextSibling`/`after` de un nodo del mismo contenedor, `parentNode.insertBefore`, `children[n]`, `parentElement`. Son la mayoría.
+
+**Dependientes de estado** (la referencia es `first`, `st`, `lt`, `rest`, `anchor`, `sect`, `ref`, o viene de `querySelector`): pueden fallar igual que el corregido si el elemento queda anidado en un grupo plegado. Están en ui_v11, ui_v12, ui_v13, ui_v14, ui_v15, ui_v15b, ui_v16, ui_v16c, ui_v17a, ui_v18a (L110), ui_v19b, ui_v20a, ui_v23d, ui_v24a (L103), ui_v25o y ui_v26s.
+
+**Prueba ejecutada en el build real:**
+- Se abrieron 49 hojas (`show*`) con `insertBefore` instrumentado. Ninguna produjo un fallo de `insertBefore`. Algunas lanzaron excepciones de estado (`showBizNew`, `showBuild`, `showFB`, `showEvent`) porque no había negocio, provincia ni evento seleccionados; no son de este tipo, pero esas rutas no quedaron cubiertas.
+- Se llamaron 28 funciones de disposición (`v3Place`, `v3Restore`, `lgCv`, `glsRoot`, `sbPut`, `dqUI`, `vsUI`, `tickerUI`, `applyTheme`, `v30Fold`, `renderView`, entre otras). Ninguna produjo un fallo de `insertBefore`. `v3Mark`, `v3ClkPrep` y `abMake` lanzaron excepciones de estado, no de `insertBefore`. `cpxDraw` y `v3Apply` no existen como globales.
+
+**Conclusión:** en los caminos que se pudieron ejecutar, no hay otro fallo de `insertBefore`. No es una garantía: las rutas dependientes de estado (negocio, provincia, evento, guerra) no se ejercitaron.
+
+**Recomendación preventiva (no aplicada):** cambiar a la misma forma de padre en ui_v18a.js:110 y ui_v24a.js:103, que buscan la referencia con `querySelector`. No hay evidencia de que fallen hoy.
