@@ -33,7 +33,7 @@ function v20Start(){const m=$('modal');if(!m||!m.classList.contains('on'))return
   const anchor=modesBox?(sectOf(modesBox)||modesBox):(m.querySelector('.hint')||m.querySelector('.gms'));
   if(anchor)anchor.parentNode.insertBefore(box,anchor);else go.parentNode.insertBefore(box,go);
   const inner=box.querySelector('.v20moi');
-  if(modesBox){const s=sectOf(modesBox),h=modesBox.nextElementSibling&&modesBox.nextElementSibling.classList.contains('hint')?modesBox.nextElementSibling:null;if(s)inner.appendChild(s);inner.appendChild(modesBox);if(h)inner.appendChild(h);}
+  if(modesBox){const s=sectOf(modesBox),h=/** @type {Element} */(modesBox).nextElementSibling&&/** @type {Element} */(modesBox).nextElementSibling.classList.contains('hint')?/** @type {Element} */(modesBox).nextElementSibling:null;if(s)inner.appendChild(s);inner.appendChild(modesBox);if(h)inner.appendChild(h);}
   {const s=sectOf(difsBox);if(s)inner.appendChild(s);inner.appendChild(difsBox);}
   const paint=()=>{mb.forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));db.forEach(b=>b.classList.toggle('on',b.dataset.d===S.dif));const lv=lvlFrom(S.mode,S.dif);
     box.querySelectorAll('.lv').forEach(b=>b.classList.toggle('on',b.dataset.lv===lv));const pz=box.querySelector('#v20pz');
@@ -147,7 +147,7 @@ function ezTipPaint(){let el=$('ezTip');const t=ezTip();const tc=$('topCard');if
     ezBankWarn(p,quiet);
     if(!quiet&&p.age>=8&&p.age%2===0&&typeof SABIAS!=='undefined'){const th=['eco','fin','pob','com','nat','geo'][(p.age/2)%6];const f=ezSabias(th);if(f)log(`💡 ¿Sabías que…? ${f[0]} (Fuente: ${f[1]})`,'news');}
   }catch(e){console.warn('v20 año',e);}};}
-const EZ_NM={bk:'🏦 Bancos y fondos',biz:'🏪 Mis empresas',bn:'💼 Bienes y negocios',mk:'📈 Bolsa de valores',fx:'💱 Monedas',svc:'🧑‍💼 Servicios',din:'👑 Dinastía y herencia',ord:'🎯 Órdenes rápidas'};
+/** @type {{ [k: string]: string }} */ const EZ_NM={bk:'🏦 Bancos y fondos',biz:'🏪 Mis empresas',bn:'💼 Bienes y negocios',mk:'📈 Bolsa de valores',fx:'💱 Monedas',svc:'🧑‍💼 Servicios',din:'👑 Dinastía y herencia',ord:'🎯 Órdenes rápidas'};
 function ezBankWarn(p,quiet){const acc=p.acc;if(!acc)return;const z=ezEnsure();const u=U(p);const di=bnkEnsure(natOf(p)).di;const cap=di?25*u:0;
   for(const id in acc){if(id==='P:own')continue;const b=bkInfo(id);if(!b)continue;const T=BTIER[b.t];const n=G.nations[b.n];const risk=T.fail*(bnkEnsure(n).cr>0?25:1)*(bankHealth(b)<30?3:1);
     const un=acc[id]-cap;if(un<=.5*u||risk<.004){continue;}const last=z.bw[id]||0;if(last&&Math.abs(acc[id]-last)<.2*last)continue;z.bw[id]=acc[id];
@@ -184,7 +184,7 @@ function glsMark(root,h){if(!root||!ezOn())return;const i=h.indexOf('<h3');const
     for(const [v,gi] of terms){if(used.has(gi))continue;const vl=v.toLocaleLowerCase();let k=lo.indexOf(vl);
       while(k>=0&&!cjk){const a=k?lo[k-1]:' ',b=lo[k+vl.length]||' ';if(!/[\p{L}\p{N}]/u.test(a)&&!/[\p{L}\p{N}]/u.test(b))break;k=lo.indexOf(vl,k+1);}
       if(k<0)continue;used.add(gi);cnt++;const sp=document.createElement('span');sp.className='gls';sp.dataset.g=gi;sp.setAttribute('data-noi18n','');sp.setAttribute('role','button');sp.textContent=tx.slice(k,k+v.length);
-      const rest=nd.splitText(k);rest.nodeValue=rest.nodeValue.slice(v.length);rest.parentNode.insertBefore(sp,rest);
+      const rest=/** @type {Text} */(nd).splitText(k);rest.nodeValue=rest.nodeValue.slice(v.length);rest.parentNode.insertBefore(sp,rest);
       sp.onclick=ev=>{ev.stopPropagation();const g=GLOS[+sp.dataset.g];toast('📖 '+g[0],g[1]);};break;}}}
 
 /* ---------- 8) ayuda ⓘ y Guía ---------- */

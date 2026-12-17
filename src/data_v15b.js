@@ -15,7 +15,7 @@ const MFUNDS=[{k:'mmf',n:'Fondo de dinero (deuda de corto plazo)',w:null,fee:.4,
  {k:'agr',n:'Fondo de crecimiento',w:{US:50,EM:30,JP:10,copper:10},fee:1.3,min:1,d:'Acciones del mundo: más rendimiento y más caídas'},{k:'cmd',n:'Fondo de materias primas',w:{oil:35,gold:35,copper:30},fee:1.2,min:1,d:'Petróleo, oro y cobre'},
  {k:'hedge',n:'Fondo de cobertura (hedge fund)',w:{oil:20,gold:20,JPY:-30,EM:30,US:30,BUS:30},fee:2,perf:20,min:100,d:'Estrategia macro con apalancamiento; cobra 2 % y 20 % de ganancias'}];
 /* ----- secretarías de Estado: clave, nombre, icono, qué mejora y directivas (costo en % del PIB del tesoro) ----- */
-const MINS=[
+/** @type {any[]} */ const MINS=[
  {k:'hac',n:'Hacienda',ic:'💰',d:'Recaudación y control del gasto',dir:[['Combate a la evasión fiscal',.1,'+8 % de recaudación por 3 años; −2 de aprobación'],['Reforma fiscal progresiva',.05,'+5 % de recaudación; −3 aprobación entre los más ricos']]},
  {k:'eco',n:'Economía',ic:'📈',d:'Crecimiento, inversión y comercio',dir:[['Atraer inversión extranjera',.15,'+0.4 % de crecimiento por 3 años'],['Apoyo a pequeñas empresas',.1,'+0.2 % de crecimiento y +felicidad']]},
  {k:'ene',n:'Energía',ic:'⚡',d:'Petróleo, gas, electricidad y minería',dir:[['Licitar campos petroleros y minas',.05,'+10 % de producción de recursos por 5 años'],['Transición a energías limpias',.2,'+felicidad, −dependencia del petróleo']]},
@@ -30,5 +30,5 @@ const MINS=[
  {k:'tra',n:'Trabajo',ic:'👷',d:'Empleo y salarios',dir:[['Aumento al salario mínimo',.02,'+felicidad; −0.1 % de crecimiento'],['Capacitación para el empleo',.08,'+0.1 % de crecimiento y +felicidad']]},
  {k:'tur',n:'Turismo',ic:'🏖️',d:'Promoción turística',dir:[['Campaña turística internacional',.03,'+20 % de turistas (hoteles, bares, joyerías) por 3 años']]},
  {k:'amb',n:'Medio Ambiente',ic:'🌳',d:'Recursos naturales y contaminación',dir:[['Reforestación nacional',.05,'+felicidad; menos desastres'],['Normas ambientales estrictas',.02,'+felicidad; −0.1 % de crecimiento']]}];
-const MINK={};MINS.forEach((m,i)=>MINK[m.k]=i);
+/** @type {{ [k: string]: number }} */ const MINK={};MINS.forEach((m,i)=>MINK[m.k]=i);
 const GOBR=['Analista','Jefe de departamento','Director de área','Director general','Subsecretario','Secretario'];

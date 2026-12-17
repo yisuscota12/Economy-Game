@@ -114,10 +114,10 @@ function abScan(){['selInfo','cmdBar'].forEach(id=>{const b=document.getElementB
 
 /* ---------- 4) ficha de provincia/ciudad: jerarquía ---------- */
 function selDecor(){try{const box=$('selInfo');if(!box)return;if(!G||!G.sel||!RG[G.sel]||!P||!G.regions[G.sel]){box.classList.remove('sil');return;}
-  if(box.querySelector('.sih'))return;const rid=G.sel,r=G.regions[rid];const lead=[];for(const n of [...box.childNodes]){if(n.nodeType===1&&n.tagName==='DIV')break;lead.push(n);}if(!lead.length)return;
+  if(box.querySelector('.sih'))return;const rid=G.sel,r=G.regions[rid];const lead=[];for(const n of [...box.childNodes]){if(n.nodeType===1&&/** @type {Element} */(n).tagName==='DIV')break;lead.push(n);}if(!lead.length)return;
   const hd=document.createElement('div');hd.className='sih';const tile=document.createElement('i');tile.className='sitl';tile.setAttribute('aria-hidden','true');hd.appendChild(tile);
-  const fl=lead.find(n=>n.nodeType===1&&n.tagName==='IMG');if(fl){fl.classList.add('sif');fl.style.height='';hd.appendChild(fl);}
-  const tt=document.createElement('div');tt.className='sit';const nm=lead.find(n=>n.nodeType===1&&n.tagName==='B');if(nm){nm.classList.add('sin');tt.appendChild(nm);}
+  const fl=lead.find(n=>n.nodeType===1&&/** @type {Element} */(n).tagName==='IMG');if(fl){/** @type {Element} */(fl).classList.add('sif');/** @type {Element} */(fl).style.height='';hd.appendChild(fl);}
+  const tt=document.createElement('div');tt.className='sit';const nm=lead.find(n=>n.nodeType===1&&/** @type {Element} */(n).tagName==='B');if(nm){/** @type {Element} */(nm).classList.add('sin');tt.appendChild(nm);}
   lead.forEach(n=>{if(n!==fl&&n!==nm)tt.appendChild(n);});hd.appendChild(tt);
   const pc=r.pop>0?r.gdp/r.pop:0;const ch=(i,v,c)=>`<span class="sic"${c?` style="color:${c}"`:''}>${i} <b>${v}</b></span>`;
   const ks=document.createElement('div');ks.className='sik';ks.innerHTML=ch('👥',fmtPop(r.pop))+ch('💰',fmtN(pc))+ch('😊',Math.round(r.hap),'rgb('+ramp(r.hap/100)+')');

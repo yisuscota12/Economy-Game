@@ -120,7 +120,7 @@ function tuBase0(nid){const R=TU_REAL[nid];if(R)return [R[0]*1e6,R[1]*1e9/(R[0]*
   const a=1.6e6*Math.pow(Math.max(.01,(d.pop||1e6)/2e7),.45)*clamp(Math.pow(pc/8000,.35),.35,2)*(tuCoast(nid)?1.15:.8);return [a,850*clamp(Math.pow(pc/12000,.25),.5,1.6),0];}
 function tuEnsure(nid){G.tu=G.tu||{};return G.tu[nid]||(G.tu[nid]={v:1,t:0,ga:0});}
 /** @type {any[][]} */ const TU_VISA=[['Libre',1.06],['Normal',1],['Estricto',.85]];
-const TU_TAX=[['Sin tasa',1,0],['Tasa baja',.98,.015],['Tasa alta',.94,.04]];
+/** @type {any[][]} */ const TU_TAX=[['Sin tasa',1,0],['Tasa baja',.98,.015],['Tasa alta',.94,.04]];
 // políticas (lo que decide un gobierno) y condiciones (guerra, sanciones, estabilidad)
 function tuPol(nid){const n=G.nations[nid];const T=(G.tu&&G.tu[nid])||{v:1,t:0};let k=0;regionsOf(nid).forEach(r=>{const R=G.np&&G.np[r];if(R&&typeof ntCvOn==='function'&&ntCvOn(R.aprot))k++;});
   const camp=n&&dvOn(n,'tur0')?1.12:1,visa=TU_VISA[T.v][1],tax=TU_TAX[T.t][1],air=Math.pow(aeRel(nid),.35),prot=1+Math.min(.06,.015*k);

@@ -35,6 +35,7 @@ interface HTMLElement {
   _h: any;
   _on: any;
   _adv: any;
+  _t: any;
 }
 
 // Datos que build.js inserta en imperio.html (ver build.js: FLAGS, TERR, CITY_RG, WORLD, FLAG_PNG).

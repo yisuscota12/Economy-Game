@@ -7,10 +7,10 @@ const FM_B=['para siempre','de cristal','sin retorno','del sur','en llamas','de 
 const FM_TIER=['independiente','nacional','grande','multinacional'];
 // alcance propio de la compañía (público que aporta su distribución), prestigio, anticipo relativo y regalías típicas por tamaño
 const FM_REACH=[1500,3e4,3e5,2e6],FM_ROY=[.22,.18,.16,.14],FM_ADV=[.15,.5,1.2,2.6],FM_YRS=[[1,2],[2,3],[2,4],[3,5]];
-const FM_PROMO=[['Sin promoción',0,1],['Promoción básica',.4,1.15],['Campaña fuerte',2,1.35],['Campaña global',9,1.6]]; // costo en múltiplos del presupuesto básico de la obra, alcance
+/** @type {any[][]} */ const FM_PROMO=[['Sin promoción',0,1],['Promoción básica',.4,1.15],['Campaña fuerte',2,1.35],['Campaña global',9,1.6]]; // costo en múltiplos del presupuesto básico de la obra, alcance
 const FM_BUD=['Modesta','Profesional','De gran escala'];
-const FM_VEN=[['foro pequeño',150,40,10],['teatro o club grande',2500,3e3,28],['arena',15e3,6e4,55],['estadio',6e4,7e5,85]]; // nombre, aforo, fans necesarios, precio US$
-const FM_TOUR=[['Regional',4,2e3,0],['Nacional',9,4e4,1],['Continental',14,6e5,2],['Mundial',22,5e6,3]]; // nombre, fechas, fans necesarios, recinto típico
+/** @type {any[][]} */ const FM_VEN=[['foro pequeño',150,40,10],['teatro o club grande',2500,3e3,28],['arena',15e3,6e4,55],['estadio',6e4,7e5,85]]; // nombre, aforo, fans necesarios, precio US$
+/** @type {any[][]} */ const FM_TOUR=[['Regional',4,2e3,0],['Nacional',9,4e4,1],['Continental',14,6e5,2],['Mundial',22,5e6,3]]; // nombre, fechas, fans necesarios, recinto típico
 const FM_WCITY=[['Nueva York','USA'],['Los Ángeles','USA'],['Chicago','USA'],['Miami','USA'],['Toronto','CAN'],['Ciudad de México','MEX'],['Monterrey','MEX'],['Bogotá','COL'],['Lima','PER'],['Santiago','CHL'],['Buenos Aires','ARG'],['São Paulo','BRA'],['Río de Janeiro','BRA'],
  ['Londres','GBR'],['París','FRA'],['Madrid','ESP'],['Barcelona','ESP'],['Berlín','DEU'],['Ámsterdam','NLD'],['Milán','ITA'],['Estocolmo','SWE'],['Varsovia','POL'],['Estambul','TUR'],['Dubái','ARE'],['Lagos','NGA'],['Johannesburgo','ZAF'],
  ['Bombay','IND'],['Bangkok','THA'],['Yakarta','IDN'],['Manila','PHL'],['Seúl','KOR'],['Tokio','JPN'],['Shanghái','CHN'],['Sídney','AUS']];

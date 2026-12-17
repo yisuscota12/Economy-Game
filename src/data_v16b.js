@@ -37,7 +37,7 @@ const CB_CORNER={box:[['sigue','Sigue el plan'],['pres','Sube la presión'],['di
 const CB_ORG=[['CMP','Consejo Mundial de Pugilismo','#2e9e4f'],['AGB','Asociación Global de Boxeo','#c9a227'],['FIP','Federación Internacional de Pugilismo','#c0392b'],['OMR','Organización Mundial del Ring','#2a6fdb']];
 const CB_LG=[['LMC','Liga Mundial de Combate','#d64545'],['AGP','Arena Global de Peleas','#7a5cff'],['CR','Circuito regional','#3aa17e']];
 // promotoras de box: [nombre, país sede, nivel 0 global / 1 nacional, factor de bolsas]
-const CB_PROM=[['Rango Alto Promociones','USA',0,1.3],['Golpe Maestro Sports','GBR',0,1.25],['Corona Dorada Promotions','USA',0,1.2],['Campeones Premier','USA',0,1.15],['Reina Promotions','GBR',0,1.1],
+/** @type {any[][]} */ const CB_PROM=[['Rango Alto Promociones','USA',0,1.3],['Golpe Maestro Sports','GBR',0,1.25],['Corona Dorada Promotions','USA',0,1.2],['Campeones Premier','USA',0,1.15],['Reina Promotions','GBR',0,1.1],
   ['Sol Naciente Boxing','JPN',1,1],['Promociones del Pacífico','MEX',1,1],['Estepa Boxing','KAZ',1,.95],['Tigre Asiático Promotions','PHL',1,.9],['Sotavento Box','ARG',1,.9]];
 // recintos por nivel (0 local, 1 nacional, 2 internacional)
 const CB_VEN2=[['Coliseo del Desierto','Las Vegas','USA'],['Arena Garden','Nueva York','USA'],['Estadio Real','Riad','SAU'],['Arena Támesis','Londres','GBR'],['Súper Arena','Tokio','JPN'],['Arena Azteca','Ciudad de México','MEX'],['Domo del Golfo','Abu Dabi','ARE'],['Arena Bahía','Manila','PHL']];

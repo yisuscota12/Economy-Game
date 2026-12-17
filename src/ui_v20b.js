@@ -56,7 +56,7 @@ SABIAS.push(
  ['El streaming genera cerca de dos tercios de los ingresos mundiales de la música grabada.','IFPI, 2025','fam']);
 
 /* ---------- 2) «¿Sabías que…?» en cada pantalla (todos los niveles) ---------- */
-const SB_SCR=[
+/** @type {any[][]} */ const SB_SCR=[
  ['bk',/^🏦 Bancos y fondos/,['fin']],
  ['mk',/^📈 /,['fin']],
  ['biz',/^🏪 Mis empresas|^Abrir negocio en/,['eco']],
@@ -110,7 +110,7 @@ const EZ_TABK={res:'res',prov:'prov',arm:'arm',eco:'ecoN',dip:'dip',war:'parte',
 function ezCardHTML(txt,th,id){const f=ezSabias(th);return `<div class="ezc" id="${id}"><div class="ezh"><span>🌱 Primera vez aquí</span><button class="ezx" data-ezok aria-label="Entendido">✕</button></div><p>${txt}</p>${f?`<div class="ezsb"><span>💡 </span><span>¿Sabías que…?</span> <span>${f[0]}</span> <small><span>Fuente:</span> <span>${f[1]}</span></small></div>`:''}<button class="btn" data-ezok>Entendido</button></div>`;}
 function ezTabCard(body,tab){if(!ezOn())return false;const z=ezEnsure();const k=EZ_TABK[tab];if(!k||!z.tips||!EZ_TXT[k]){V20B.vc=null;return false;}
   if(z.seen[k]&&V20B.vc!==k){return false;}z.seen[k]=1;V20B.vc=k;const w=document.createElement('div');w.innerHTML=ezCardHTML(EZ_TXT[k][1],EZ_TXT[k][0],'ezcv');const c=w.firstChild;body.insertBefore(c,body.firstChild);
-  c.querySelectorAll('[data-ezok]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();V20B.vc=null;c.remove();save();});return true;}
+  /** @type {Element} */(c).querySelectorAll('[data-ezok]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();V20B.vc=null;c.remove();save();});return true;}
 
 /* ---------- 4) glosario ampliado: 42 términos por categoría + buscador ---------- */
 const GLC=['Tu dinero','Bancos y crédito','Inversiones','Empresas','Economía del país','Gobierno e impuestos','Comercio y divisas'];
@@ -163,7 +163,7 @@ function glsRoot(root){if(!root||root.querySelector('.gls'))return;
     for(const [v,gi] of terms){if(used.has(gi))continue;const vl=v.toLocaleLowerCase();let k=lo.indexOf(vl);
       while(k>=0&&!cjk){const a=k?lo[k-1]:' ',b=lo[k+vl.length]||' ';if(!/[\p{L}\p{N}]/u.test(a)&&!/[\p{L}\p{N}]/u.test(b))break;k=lo.indexOf(vl,k+1);}
       if(k<0)continue;used.add(gi);cnt++;const sp=document.createElement('span');sp.className='gls';sp.dataset.g=gi;sp.setAttribute('data-noi18n','');sp.setAttribute('role','button');sp.textContent=tx.slice(k,k+v.length);
-      const rest=nd.splitText(k);rest.nodeValue=rest.nodeValue.slice(v.length);rest.parentNode.insertBefore(sp,rest);
+      const rest=/** @type {Text} */(nd).splitText(k);rest.nodeValue=rest.nodeValue.slice(v.length);rest.parentNode.insertBefore(sp,rest);
       sp.onclick=ev=>{ev.stopPropagation();const g=GLOS[+sp.dataset.g];toast('📖 '+g[0],g[1]);};break;}}}
 
 /* ---------- 5) Finanzas → «🔎 Por qué» ---------- */
@@ -211,7 +211,7 @@ function finWhyPut(b){if(!b||b.querySelector('.why'))return;const f=b.querySelec
       if((t==='res'||t==='eco')&&glsOn())setTimeout(()=>{try{glsRoot($('natBody'));}catch(x){}},40);}else V20B.vc=null;}catch(x){console.warn('v20b vista',x);}return r;};}
 
 /* ---------- 7) Fácil: retos cortos con su logro ---------- */
-const EZ_RET=[
+/** @type {any[][]} */ const EZ_RET=[
  ['cuenta','🏦','Abre tu primera cuenta de banco',p=>accValue(p)>0,null,'bk','Tasa de interés'],
  ['empleo','💼','Consigue tu primer empleo',p=>!!p.job||!!(p.career&&p.career.track),null,'car','Salario medio'],
  ['ahorro','💰','Ahorra un año de salario',p=>p.dinero+accValue(p)>=U(p),p=>(p.dinero+accValue(p))/U(p),'bk','Patrimonio'],
@@ -320,7 +320,7 @@ function lrnHTML(p){const L=lrnEnsure(p);const fill=(t,a)=>t.replace(/\{(\d)\}/g
   h+=`</div><p class="lrnt"><span>💡 Para tu próxima vida:</span> <span>${lrnTip(p)}</span></p></details>`;return h;}
 {const _sd=showDeath;showDeath=function(){try{if(P)lrnTrack(P);}catch(e){}_sd();try{const m=$('modal');if(!m||!P||m.querySelector('.lrnb'))return;const w=document.createElement('div');w.innerHTML=lrnHTML(P);const el=w.firstChild;
     const b=m.querySelector('button.opt');if(b)b.before(el);else m.appendChild(el);
-    el.querySelectorAll('[data-gl]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();const g=GLOS[+x.dataset.gl];if(g)toast('📖 '+g[0],g[1]);});}catch(e){console.warn('v20b fin',e);}};}
+    /** @type {Element} */(el).querySelectorAll('[data-gl]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();const g=GLOS[+x.dataset.gl];if(g)toast('📖 '+g[0],g[1]);});}catch(e){console.warn('v20b fin',e);}};}
 
 /* ---------- 11) render: retos; Ajustes → 🎓 Aprender ---------- */
 {const _r=render;render=function(...a){const r=_r(...a);try{if(G&&P){if(ezOn())ezRetCheck(v20bQuiet());ezRetPaint();}}catch(e){}return r;};}

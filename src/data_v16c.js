@@ -28,7 +28,7 @@ const FT_CT=[['Eurocopa','UEFA',24,6,4,0,4],['Copa América','CONMEBOL',16,4,0,0
 // posiciones y atributos del futbolista
 const FT_AT=['Velocidad','Técnica','Pase','Tiro','Defensa','Físico','Portería'];
 const FT_ATI=['⚡','🎩','🎯','🥅','🛡️','💪','🧤'];
-const FT_POS=[['POR','Portero',[0,.05,.1,0,.05,.15,.65],[0,0,0,0,0,0,0]],['DFC','Defensa central',[.1,.05,.1,0,.5,.25,0]],['LAT','Lateral',[.25,.12,.18,.03,.3,.12,0]],['MCD','Mediocampista defensivo',[.08,.14,.25,.05,.3,.18,0]],
+/** @type {any[][]} */ const FT_POS=[['POR','Portero',[0,.05,.1,0,.05,.15,.65],[0,0,0,0,0,0,0]],['DFC','Defensa central',[.1,.05,.1,0,.5,.25,0]],['LAT','Lateral',[.25,.12,.18,.03,.3,.12,0]],['MCD','Mediocampista defensivo',[.08,.14,.25,.05,.3,.18,0]],
   ['MC','Mediocampista',[.1,.25,.3,.12,.1,.13,0]],['EXT','Extremo',[.3,.3,.15,.18,.02,.05,0]],['DEL','Delantero',[.18,.2,.07,.4,.0,.15,0]]];
 // goles y asistencias esperados por 90 minutos según la posición (aproximados a las grandes ligas)
 const FT_GA=[[0,.01],[.04,.03],[.05,.12],[.07,.1],[.14,.18],[.3,.25],[.55,.15]];

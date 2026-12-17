@@ -68,10 +68,10 @@ const CB_MKT={box:{MEX:1.25,PHL:1.3,GBR:1.12,PRI:1.3,ARG:1.2,THA:1.2,KAZ:1.2,JPN
  mma:{BRA:1.3,USA:1,RUS:1.2,THA:1.1,NLD:1.1,POL:1.25,GBR:1,IRL:1.15,AUS:1.05,KAZ:1.1,MEX:1.05,JPN:1.1,KOR:1.05,CHN:1.05,FRA:1.05,ARE:1.3,SAU:1.3,CAN:1}};
 
 // Gimnasio propio: nombre, apertura (× salario medio anual), renta mensual (×), socios máximos, cuota mensual de referencia (×), entrenadores, peleadores, nivel para entrenar
-const CB_OG=[['Gimnasio de barrio',2.5,.05,60,.005,1,4,1],['Gimnasio profesional',8,.15,160,.009,3,8,2],['Centro de alto rendimiento',25,.42,320,.02,5,14,3]];
+/** @type {any[][]} */ const CB_OG=[['Gimnasio de barrio',2.5,.05,60,.005,1,4,1],['Gimnasio profesional',8,.15,160,.009,3,8,2],['Centro de alto rendimiento',25,.42,320,.02,5,14,3]];
 const CB_OGEQ=['Básico','Bueno','Profesional','De primer nivel'];
 // Promotora propia: nombre del nivel, costo (× salario medio anual), reputación mínima, aforo, renta del recinto (US$), producción (US$), precio base del boleto (US$)
-const CB_OP=[['Promotora local',4,0,2500,5000,3000,15],['Promotora nacional',15,40,10000,40000,30000,35],['Promotora internacional',60,70,20000,300000,250000,90]];
-const CB_TV=[['Sin televisión',0],['Transmisión local por internet',15000],['Canal nacional',150000],['Cadena internacional',1000000]]; // derechos por función en US$ (× mercado × reputación)
-const CB_TK=[['Barato',.65],['Normal',1],['Caro',1.6]];
+/** @type {any[][]} */ const CB_OP=[['Promotora local',4,0,2500,5000,3000,15],['Promotora nacional',15,40,10000,40000,30000,35],['Promotora internacional',60,70,20000,300000,250000,90]];
+/** @type {any[][]} */ const CB_TV=[['Sin televisión',0],['Transmisión local por internet',15000],['Canal nacional',150000],['Cadena internacional',1000000]]; // derechos por función en US$ (× mercado × reputación)
+/** @type {any[][]} */ const CB_TK=[['Barato',.65],['Normal',1],['Caro',1.6]];
 const CB_PRN=['Golpe','Furia','Corona','Titán','Tormenta','Leyenda','Puño','Fénix','Arena','Campeones'];
