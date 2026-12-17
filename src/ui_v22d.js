@@ -58,7 +58,7 @@ function ctyWins(x,sx,sy,h,T,H,inset,rnd,out,gap){const w=T/2-inset,oy=sy+inset/
     const yr=oy+H-inset-1-Math.floor(i/2)-h+y;x.fillRect(sx+i,yr,1,1);if(rnd()<.45)out.push([sx+i,yr]);}}
 function ctyBuild(I,vr){const T=CTY.T,H=CTY.H,M=ctyGen(I,vr),N=M.N,rnd=M.rnd;let mh=12;for(const h of M.hg)mh=Math.max(mh,h);
   const W=N*T+8,Hh=N*H+mh+16,ox=W/2,oy=mh+10;const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');x.imageSmoothingEnabled=false;return [c,x];};
-  const [cg,xg]=mk(),[cb,xb]=mk();const lights=[],chim=[],roads=[],water=[];
+  const [cg,xg]=/** @type {[HTMLCanvasElement, CanvasRenderingContext2D]} */(mk()),[cb,xb]=/** @type {[HTMLCanvasElement, CanvasRenderingContext2D]} */(mk());const lights=[],chim=[],roads=[],water=[];
   const clim=I.win&&(I.clim==='f'||I.elev===2)?'w':(CTY_PAL.gr[I.clim]?I.clim:'');const gc=CTY_PAL.gr[clim];
   const at=(i,j)=>[ox+(i-j)*T/2,oy+(i+j)*H/2];
   for(let s=0;s<=2*(N-1);s++)for(let i=Math.max(0,s-N+1);i<=Math.min(N-1,s);i++){const j=s-i,k=j*N+i,t=M.g[k],h=M.hg[k],v=M.cl[k];const [sx,sy]=at(i,j);

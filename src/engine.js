@@ -585,7 +585,7 @@ function careerOptions(){
     add('Carreras hacia el poder','Alistarte en el ejército',`Recluta · ${fmt(TRACKS.militar.k[0]*W(p,'0'))}/año · Salud 50+`,p.s.salud>=50,()=>{p.career={track:'militar',rank:0,years:0};return 'Te alistas como Recluta.';});
     add('Carreras hacia el poder','Empezar en negocios',`Empleado · ${fmt(W(p,'4'))}/año`,true,()=>{p.career={track:'negocios',rank:0,years:0};p.bizK=null;return 'Consigues un puesto de Empleado.';});
     const ue=N0[regOf(p).w0].unemp/100;
-    JOBS.forEach(j=>{const rq=j.req||{};const ok=(!rq.degree||(rq.degree==='*'?!!p.edu.degree:p.edu.degree===rq.degree))&&(!rq.inteligencia||p.s.inteligencia>=rq.inteligencia)&&(!rq.salud||p.s.salud>=rq.salud);
+    JOBS.forEach(j=>{const rq=/** @type {any} */(j.req||{});const ok=(!rq.degree||(rq.degree==='*'?!!p.edu.degree:p.edu.degree===rq.degree))&&(!rq.inteligencia||p.s.inteligencia>=rq.inteligencia)&&(!rq.salud||p.s.salud>=rq.salud);
       const req=rq.degree?(rq.degree==='*'?'Título universitario':`Título de ${rq.degree}`):rq.inteligencia?'Inteligencia '+rq.inteligencia+'+':rq.salud?'Salud '+rq.salud+'+':'Sin requisitos';
       add('Empleos',j.name,`${fmt(W(p,j.o)*j.k)}/año · ${req}`,ok,()=>{if(chance(clamp(.85-ue*(isReal()?2.5:1),.3,.9))){p.job={name:j.name,o:j.o,k:j.k,bonus:1};return `Te contratan como ${j.name}.`;}return (isReal()?`No te contratan como ${j.name} (desempleo en el país: ${pct(ue*100)}).`:`No te contratan como ${j.name}.`);});});
   }

@@ -13,7 +13,8 @@ const FC={
  chef:{n:'Cocina',ic:'👨‍🍳',at:'inteligencia',usd:.9,web:.05,aw:'Estrellas de la Guía Gourmet',obra:['Crear platillos nuevos','Grabar un programa de cocina'],show:'Cena de autor',sp:0},
  dj:{n:'DJ y producción',ic:'🎧',at:'inteligencia',usd:1,web:.15,aw:'Top 100 DJs del mundo',obra:['Producir un track','Producir un EP'],show:'Set en club',sp:0}};
 // equipo: entrenador (calidad-precio: costo anual en salarios medios, eficacia) y agente (comisión, alcance)
-const COACH=[['Gratis (centro comunitario)',0,.6],['Regular',.3,1],['Profesional',1.5,1.7],['Élite',6,2.4]],AGENT=[['Sin agente',0,1],['Agente local',.10,1.15],['Agencia nacional',.15,1.4],['Agencia internacional',.20,1.8]];
+/** @type {any[][]} */ const COACH=[['Gratis (centro comunitario)',0,.6],['Regular',.3,1],['Profesional',1.5,1.7],['Élite',6,2.4]];
+/** @type {any[][]} */ const AGENT=[['Sin agente',0,1],['Agente local',.10,1.15],['Agencia nacional',.15,1.4],['Agencia internacional',.20,1.8]];
 const FTIT=['Desconocido','Promesa','Figura local','Figura nacional','Estrella','Estrella internacional','Leyenda'];
 const FUT_TEAMS=['Club amateur','Equipo de segunda división','Equipo de primera división','Club grande de la liga','Club gigante de Europa'];
 const FUT_SAL=[3e3,2.5e4,1.5e5,1.2e6,8e6],FUT_FANS=[2e3,4e4,6e5,6e6,6e7];

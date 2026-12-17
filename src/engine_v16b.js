@@ -121,7 +121,7 @@ function cbSync(p){const f=p.fc,c=f.cb;f.sk=+(c.at.reduce((s,v)=>s+v,0)/c.at.len
 function cbAtEff(p){const c=p.fc.cb;return c.at.map((v,i)=>clamp(Math.round(v-(i===4?c.dmg*.5:0)+(c.dope&&(i===0||i===3)?5:0)),5,99));}
 
 /* ----- gimnasios ----- */
-const CB_GT=[['Comunitario',0,.7,.3],['De barrio',.25,1,.5],['Profesional',1.2,1.35,.7],['Alto rendimiento',4,1.6,.85],['Campamento de élite',0,1.8,1]]; // nombre, costo anual (salarios medios), eficacia, sparring
+/** @type {any[][]} */ const CB_GT=[['Comunitario',0,.7,.3],['De barrio',.25,1,.5],['Profesional',1.2,1.35,.7],['Alto rendimiento',4,1.6,.85],['Campamento de élite',0,1.8,1]]; // nombre, costo anual (salarios medios), eficacia, sparring
 function cbGymsGen(p){const c=p.fc.cb,sp=cbSp(p);const n=natOf(p);const city=RG[p.r].nm,cap=RG[capitalOf(n.id)]?RG[capitalOf(n.id)].nm:city;const cu=cultOf(n.id);
   const coach=()=>{const sx=chance(.85)?'M':'F';return {name:rndFirst(sx,cu)+' '+rndSur(cu),sex:sx,age:RI(38,70),tr:pick(['honesto','leal','generoso','ambicioso','codicioso','rencoroso'])};};
   const box=sp==='box';const ex=box?[['Campamento de altura en las montañas de California','USA'],['Gimnasio histórico de la Ciudad de México','MEX'],['Academia de box de Sheffield','GBR']]:[['Academia Cumbre de Albuquerque','USA'],['Equipo Jaguar de Río de Janeiro','BRA'],['Centro de lucha de Majachkalá','RUS']];

@@ -119,7 +119,8 @@ function tuW0(){if(TUS.w0)return TUS.w0;let s=0;for(const k in N0)s+=N0[k].gdp||
 function tuBase0(nid){const R=TU_REAL[nid];if(R)return [R[0]*1e6,R[1]*1e9/(R[0]*1e6),1];const d=N0[nid]||{};const pc=(d.gdp||1e9)/Math.max(1,d.pop||1e6);
   const a=1.6e6*Math.pow(Math.max(.01,(d.pop||1e6)/2e7),.45)*clamp(Math.pow(pc/8000,.35),.35,2)*(tuCoast(nid)?1.15:.8);return [a,850*clamp(Math.pow(pc/12000,.25),.5,1.6),0];}
 function tuEnsure(nid){G.tu=G.tu||{};return G.tu[nid]||(G.tu[nid]={v:1,t:0,ga:0});}
-const TU_VISA=[['Libre',1.06],['Normal',1],['Estricto',.85]],TU_TAX=[['Sin tasa',1,0],['Tasa baja',.98,.015],['Tasa alta',.94,.04]];
+/** @type {any[][]} */ const TU_VISA=[['Libre',1.06],['Normal',1],['Estricto',.85]];
+const TU_TAX=[['Sin tasa',1,0],['Tasa baja',.98,.015],['Tasa alta',.94,.04]];
 // políticas (lo que decide un gobierno) y condiciones (guerra, sanciones, estabilidad)
 function tuPol(nid){const n=G.nations[nid];const T=(G.tu&&G.tu[nid])||{v:1,t:0};let k=0;regionsOf(nid).forEach(r=>{const R=G.np&&G.np[r];if(R&&typeof ntCvOn==='function'&&ntCvOn(R.aprot))k++;});
   const camp=n&&dvOn(n,'tur0')?1.12:1,visa=TU_VISA[T.v][1],tax=TU_TAX[T.t][1],air=Math.pow(aeRel(nid),.35),prot=1+Math.min(.06,.015*k);
@@ -153,8 +154,8 @@ function tuSet(nid,f,v){const T=tuEnsure(nid);T[f]=v;TUS.v++;const n=G.nations[n
 const tuPct=v=>(v>=0?'+':'−')+Math.abs(Math.round(v*100))+' %';
 
 /* ===================== 2) EMPRESAS ESTATALES ===================== */
-const SE_SZ=[['Pequeña',.0003],['Mediana',.001],['Grande',.003]];   // capital inicial como fracción del PIB del país
-const SE_BUD=[['Bajo',0,-.03],['Normal',.03,-.005],['Alto',.06,.02]];  // [nombre, fracción del capital al año, cambio de eficiencia al año]
+/** @type {any[][]} */ const SE_SZ=[['Pequeña',.0003],['Mediana',.001],['Grande',.003]];   // capital inicial como fracción del PIB del país
+/** @type {any[][]} */ const SE_BUD=[['Bajo',0,-.03],['Normal',.03,-.005],['Alto',.06,.02]];  // [nombre, fracción del capital al año, cambio de eficiencia al año]
 const SE_NM={petrolera:'Petróleos Nacionales',mina:'Minera Nacional',aerocarga:'Aerolínea Nacional de Carga',naviera:'Naviera Nacional',transporte:'Ferrocarriles y Carga del Estado',
   taxis:'Transporte Urbano del Estado',financiera:'Banco Nacional de Fomento',fabrica:'Industrias del Estado',hotel:'Hoteles del Estado',constructora:'Constructora del Estado',
   inmobiliaria:'Vivienda del Estado',clinica:'Clínicas del Estado',farmacia:'Farmacias del Bienestar',granja:'Granjas del Estado',rancho:'Ganadera del Estado',software:'Tecnologías del Estado',
