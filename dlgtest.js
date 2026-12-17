@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/';
 const files='engine,engine_v04,events_v05,events_v06,engine_v07,engine_v08,events_v08,engine_v09,engine_v10,engine_v11,engine_v12,engine_v12b,data_v13,engine_v13,data_v14,engine_v14,data_v15,engine_v15,data_v15b,engine_v15b,engine_v16'.split(',');
 const ctx={MAP:JSON.parse(fs.readFileSync(D+'raw/map2.json')),WORLD:JSON.parse(fs.readFileSync(D+'raw/world.json')),TERR:JSON.parse(fs.readFileSync(D+'raw/terr.json')),SPLIT:JSON.parse(fs.readFileSync(D+'raw/split.json')),console,Math,JSON,Object,Array,Set,Map,String,Number,isFinite};
-vm.createContext(ctx);vm.runInContext(files.map(f=>fs.readFileSync(D+'src/'+f+'.js','utf8')).join('\n')+'\n;this.A={newWorld,ensureIdeoAll,newPlayer,clockAdvance,dlgNode,dlgChoose,dlgNext,resolveEvent,setupLeader,ensureClock,MCUM,monthOfDay,get G(){return G},set G(v){G=v},get P(){return P},set P(v){P=v},DLG};',ctx);
+vm.createContext(ctx);require('./pruebas_det.js').fijar(vm,ctx,+((process.argv.find(a=>a.startsWith('seed='))||'seed=7').split('=')[1]));vm.runInContext(files.map(f=>fs.readFileSync(D+'src/'+f+'.js','utf8')).join('\n')+'\n;this.A={newWorld,ensureIdeoAll,newPlayer,clockAdvance,dlgNode,dlgChoose,dlgNext,resolveEvent,setupLeader,ensureClock,MCUM,monthOfDay,get G(){return G},set G(v){G=v},get P(){return P},set P(v){P=v},DLG};',ctx);
 const A=ctx.A;const args=Object.fromEntries(process.argv.slice(2).map(a=>a.split('=')));const N=+(args.n||6),Y=+(args.years||40);
 const cnt={},errs=[];let tot=0,yrs=0;const t0=Date.now();
 for(let i=0;i<N;i++){A.G=A.newWorld(args.mode||'realista');A.ensureIdeoAll();const ids=['MEX','USA','DEU','IND','NGA','BRA'];const nid=ids[i%ids.length];

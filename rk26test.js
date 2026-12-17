@@ -9,7 +9,7 @@ const ctx={MAP:JSON.parse(fs.readFileSync(D+'raw/map2.json')),WORLD:JSON.parse(f
   CITIES:JSON.parse(fs.readFileSync(D+'raw/cities.json')),CITY_RG:JSON.parse(fs.readFileSync(D+'raw/city_rg.json')),
   console,Math:Object.create(Math),JSON,Object,Array,Set,Map,String,Number,isFinite,Float32Array,Float64Array,Int16Array,Int32Array,Uint8Array,Uint16Array,Date};
 ctx.Math.random=()=>{s0=(s0*1103515245+12345)%2147483648;return s0/2147483648;};
-vm.createContext(ctx);vm.runInContext(files.concat(['src/ui_v26b.js']).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+'\n;this.X=function(s){return eval(s);};',ctx);const X=ctx.X;
+vm.createContext(ctx);require('./pruebas_det.js').fijar(vm,ctx,+((process.argv.find(a=>a.startsWith('seed='))||'seed=7').split('=')[1]));vm.runInContext(files.concat(['src/ui_v26b.js']).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+'\n;this.X=function(s){return eval(s);};',ctx);const X=ctx.X;
 X(`G=newWorld('${mode}');ensureIdeoAll();`);const rs=X(`Object.keys(G.regions).filter(x=>G.regions[x].o==='MEX').sort((a,b)=>G.regions[b].pop-G.regions[a].pop)`);
 X(`P=newPlayer({first:'Prueba',surname:'Ranking',sex:'F',r:'${rs[0]}',age:0});P.age=30;G.day=0;ensureV14();dlgRoll=function(){return 0};`);
 const adv=m=>{for(let i=0;i<m;i++)X(`ensureClock();clockAdvance(31,{});P.event=null;P.dlg=null;P.alive=true;P.age=30;P.s.salud=90;`);};

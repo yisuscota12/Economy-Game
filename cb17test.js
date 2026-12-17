@@ -3,7 +3,7 @@
 const fs=require('fs'),vm=require('vm');const D=__dirname+'/';
 const files='engine,engine_v04,events_v05,events_v06,engine_v07,engine_v08,events_v08,engine_v09,engine_v10,engine_v11,engine_v12,engine_v12b,data_v13,engine_v13,data_v14,engine_v14,data_v15,engine_v15,data_v15b,engine_v15b,data_v16,engine_v16,data_v16b,engine_v16b,data_v17r,engine_v17r'.split(',');
 const ctx={MAP:JSON.parse(fs.readFileSync(D+'raw/map2.json')),WORLD:JSON.parse(fs.readFileSync(D+'raw/world.json')),TERR:JSON.parse(fs.readFileSync(D+'raw/terr.json')),SPLIT:JSON.parse(fs.readFileSync(D+'raw/split.json')),console,Math,JSON,Object,Array,Set,Map,String,Number,isFinite};
-vm.createContext(ctx);vm.runInContext(files.map(f=>fs.readFileSync(D+'src/'+f+'.js','utf8')).join('\n')+'\n;this.X=function(s){return eval(s);};',ctx);
+vm.createContext(ctx);require('./pruebas_det.js').fijar(vm,ctx,+((process.argv.find(a=>a.startsWith('seed='))||'seed=7').split('=')[1]));vm.runInContext(files.map(f=>fs.readFileSync(D+'src/'+f+'.js','utf8')).join('\n')+'\n;this.X=function(s){return eval(s);};',ctx);
 const X=ctx.X;const args=Object.fromEntries(process.argv.slice(2).map(a=>a.split('=')));const Y=+(args.years||14),nid=args.c||'MEX',k=args.k||'box',neg=+(args.neg||0);
 const out={errores:[],linea:[],amateur:{},escuela:{},negocios:[]};const E=(t,f)=>{try{return f();}catch(e){out.errores.push(t+': '+e.message+' '+(e.stack||'').split('\n')[1]);return null;}};
 X(`G=newWorld('realista');ensureIdeoAll();`);const rs=X(`Object.keys(G.regions).filter(x=>G.regions[x].o==='${nid}').sort((a,b)=>G.regions[b].pop-G.regions[a].pop)`);

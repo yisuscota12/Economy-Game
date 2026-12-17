@@ -6,7 +6,7 @@ const src = fs.readFileSync(__dirname + '/src/engine.js', 'utf8') + '\n' + fs.re
 const TERR = JSON.parse(fs.readFileSync(__dirname + '/raw/terr.json'));
 const SPLIT = JSON.parse(fs.readFileSync(__dirname + '/raw/split.json'));
 const ctx = { MAP, WORLD, TERR, SPLIT, console, Math, JSON, Object, Array, Set, Map, String, Number, isFinite };
-vm.createContext(ctx);
+vm.createContext(ctx);require('./pruebas_det.js').fijar(vm,ctx,+((process.argv.find(a=>a.startsWith('seed='))||'seed=7').split('=')[1]));
 vm.runInContext(src + '\n;this.api={invest,build,canBuild,bldCost,interactions,allPeople,BLD,BIZT,sellInv,get G(){return G},set G(v){G=v},get P(){return P},set P(v){P=v},newWorld,newPlayer,packG,unpackG,migrateSplit,ageUp,resolveEvent,personalActions,careerOptions,natActions,financeOptions,continueAsHeir,heir,natOf,U,grossIncome,netIncome,taxOf,livingCost,mortQ,regionsOf,fix,die,isReal,invalidate,useAct:null,warsOf,N0,RG,fmt,annex,congressVote,monthTick,syncMando,mandoActive,hasCommand,acceptOffer,rejectOffer,answerCall,dipActions,declareWar,neighborsOf,canDeclare};', ctx);
 const A = ctx.api;
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
