@@ -100,7 +100,7 @@ function lgOn(){try{return CFG.lgv!==0;}catch(e){return true;}}
 function lgCv(){if(LGD.cv&&LGD.cv.isConnected)return LGD.cv;const w=$('mapWrap');if(!w)return null;const c=document.createElement('canvas');c.id='lgc';const ov=$('mapOv');if(ov&&ov.parentNode===w)w.insertBefore(c,ov);else w.appendChild(c);LGD.cv=c;return c;}
 function lgBtn(){const b=document.querySelector('.mmodes button.lgt');if(!b)return;const on=lgOn();b.classList.toggle('lgon',on);b.setAttribute('aria-pressed',on?'true':'false');/** @type {HTMLElement} */(b).title=on?'Envíos (tocar para ocultar)':'Envíos (tocar para mostrar)';}
 (function(){const mm=document.querySelector('.mmodes');if(!mm||mm.querySelector('.lgt'))return;const x=document.createElement('button');x.className='lgt';x.textContent='🚢';
-  x.onclick=e=>{e.stopPropagation();CFG.lgv=lgOn()?0:1;saveCfg();lgBtn();lgKick();};const lt=mm.querySelector('.v3lt');if(lt)mm.insertBefore(x,lt);else mm.appendChild(x);lgBtn();})();
+  x.onclick=e=>{e.stopPropagation();CFG.lgv=lgOn()?0:1;saveCfg();lgBtn();lgKick();};const lt=mm.querySelector('.v3lt');if(lt&&lt.parentNode)lt.parentNode.insertBefore(x,lt);else mm.appendChild(x);lgBtn();})();
 // rejilla de agua (4 px) sacada del mapa de identificadores + canales y estrechos abiertos a mano
 const LG_SS=4,LG_CAN=[[2399.2,618,2403.5,640],[2350.4,486,2350.4,500],[1143,900,1148,910],[2526,842,2548,864]];
 function lgSea(){if(LGD.sea)return LGD.sea;if(typeof IDS==='undefined'||!IDS)return null;const S=LG_SS,GW=Math.ceil(MW/S),GH=Math.ceil(MH/S),g=new Uint8Array(GW*GH);

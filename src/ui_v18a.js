@@ -107,7 +107,7 @@ function showRename(cat){if(!G||!P)return;if(cat!==undefined&&cat!==RENV.cat){RE
 function renGbkMk(k,v){const g=GBANKS[+k.split(':')[1]];if(!g||!g[4])return;const mk='mk:'+g[4];if(v)renSet(mk,v);else renReset(mk);}
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');if(!b||!P)return;const x=document.createElement('button');x.className='item';
   x.innerHTML='<span><div class="t">✏️ Renombrar</div><div class="s">Países, empresas, bancos, clubes, organismos y secretarías</div></span>';x.onclick=()=>showRename(null);
-  const st=[...b.querySelectorAll('.item')].find(el=>/Ajustes/.test(el.textContent));if(st)b.insertBefore(x,st);else b.append(x);};})();
+  const st=[...b.querySelectorAll('.item')].find(el=>/Ajustes/.test(el.textContent));if(st&&st.parentNode)st.parentNode.insertBefore(x,st);else b.append(x);};})();
 
 (function(){const st=document.createElement('style');st.textContent=`.rrb{flex:0 0 auto;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:6px 9px;font-size:12px;color:var(--gold)}`;document.head.appendChild(st);})();
 // las pantallas nuevas registran cómo reabrirse (↩ Atrás y volver tras una ventana)

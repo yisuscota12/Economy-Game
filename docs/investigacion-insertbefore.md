@@ -51,3 +51,10 @@ Se clasificó cada llamada por la referencia que usa, y después se ejecutó en 
 **Conclusión:** en los caminos que se pudieron ejecutar, no hay otro fallo de `insertBefore`. No es una garantía: las rutas dependientes de estado (negocio, provincia, evento, guerra) no se ejercitaron.
 
 **Recomendación preventiva (no aplicada):** cambiar a la misma forma de padre en ui_v18a.js:110 y ui_v24a.js:103, que buscan la referencia con `querySelector`. No hay evidencia de que fallen hoy.
+
+## Corrección preventiva aplicada
+
+- `src/ui_v18a.js:110`: `if(st)b.insertBefore(x,st)` → `if(st&&st.parentNode)st.parentNode.insertBefore(x,st)`.
+- `src/ui_v24a.js:103`: `if(lt)mm.insertBefore(x,lt)` → `if(lt&&lt.parentNode)lt.parentNode.insertBefore(x,lt)`.
+
+Verificación: solo cambian esas dos sentencias en el build; Vitest 2/2; barrida de hojas sin fallos de `insertBefore` ni errores de página; funciones de disposición sin fallos; prueba de toque en iPhone correcta.
