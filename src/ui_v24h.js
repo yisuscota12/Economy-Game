@@ -64,7 +64,7 @@ function rutDrawOv(){
 {const _agh=agHTML;agHTML=function(){return _agh.apply(this,arguments)+rutHTML();};}
 // clics de la sección de rutas
 document.addEventListener('click',e=>{
-  const x=e.target&&e.target.closest?e.target.closest('[data-rtx]'):null;if(!x)return;
+  const x=e.target&&/** @type {Element} */(e.target).closest?/** @type {Element} */(e.target).closest('[data-rtx]'):null;if(!x)return;
   const k=x.dataset.rtx;
   if(k==='draw')rutDrawStart(x.dataset.own);
   else if(k==='del'){rutRemove(x.dataset.id);save();drawOverlay();render();

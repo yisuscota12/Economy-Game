@@ -37,7 +37,7 @@ function v26hRail(){
   acc.classList.add('v26h-pj');car.classList.add('v26h-pj');
   [nac,mas].forEach(b=>b.classList.add('v26h-hid'));
   // Más flotante en la columna de zoom (delega el toque al original del riel)
-  const m=document.createElement('button');m.type='button';m.className='v26h-mas';m.setAttribute('aria-label',txt(mas)||'Más');m.innerHTML=mas.innerHTML;m.onclick=()=>mas.click();document.body.appendChild(m);
+  const m=document.createElement('button');m.type='button';m.className='v26h-mas';m.setAttribute('aria-label',txt(mas)||'Más');m.innerHTML=mas.innerHTML;m.onclick=()=>/** @type {HTMLElement} */(mas).click();document.body.appendChild(m);
   // la ficha del personaje es #topCard: mientras esté visible, se muestran Acciones y Carrera en el riel
   const tc=document.getElementById('topCard');
   const shown=()=>{if(!tc)return false;const cs=getComputedStyle(tc),r=tc.getBoundingClientRect();return cs.display!=='none'&&cs.visibility!=='hidden'&&parseFloat(cs.opacity)>0.5&&r.width>0;};

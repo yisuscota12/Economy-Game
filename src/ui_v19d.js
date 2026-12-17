@@ -118,7 +118,7 @@ function drgEnd(){DRG.on=false;DRG.a=null;DRG.pid=null;const d=$('drgL');if(d)d.
   const cancelMap=e=>{try{w.dispatchEvent(new PointerEvent('pointercancel',{pointerId:e.pointerId,bubbles:true}));}catch(_){}};
   // en el documento y en fase de captura: corre antes que los manejadores del mapa en cualquier navegador (Safari incluido)
   const D=document;
-  D.addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#mapWrap'))return;if(DRG.on||e.button>0||e.target.closest('.zoom,.mmodes,.mleg,.mpop,.mpordh'))return;if(DRG.pid!=null){clearTimeout(DRG.tm);DRG.pid=null;DRG.a=null;return;}   // segundo dedo: es pellizco
+  D.addEventListener('pointerdown',e=>{if(!/** @type {Element} */(e.target).closest||!/** @type {Element} */(e.target).closest('#mapWrap'))return;if(DRG.on||e.button>0||/** @type {Element} */(e.target).closest('.zoom,.mmodes,.mleg,.mpop,.mpordh'))return;if(DRG.pid!=null){clearTimeout(DRG.tm);DRG.pid=null;DRG.a=null;return;}   // segundo dedo: es pellizco
     const a=drgArmyAt(e.clientX,e.clientY);if(!a)return;DRG.pid=e.pointerId;DRG.a=a;DRG.x0=e.clientX;DRG.y0=e.clientY;clearTimeout(DRG.tm);DRG.tm=setTimeout(drgStart,300);},true);
   D.addEventListener('pointermove',e=>{if(e.pointerId!==DRG.pid)return;if(!DRG.on){if(Math.abs(e.clientX-DRG.x0)+Math.abs(e.clientY-DRG.y0)>6){clearTimeout(DRG.tm);DRG.pid=null;DRG.a=null;}return;}
     e.stopImmediatePropagation();e.preventDefault();drgMove(e.clientX,e.clientY);},true);

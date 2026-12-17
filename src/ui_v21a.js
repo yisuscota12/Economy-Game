@@ -11,7 +11,7 @@ function v21Res(r,back){if(!r)return;const t=typeof r==='string'?r:r.t;if(!t){ba
 /* ---------- Mis empresas: sin tope, aviso de atención y accesos nuevos ---------- */
 {const _sb=showBiz;showBiz=function(...a){const r=_sb(...a);try{v21Biz();}catch(e){console.warn('v21 empresas',e);}return r;};showBiz._shk=1;}
 function v21Biz(){const B=$('sheetIn');if(!B||!P||!B.querySelector('#bzNew')||B.querySelector('#v21b'))return;const L=bzList(P).filter(b=>b.v14);const self=bzSelf(P);
-  const nb=B.querySelector('#bzNew');nb.disabled=false;
+  const nb=B.querySelector('#bzNew');/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((nb)).disabled=false;
   const h0=[...B.querySelectorAll('.hint')].find(x=>/Máximo/.test(x.textContent));if(h0)h0.innerHTML=`<span>Cada mes tu empresa vende, paga insumos, nómina, renta, impuestos y deudas; lo que reparte llega a tu dinero.</span> <span>Puedes dirigir en persona hasta ${BZ_ATT} empresas; más allá, agrúpalas con un director.</span>`;
   B.querySelectorAll('.plt').forEach(t=>{const s=t.querySelector('small');if(s&&s.textContent.trim()==='Empresas'){const b=t.querySelector('b');if(b)b.textContent=String(L.length);let i=t.querySelector('i');if(!i){i=document.createElement('i');t.appendChild(i);}i.textContent=`${self} en persona`;}});
   B.querySelectorAll('[data-bi]').forEach(x=>{const b=bzList(P)[+x.dataset.bi];const g=b&&grpOf(P,b);if(g){const s=x.querySelector('.s');if(s)s.insertAdjacentHTML('afterbegin',`<span class="v21g">🏛️ ${grpNm(g)}</span> `);}});

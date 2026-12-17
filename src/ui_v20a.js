@@ -40,10 +40,10 @@ function v20Start(){const m=$('modal');if(!m||!m.classList.contains('on'))return
     if(lv==='p'){pz.style.display='';pz.innerHTML=`<b>Personalizado</b> · <span>${MODES[S.mode]}</span> · <span>${DIFS[S.dif].ic} ${DIFS[S.dif].n}</span>`;}else pz.style.display='none';V20.lv=lv;};
   mb.forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.m;setTimeout(paint,0);}));
   db.forEach(b=>b.addEventListener('click',()=>{S.dif=b.dataset.d;setTimeout(paint,0);}));
-  const pickLv=k=>{const L=LVLS[k];if(!L||(fixed&&L.mode!==fixed))return;const a=mb.find(b=>b.dataset.m===L.mode);if(a)a.click();const d=db.find(b=>b.dataset.d===L.dif);if(d)d.click();S.mode=fixed||L.mode;S.dif=L.dif;paint();};
+  const pickLv=k=>{const L=LVLS[k];if(!L||(fixed&&L.mode!==fixed))return;const a=mb.find(b=>b.dataset.m===L.mode);if(a)/** @type {HTMLElement} */(a).click();const d=db.find(b=>b.dataset.d===L.dif);if(d)/** @type {HTMLElement} */(d).click();S.mode=fixed||L.mode;S.dif=L.dif;paint();};
   box.querySelectorAll('.lv').forEach(b=>b.onclick=()=>pickLv(b.dataset.lv));
   let k0=CFG.lastLvl||(CFG.lastDif?lvlFrom('rapido',CFG.lastDif):'f');if(fixed&&k0!=='p'&&LVLS[k0]&&LVLS[k0].mode!==fixed)k0=fixed==='realista'?'r':'f';
-  if(k0==='p'){const lm=CFG.lastMode||'rapido';const a=mb.find(b=>b.dataset.m===lm);if(a){a.click();S.mode=lm;}const d=db.find(b=>b.dataset.d===(CFG.lastDif||'m'));if(d){d.click();S.dif=d.dataset.d;}paint();box.querySelector('#v20mo').open=true;}
+  if(k0==='p'){const lm=CFG.lastMode||'rapido';const a=mb.find(b=>b.dataset.m===lm);if(a){/** @type {HTMLElement} */(a).click();S.mode=lm;}const d=db.find(b=>b.dataset.d===(CFG.lastDif||'m'));if(d){/** @type {HTMLElement} */(d).click();S.dif=d.dataset.d;}paint();/** @type {HTMLElement} *//** @type {HTMLDetailsElement} */((box.querySelector('#v20mo'))).open=true;}
   else pickLv(k0);
   const prev=go.onclick;go.onclick=async ev=>{await prev(ev);try{if(!G||!P)return;const lv=lvlOf();CFG.lastLvl=lv;CFG.lastMode=G.mode;saveCfg();if(lv==='f'){const z=ezEnsure();z.ulk=ezUnlocked();z.nw=netWorth(P);}save();render();}catch(e){console.warn('v20 go',e);}};}
 

@@ -20,7 +20,7 @@ ftTableHTML=function(L,me){const T=ftTable(L);const n=T.length;const W=FTW();
     const z=L.f==='mx'?(i<8?'z1':''):L.t===1&&i<(L.c==='GBR'||L.c==='ESP'||L.c==='ITA'||L.c==='DEU'?4:L.c==='FRA'||L.c==='PRT'?3:L.c==='NLD'?2:L.c==='BRA'?6:L.c==='ARG'?5:0)?'z1':L.dn&&i>=n-3?'z3':L.up&&i<3?'z2':'';
     return `<tr class="${z}${c===me||ftcMine(c)?' me':''}"><td>${i+1}</td><td data-ftc="${c}">${crest(c)}${W.C[c].n}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]-t[5]>0?'+':''}${t[4]-t[5]}</td><td><b>${t[6]}</b></td></tr>`;}).join('')}</table>
     <div class="hint" style="font-size:11px;margin-top:4px">${L.f==='mx'?'Verde: liguilla (los 8 primeros).':'Verde: copa continental'+(L.dn?' · Rojo: descenso':'')+(L.up?' · Azul: ascenso':'')+'.'}${L.ph==='off'?' Temporada terminada.':L.ph==='lig'?' En liguilla.':''} <span>Toca un club para ver su ficha.</span></div>`;};
-document.addEventListener('click',e=>{const t=e.target&&e.target.closest&&e.target.closest('[data-ftc]');if(!t||!FTW()||!FTW().C[t.dataset.ftc])return;e.preventDefault();e.stopPropagation();ftClubCard(t.dataset.ftc);},true);
+document.addEventListener('click',e=>{const t=e.target&&/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('[data-ftc]');if(!t||!FTW()||!FTW().C[t.dataset.ftc])return;e.preventDefault();e.stopPropagation();ftClubCard(t.dataset.ftc);},true);
 
 /* ----- ficha de un club ----- */
 function ftDTCardHTML(c,d,fit){const S=ftStyK(d.s);const q=Math.round(ftDTq(d));let h=`<div class="cb7card"><h4>👤 ${d.me?'Tú':d.n} ${d.me?'':flag(d.c,11)}</h4><div class="kv">`+

@@ -81,5 +81,5 @@
   // reemplaza el dibujo de la v2.4a; las rutas aéreas de pasajeros (v2.4c) siguen encima, salvo en el modo ligero
   lgDraw=function(now,still){try{draw(now,still);}catch(e){console.warn('v25p envíos',e);}if(!isLite()){try{if(typeof aeDraw==='function')aeDraw(now,still);}catch(e){}}};
   // al elegir la pestaña Logística de la burbuja se redibuja al momento con las rutas marcadas
-  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-v4cat]');if(b)setTimeout(()=>{try{if(isLite())lgDraw(performance.now(),true);else lgKick();}catch(err){}},0);},true);
+  document.addEventListener('click',e=>{const b=e.target&&/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('[data-v4cat]');if(b)setTimeout(()=>{try{if(isLite())lgDraw(performance.now(),true);else lgKick();}catch(err){}},0);},true);
 })();

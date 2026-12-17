@@ -22,11 +22,11 @@ body:has(.sheet.on) .bottom{background:var(--bg);padding-top:8px;border-top:1px 
 
 /* ----- barra de navegación persistente ----- */
 const NAVS={k:null,root:false,click:false};
-function navH(){const b=document.querySelector('.bottom');if(b)document.documentElement.style.setProperty('--navh',b.offsetHeight+'px');}
+function navH(){const b=document.querySelector('.bottom');if(b)document.documentElement.style.setProperty('--navh',/** @type {HTMLElement} */(b).offsetHeight+'px');}
 window.addEventListener('resize',navH);setTimeout(navH,50);
 function navMark(){document.querySelectorAll('.bottom .nav').forEach(b=>b.classList.toggle('on',sheetIsOpen()&&b.id===NAVS.k));}
-document.querySelector('.bottom').addEventListener('click',e=>{const ab=e.target.closest('#ageBtn');if(ab){if(sheetIsOpen())closeSheet();return;}
-  const b=e.target.closest('.nav');if(!b)return;if(sheetIsOpen()&&NAVS.k===b.id&&NAVS.root){e.stopImmediatePropagation();e.preventDefault();closeSheet();return;}
+document.querySelector('.bottom').addEventListener('click',e=>{const ab=/** @type {Element} */(e.target).closest('#ageBtn');if(ab){if(sheetIsOpen())closeSheet();return;}
+  const b=/** @type {Element} */(e.target).closest('.nav');if(!b)return;if(sheetIsOpen()&&NAVS.k===b.id&&NAVS.root){e.stopImmediatePropagation();e.preventDefault();closeSheet();return;}
   NAVS.k=b.id;NAVS.click=true;setTimeout(()=>{NAVS.click=false;},0);},true);
 {const _o=openSheetRaw;openSheetRaw=function(h,bind){_o(h,bind);NAVS.root=NAVS.click;NAVS.click=false;navH();navMark();helpScan();};}
 {const _c=closeSheet;closeSheet=function(){_c();navMark();hlpHide();};}
@@ -35,20 +35,20 @@ document.querySelector('.bottom').addEventListener('click',e=>{const ab=e.target
 if(CFG.help==null)CFG.help=1;
 const HN=t=>(t||'').replace(/ⓘ/g,'').replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim().replace(/\s*\(\d[^)]*\)$/,'').replace(/\s+\d+$/,'');
 function helpFind(t,kv){const s=HN(t);if(!s)return -1;for(let i=0;i<HELP.length;i++){const isKv=HELP[i][0].startsWith('kv:');if(isKv&&!kv)continue;if(HELP_RX[i].test(s)){if(!isKv&&kv&&HELP.some((h,j)=>j>i&&h[0].startsWith('kv:')&&HELP_RX[j].test(s)))continue;return i;}}return -1;}
-function hlpEl(){let d=$('hlp');if(!d){d=document.createElement('div');d.id='hlp';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target.closest('.x'))hlpHide();});}return d;}
+function hlpEl(){let d=$('hlp');if(!d){d=document.createElement('div');d.id='hlp';document.body.appendChild(d);d.addEventListener('click',e=>{if(/** @type {Element} */(e.target).closest('.x'))hlpHide();});}return d;}
 function hlpHide(){const d=$('hlp');if(d)d.classList.remove('on');}
 function hlpShow(i,anchor){const h=HELP[i];if(!h)return;const d=hlpEl();d.innerHTML=`<button class="x" aria-label="Cerrar">×</button><h4>ⓘ ${h[1]}</h4><p class="w"><b>En el mundo real:</b> ${h[2]}</p><p class="g"><b>En el juego:</b> ${h[3]}</p>`;d.classList.add('on');
   const H=window.innerHeight,r=anchor&&anchor.getBoundingClientRect?anchor.getBoundingClientRect():null;const dh=d.offsetHeight;let top=r?(r.bottom+8+dh<H-70?r.bottom+8:Math.max(8,r.top-dh-8)):H*.25;d.style.top=top+'px';}
 // toque en ⓘ: se atiende en fase de captura para que no dispare el botón que la contiene
-document.addEventListener('click',e=>{const ib=e.target.closest&&e.target.closest('.ib,.hx');if(ib&&ib.dataset.h!=null){e.preventDefault();e.stopPropagation();hlpShow(+ib.dataset.h,ib);return;}
-  const d=$('hlp');if(d&&d.classList.contains('on')&&!e.target.closest('#hlp'))hlpHide();},true);
+document.addEventListener('click',e=>{const ib=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('.ib,.hx');if(ib&&ib.dataset.h!=null){e.preventDefault();e.stopPropagation();hlpShow(+ib.dataset.h,ib);return;}
+  const d=$('hlp');if(d&&d.classList.contains('on')&&!/** @type {Element} */(e.target).closest('#hlp'))hlpHide();},true);
 // mantener presionado cualquier pestaña o botón muestra su ayuda
 (function(){let tm=null,sx=0,sy=0,fired=false;const sel='.nav,#ageBtn,.vtabs button,.ntabs button,.mkt button,.mmodes button,.item,.seg button,.fterr div';
-  document.addEventListener('touchstart',e=>{if(!CFG.help)return;const el=e.target.closest&&e.target.closest(sel);if(!el)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;fired=false;
-    tm=setTimeout(()=>{const txt=el.title||(el.querySelector('.t')||el).textContent;const i=helpFind(txt,false);if(i>=0){fired=true;hlpShow(i,el);if(navigator.vibrate)navigator.vibrate(15);}},520);},{passive:true});
+  document.addEventListener('touchstart',e=>{if(!CFG.help)return;const el=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest(sel);if(!el)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;fired=false;
+    tm=setTimeout(()=>{const txt=/** @type {HTMLElement} */(el).title||(el.querySelector('.t')||el).textContent;const i=helpFind(txt,false);if(i>=0){fired=true;hlpShow(i,el);if(navigator.vibrate)navigator.vibrate(15);}},520);},{passive:true});
   document.addEventListener('touchmove',e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)+Math.abs(t.clientY-sy)>10)clearTimeout(tm);},{passive:true});
   document.addEventListener('touchend',e=>{clearTimeout(tm);if(fired){e.preventDefault();fired=false;}},{passive:false});
-  document.addEventListener('contextmenu',e=>{const el=e.target.closest&&e.target.closest(sel);if(el&&CFG.help){const i=helpFind(el.title||(el.querySelector('.t')||el).textContent,false);if(i>=0){e.preventDefault();hlpShow(i,el);}}});})();
+  document.addEventListener('contextmenu',e=>{const el=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest(sel);if(el&&CFG.help){const i=helpFind(/** @type {HTMLElement} */(el).title||(el.querySelector('.t')||el).textContent,false);if(i>=0){e.preventDefault();hlpShow(i,el);}}});})();
 function ibHTML(i){return `<span class="ib" data-h="${i}" role="button" aria-label="Ayuda">i</span>`;}
 function helpDecorate(root){if(!CFG.help||!root)return;
   root.querySelectorAll('h3,.sect').forEach(el=>{if(el.dataset.hx)return;el.dataset.hx=1;const i=helpFind(el.textContent,false);if(i>=0)el.insertAdjacentHTML('beforeend',ibHTML(i));});

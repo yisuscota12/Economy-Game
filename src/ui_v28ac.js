@@ -6,7 +6,7 @@ const esDecision=x=>x.c!=='age'&&!/^(🎯|🔓)/.test(x.t||'');
 document.addEventListener('click',e=>{
   try{
     if(!P||!P.log)return;
-    const t=e.target&&e.target.closest?e.target.closest('#sheetIn button, #modal button'):null;
+    const t=e.target&&/** @type {Element} */(e.target).closest?/** @type {Element} */(e.target).closest('#sheetIn button, #modal button'):null;
     if(!t)return;
     const ref=P.log.length?P.log[P.log.length-1]:null;
     setTimeout(()=>{

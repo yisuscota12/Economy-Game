@@ -9,12 +9,12 @@ function v28tMore(){
   let more=B.querySelector('[data-v28tall]');
   adv.forEach(e=>{e.dataset.v28t='1';e.style.display='none';});
   if(!more){
-    more=document.createElement('button');more.className='item';more.dataset.v28tall='1';more._adv=[];
-    more.onclick=()=>{more._adv.forEach(e=>e.style.display='');more.remove();};
+    more=document.createElement('button');more.className='item';more.dataset.v28tall='1';/** @type {HTMLElement} */(more)._adv=[];
+    more.onclick=()=>{/** @type {HTMLElement} */(more)._adv.forEach(e=>e.style.display='');more.remove();};
     adv[adv.length-1].after(more);
   }
-  more._adv.push(...adv);
-  more.innerHTML=`<span><div class="t">Ver todo (${more._adv.length})</div><div class="s">Bolsa, fútbol, logros, dinastía y salud de la economía</div></span>`;
+  /** @type {HTMLElement} */(more)._adv.push(...adv);
+  more.innerHTML=`<span><div class="t">Ver todo (${/** @type {HTMLElement} */(more)._adv.length})</div><div class="s">Bolsa, fútbol, logros, dinastía y salud de la economía</div></span>`;
 }
 {const _oM=openSheetRaw;openSheetRaw=function(h,bd){const r=_oM(h,bd);try{if(typeof h==='string'&&h.indexOf('<h3>Más</h3>')>=0){v28tMore();setTimeout(v28tMore,60);}}catch(e){console.warn('v28t más',e);}return r;};}
 /* Nombre del modo activo siempre visible en el mapa (la leyenda ya lo muestra cuando tiene escala; aquí, los demás modos). */

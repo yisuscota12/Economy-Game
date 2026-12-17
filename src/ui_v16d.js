@@ -22,13 +22,13 @@ const shKey=()=>{const b=$('sheetIn');if(!b)return '';const h=b.querySelector('h
 // v1.6d2: navegación con historial. Cada pantalla (toda función global show…) registra cómo volver a abrirse; las pestañas activas se guardan y se restauran.
 const SHK_F={};SHK.stack=[];SHK.opened=0;SHK.back=0;
 const shTabs=k=>(k||'').split('|')[1]?k.split('|')[1].split('/').filter(Boolean):[];
-function shRestoreTabs(key){try{const want=shTabs(key);if(!want.length)return;for(let pass=0;pass<2;pass++){const have=shTabs(shKey());want.forEach(w=>{if(have.includes(w))return;const b=[...document.querySelectorAll('#sheetIn .ntabs button,#sheetIn .mkt button,#sheetIn .vtabs button')].find(x=>x.textContent.replace(/[•ⓘ]/g,'').trim()===w);if(b)b.click();});}}catch(e){}}
+function shRestoreTabs(key){try{const want=shTabs(key);if(!want.length)return;for(let pass=0;pass<2;pass++){const have=shTabs(shKey());want.forEach(w=>{if(have.includes(w))return;const b=[...document.querySelectorAll('#sheetIn .ntabs button,#sheetIn .mkt button,#sheetIn .vtabs button')].find(x=>x.textContent.replace(/[•ⓘ]/g,'').trim()===w);if(b)/** @type {HTMLElement} */(b).click();});}}catch(e){}}
 function shWrapAll(){const skip=/^show(Modal|Death|Setup|Start|Event|Dlg|Dialog|Toast|Tut)/;Object.keys(window).filter(n=>/^show[A-Z]/.test(n)&&typeof window[n]==='function'&&!window[n]._shk&&!skip.test(n)).forEach(n=>{const f=window[n];
   const w=function(...a){const c=SHK.opened;const r=f.apply(this,a);if(SHK.opened!==c)SHK.re=()=>window[n](...a);return r;};w._shk=1;window[n]=w;});}
 shWrapAll();
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const nv=t.closest('.bottom .nav');if(nv){const id=nv.id;if(!e.isTrusted&&typeof NAVS!=='undefined')NAVS.root=false;else SHK.stack=[];SHK.re=()=>{NAVS.k=id;NAVS.click=true;$(id).onclick();NAVS.click=false;};}
-  if(t.closest('#ageBtn,#clk button'))SHK.adv=sheetIsOpen()&&SHK.re?{re:SHK.re,sc:$('sheet').scrollTop,key:SHK.key}:null;
-  if(t.closest('#sheetIn')&&sheetIsOpen()&&!t.closest('.shx')){const lab=(t.closest('button,.item,.opt')||t).textContent||'';
+document.addEventListener('click',e=>{const t=e.target;if(!/** @type {Element} */(t).closest)return;const nv=/** @type {Element} */(t).closest('.bottom .nav');if(nv){const id=nv.id;if(!e.isTrusted&&typeof NAVS!=='undefined')NAVS.root=false;else SHK.stack=[];SHK.re=()=>{NAVS.k=id;NAVS.click=true;$(id).onclick();NAVS.click=false;};}
+  if(/** @type {Element} */(t).closest('#ageBtn,#clk button'))SHK.adv=sheetIsOpen()&&SHK.re?{re:SHK.re,sc:$('sheet').scrollTop,key:SHK.key}:null;
+  if(/** @type {Element} */(t).closest('#sheetIn')&&sheetIsOpen()&&!/** @type {Element} */(t).closest('.shx')){const lab=/** @type {Node} */((/** @type {Element} */(t).closest('button,.item,.opt')||t)).textContent||'';
     SHK.keep={re:SHK.re,sc:$('sheet').scrollTop,key:SHK.key,n0:P&&P.log?P.log.length:0,stay:!/Cerrar|Salir|mapa|Mapa|Ver en|Ir a|Nueva partida|Retirar|Volver al/.test(lab)};setTimeout(()=>{SHK.keep=null;},0);}},true);
 function shReopen(o){if(!o||!o.re||!P||!P.alive||P.event||P.dlg||modalOn()||sheetIsOpen()||document.body.classList.contains('mapfull'))return;try{SHK.back=1;o.re();SHK.back=0;if(sheetIsOpen()){if(o.key)shRestoreTabs(o.key);$('sheet').scrollTop=o.sc||0;}}catch(e){SHK.back=0;}}
 function shGoBack(){const o=SHK.stack.pop();if(!o)return;const u=SHK.under;SHK.under=null;SHK.back=1;try{o.re();if(sheetIsOpen()){shRestoreTabs(o.key);$('sheet').scrollTop=o.sc||0;}}catch(e){}SHK.back=0;SHK.under=u;}

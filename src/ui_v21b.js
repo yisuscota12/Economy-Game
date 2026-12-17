@@ -63,7 +63,7 @@ function v21bEcoHTML(b,i){const T=bzT(b);const E=bzEco(b);const x=G.regions[b.r]
 {const _sd=showBizD;showBizD=function(i,...a){const r=_sd(i,...a);try{v21bBizD(i);}catch(e){console.warn('v21b empresa',e);}return r;};showBizD._shk=1;}
 function v21bBizD(i){const B=$('sheetIn');const b=bzList(P)[i];if(!B||!b||!b.v14||B.querySelector('#v21e'))return;const d=document.createElement('div');d.innerHTML=v21bEcoHTML(b,i);
   const t=B.querySelector('table.ist');const s=t&&t.previousElementSibling&&t.previousElementSibling.classList.contains('sect')?t.previousElementSibling:t;if(s)s.before(...d.childNodes);else B.append(...d.childNodes);
-  const sl=B.querySelector('[data-ac="sell:1"]');if(sl&&!sl.disabled)sl.onclick=e=>{e.stopPropagation();showBzSell(i);};
+  const sl=B.querySelector('[data-ac="sell:1"]');if(sl&&!/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((sl)).disabled)sl.onclick=e=>{e.stopPropagation();showBzSell(i);};
   if(b.m.length)v21bLrn('Valor agregado','Multiplicador económico','Cadena de suministro');const m=b.m[b.m.length-1];if(m&&m.vi)v21bLrn('Integración vertical');}
 
 /* ---------- Mis empresas: tu aporte total y mapa; empresas en venta con país ---------- */

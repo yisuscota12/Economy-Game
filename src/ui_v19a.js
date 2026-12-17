@@ -151,7 +151,7 @@ function mpopHTML(rid,ci){const r=G.regions[rid],rd=RG[rid],nat=G.nations[r.o];e
   const tags=[];if(P.r===rid)tags.push('📍 Vives aquí');if(G.occ&&G.occ[rid])tags.push('⚑ Ocupada');if(warsOf&&warsOf(r.o).length)tags.push('⚔️ En guerra');
   if(tags.length)h+=`<div class="mpt">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
   const acts=[['📋','Ficha','plc']];const box=$('selInfo');
-  for(const [sel,ic] of PL_KEY){if(acts.length>=4)break;const b=box&&box.querySelector(sel);if(!b||b.disabled)continue;const [i2,t]=plSplit(b.textContent);acts.push([i2||ic,t.replace(/ ·.*$/,''),sel]);}
+  for(const [sel,ic] of PL_KEY){if(acts.length>=4)break;const b=box&&box.querySelector(sel);if(!b||/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((b)).disabled)continue;const [i2,t]=plSplit(b.textContent);acts.push([i2||ic,t.replace(/ ·.*$/,''),sel]);}
   if(c&&acts.length<4&&plClubs(rid,c[3]).length)acts.push(['⚽','Clubes','cl']);
   if(acts.length<4)acts.push(['🔍','Acercar','zm']);
   h+=`<div class="mpa">${acts.map(a=>`<button data-mp="${a[2].replace(/"/g,'&quot;')}"><i>${a[0]}</i><span>${a[1]}</span></button>`).join('')}</div>`;
@@ -167,7 +167,7 @@ function mpopShow(cx,cy){mpopHide();const w=$('mapWrap');if(!w)return;const b=w.
     plPress(k);});}
 // recuerda dónde tocaste el mapa (el mapa ya cambió la provincia elegida cuando llega aquí)
 (function(){const w=$('mapWrap');if(!w)return;let d=null,n=0,ord=false;
-  w.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom,.mmodes,.mleg,.mpop'))return;n++;if(n===1){d={x:e.clientX,y:e.clientY,t:performance.now()};ord=!!(typeof MO!=='undefined'&&MO&&MO.ord);}else{d=null;mpopHide();}});
+  w.addEventListener('pointerdown',e=>{if(/** @type {Element} */(e.target).closest('.zoom,.mmodes,.mleg,.mpop'))return;n++;if(n===1){d={x:e.clientX,y:e.clientY,t:performance.now()};ord=!!(typeof MO!=='undefined'&&MO&&MO.ord);}else{d=null;mpopHide();}});
   w.addEventListener('pointermove',e=>{if(d&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>(typeof mapTapPx==='function'?mapTapPx():6)){d=null;mpopHide();}});   // v2.3e: mismo umbral que el mapa
   const up=e=>{n=Math.max(0,n-1);if(!d){return;}const tap=d;d=null;if(e.type!=='pointerup'||performance.now()-tap.t>650||ord)return;
     const now=performance.now();if(typeof MAPG!=='undefined'?MAPG.dbl:now-PL.lt<300){PL.lt=0;mpopHide();return;}PL.lt=now;const X=e.clientX,Y=e.clientY;setTimeout(()=>mpopTap(X,Y),0);};
@@ -224,7 +224,7 @@ function showPlace(rid,tab){if(!G||!P)return;rid=rid||PL.rid||G.sel;if(!RG[rid]|
        <div class="plg">${plTile('cpob','Habitantes',fmtPop(sel[2]))+plTile('cpr','De la provincia',pct(Math.min(100,sel[2]/Math.max(1,r.pop)*100)))}</div>
        ${ex?`<div class="plex"><div class="ple"><b>Habitantes</b><span>Población de la ciudad o de su zona metropolitana, según el censo más reciente disponible.</span> <span>Las ciudades grandes concentran empleo formal, clientes y clubes; la vida cuesta más.</span></div></div>`:''}
        ${cl.length?`<div class="sect">Clubes de fútbol</div>`+cl.map(c=>`<button class="item" data-plc="${c.i}"><span><div class="t">⚽ ${c.n}</div><div class="s">${G.ft.L[c.l]?G.ft.L[c.l].n:''}</div></span></button>`).join(''):''}
-       <div class="pla"><button data-plcz="${PL.city}"><i>🔍</i><span>Ver en el mapa</span></button>${(()=>{const b=$('selInfo')&&$('selInfo').querySelector('[data-pa="move"]');return b&&!b.disabled?`<button data-pls='[data-pa="move"]'><i>🏠</i><span>Mudarte aquí</span></button>`:'';})()}</div></div>`;}
+       <div class="pla"><button data-plcz="${PL.city}"><i>🔍</i><span>Ver en el mapa</span></button>${(()=>{const b=$('selInfo')&&$('selInfo').querySelector('[data-pa="move"]');return b&&!/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((b)).disabled?`<button data-pls='[data-pa="move"]'><i>🏠</i><span>Mudarte aquí</span></button>`:'';})()}</div></div>`;}
     h+=cs.length?cs.slice(0,40).map(([c,i])=>`<button class="item${PL.city===i?' on':''}" data-pcy="${i}"><span><div class="t">${c[4]===2?'★ ':''}${c[3]}</div><div class="s">${fmtPop(c[2])} <span>habitantes</span></div></span>›</button>`).join(''):'<div class="hint">No hay ciudades registradas en esta provincia.</div>';
     const all=plClubs(rid);if(!sel&&all.length)h+=`<div class="sect">Clubes de fútbol</div>`+all.map(c=>`<button class="item" data-plc="${c.i}"><span><div class="t">⚽ ${c.n}</div><div class="s">${G.ft.L[c.l]?G.ft.L[c.l].n:''}</div></span></button>`).join('');}
   openSheetRaw(h,b=>{b.querySelector('#plE').onclick=()=>{CFG.pexp=CFG.pexp?0:1;saveCfg();showPlace(rid);};

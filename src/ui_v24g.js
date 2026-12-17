@@ -19,7 +19,7 @@ function agHTML(){
   (next?`<button class="btn gold" data-agx="up">Subir a nivel ${A.lvl+1} (${fmtN(next)})</button>`:'<p class="hint">Nivel máximo.</p>');
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('[data-agx]');if(!b||b.disabled)return;
+  const b=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('[data-agx]');if(!b||/** @type {HTMLButtonElement} */(b).disabled)return;
   const k=b.dataset.agx;const r=k==='open'?agOpen():agUp();
   const msg={ok:k==='open'?'🛃 Fundaste tu agencia de transporte.':'🛃 Subiste el nivel de tu agencia de transporte.',dinero:'No te alcanza el dinero.',ya:'Ya tienes una agencia de transporte.',max:'Tu agencia ya está en el nivel máximo.',no:'No puedes fundar una agencia ahora.'}[r]||'';
   try{toast('🛃',msg);}catch(e){}

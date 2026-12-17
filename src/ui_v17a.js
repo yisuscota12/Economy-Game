@@ -109,7 +109,7 @@ body.land .sheet.on{transform:translateX(0)}
 body.land .overlay{background:transparent}
 body.land .bottom .in{max-width:760px}
 `;document.head.appendChild(st);})();
-function applyTheme(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
+function applyTheme(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLElement} *//** @type {HTMLTemplateElement} */((mc)).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
 function applyOrient(){try{const mc=document.getElementById('mapWrap');if(mc&&mc.closest('.card'))mc.closest('.card').classList.add('mapcard');}catch(e){}const o=CFG.orient||'auto';const wide=innerWidth>innerHeight&&innerWidth>=700;const land=o==='h'?innerWidth>=600:o==='v'?false:wide;if(document.body.classList.contains('land')!==land){document.body.classList.toggle('land',land);try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}}}
 applyTheme();applyOrient();addEventListener('resize',()=>{clearTimeout(applyOrient._t);applyOrient._t=setTimeout(applyOrient,150);});addEventListener('orientationchange',()=>setTimeout(applyOrient,300));
 
@@ -137,7 +137,7 @@ applyTheme();applyOrient();addEventListener('resize',()=>{clearTimeout(applyOrie
   go.parentNode.insertBefore(box,go);
   if(any){const lb=document.createElement('button');lb.className='opt';lb.id='sLd';lb.textContent='📂 Cargar una partida guardada';const c=m.querySelector('#sC');(c?c.after(lb):m.querySelector('h2').nextElementSibling.after(lb));lb.onclick=()=>{hideModal();showSlots();};}
   box.querySelectorAll('.df').forEach(x=>x.onclick=()=>{dif=x.dataset.d;box.querySelectorAll('.df').forEach(y=>y.classList.toggle('on',y===x));});
-  const prevGo=go.onclick;go.onclick=async(ev)=>{const k=+box.querySelector('#sSl').value;if(P&&G&&slMine()&&P.alive)await slSave(CFG.slot,null,true);CFG.slot=-1;prevGo(ev);if(!G||!P)return;G.gid=null;slGid();G.dif=dif;CFG.lastDif=dif;CFG.slot=k;saveCfg();if(dif==='f'){CFG.help=1;saveCfg();}save();
+  const prevGo=go.onclick;go.onclick=async(ev)=>{const k=+/** @type {HTMLElement} *//** @type {HTMLInputElement} */((box.querySelector('#sSl'))).value;if(P&&G&&slMine()&&P.alive)await slSave(CFG.slot,null,true);CFG.slot=-1;prevGo(ev);if(!G||!P)return;G.gid=null;slGid();G.dif=dif;CFG.lastDif=dif;CFG.slot=k;saveCfg();if(dif==='f'){CFG.help=1;saveCfg();}save();
     slSave(k,`${P.first} ${P.surname||''}`.trim(),true);};};}
 GUIA.splice(0,0,['💾 Partidas, dificultad, temas y vista',`<ul><li><b>Partidas:</b> ${SLOTS_MAX} ranuras (Más → 💾 Partidas guardadas). La partida en juego se guarda sola en su ranura cada año y al salir de la app; «Guardar ahora» fuerza el guardado. 📤 copia una partida como texto para pasarla a otro teléfono o computadora.</li>
 <li><b>Dificultad:</b> 🌱 Fácil (+12 puntos en cada tirada, +15 % de ingresos, −10 % de gastos, menos guerras contra tu país, ayudas encendidas), ⚖️ Medio (calibrado con datos reales) y 🔥 Difícil (−10 puntos, −10 % de ingresos, +10 % de gastos, IA más agresiva). Se cambia en Ajustes.</li>

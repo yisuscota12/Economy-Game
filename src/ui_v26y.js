@@ -113,7 +113,7 @@ let GVT='res';
 /* Guardar las partidas que eligió el gobernador (una vez por año) */
 function gvySetPartidas(nid,id){const n=G.nations[nid];if(!n)return;
   const q=k=>document.querySelector('#sheetIn #'+k)||document.getElementById(k);
-  const v=['gvySeg','gvyAdm','gvySrv'].map(k=>parseFloat(q(k).value));
+  const v=['gvySeg','gvyAdm','gvySrv'].map(k=>parseFloat(/** @type {HTMLElement} *//** @type {HTMLInputElement} */((q(k))).value));
   const msg=q('gvyMsg');
   if(v.some(x=>!isFinite(x)||x<0)){if(msg)msg.textContent='Los valores deben ser números de 0 a 100.';return;}
   const sum=v[0]+v[1]+v[2];if(Math.abs(sum-100)>.5){if(msg)msg.textContent='Las partidas suman '+Math.round(sum)+' y deben sumar 100.';return;}

@@ -104,12 +104,12 @@ function abMake(m){if(m.dataset.bub||m.classList.contains('plfx'))return;const b
   const tog=e=>{e.stopPropagation();const open=!m.classList.contains('open');abClose(m);m.classList.toggle('open',open);t.setAttribute('aria-expanded',open?'true':'false');t.querySelector('.abc').style.transform=open?'rotate(180deg)':'';
     if(open){x.scrollLeft=0;requestAnimationFrame(()=>{m.style.setProperty('--abw',(t.offsetWidth+6)+'px');});}};
   m.style.setProperty('--abw','64px');t.onclick=tog;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);}};
-  x.addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>abClose(),0);}});
+  x.addEventListener('click',e=>{if(/** @type {Element} */(e.target).closest('button')){setTimeout(()=>abClose(),0);}});
   requestAnimationFrame(()=>m.style.setProperty('--abw',(t.offsetWidth+6)+'px'));}
 function abScan(){['selInfo','cmdBar'].forEach(id=>{const b=document.getElementById(id);if(b)b.querySelectorAll('.mini-actions:not([data-bub])').forEach(abMake);});}
 (function(){let q=0;const run=()=>{q=0;try{abScan();}catch(e){}};const mo=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run);});
   ['selInfo','cmdBar'].forEach(id=>{const b=document.getElementById(id);if(b)mo.observe(b,{childList:true,subtree:true});});run();
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.abub'))abClose();},true);
+  document.addEventListener('pointerdown',e=>{if(!/** @type {Element} */(e.target).closest('.abub'))abClose();},true);
   addEventListener('scroll',()=>abClose(),{passive:true});})();
 
 /* ---------- 4) ficha de provincia/ciudad: jerarquía ---------- */

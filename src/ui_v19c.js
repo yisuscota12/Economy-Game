@@ -94,8 +94,8 @@ function mpArmies(rid){try{if(!P||!P.alive||!G.armies||!hasCommand(P))return '';
   const ks=['<div class="mps','<div class="mpcs mpm','<div class="mpw','<div class="mpa">'].map(x=>h.indexOf(x)).filter(x=>x>=0);const k=ks.length?Math.min(...ks):-1;return k<0?h+a:h.slice(0,k)+a+h.slice(k);};}
 {const _ms=mpopShow;mpopShow=function(cx,cy){MPA.x=cx;MPA.y=cy;_ms(cx,cy);try{const p=document.querySelector('#mapWrap .mpop');if(!p)return;
   p.querySelectorAll('[data-mpar]').forEach(b=>b.onclick=e=>{e.stopPropagation();MO.sel=+b.dataset.mpar;try{renderSel();drawOverlay();}catch(_){}mpopShow(MPA.x,MPA.y);});
-  p.querySelectorAll('[data-mpo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.mpo,id=MO.sel;const t=mpaBtn(k,id);if(!t||t.disabled)return;
-    const rid=G.sel;if(k==='mv'){mpopHide();t.click();return;}t.click();setTimeout(()=>{if(G.sel===rid&&!modalOn()&&!sheetIsOpen())mpopShow(MPA.x,MPA.y);},0);});}catch(e){}};}
+  p.querySelectorAll('[data-mpo]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.mpo,id=MO.sel;const t=mpaBtn(k,id);if(!t||/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((t)).disabled)return;
+    const rid=G.sel;if(k==='mv'){mpopHide();/** @type {HTMLElement} */(t).click();return;}/** @type {HTMLElement} */(t).click();setTimeout(()=>{if(G.sel===rid&&!modalOn()&&!sheetIsOpen())mpopShow(MPA.x,MPA.y);},0);});}catch(e){}};}
 // aviso flotante mientras eliges el destino (también en pantalla completa, donde la barra de Mando no se ve)
 function mpOrdHint(){try{const w=$('mapWrap');if(!w)return;let d=w.querySelector('.mpordh');const a=MO&&MO.ord?armyById(MO.ord):null;
   if(!a){if(d)d.remove();return;}if(!d){d=document.createElement('div');d.className='mpordh';w.appendChild(d);}

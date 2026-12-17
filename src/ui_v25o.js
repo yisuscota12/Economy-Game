@@ -145,12 +145,12 @@ function v5PerLbl(u){const b=document.querySelector(`#clk .in button[data-u="${u
 function v5PerUI(){const inn=document.querySelector('.bottom>.in');if(!inn||typeof CFG==='undefined')return;let w=document.getElementById('v5per');
   if(!w){w=document.createElement('div');w.id='v5per';w.setAttribute('role','radiogroup');w.setAttribute('aria-label','Periodo de avance');w.setAttribute('data-noi18n','');
     const ab=document.getElementById('ageBtn');inn.insertBefore(w,ab&&ab.parentNode===inn?ab:null);
-    w.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-u]');if(!b)return;e.stopPropagation();
+    w.addEventListener('click',e=>{const b=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('button[data-u]');if(!b)return;e.stopPropagation();
       if(CFG.tu===b.dataset.u)return;CFG.tu=b.dataset.u;saveCfg();clockUI();});}
   const L=(typeof TUO!=='undefined'&&TUO.length?TUO:['h','d','s','m','a','5']).filter(u=>typeof TUN==='undefined'||TUN[u]);
   if(w._k!==L.join()){w._k=L.join();w.innerHTML=L.map(u=>`<button type="button" role="radio" data-u="${u}"><b>${u==='5'?'5':'1'}</b><small></small></button>`).join('');}
   w.querySelectorAll('button[data-u]').forEach(b=>{const u=b.dataset.u,on=u===CFG.tu,t=v5PerLbl(u),s=b.lastChild;
-    if(s&&s.textContent!==t){s.textContent=t;b.title=(u==='5'?'5 ':'1 ')+t;}
+    if(s&&s.textContent!==t){s.textContent=t;/** @type {HTMLElement} */(b).title=(u==='5'?'5 ':'1 ')+t;}
     if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false');}});}
 (function(){if(typeof clockUI!=='function')return;
   {const _c=clockUI;clockUI=function(){const r=_c.apply(this,arguments);try{v5PerUI();}catch(e){}return r;};}

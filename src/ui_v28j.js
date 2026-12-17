@@ -1,7 +1,7 @@
 /* ===== v2.8j — modos del mapa: al tocar un icono se muestra su nombre (solo aspecto) =====
    Los iconos siguen sin texto; al tocar uno, un aviso breve dice qué capa se activó. No cambia la lógica de los modos. */
 document.addEventListener('click',e=>{
-  const b=e.target&&e.target.closest?e.target.closest('.mmodes button[data-mm]'):null;
+  const b=e.target&&/** @type {Element} */(e.target).closest?/** @type {Element} */(e.target).closest('.mmodes button[data-mm]'):null;
   if(!b||typeof MODES_MAP==='undefined')return;
   const md=MODES_MAP[b.dataset.mm];if(!md||!md.n)return;
   try{toast(b.textContent.trim()||'🗺️',md.n);}catch(err){}

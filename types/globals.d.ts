@@ -28,3 +28,28 @@ interface Window {
 interface Performance {
   memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number; totalJSHeapSize: number };
 }
+
+// Campos que el propio juego guarda en elementos del DOM (anotaciones, no del navegador).
+interface HTMLElement {
+  _k: any;
+  _h: any;
+  _on: any;
+  _adv: any;
+}
+
+// Datos que build.js inserta en imperio.html (ver build.js: FLAGS, TERR, CITY_RG, WORLD, FLAG_PNG).
+declare const FLAGS: any;
+declare const TERR: any;
+declare const CITY_RG: any;
+declare const WORLD: any;
+declare const FLAG_PNG: string;
+
+// Bibliotecas cargadas desde CDN en el HTML.
+declare const gsap: any;
+declare const lottie: any;
+
+// Ganchos y variables que se crean al cargar los módulos (asignación a nombre global).
+declare var dayHook: ((step: number) => void) | undefined;
+declare var monthHook: ((r: any) => void) | undefined;
+declare var resizeMap: (() => void) | undefined;
+declare var V28E_ON: boolean | undefined;

@@ -139,10 +139,10 @@ function v4LgOn(){try{return typeof lgOn==='function'?lgOn():CFG.lgv!==0;}catch(
 function v4LgTitle(on){return on?'Envíos en el mapa: visibles (tocar para ocultar)':'Envíos en el mapa: ocultos (tocar para mostrar)';}
 function v4LgHTML(kind){const on=v4LgOn();const a=`data-v4lg="1" aria-pressed="${on}" title="${v4LgTitle(on)}" aria-label="${v4LgTitle(on)}"`;
   return kind==='btn'?`<button type="button" class="btn v4lgb${on?' on':''}" ${a}>${v4Svg(V4_SHIP,!on)}</button>`:`<button type="button" class="v4lgp${on?' on':''}" ${a}><i>${v4Svg(V4_SHIP,!on)}</i><span>Envíos</span></button>`;}
-function v4LgSync(){const on=v4LgOn();document.querySelectorAll('[data-v4lg]').forEach(b=>{if(b._on===on)return;b._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');b.title=v4LgTitle(on);b.setAttribute('aria-label',v4LgTitle(on));
+function v4LgSync(){const on=v4LgOn();document.querySelectorAll('[data-v4lg]').forEach(b=>{if(/** @type {HTMLElement} */(b)._on===on)return;/** @type {HTMLElement} */(b)._on=on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');/** @type {HTMLElement} */(b).title=v4LgTitle(on);b.setAttribute('aria-label',v4LgTitle(on));
   const s=b.querySelector('svg');if(s)s.outerHTML=v4Svg(V4_SHIP,!on);});}
 function v4LgTog(){CFG.lgv=v4LgOn()?0:1;saveCfg();try{lgBtn();}catch(e){}try{lgKick();}catch(e){}v4LgSync();}
-document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-v4lg]');if(!b)return;e.preventDefault();e.stopPropagation();v4LgTog();},true);
+document.addEventListener('click',e=>{const b=e.target&&/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('[data-v4lg]');if(!b)return;e.preventDefault();e.stopPropagation();v4LgTog();},true);
 if(typeof lgBtn==='function'){const _lb=lgBtn;lgBtn=function(){const r=_lb.apply(this,arguments);try{v4LgSync();}catch(e){}return r;};}
 try{const o=document.querySelector('.mmodes button.lgt');if(o)o.remove();}catch(e){}
 function v4SelLg(){const box=$('selInfo');if(!box||!G||!G.sel||!P)return;const d=box.querySelector('.plfx');if(!d||d.querySelector('[data-v4lg]'))return;d.insertAdjacentHTML('beforeend',v4LgHTML('btn'));}
@@ -232,18 +232,18 @@ function v4DropsClose(){const d=$('v4dr');if(d){d.classList.remove('v4o');d.hidd
 function v4Sprout(id){const nav=$(id);if(!V3.on||document.documentElement.classList.contains('v3rc')||!nav||!sheetIsOpen()){v4DropsClose();return;}
   const B=$('sheetIn');if(!B)return;let L=[];
   if(id==='nMore'){const gr=B.querySelector('.v4gh')?(V4.gr||[]):v4Group(B);L=gr.map(g=>({ic:g.ic,lab:g.lab,k:'g:'+g.k}));}
-  if(!L.length)L=[...B.querySelectorAll('.item')].filter(x=>!x.disabled&&x.style.display!=='none'&&!x.classList.contains('ezlk')&&x.offsetParent!==null).slice(0,6).map(x=>{const t=v4Title(x);const [ic,tx]=plSplit(t);return {ic:ic||'•',lab:(tx||t).replace(/[:(].*$/,'').trim(),k:'i:'+t};});
+  if(!L.length)L=[...B.querySelectorAll('.item')].filter(x=>!/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((x)).disabled&&x.style.display!=='none'&&!x.classList.contains('ezlk')&&/** @type {HTMLElement} */(x).offsetParent!==null).slice(0,6).map(x=>{const t=v4Title(x);const [ic,tx]=plSplit(t);return {ic:ic||'•',lab:(tx||t).replace(/[:(].*$/,'').trim(),k:'i:'+t};});
   if(!L.length){v4DropsClose();return;}
   let d=$('v4dr');if(!d){d=document.createElement('div');d.id='v4dr';d.hidden=true;document.body.appendChild(d);
-    d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.v4d');if(!b)return;e.stopPropagation();v4DropGo(b.dataset.k);});}
+    d.addEventListener('click',e=>{const b=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('.v4d');if(!b)return;e.stopPropagation();v4DropGo(b.dataset.k);});}
   const same=V4.dn===id&&!d.hidden;V4.dn=id;if(!same)V4.dk=null;
   d.innerHTML=`<i class="v4dn" aria-hidden="true"></i><div class="v4dt" role="menu" aria-label="${v4E((nav.textContent||'').replace(/\d+/g,'').trim())}">${L.map((x,n)=>`<button type="button" class="v4d${V4.dk===x.k?' on':''}" role="menuitem" style="--n:${n}" data-k="${v4E(x.k)}" title="${v4E(x.lab)}"><i>${x.ic}</i><span>${v4E(x.lab)}</span></button>`).join('')}</div>`;
   const nb=nav.getBoundingClientRect();const sh=$('sheet');const sl=sh&&sheetIsOpen()?sh.getBoundingClientRect().left:innerWidth;const left=Math.round(nb.right+4);
   d.style.left=left+'px';const tb=$('v3top');const tt=(tb&&getComputedStyle(tb).display!=='none')?Math.round(tb.getBoundingClientRect().bottom+6):0;d.style.top=Math.max(tt,Math.min(Math.round(nb.top+nb.height/2-31),innerHeight-66))+'px';d.querySelector('.v4dt').style.maxWidth=Math.max(120,sl-left-26)+'px';
   d.hidden=false;v4Drag(d.querySelector('.v4dt'));if(same)d.classList.add('v4o');else{d.classList.remove('v4o');void d.offsetWidth;requestAnimationFrame(()=>d.classList.add('v4o'));}}
 function v4DropGo(k){const n=V4.dn;if(!n)return;V4.dk=k;const run=()=>{const B=$('sheetIn');if(!B)return;
-    if(k.slice(0,2)==='g:'){const h=B.querySelector(`.v4gh[data-g="${k.slice(2)}"]`);const S=$('sheet');if(h&&S){const top=S.scrollTop+h.getBoundingClientRect().top-S.getBoundingClientRect().top-48;S.scrollTo({top:Math.max(0,top),behavior:'smooth'});h.classList.remove('v4fl');void h.offsetWidth;h.classList.add('v4fl');}}
-    else{const t=k.slice(2);const x=[...B.querySelectorAll('.item')].find(y=>v4Title(y)===t);if(x&&!x.disabled)x.click();}
+    if(k.slice(0,2)==='g:'){const h=B.querySelector(`.v4gh[data-g="${k.slice(2)}"]`);const S=$('sheet');if(h&&S){const top=S.scrollTop+h.getBoundingClientRect().top-S.getBoundingClientRect().top-48;S.scrollTo({top:Math.max(0,top),behavior:'smooth'});h.classList.remove('v4fl');void /** @type {HTMLElement} */(h).offsetWidth;h.classList.add('v4fl');}}
+    else{const t=k.slice(2);const x=[...B.querySelectorAll('.item')].find(y=>v4Title(y)===t);if(x&&!/** @type {HTMLElement} *//** @type {HTMLButtonElement} */((x)).disabled)/** @type {HTMLElement} */(x).click();}
     document.querySelectorAll('#v4dr .v4d').forEach(b=>b.classList.toggle('on',b.dataset.k===k));};
   const B=$('sheetIn');const root=B&&sheetIsOpen()&&B.querySelector(`.v4rm[data-n="${n}"]`);if(!root){const b=$(n);if(b)b.click();setTimeout(run,30);}else run();}
 function v4RootMark(id){const B=$('sheetIn');if(!B||!sheetIsOpen()||B.querySelector('.v4rm'))return;const m=document.createElement('i');m.className='v4rm';m.hidden=true;m.dataset.n=id;B.appendChild(m);}
@@ -254,7 +254,7 @@ function v4RootMark(id){const B=$('sheetIn');if(!B||!sheetIsOpen()||B.querySelec
 {const _c=closeSheet;closeSheet=function(){const r=_c.apply(this,arguments);setTimeout(()=>{if(!sheetIsOpen())v4DropsClose();},80);return r;};}
 if(typeof v3eRailSet==='function'){const _rs=v3eRailSet;v3eRailSet=function(){const r=_rs.apply(this,arguments);v4DropsClose();return r;};}
 addEventListener('resize',()=>v4DropsClose());
-document.addEventListener('pointerdown',e=>{const t=e.target;if(!t||!t.closest)return;if(t.closest('#mapWrap')&&!sheetIsOpen())v4DropsClose();},true);
+document.addEventListener('pointerdown',e=>{const t=e.target;if(!t||!/** @type {Element} */(t).closest)return;if(/** @type {Element} */(t).closest('#mapWrap')&&!sheetIsOpen())v4DropsClose();},true);
 
 /* ---------- E) burbuja del mapa: acciones y cifras según el tipo de mapa ---------- */
 const V4C=[['pol','🏛️','Política'],['eco','💰','Economía'],['nat','🌿','Naturaleza'],['log',null,'Logística'],['bol','📈','Bolsa']];

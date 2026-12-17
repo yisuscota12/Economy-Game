@@ -49,7 +49,7 @@ function mpEta(a,rid){try{if(a.sea)return Math.max(1,a.sea.eta);const k=a.path.i
 {const _mh=mpopHTML;mpopHTML=function(rid,ci){let h=_mh(rid,ci);const m=mpopMil(rid);if(!m)return h;h=h.replace(/<span>⚔️ En guerra<\/span>/,'<span class="mpwar">⚔️ En guerra</span>');const k=h.lastIndexOf('<div class="mpa">');return k<0?h+m:h.slice(0,k)+m+h.slice(k);};}
 
 // si la burbuja no cabe en el mapa (mapa chico con guerra), se recorta y se desplaza por dentro
-{const _ms=mpopShow;mpopShow=function(cx,cy){_ms(cx,cy);try{const p=document.querySelector('#mapWrap .mpop'),w=$('mapWrap');if(p&&w&&p.offsetHeight>w.clientHeight-8){p.style.maxHeight=(w.clientHeight-8)+'px';p.style.overflowY='auto';p.style.top='4px';p.classList.add('fit');}}catch(e){}};}
+{const _ms=mpopShow;mpopShow=function(cx,cy){_ms(cx,cy);try{const p=document.querySelector('#mapWrap .mpop'),w=$('mapWrap');if(p&&w&&/** @type {HTMLElement} */(p).offsetHeight>w.clientHeight-8){p.style.maxHeight=(w.clientHeight-8)+'px';p.style.overflowY='auto';p.style.top='4px';p.classList.add('fit');}}catch(e){}};}
 /* estilos de las partes 1 y 2 */
 (function(){const st=document.createElement('style');st.textContent=`
 .cbloc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 8px;font-size:12.5px;color:var(--mut)}.cbloc b{color:var(--ink)}
@@ -176,7 +176,7 @@ function dsColor(v){const d=document.createElement('i');d.style.color=v;document
 function dsContrast(){const cs=getComputedStyle(document.documentElement);const g=k=>dsColor(cs.getPropertyValue(k).trim());const o={};let min=99;
   for(const f of ['--ink','--mut','--gold','--teal','--red','--green']){const r=Math.min(dsRatio(g(f),g('--card')),dsRatio(g(f),g('--card2')));o[f.slice(2)]=+r.toFixed(2);min=Math.min(min,r);}
   o.act=+dsRatio(g('--act-ink'),g('--act')).toFixed(2);min=Math.min(min,o.act);o.min=+min.toFixed(2);o.aa=min>=4.5;return o;}
-{const _at=applyTheme;applyTheme=function(){_at();try{const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}catch(e){}};}
+{const _at=applyTheme;applyTheme=function(){_at();try{const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLElement} *//** @type {HTMLTemplateElement} */((mc)).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}catch(e){}};}
 try{applyTheme();}catch(e){}
 
 /* transiciones con GSAP: entrada de cada pantalla, cambio de pestaña y vista Personaje/País. Solo opacidad y desplazamiento,
@@ -227,7 +227,7 @@ const PXFL={mo:null,raf:0,last:new Map(),sel:'.money .v,.money .y,.nst b'};
 function pxFlashScan(){PXFL.raf=0;const now=new Map();document.querySelectorAll(PXFL.sel).forEach((el,i)=>{
   const lab=el.matches('.nst b')&&el.previousElementSibling?'n:'+el.previousElementSibling.textContent:'s'+i;
   let k=lab,j=0;while(now.has(k))k=lab+'#'+(++j);const v=el.textContent;now.set(k,v);const o=PXFL.last.get(k);
-  if(o!=null&&o!==v){el.classList.remove('pxfl');void el.offsetWidth;el.classList.add('pxfl');}});PXFL.last=now;}
+  if(o!=null&&o!==v){el.classList.remove('pxfl');void /** @type {HTMLElement} */(el).offsetWidth;el.classList.add('pxfl');}});PXFL.last=now;}
 function pxFlashWatch(){const on=!!document.documentElement.dataset.pxa;
   if(on&&!PXFL.mo&&document.body&&typeof MutationObserver!=='undefined'){PXFL.mo=new MutationObserver(()=>{if(!PXFL.raf)PXFL.raf=requestAnimationFrame(pxFlashScan);});
     PXFL.mo.observe(document.body,{childList:true,subtree:true,characterData:true});pxFlashScan();}

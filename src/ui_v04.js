@@ -49,7 +49,7 @@ function musicTick(){if(!CFG.snd||!SND.ctx||document.hidden)return;const st=!P||
   SND.i=((SND.i||0)+1)%4;ch[SND.i].forEach((f,j)=>tone(f,j*.04,3.6,'sine',.012));if(st==='guerra')[0,.5,1].forEach(t=>tone(60,t,.2,'square',.02));}
 setInterval(musicTick,4000);
 document.addEventListener('pointerdown',()=>{if(CFG.snd)ac();},{once:false,passive:true});
-document.addEventListener('click',e=>{if(e.target.closest('button'))sfx('click');},true);
+document.addEventListener('click',e=>{if(/** @type {Element} */(e.target).closest('button'))sfx('click');},true);
 /* ----- periódico ----- */
 function showPaper(){const pp=P._paper;const n=natOf(P);const sec=(t,arr)=>arr.length?`<div class="np-sec"><div class="np-k">${t}</div><div class="np-h">${arr[0]}</div>${arr.slice(1).map(x=>`<div class="np-s">${x}</div>`).join('')}</div>`:'';
   showModal(`<div class="paper"><div class="np-mast">${flag(n.id,16)} LA GACETA DE ${n.name.toUpperCase()}</div><div class="np-date">Edición anual · ${pp.y} · ${RG[P.r].nm}</div>

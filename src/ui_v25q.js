@@ -107,7 +107,7 @@ function v5qStart(){const m=$('modal');if(!m||!m.classList.contains('on'))return
   // más opciones: modo, dificultad y ranura (lo que estaba en «Más opciones» de la v2.0a y la ranura de la v1.7a)
   const mo=document.createElement('details');mo.className='v5mo';mo.innerHTML='<summary>⚙️ Más opciones <small>· modo, dificultad y ranura de guardado</small></summary><div class="v5moi"></div>';
   const moi=mo.querySelector('.v5moi');const old=m.querySelector('#v20mo');
-  if(old){const inn=old.querySelector('.v20moi');if(inn)[...inn.childNodes].forEach(n=>moi.appendChild(n));if(old.open)mo.open=true;}
+  if(old){const inn=old.querySelector('.v20moi');if(inn)[...inn.childNodes].forEach(n=>moi.appendChild(n));if(/** @type {HTMLElement} *//** @type {HTMLDetailsElement} */((old)).open)mo.open=true;}
   if(slBox&&slBox.parentNode===m)moi.appendChild(slBox);
   // lo que no se reconozca (de otras versiones) también va a «Más opciones», para no perderlo
   const ft=document.createElement('div');ft.className='v5ft';ft.innerHTML='<div class="v5sum" id="v5sum"></div>';
@@ -120,7 +120,7 @@ function v5qStart(){const m=$('modal');if(!m||!m.classList.contains('on'))return
   const sync=()=>{try{const L=m.querySelector('.lvls .lv.on'),T=m.querySelector('.gms .mode.on');const dl=m.querySelector('#v5dl'),dg=m.querySelector('#v5dg');
     if(dl)dl.textContent=txt(L&&L.querySelector('span'));if(dg)dg.textContent=txt(T&&T.querySelector('span'));
     const pz=m.querySelector('#v20pz');const lvT=pz&&pz.style.display!=='none'?txt(pz):txt(L&&L.querySelector('b'));
-    const o=sP.options[sP.selectedIndex];const s=m.querySelector('#v5sum');if(s)s.textContent=[lvT,txt(T&&T.querySelector('b')),o?o.textContent:''].filter(Boolean).join(' · ');}catch(e){}};
+    const o=/** @type {HTMLElement} *//** @type {HTMLSelectElement} */((sP)).options[/** @type {HTMLElement} *//** @type {HTMLSelectElement} */((sP)).selectedIndex];const s=m.querySelector('#v5sum');if(s)s.textContent=[lvT,txt(T&&T.querySelector('b')),o?o.textContent:''].filter(Boolean).join(' · ');}catch(e){}};
   m.addEventListener('click',()=>setTimeout(sync,0));sP.addEventListener('change',sync);sync();m.scrollTop=0;}
 (function(){if(typeof showStart!=='function')return;const _st=showStart;showStart=function(){const r=_st.apply(this,arguments);try{v5qStart();}catch(e){console.warn('v25q inicio',e);}return r;};})();
 // cualquier otra ventana que use #modal vuelve al diseño normal
