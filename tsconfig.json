@@ -6,7 +6,7 @@
     "noEmit": true,
     "strict": false,
     "skipLibCheck": true,
-    "lib": ["ES2020", "DOM"]
+    "lib": ["ES2020", "DOM", "DOM.Iterable"]
   },
   "include": ["types/globals.d.ts", "src/**/*.js"]
 }
