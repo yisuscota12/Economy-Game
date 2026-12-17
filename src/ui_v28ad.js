@@ -1,7 +1,7 @@
 /* ===== v2.8ad: panel de cuerpo del personaje (solo vista) =====
    Nueve sistemas derivados de P.s.salud, la edad y la felicidad. No cambian la partida.
    Fácil: tres barras (Cuerpo, Mente, Energía). Medio y Realista: los nueve sistemas. */
-const V28AD_SYS=[
+/** @type {any[][]} */ const V28AD_SYS=[
   ['circulatorio','Circulatorio','🫀',0],['respiratorio','Respiratorio','🫁',3],['nervioso','Nervioso','🧠',-2],
   ['muscular','Muscular','💪',4],['esqueletico','Esquelético','🦴',6],['renal','Renal','🩸',-1],
   ['digestivo','Digestivo','🍽️',2],['inmune','Inmune','🛡️',-3],['endocrino','Endocrino','⚖️',-1]];
@@ -28,7 +28,7 @@ function v28adEcg(){
   return `<canvas id="v28adEcg" width="560" height="60" style="width:100%;height:60px;margin-top:6px;border-radius:8px;background:rgba(0,0,0,.25)"></canvas>`;
 }
 function v28adStartEcg(){
-  const c=document.getElementById('v28adEcg');if(!c)return;const g=c.getContext('2d');let x=0,t=0;
+  const c=/** @type {HTMLCanvasElement} */(document.getElementById('v28adEcg'));if(!c)return;const g=c.getContext('2d');let x=0,t=0;
   const beat=(ph)=>{const m=ph%1;if(m<0.08)return 0;if(m<0.14)return -0.8*Math.sin((m-0.08)/0.06*Math.PI);if(m<0.2)return 0.15;return 0;};
   function frame(){
     if(!document.getElementById('v28adEcg'))return;

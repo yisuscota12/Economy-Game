@@ -109,7 +109,7 @@ body.land .sheet.on{transform:translateX(0)}
 body.land .overlay{background:transparent}
 body.land .bottom .in{max-width:760px}
 `;document.head.appendChild(st);})();
-function applyTheme(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLElement} *//** @type {HTMLTemplateElement} */((mc)).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
+function applyTheme(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLMetaElement} */(mc).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
 function applyOrient(){try{const mc=document.getElementById('mapWrap');if(mc&&mc.closest('.card'))mc.closest('.card').classList.add('mapcard');}catch(e){}const o=CFG.orient||'auto';const wide=innerWidth>innerHeight&&innerWidth>=700;const land=o==='h'?innerWidth>=600:o==='v'?false:wide;if(document.body.classList.contains('land')!==land){document.body.classList.toggle('land',land);try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}}}
 applyTheme();applyOrient();addEventListener('resize',()=>{clearTimeout(applyOrient._t);applyOrient._t=setTimeout(applyOrient,150);});addEventListener('orientationchange',()=>setTimeout(applyOrient,300));
 

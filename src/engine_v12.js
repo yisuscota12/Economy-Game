@@ -52,7 +52,7 @@ function continueAsLeader(){const old=P,n=natOf(old);const r=capitalOf(n.id)||ol
   if(old.dyn)np.dyn={name:'Casa '+np.surname,prest:0,tree:[],law:'igual'};log(`Sucesión en ${n.name}: ${fullName(np)} asume el gobierno.`,'big');return true;}
 
 /* ----- archivo de noticias con alcance (internacional / nacional / provincial) y categoría ----- */
-const NW_CAT=[['war',/guerra|batalla|invad|capitula|ataque|ejército|asedi|ocupa|guerrilla|rebel|moviliza|bombarde/i],['eco',/PIB|econom|inflaci|crec|recesi|bolsa|banco|deuda|FMI|comercio|embargo|impuesto|desempleo|sueldo|salario|tasa/i],
+/** @type {any[][]} */ const NW_CAT=[['war',/guerra|batalla|invad|capitula|ataque|ejército|asedi|ocupa|guerrilla|rebel|moviliza|bombarde/i],['eco',/PIB|econom|inflaci|crec|recesi|bolsa|banco|deuda|FMI|comercio|embargo|impuesto|desempleo|sueldo|salario|tasa/i],
   ['pol',/elecci|gobiern|golpe|presiden|ley|congreso|reforma|dictad|democracia|parlamento|primer ministr|aprobaci|votos|régimen|independ/i],['dip',/alianza|tratado|paz|embajad|acuerdo|cumbre|ultimátum|insult|regalo|garant/i]];
 function nwCat(t){for(const [k,rx] of NW_CAT)if(rx.test(t))return k;return 'gen';}
 let NW_PROV=null;

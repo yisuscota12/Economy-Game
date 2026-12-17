@@ -178,7 +178,8 @@ function mkDay(k){const M=G.mk;M.dc++;const wd=(M.dc+3)%7;M.doy++;
   const m=monthOfDay(Math.min(364,M.doy-1));if(M.doy>=MCUM[m+1]||M.doy>=365){mkMonthEnd();if(M.doy>=365)M.doy=0;}}
 // avance de muchos días: lo lejano se simula por semanas (más rápido) y los últimos ~6 meses día por día, para que las velas diarias sean reales
 function mkRun(n){const M=G.mk;let i=0;while(i<n){const wd=(M.dc+1+3)%7;if(n-i>200&&wd===1&&n-i>=7){for(let d=0;d<7;d++)mkDay(1);i+=7;}else{mkDay();i++;}}}
-let MKL=null;function mkLists(){const M=G.mk;if(!MKL||MKL.m!==M||MKL.n!==Object.keys(M.C).length){MKL={m:M,n:Object.keys(M.C).length,ids:Object.keys(M.C),xs:Object.keys(M.X)};MKL.cs=MKL.ids.map(i=>M.C[i]);}return MKL;}
+
+/** @type {any} */ let MKL=null;function mkLists(){const M=G.mk;if(!MKL||MKL.m!==M||MKL.n!==Object.keys(M.C).length){MKL={m:M,n:Object.keys(M.C).length,ids:Object.keys(M.C),xs:Object.keys(M.X)};MKL.cs=MKL.ids.map(i=>M.C[i]);}return MKL;}
 function mkTrade(wd,K){K=K||1;const M=G.mk;const t0=M.t;M.t+=K;const t=M.t;const real=isReal();const LL=mkLists();const sK=Math.sqrt(K);
   // crac mundial: más probable cuando las valuaciones de Wall Street están infladas
   if(!M.cr){const sU=M.X.US.s;if(Math.random()<K*(.025+.25*Math.max(0,sU-.15))/252){const tot=-R(.15,.32),d=RI(15,50);M.cr={left:d,dd:tot/d};M.ncr=(M.ncr||0)+1;mkNews((sU>.2?'Crac bursátil: Wall Street entra en pánico tras años de valuaciones infladas; los mercados del mundo caen.':'Crac bursátil: Wall Street entra en pánico por una ola de ventas; los mercados del mundo caen.'),true);}}

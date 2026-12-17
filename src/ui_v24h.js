@@ -56,7 +56,7 @@ function rutDrawOv(){
   for(const r of P.rut){const A=RG[r.a],B=RG[r.b];if(!A||!B)continue;
     const l=document.createElementNS(NS,'line');
     l.setAttribute('x1',A.c[0]);l.setAttribute('y1',A.c[1]);l.setAttribute('x2',B.c[0]);l.setAttribute('y2',B.c[1]);
-    l.setAttribute('stroke',r.own==='ag'?'#f0b429':'#3a9be0');l.setAttribute('stroke-width',2.2*u);l.setAttribute('stroke-dasharray',(6*u)+' '+(4*u));l.setAttribute('opacity','.9');
+    l.setAttribute('stroke',r.own==='ag'?'#f0b429':'#3a9be0');l.setAttribute('stroke-width',String(2.2*u));l.setAttribute('stroke-dasharray',(6*u)+' '+(4*u));l.setAttribute('opacity','.9');
     g.appendChild(l);}
   ov.appendChild(g);
 }

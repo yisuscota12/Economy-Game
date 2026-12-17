@@ -76,7 +76,7 @@ function ntCont(rid){const R=G.np&&G.np[rid];const tl=R&&ntCvOn(R.trat)?R.trat.l
   if(R){const W0=o.b.Wr+o.b.Wv;if(ntCvOn(R.refor)){add.push(['refor',3*R.refor.l]);dW+=W0*.015*R.refor.l*(1-.35*o.sq);}
     if(ntCvOn(R.aprot)){add.push(['aprot',5]);dW+=W0*.02*(1-.35*o.sq);}}
   if(dW){o.W+=dW;o.wpc=o.W*1e9/o.pop;o.cvW=dW;}
-  if(add.length){let d=0;add.forEach(e=>{o.eco.L.push(e);d+=e[1];});o.eco.v=Math.round(clamp(o.eco.v+d,3,97));}}catch(e){}return o;};}
+  if(add.length){let d=0;add.forEach(e=>{o.eco.L.push(e);d+=/** @type {number} */(e[1]);});o.eco.v=Math.round(clamp(o.eco.v+d,3,97));}}catch(e){}return o;};}
 {const _n=ntNat;ntNat=function(nid){const N=_n(nid);if(!N||N._cv)return N;N._cv=1;let w=0;regionsOf(nid).forEach(r=>{const o=ntProv(r);if(o&&o.cvW)w+=o.cvW;});N.cvW=w;return N;};}
 // causa visible en el medidor de agua
 {const _w=ntWater;ntWater=function(rid){const M=_w(rid);try{const o=ntProv(rid);if(M&&o&&o.cvW){const d=.4*(ntWSr(o.W*1e9/o.p0)-ntWSr(Math.max(1e-6,o.W-o.cvW)*1e9/o.p0));

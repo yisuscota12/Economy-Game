@@ -56,7 +56,7 @@ function helpDecorate(root){if(!CFG.help||!root)return;
   root.querySelectorAll('.kv span,.stat .lab span:first-child').forEach(el=>{if(el.dataset.hx)return;el.dataset.hx=1;const i=helpFind(el.textContent,true);if(i>=0){el.classList.add('hx');el.dataset.h=i;}});
   // filas de pestañas: una ⓘ al final explica la pestaña activa
   root.querySelectorAll('.mkt,.ntabs,.vtabs').forEach(row=>{const on=row.querySelector('button.on');const nx=row.nextElementSibling;const old=nx&&nx.classList.contains('ibrow')?nx:null;
-    const i=on?helpFind(on.textContent,false):-1;if(old){if(old.dataset.i==String(i))return;old.remove();}if(i<0)return;const d=document.createElement('div');d.className='ibrow';d.dataset.i=i;d.innerHTML=`<span style="font-size:11px;color:var(--mut);margin-right:6px">Pestaña: ${HELP[i][1]}</span>`+ibHTML(i);row.after(d);});}
+    const i=on?helpFind(on.textContent,false):-1;if(old){if(old.dataset.i==String(i))return;old.remove();}if(i<0)return;const d=document.createElement('div');d.className='ibrow';d.dataset.i=String(i);d.innerHTML=`<span style="font-size:11px;color:var(--mut);margin-right:6px">Pestaña: ${HELP[i][1]}</span>`+ibHTML(i);row.after(d);});}
 let HS=0;function helpScan(){if(HS)return;HS=requestAnimationFrame(()=>{HS=0;helpDecorate($('sheetIn'));helpDecorate($('natView'));helpDecorate($('statsCard'));helpDecorate($('topCard'));const vt=$('viewTabs');if(vt)helpDecorate(vt.parentNode);});}
 {const _r=render;render=function(){_r();helpScan();};}
 {const _rv=renderView;renderView=function(){_rv();helpScan();};}

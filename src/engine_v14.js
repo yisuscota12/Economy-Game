@@ -34,7 +34,7 @@ function ensureV14(){if(!G)return;ensureV13();if(!G.rs){G.rs={};for(const k in R
   const M=G.mk;ETF0.forEach(([id,ix,k,dy,nm])=>{if(M.C[id])return;const [x,si]=ix.split(':');const s=si!=null?M.X[x].sub[+si]:M.X[x];const f=v=>v*k;
     M.C[id]={nm,x,sec:'fondo',ix,k,p:s.lv*k,eps:s.lv*k/18,pe0:18,sh:1e9,dy,b:1,v:0,d:0,q:mkH(id)%63,h:s.h.map(f),w:s.w.map(f),m:s.m.map(f)};});
   if(P){bzMigrate(P);bkEnsure(P);const b=P.bk;b.cm=b.cm||{};b.bd=b.bd||[];}}
-const ETF0=[['FSP5','US',.1,1.3,'Fondo indexado S&P 500'],['FNDQ','US:0',.02,.7,'Fondo indexado Nasdaq-100'],['FIPC','MX',.001,3,'Fondo indexado IPC México'],['FBOV','BR',.001,6,'Fondo indexado Ibovespa'],
+/** @type {any[][]} */ const ETF0=[['FSP5','US',.1,1.3,'Fondo indexado S&P 500'],['FNDQ','US:0',.02,.7,'Fondo indexado Nasdaq-100'],['FIPC','MX',.001,3,'Fondo indexado IPC México'],['FBOV','BR',.001,6,'Fondo indexado Ibovespa'],
   ['FFTS','UK',.01,3.5,'Fondo indexado FTSE 100'],['FDAX','DE',.01,2.8,'Fondo indexado DAX'],['FNIK','JP',.01,2,'Fondo indexado Nikkei 225'],['FSSE','CN',.01,2.5,'Fondo indexado Shanghái'],['FNIF','IN',.01,1.2,'Fondo indexado Nifty 50'],['FKOS','KR',1,2,'Fondo indexado KOSPI']];
 const RES_LINK={MGER:'iron',SCMN:'iron',MPAC:'copper',LAND:'lith',LGLD:'gold',HVGL:'gold'};
 function rsMonth(){const real=isReal();const us=G.cx.USD;resNat();const war=G.wars.length;

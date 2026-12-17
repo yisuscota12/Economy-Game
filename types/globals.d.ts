@@ -8,6 +8,8 @@ declare const BORDERS_B64: string;
 declare const BORDERS_LO_B64: string;
 declare const ROADS_B64: string;
 declare const CITIES: any;
+// Tabla opcional de migración (se usa solo si existe: el código comprueba typeof).
+declare var SPLIT: any;
 
 // Propiedades que el juego usa sobre elementos devueltos por querySelector y similares.
 // Son válidas en Element (GlobalEventHandlers y HTMLOrSVGElement); solo se declaran tipos.
@@ -22,8 +24,14 @@ interface Window {
   V28U_H: any;
   V28U_BZR: any;
   V28U_BZI: any;
+  webkitAudioContext: any;
   cpxURL: any;
   cpxInfo: any;
+}
+
+// Propiedad no estándar de Chrome (memoria del dispositivo, en GB).
+interface Navigator {
+  deviceMemory?: number;
 }
 
 // Propiedad no estándar de Chrome que el juego lee para medir memoria.

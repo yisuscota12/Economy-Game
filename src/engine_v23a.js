@@ -17,7 +17,8 @@
      · felicidad de la provincia (envoltorio de provYear): −3 × severidad de la sequía; −hasta 2 en países que dependen de
        alimentos importados cuando los granos se disparan. */
 
-const NT_BIO={ // [nombre, ícono, escurrimiento (mm/año), fracción cultivable, salud base del ecosistema, prob. de sequía local]
+
+/** @type {{ [k: string]: any[] }} */ const NT_BIO={ // [nombre, ícono, escurrimiento (mm/año), fracción cultivable, salud base del ecosistema, prob. de sequía local]
   selva:['Selva tropical','🌴',1100,.09,78,.02],sabana:['Sabana','🌾',260,.24,70,.08],desierto:['Desierto','🏜️',12,.008,62,.08],
   estepa:['Estepa','🌬️',55,.10,66,.08],subtrop:['Bosque subtropical','🌳',330,.26,64,.07],pradera:['Pradera','🌱',190,.42,62,.05],
   templado:['Bosque templado','🍂',380,.22,66,.04],taiga:['Taiga','🌲',300,.035,82,.02],tundra:['Tundra','❄️',160,0,84,.01],montana:['Montaña','🏔️',300,.10,76,.04]};
@@ -42,7 +43,7 @@ const ntFSr=s=>60+35*Math.log2(Math.max(.01,s));                 // puntaje de l
 const ntYield=dev=>230+110*clamp(dev==null?3:dev,0,10);  // personas que alimenta un km² cultivable
 /* ---------- sequías: deterministas por provincia y año (h21) ---------- */
 const NTD={g:null,y:{}};
-function ntDrought(rid,Y){if(NTD.g!==G){NTD.g=G;NTD.y={};}let M=NTD.y[Y];if(!M){for(const k in NTD.y)if(Math.abs(k-Y)>2)delete NTD.y[k];M=NTD.y[Y]={};}
+function ntDrought(rid,Y){if(NTD.g!==G){NTD.g=G;NTD.y={};}let M=NTD.y[Y];if(!M){for(const k in NTD.y)if(Math.abs(+k-Y)>2)delete NTD.y[k];M=NTD.y[Y]={};}
   let v=M[rid];if(v==null)v=M[rid]=ntDrought0(rid,Y);return v;}
 function ntDrought0(rid,Y){const b=ntBase(rid);const nb=RG[rid]?RG[rid].n:rid;const hr=h21(rid+'|'+Y+'|sq');const nat=h21(nb+'|'+Y+'|sqN')<.07;
   if(!(hr<(nat?.65:NT_BIO[b.k][5])))return 0;let s=.35+.65*h21(rid+'|'+Y+'|sv');if(b.riv)s*=.7;return Math.round(s*100)/100;}

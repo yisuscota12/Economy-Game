@@ -206,7 +206,7 @@ function annex(win,lose,silent,k){
   for(let i=0;i<k;i++){
     const lr=regionsOf(lose);if(!lr.length)break;
     let cand=lr.filter(r=>RG[r].adj.some(a=>wr.has(a)));if(!cand.length)cand=lr;
-    cand.sort((x,y)=>(x===cap)-(y===cap)||G.regions[y].pop-G.regions[x].pop);
+    cand.sort((x,y)=>Number(x===cap)-Number(y===cap)||G.regions[y].pop-G.regions[x].pop);
     const rid=cand[0];if(bl(rid,'fort')&&chance(.3*bl(rid,'fort'))){if(G.regions[rid].b.fort>0&&chance(.3))G.regions[rid].b.fort--;continue;}
     transfer(rid,win);wr.add(rid);taken.push(rid);if(playerRules(win))P.annexed=(P.annexed||0)+1;
     L.stab=clamp(L.stab-(rid===cap?12:1.5),0,100);

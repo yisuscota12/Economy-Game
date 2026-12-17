@@ -1,6 +1,6 @@
 /* ===== v1.0: flechas de frente — avance de cada ejército en marcha (curva + punta de flecha) ===== */
 function drawFrontArrows(g,u){if(!G||!G.armies||!G.armies.length)return;const me=cmdNat()||(P&&P.alive?natOf(P).id:null);let n=0;
-  const list=G.armies.filter(a=>!a.sea&&a.path&&a.path.length&&armyVisible(a)).sort((a,b)=>(b.o===me)-(a.o===me)||b.n-a.n);
+  const list=G.armies.filter(a=>!a.sea&&a.path&&a.path.length&&armyVisible(a)).sort((a,b)=>Number(b.o===me)-Number(a.o===me)||b.n-a.n);
   for(const a of list){if(n>=45)break;const ally=me&&a.o!==me&&typeof friendlyCtrl==='function'&&(G.nations[me].allies||[]).includes(a.o);const host=me&&hostile(me,a.o);
     if(!(a.o===me||ally||host||warsOf(a.o).length))continue;n++;
     const col=a.o===me?'#f2c14e':host?'#ff4d4d':ally?'#6fb6ff':(()=>{const c=rgbOf(G.nations[a.o].color);return `rgb(${c.map(v=>Math.min(255,Math.round(v*1.25+30)))})`;})();

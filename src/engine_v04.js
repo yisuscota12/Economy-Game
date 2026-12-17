@@ -76,7 +76,7 @@ function schoolYear(p){
 const AMB={poder:{n:'Poder',d:'Gobernar tu país',ok:p=>p.ruler},riqueza:{n:'Riqueza',d:'Patrimonio de 100 salarios medios',ok:p=>netWorth(p)>=100*U(p)},
  familia:{n:'Familia',d:'Casarte y tener 3 hijos',ok:p=>p.married&&p.children.length>=3},saber:{n:'Conocimiento',d:'Dos títulos o Inteligencia 95',ok:p=>(p.edu.degrees||[]).length>=2||p.s.inteligencia>=95},
  imperio:{n:'Imperio',d:'Anexar 10 provincias como gobernante',ok:p=>(p.annexed||0)>=10}};
-const ACH=[
+/** @type {any[][]} */ const ACH=[
  ['millonario','Millonario','Patrimonio de 1 millón de dólares',p=>netWorth(p)>=1e6],
  ['presidente','Jefe de Estado','Gobernar un país',p=>p.ruler],
  ['dictador','Mano de hierro','Gobernar como dictador',p=>p.ruler&&natOf(p).gov==='dictadura'],

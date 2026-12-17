@@ -84,7 +84,7 @@ function mpArmies(rid){try{if(!P||!P.alive||!G.armies||!hasCommand(P))return '';
   let h=`<div class="mpar">`+mine.map(a=>{const st=a.train>0?'⏳':a.path&&a.path.length?'➡️':a.auto?'🤖':'';
     return `<button class="mparm${sel&&a.id===sel.id?' on':''}" data-mpar="${a.id}" aria-pressed="${sel&&a.id===sel.id?'true':'false'}"><i>🪖</i><b>${fmtK(a.n)}</b><s class="mpmo" title="moral ${pctI(a.m)}"><u style="width:${Math.round(clamp(a.m,0,1)*100)}%;background:${a.m>.6?'#47c26b':a.m>.3?'#0a84ff':'#f0565d'}"></u></s>${st?`<em>${st}</em>`:''}</button>`;}).join('')+`</div>`;
   if(sel&&!blockedTurn()){if(sel.id!==MO.sel){MO.sel=sel.id;}const o=MPA_ORD.map(([k,ic])=>[k,ic,mpaBtn(k,sel.id)]).filter(x=>x[2]);
-    if(o.length)h+=`<div class="mpa mpord">`+o.map(([k,ic,b])=>{const [i2,t]=plSplit(b.textContent);return `<button data-mpo="${k}" ${b.disabled?'disabled':''}><i>${i2||ic}</i><span>${t}</span></button>`;}).join('')+`</div>`;}
+    if(o.length)h+=`<div class="mpa mpord">`+o.map(([k,ic,b])=>{const [i2,t]=plSplit(/** @type {Element} */(b).textContent);return `<button data-mpo="${k}" ${/** @type {HTMLButtonElement} */(b).disabled?'disabled':''}><i>${i2||ic}</i><span>${t}</span></button>`;}).join('')+`</div>`;}
   else if(!sel)h+=`<div class="mph">Toca un ejército para darle órdenes.</div>`;
   return h;}catch(e){return '';}}
 {const _mh=mpopHTML;mpopHTML=function(rid,ci){let h=_mh(rid,ci);const a=mpArmies(rid);if(!a)return h;

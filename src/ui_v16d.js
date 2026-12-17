@@ -153,7 +153,7 @@ function fmArtistUI(id){const p=P,f=p.fc,fm=fmOf(p),D=FM[f.k],W=fmW(f.k),a=W.A[i
     <button class="opt" data-x="feud" ${can('⭐ Indirecta')?'':'disabled'}>🔥 Lanzarle una indirecta pública<span class="ck">ganas atención, pierdes imagen y su amistad, y puede salirse de control</span></button>
     <button class="btn" data-x="cl" style="width:100%;padding:11px">Cerrar</button></div>`,m=>m.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{const k=x.dataset.x;SHK.under=null;
       if(k==='cl'){hideModal();showFM();}else if(k==='inv'){fm.inv=id;FMV.feat=id;FMV.tab='obr';hideModal();toast('🎶',`${a.n} acepta colaborar en tu próximo proyecto.`);save();showFM();}
-      else if(k==='meet'){let r2=null;hideModal();useAct(()=>{r2=fmMeet(P,id);return r2.t;},'⭐ Convivir');if(r2)fmDice(r2);else showFM();}
+      else if(k==='meet'){let r2=null;hideModal();useAct(()=>{r2=/** @type {any} */(fmMeet(P,id));return r2.t;},'⭐ Convivir');if(r2)fmDice(r2);else showFM();}
       else{hideModal();useAct(()=>fmFeud(P,id),'⭐ Indirecta');if(fmOf(P))showFM();}}));}
 
 /* ----- presentación en pantalla ----- */

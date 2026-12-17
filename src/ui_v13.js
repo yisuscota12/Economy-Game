@@ -195,7 +195,7 @@ function mkColumnHTML(formal){const M=G.mk,home=homeN();const xs=[...new Set([ho
   const ev=M.ev.filter(e=>e.k!=='e').slice(-8).reverse(),er=M.ev.filter(e=>e.k==='e').slice(-5).reverse();
   h+=`<div class="sect">Lo que movió a los mercados</div>`+(ev.length?ev.map(evi).join(''):'<div class="hint">Sin sobresaltos: los precios siguieron al crecimiento, la inflación y las tasas de cada país.</div>');
   if(er.length)h+=`<div class="sect">Resultados de empresas</div>`+er.map(evi).join('');
-  const all=Object.keys(M.C).filter(id=>!M.C[id].dead).map(id=>[id,mkChg(id,5)]).sort((a,b)=>b[1]-a[1]);
+  const all=Object.keys(M.C).filter(id=>!M.C[id].dead).map(id=>/** @type {[string, number]} */([id,mkChg(id,5)])).sort((a,b)=>b[1]-a[1]);
   const row=([id,v])=>`<tr><td>${M.C[id].nm} <span style="color:var(--mut);font-size:11px">${EXCH0[M.C[id].x].ix}</span></td><td>${pctC(v)}</td></tr>`;
   h+=`<div class="sect">Las que más subieron en la semana</div><table class="tbl">${all.slice(0,5).map(row).join('')}</table><div class="sect">Las que más cayeron</div><table class="tbl">${all.slice(-5).reverse().map(row).join('')}</table>`;
   const cs=[...new Set([home.cur,'USD','EUR'])];h+=`<div class="sect">Tasas y divisas</div><table class="tbl"><tr><th>Moneda</th><th>Por dólar</th><th>Mes</th><th>Tasa</th></tr>${cs.map(c=>{const x=G.cx[c];const a=fxChg(c,1);return `<tr><td>${x.nm} <span style="color:var(--mut);font-size:11px">${cbName(c)}</span></td><td>${c==='USD'?'1':lvF(x.fx)}</td><td class="${a>0?'dn':'up'}">${c==='USD'?'—':(a*100).toFixed(1)+' %'}</td><td>${x.pr.toFixed(2)} %</td></tr>`;}).join('')}</table>`;

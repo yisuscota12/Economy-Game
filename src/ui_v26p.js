@@ -77,7 +77,7 @@ function lensColor(id,modo){const x=G.regions[id];if(!x||x.o==null)return FICHA_
   const place=()=>{const r=g.getBoundingClientRect();pop.style.left=Math.max(8,r.right-pop.offsetWidth)+'px';pop.style.bottom=(innerHeight-r.top+8)+'px';};
   g.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;if(!pop.hidden)place();};
   pop.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;e.stopPropagation();pop.hidden=true;setMapMode(b.dataset.k);};
-  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==g)pop.hidden=true;});
+  document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(/** @type {Node} */(e.target))&&e.target!==g)pop.hidden=true;});
   const _s=setMapMode;
   setMapMode=function(k){_s.apply(this,arguments);const on=GRP.includes(k);g.classList.toggle('on',on);g.textContent=on?ICON[k]:'🗂️';g.title=on?NAME[k]:'Capas de la ficha';pop.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));};
 })();

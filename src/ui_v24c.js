@@ -42,7 +42,7 @@ function aeLogi(){if(!P||!G)return;lgEnsure();const n=natOf(P);const R=aeRoutes(
     ['Conectividad aérea',Math.round(rel*100)+' %','100 % = aeropuertos de partida'],['Rutas aéreas',String(mine.length),`${fmtM(mine.reduce((s,f)=>s+f.pax,0))} <span>pasajeros al año</span>`],
     ['Petróleo contra su tendencia',pctV(Math.exp(od)-1),'encarece o abarata el vuelo'],['Flete aéreo (1,500 px)',lgPct(aeTc(1500)),`<span>barco</span> ${lgPct(lgTcBase('mar',1500))} · <span>camión</span> ${lgPct(lgTcBase('ter',1500))}`],
     far?['Tránsito a '+RG[far.b===far.a?far.a:(far.na===n.id?far.b:far.a)].nm,`${aeHours(far.d).toFixed(1)} h`,`<span>barco</span> ~${Math.round(aeSeaDays(far.d))} <span>días</span> · <span>tierra</span> ~${Math.round(aeLandDays(far.d))} <span>días</span>`]:null],2);
-  try{const S=['retail','lujo'].map(k=>[k,shParts(n,k).filter(([c])=>c==='naer')]).filter(e=>e[1].length);
+  try{const S=/** @type {Array<[string, any[]]>} */(['retail','lujo'].map(k=>[k,shParts(n,k).filter(([c])=>c==='naer')]).filter(e=>e[1].length));
     if(S.length)h+=`<div class="sect">🏭 <span>Lo que el avión mueve en la economía</span></div>`+S.map(([k,L])=>`<div class="v21sr v21sx"><div class="h"><span>${SECT[k][0]}</span><span>${shBar(shOf(n.id,k))} <b>${Math.round(shOf(n.id,k))}</b></span></div><div class="v21cs">${L.map(([c,v])=>`<span class="v21cz"><span>${SH_CL[c]}</span> <b class="${v>=0?'up':'dn'}">${v>=0?'+':'−'}${Math.abs(v).toFixed(1)}</b></span>`).join('')}</div></div>`).join('');}catch(e){}
   h+=`<div class="hint"><span>El avión es el modo más rápido (horas en vez de días o semanas) y el más caro: su costo sigue al precio del petróleo.</span> <span>Trae lo perecedero y lo de mucho valor (flores, fruta fresca, medicinas, joyas): si el petróleo sube, eso se encarece en tu país (Comercio minorista y Lujo); más aeropuertos lo abaratan y atraen turistas.</span> <span>Las cafeterías, restaurantes, hoteles, joyerías, farmacias y clínicas pagan un poco más por sus insumos sensibles al tiempo.</span></div>`;
   if(ap.length)h+=`<div class="sect">✈️ <span>Aeropuertos de tu país</span></div>`+ap.slice(0,8).map(r=>{const c=aeCan(r);const cost=aeCost(r);const b0=aeBase(r),bt=bl(r,'aero');
@@ -117,6 +117,7 @@ function seFoundPick(){const n=natOf(P);const S=seEnsure();const have=new Set(S.
         b=>b.querySelectorAll('[data-sz]').forEach(y=>y.onclick=()=>{closeSheet();useNat({t:'Empresa estatal',fn:()=>seFound(n.id,T.k,+y.dataset.sz)});showSE();}));}));}
 
 /* ---------- 🏖️ Secretaría de turismo ---------- */
+/** @returns {[number, number, any[][]]} */
 function tuRank(nid){const L=[];for(const id in G.nations)if(G.nations[id].alive)L.push([id,tuNat(id).arr]);L.sort((a,b)=>b[1]-a[1]);return [L.findIndex(z=>z[0]===nid)+1,L.length,L];}
 function tuChips(e){const t=e.at,s=t.s;const C=[];if(s.cn&&s.city>.3)C.push(`🏙️ <span data-noi18n>${s.cn}</span>`);if(s.cap)C.push('🏛️ <span>capital</span>');if(s.beach>=.8)C.push('🏖️ <span>playa</span>');else if(s.beach)C.push('🌊 <span>costa</span>');
   if(typeof NT_BIO!=='undefined'&&NT_BIO[s.bk]&&s.nat>=.3)C.push(`${NT_BIO[s.bk][1]} ${NT_BIO[s.bk][0]}`);if(t.air)C.push(`✈️ <span>nivel</span> ${aeLvl(e.r)}`);if(t.pr)C.push('🏞️ <span>área protegida</span>');if(t.rf)C.push('🌳 <span>reforestación</span>');

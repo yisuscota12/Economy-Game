@@ -110,9 +110,9 @@ function showArmiesV(){if(!P||!hasCommand(P))return;const me=natOf(P).id,n=natOf
   if(mandoActive()&&L.length)h+=`<div class="mini-actions" style="margin:8px 0"><button class="btn" id="aAllOn">🤖 Todos en automático</button><button class="btn" id="aAllOff">✋ Todos manuales</button></div>`;
   let rec=[];if(P.ruler){let rid=G.sel&&G.regions[G.sel]&&G.regions[G.sel].o===me&&ctrlOf(G.sel)===me?G.sel:capitalOf(me);rec=recruitOpts(rid);
     h+=`<div class="sect">Reclutar en ${RG[rid].nm}</div><div class="hint">Para reclutar en otra provincia, tócala en el mapa antes de abrir esta hoja. Los reclutas entrenan ${isReal()?2:1} mes(es) y empiezan con moral baja.</div>`+
-      rec.map((o,i)=>`<button class="item" data-r="${i}" ${o.ok&&!blockedTurn()?'':'disabled'}><span><div class="t">Reclutar ${fmtK(o.s)} soldados</div><div class="s">${fmtN(o.cost)} del tesoro · reserva ${fmtK(n.mp)}</div></span></button>`).join('');rec.rid=rid;}
+      rec.map((o,i)=>`<button class="item" data-r="${i}" ${o.ok&&!blockedTurn()?'':'disabled'}><span><div class="t">Reclutar ${fmtK(o.s)} soldados</div><div class="s">${fmtN(o.cost)} del tesoro · reserva ${fmtK(n.mp)}</div></span></button>`).join('');/** @type {any} */(rec).rid=rid;}
   openSheet(h,b=>{b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const a=L[+x.dataset.i];MO.sel=a.id;G.sel=a.sea?a.sea.to:a.r;centerOn(G.sel,Math.min(vb.w,900),1);closeSheet();render();});
-    b.querySelectorAll('.item[data-r]').forEach(x=>x.onclick=()=>{const o=rec[+x.dataset.r];log(recruit(rec.rid,o.s,o.cost),'good');sfx('coin');save();render();showArmies();});
+    b.querySelectorAll('.item[data-r]').forEach(x=>x.onclick=()=>{const o=rec[+x.dataset.r];log(recruit(/** @type {any} */(rec).rid,o.s,o.cost),'good');sfx('coin');save();render();showArmies();});
     const on=b.querySelector('#aAllOn'),off=b.querySelector('#aAllOff');if(on)on.onclick=()=>{L.forEach(a=>{a.auto=true;a.man=0;a.path=[];a.nav=null;});save();render();showArmies();};if(off)off.onclick=()=>{L.forEach(a=>{a.auto=false;a.man=1;});save();render();showArmies();};});}
 
 /* ----- diplomacia ----- */

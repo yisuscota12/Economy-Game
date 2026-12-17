@@ -129,7 +129,7 @@ function ntPjFx(rid,o){const R=G.np&&G.np[rid];if(!R)return null;const L=k=>(R[k
   return {dW,dF,dA,eco};}
 {const _p=ntProv;ntProv=function(rid,Y){const o=_p(rid,Y);if(!o||o._pj)return o;o._pj=1;try{const f=ntPjFx(rid,o);if(f){
   o.W=Math.max(0,o.W+f.dW);o.wpc=o.W*1e9/o.pop;o.fed+=f.dF;o.ss=o.fed/o.pop;o.pjW=f.dW;o.pjF=f.dF;o.pjA=f.dA;
-  if(f.eco.length){let d=0;f.eco.forEach(e=>{o.eco.L.push(e);d+=e[1];});o.eco.v=Math.round(clamp(o.eco.v+d,3,97));}}}catch(e){}return o;};}
+  if(f.eco.length){let d=0;f.eco.forEach(e=>{o.eco.L.push(e);d+=/** @type {number} */(e[1]);});o.eco.v=Math.round(clamp(o.eco.v+d,3,97));}}}catch(e){}return o;};}
 {const _n=ntNat;ntNat=function(nid){const N=_n(nid);if(!N||N._pj)return N;N._pj=1;let w=0,f=0,a=0,k=0;
   regionsOf(nid).forEach(r=>{const o=ntProv(r);if(o&&(o.pjW||o.pjF||o.pjA)){w+=o.pjW||0;f+=o.pjF||0;a+=o.pjA||0;k++;}});
   N.pjW=w;N.pjF=f;N.pjA=a;N.pjN=k;N.ar+=a;return N;};}

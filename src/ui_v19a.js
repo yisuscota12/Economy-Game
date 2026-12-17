@@ -252,7 +252,7 @@ function renPut(root,sel,k,after){try{const h=root&&root.querySelector(sel);if(!
 
 /* ---------- 5) avance automático que anticipa: barra del mes y lo próximo ---------- */
 function monthFrac(){ensureClock();const m=monthOfDay(G.day);const a=MCUM[m],b=MCUM[m+1]||365;return clamp((G.day-a)/Math.max(1,b-a),0,1);}
-function nextUp(){if(!P||!G||!P.alive)return null;const L=[];const now=absDay();const m=monthOfDay(G.day);const eom=(MCUM[m+1]||365)-G.day;
+function nextUp(){if(!P||!G||!P.alive)return null;const L=/** @type {any[][]} */([]);const now=absDay();const m=monthOfDay(G.day);const eom=(MCUM[m+1]||365)-G.day;
   try{const c=cbC(P);if(c&&c.fight)L.push(['🥊','Pelea',Math.max(0,c.fight.dt-now)]);}catch(e){}
   try{const fb=fbOf(P);if(fb&&fb.big)L.push(['🏆','Final',0]);}catch(e){}
   try{const fm=fmOf(P);if(fm&&fm.gig)L.push(['🎟️','Función',0]);if(fm&&fm.gala)L.push(['🏆','Premios',0]);}catch(e){}

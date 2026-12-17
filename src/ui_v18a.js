@@ -77,6 +77,7 @@ function showCurView(){if(!G||!P)return;ensureV13();const home=homeN(),hc=home.c
 {const _r=render;render=function(){if(G&&REN.g!==G)try{renApply();}catch(e){}_r();};}
 const RENV={cat:null,q:''};
 // cada categoría: título, ícono, y la lista [clave, nombre actual, detalle]
+/** @returns {any[][]} */
 function renCats(){const p=P,L=[];const N=id=>G.nations[id]?G.nations[id].name:id;
   L.push(['nat','🌎 Países',()=>Object.keys(G.nations).filter(id=>G.nations[id].alive).sort((a,b)=>G.nations[a].name.localeCompare(G.nations[b].name,'es')).map(id=>['nat:'+id,G.nations[id].name,id===natOf(p).id?'Tu país':''])]);
   L.push(['min','🏛️ Secretarías de Estado',()=>MINS.map((m,i)=>['min:'+i,m.n,m.d])]);

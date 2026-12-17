@@ -77,7 +77,7 @@ CUR0.HKD=['HK$','dólar de Hong Kong',7.78,'caja:USD',0,4.0];
 
 /* ----- empresas ficticias inspiradas en compañías reales -----
    [clave, nombre, bolsa, sector, precio en moneda local, capitalización (mil M de US$), P/U, dividendo %, beta, volatilidad propia] */
-const CO0=[
+/** @type {any[][]} */ const CO0=[
  ['ORCD','Orchard Devices','US','tec',270,4000,34,.4,1.1,.22],['BLWN','Bluewin Software','US','tec',480,3600,34,.7,1.0,.22],['VRDC','Verdant Chips','US','semi',185,4500,45,.02,1.7,.4],
  ['RVST','Riverstore','US','ecom',230,2450,32,0,1.2,.3],['SRCH','Searchly','US','tec',310,3700,28,.3,1.05,.28],['FLNK','Facelink','US','tec',650,1650,26,.3,1.25,.33],
  ['VOLT','Voltara Motors','US','auto',440,1450,180,0,2.0,.55],['ATBK','Atlas Trust Bancorp','US','fin',320,870,15.5,1.9,1.1,.22],['BRKL','Berkline Holdings','US','fin',500,1080,22,0,.8,.15],

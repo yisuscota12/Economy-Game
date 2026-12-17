@@ -109,7 +109,7 @@ function drgUI(){let d=$('drgL');if(!d){d=document.createElement('div');d.id='dr
 function drgStart(){const a=DRG.a;if(!a||!armyById(a.id))return;DRG.on=true;DRG.n++;MO.sel=a.id;try{mpopHide();}catch(e){}try{renderSel();drawOverlay();}catch(e){}
   const d=drgUI();d.classList.add('on');drgMove(DRG.x0,DRG.y0);if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}}
 function drgMove(x,y){const d=$('drgL');const p=v19ScrPos(DRG.a.r);if(!d||!p)return;const ln=d.querySelector('line'),ci=d.querySelector('circle'),t=d.querySelector('.drgT');
-  ln.setAttribute('x1',p[0]);ln.setAttribute('y1',p[1]-14);ln.setAttribute('x2',x);ln.setAttribute('y2',y);ci.setAttribute('cx',x);ci.setAttribute('cy',y);
+  ln.setAttribute('x1',String(p[0]));ln.setAttribute('y1',String(p[1]-14));ln.setAttribute('x2',x);ln.setAttribute('y2',y);ci.setAttribute('cx',x);ci.setAttribute('cy',y);
   const w=$('mapWrap').getBoundingClientRect();const inside=x>=w.left&&x<=w.right&&y>=w.top&&y<=w.bottom;const id=inside?pickAt(x,y):null;DRG.rid=id&&RG[id]?id:null;
   const near=Math.hypot(x-DRG.x0,y-DRG.y0)<20;const ok=!near&&DRG.rid&&DRG.rid!==DRG.a.r;d.classList.toggle('no',!ok);t.textContent=ok?'➡️ '+RG[DRG.rid].nm:(near||DRG.rid===DRG.a.r?'↩️ '+RG[DRG.a.r].nm:'✖');
   t.style.left=Math.min(innerWidth-8,Math.max(8,x))+'px';t.style.top=Math.max(8,y-46)+'px';}

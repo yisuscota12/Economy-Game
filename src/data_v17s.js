@@ -2,7 +2,7 @@
    Estilos tácticos de los entrenadores, modelos de negocio de los clubes, dinero de la televisión por liga, instalaciones, licencias de la liga
    y de entrenador para quien es dueño de un club. */
 // estilos: [clave, nombre, descripción, formación habitual, ritmo (×goles del partido), pesos de los atributos del futbolista (velocidad, técnica, pase, tiro, defensa, físico)]
-const FT_STY=[['pos','Posesión','Tener el balón, pases cortos y paciencia. Rompe los bloques bajos; sufre con la presión alta.','4-3-3',.96,[.05,.35,.4,.05,.05,.1]],
+/** @type {any[][]} */ const FT_STY=[['pos','Posesión','Tener el balón, pases cortos y paciencia. Rompe los bloques bajos; sufre con la presión alta.','4-3-3',.96,[.05,.35,.4,.05,.05,.1]],
   ['pre','Presión alta','Recuperar arriba y rápido. Asfixia a los equipos de posesión; deja espacio a la espalda.','4-2-3-1',1.05,[.3,.05,.1,.05,.15,.35]],
   ['con','Contragolpe','Esperar y salir rápido. Castiga las defensas adelantadas; sufre sin el balón contra la posesión.','4-4-2',1,[.4,.1,.15,.25,.05,.05]],
   ['blo','Bloque bajo','Defender cerca del área y cerrar espacios. Neutraliza el juego directo; sufre contra la posesión paciente.','5-4-1',.9,[.05,.05,.1,.05,.45,.3]],

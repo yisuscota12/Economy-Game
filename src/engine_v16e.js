@@ -37,7 +37,7 @@ function jbRank(p){const w=p.job&&p.job.w,F=jbOfi(p);return w?F.rk[Math.min(w.rk
 // desempeño: objetivo con sus causas visibles (el valor real se mueve 25 % hacia él cada mes)
 function jbTarget(p){const w=p.job.w,b=jbBoss(p);const parts=[['Habilidad en el oficio',(w.sk-50)*.45],['Horas que trabajas',w.h*11],['Relación con tu jefe',(b.rel-50)*.22],
   ['Certificación',w.ct?6:0],['Antigüedad',Math.min(8,w.ant/12*1.5)],['Estrés',-Math.max(0,w.es-60)*.55],['Salud',-Math.max(0,50-p.s.salud)*.4]];
-  return {v:clamp(48+parts.reduce((s,x)=>s+x[1],0),0,100),parts};}
+  return {v:clamp(48+parts.reduce((s,x)=>s+/** @type {number} */(x[1]),0),0,100),parts};}
 function jbMonth(p){const j=p.job;if(!j||!j.w||p.prison||p.ruler)return;const w=j.w,F=jbOfi(p);w.t++;p.jbt=(p.jbt||0)+1;w.ant++;w.ev++;const b=jbBoss(p);
   const hm=w.h===1?1.35:w.h===-1?.6:1;w.sk=clamp(w.sk+1.1*(1-w.sk/100)*hm*(.7+p.s.inteligencia/200),0,100);
   const sh=F.tu==='noche'||F.tu==='rotativo'?.8:0;w.es=clamp(w.es+2.2*F.st*(w.h===1?2:w.h===-1?.45:1)+sh+F.rs*.4+(w.cc?1.2:0)-(1.6+p.s.felicidad/60),0,100);

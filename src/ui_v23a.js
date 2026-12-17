@@ -59,7 +59,7 @@ function ntNatHTML(nid){ntFresh();const n=G.nations[nid];const N=ntNat(nid);if(!
    hzMeter('npe'+nid,'🌿','Salud del ecosistema',E,'nat',{note:'Promedio de sus provincias según su superficie.'})+
    hzMeter('npw'+nid,'💧','Agua dulce',W,'nat',{sub:`<b>${ntKm3(N.W)}</b> <span>km³ de agua renovable al año</span> · <b>${ntNum(N.wpc)}</b> <span>m³ por persona</span>`,note:'Umbral de Falkenmark: menos de 1,700 m³ por persona al año es estrés hídrico; menos de 1,000, escasez; menos de 500, escasez absoluta.'})+
    hzMeter('npf'+nid,'🌾','Seguridad alimentaria',F,'nat',{sub:`<span>Produce alimentos para</span> <b>${fmtPop(N.fed)}</b> <span>personas</span> (<b>${ntPct(N.ss)}</b> <span>de su población</span>)`});
-  try{const S=['cons','serv','ind'].map(k=>[k,shParts(n,k).filter(([c])=>/^n(ali|seq|agua|ene)$/.test(c))]).filter(e=>e[1].length);
+  try{const S=/** @type {Array<[string, any[]]>} */(['cons','serv','ind'].map(k=>[k,shParts(n,k).filter(([c])=>/^n(ali|seq|agua|ene)$/.test(c))]).filter(e=>e[1].length));
     if(S.length)h+=`<div class="sect">🏭 <span>Lo que la naturaleza mueve en la economía</span></div>`+S.map(([k,L])=>`<div class="v21sr v21sx"><div class="h"><span>${SECT[k][0]}</span><span>${shBar(shOf(nid,k))} <b>${Math.round(shOf(nid,k))}</b></span></div><div class="v21cs">${L.map(([c,v])=>`<span class="v21cz"><span>${SH_CL[c]}</span> <b class="${v>=0?'up':'dn'}">${v>=0?'+':'−'}${Math.abs(v).toFixed(1)}</b></span>`).join('')}</div></div>`).join('');}catch(e){}
   h+=`<div class="sect">⚖️ <span>Escasez de recursos</span></div>`+ntResRows(nid);
   const rs=regionsOf(nid).map(r=>[r,ntProv(r)]).filter(e=>e[1]);

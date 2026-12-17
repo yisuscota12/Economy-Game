@@ -43,7 +43,7 @@ function hzPort(p){const L=bzList(p).filter(b=>b.v14);const sec={};L.forEach(b=>
 // lo que mueve la salud de los bancos de un país este año (puntos por año), con las mismas fórmulas del motor (bnkYear y shMonth)
 function hzBank(n){const b=bnkEnsure(n);const pr=cxOf(n).pr;const dr=pr-(b.pr0!=null?b.pr0:pr);
   const L=[['deud',G.sh?shLoans(n)*.048:0],['rev',(62-b.h)*.15],['reg',(b.reg-1)*3],['rec',n.rec>0?-4:0],['tasa',-Math.max(0,dr)*1.5],['stab',(n.stab-50)/25],['aus',n.aus>0?1:0]];
-  return {v:Math.round(b.h),L:L.filter(x=>x[1]>=.5||x[1]<=-.5),cr:b.cr>0,p:b.cr>0?null:Math.max(0,46-b.h)/140+(n.rec>0?.006:0)};}
+  return {v:Math.round(b.h),L:L.filter(x=>Number(x[1])>=.5||Number(x[1])<=-.5),cr:b.cr>0,p:b.cr>0?null:Math.max(0,46-b.h)/140+(n.rec>0?.006:0)};}
 function hzOwnBank(p){const B=p.bank;if(!B)return null;const r=B.K/Math.max(1,B.L);return {v:Math.round(clamp(r*500,0,100)),r,rep:B.rep,D:B.D,L:[['cap',clamp(r*500,0,100)-50]]};}
 
 /* ---------- gobierno ---------- */

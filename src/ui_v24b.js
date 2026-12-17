@@ -215,7 +215,7 @@ let V4_Q=0,V4_RS=0;function v4RowScan(force){const now=performance.now();if(!for
 addEventListener('resize',()=>v4RowScan(true));
 
 /* ---------- C) riel de gotas: categorías y submenús que brotan ---------- */
-const V4G=[['din','💰','Dinero',/🏦|📈|🏪|💼|💳|💰|🪙|🧾|🚗|Banco|Bolsa|empresa|Finanzas|Bienes|negocio|Servicios|Impuesto|Lotería|Cripto/i],
+/** @type {any[][]} */ const V4G=[['din','💰','Dinero',/🏦|📈|🏪|💼|💳|💰|🪙|🧾|🚗|Banco|Bolsa|empresa|Finanzas|Bienes|negocio|Servicios|Impuesto|Lotería|Cripto/i],
  ['vid','👥','Tu vida',/👥|🏅|❤|💍|👶|🩺|⭐|🎭|Personas|Familia|Ambición|logro|Salud|Fama|Dinast|Amig/i],
  ['mun','🌍','Mundo',/📰|🌍|🗺|⚽|🎸|🚚|🌿|⚔|🛡|🏛|Noticias|Periódico|Mundo|Fútbol|Club|Banda|Grupo|Logística|Naturaleza|Guerra|País/i],
  ['apr','📘','Aprender',/📘|📖|🎓|📚|💡|Guía|Glosario|Aprender|Fuentes|Sabías/i],
