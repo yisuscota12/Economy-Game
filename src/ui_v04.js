@@ -103,7 +103,7 @@ function showAssets(){const p=P,T=U(p),real=isReal();const items=[];
   else items.push({sec:'Vivienda',t:p.house?`🏠 Tu casa vale ${fmt(p.house.val)}`:'Comprar casa con hipoteca',s:'En Más → Finanzas y préstamos',can:false});
   openSheet(`<h3>Bienes y negocios</h3><div class="hint">Patrimonio neto: <b>${fmt(netWorth(p))}</b></div>`+listHTML(items,'sec'),b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const it=items[+el.dataset.i];if(!it.fn)return;log(it.fn());fix(p);save();render();showAssets();}));}
 /* ----- ajustes ----- */
-function showSettings(){openSheet(`<h3>Ajustes</h3>
+var showSettings=function(){openSheet(`<h3>Ajustes</h3>
   <button class="item" id="sSnd"><span><div class="t">Sonido y música: ${CFG.snd?'encendido':'apagado'}</div><div class="s">Generados por el juego, sin descargas</div></span></button>
   <button class="item" id="sFf"><span><div class="t">Avance rápido (⏩): ${CFG.ff==='todo'?'se detiene en todos los eventos':'decide al azar lo menor y se detiene en lo importante'}</div><div class="s">Toca para cambiar</div></span></button>
   <button class="item" id="sPap"><span><div class="t">Periódico del año: ${{imp:'solo años importantes',siempre:'siempre',nunca:'nunca'}[CFG.paper]}</div><div class="s">Toca para cambiar</div></span></button>
@@ -113,6 +113,6 @@ function showSettings(){openSheet(`<h3>Ajustes</h3>
   b.querySelector('#sRoad').onclick=()=>{CFG.road=CFG.road===0?1:0;saveCfg();refreshMap();showSettings();};
   b.querySelector('#sSnd').onclick=()=>{CFG.snd=CFG.snd?0:1;saveCfg();if(CFG.snd)ac();showSettings();};
   b.querySelector('#sFf').onclick=()=>{CFG.ff=CFG.ff==='todo'?'imp':'todo';saveCfg();showSettings();};
-  b.querySelector('#sPap').onclick=()=>{CFG.paper={imp:'siempre',siempre:'nunca',nunca:'imp'}[CFG.paper];saveCfg();showSettings();};});}
+  b.querySelector('#sPap').onclick=()=>{CFG.paper={imp:'siempre',siempre:'nunca',nunca:'imp'}[CFG.paper];saveCfg();showSettings();};});};
 /* ----- avanzar varios años ----- */
 
