@@ -65,7 +65,7 @@ function v20Settings(){const b=$('sheetIn');if(!b||!G||!P)return;const sect=[...
   box.querySelectorAll('[data-ez]').forEach(x=>x.onclick=()=>{const k=x.dataset.ez;if(k==='rs'){z.seen={};toast('💡','Las explicaciones de primera vez aparecerán otra vez.');}else{z[k]=z[k]?0:1;if(k==='all'&&!z.all)z.ulk=ezUnlocked();}save();render();showSettings();});}
 
 /* ---------- 3) menú Más: opciones que se abren con el avance ---------- */
-const EZ_LOCK=[
+/** @type {any[][]} */ const EZ_LOCK=[
  ['bk',/^🏦 Bancos y fondos/,p=>p.age>=18||accValue(p)>0||!!p.bank,'a los 18 años'],
  ['biz',/^🏪 Mis empresas/,p=>p.age>=18||bzList(p).length>0,'a los 18 años'],
  ['bn',/^💼 Bienes y negocios/,p=>p.age>=18,'a los 18 años'],
@@ -89,7 +89,7 @@ function v20More(){const b=$('sheetIn');if(!b||!P)return;
   const cfg=[...b.querySelectorAll('.item')].find(x=>/^⚙/.test((x.querySelector('.t')||x).textContent));if(cfg)cfg.before(lk);else b.appendChild(lk);}
 
 /* ---------- 4) tarjeta de primera vez (con «¿Sabías que…?» del tema) ---------- */
-const EZ_SCR=[
+/** @type {any[][]} */ const EZ_SCR=[
  ['bk',/^🏦 Bancos y fondos/,'fin','Guardar dinero en un banco lo protege y le paga intereses (la tasa de depósito). Los bancos chicos pagan más porque quiebran más seguido; si uno quiebra, el seguro de depósitos de tu país te devuelve hasta un tope por banco. Aquí también pides créditos: el interés depende de tu historial crediticio.'],
  ['mk',/^📈 Bolsa de valores/,'fin','Una acción es una pequeña parte de una empresa. Si a la empresa le va bien, el precio sube y algunas reparten dividendos; si le va mal, puedes perder. Comprar empresas de sectores distintos (diversificar) reduce el daño de que una sola caiga.'],
  ['biz',/^🏪 Mis empresas/,'eco','Una empresa vende cada mes y paga insumos, sueldos, renta, impuestos y deudas; lo que queda es la utilidad, y lo que reparte llega a tu dinero. Empezar chico y reinvertir es más seguro que endeudarse para crecer rápido.'],
@@ -114,7 +114,7 @@ function ezSabias(th){if(typeof SABIAS==='undefined')return null;const L=SABIAS.
 {const _cs=closeSheet;closeSheet=function(){V20.cur=null;return _cs();};}
 
 /* ---------- 5) «Te conviene: …» (siguiente paso) ---------- */
-const EZ_TIPS=[
+/** @type {any[][]} */ const EZ_TIPS=[
  ['salud',p=>p.age>=2&&p.s.salud<40,'🩺 Tu salud está baja: ve al médico o al gimnasio.','act'],
  ['feliz',p=>p.age>=6&&p.s.felicidad<35,'🌴 Tu felicidad está baja: pasa tiempo con tu familia o toma vacaciones.','act'],
  ['estudia',p=>p.age>=6&&p.age<18&&p.s.inteligencia<70,'📚 Estudia: la inteligencia sube tus calificaciones y abre mejores carreras.','act'],
@@ -156,7 +156,7 @@ function ezBankWarn(p,quiet){const acc=p.acc;if(!acc)return;const z=ezEnsure();c
     log(msg,'bad');if(!quiet)toast('⚠️ Riesgo en tu banco','Revisa el aviso en tu historial.');}}
 
 /* ---------- 7) glosario ---------- */
-const GLOS=[
+/** @type {any[][]} */ const GLOS=[
  ['Inflación','Subida general de los precios en un año. Con 5 % de inflación, lo que costaba $100 cuesta $105: si tu sueldo no sube igual, puedes comprar menos.',['inflación']],
  ['PIB','Producto interno bruto: el valor de todo lo que un país produce en un año. Mide el tamaño de su economía.',['PIB']],
  ['PIB por persona','El PIB dividido entre los habitantes. Sirve para comparar qué tan rico es, en promedio, cada país.',['PIB por persona']],

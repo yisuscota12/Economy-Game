@@ -22,6 +22,8 @@ interface Window {
   V28U_H: any;
   V28U_BZR: any;
   V28U_BZI: any;
+  cpxURL: any;
+  cpxInfo: any;
 }
 
 // Propiedad no estándar de Chrome que el juego lee para medir memoria.

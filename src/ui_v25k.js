@@ -53,7 +53,8 @@
     /* 2) suelo */
     rect(lx0,gy,lx1-lx0,1,3);
     /* 3) edificios: más y más altos con la población; torres si además es rica; perfil con el punto alto al centro */
-    const nb=3+Math.round(I.big*6),maxH=Math.min(SH-6,5+Math.round(15*I.big*(.35+.65*I.rich))),Lw=lx1-lx0-2;const S=[];let tw=0;
+    const nb=3+Math.round(I.big*6),maxH=Math.min(SH-6,5+Math.round(15*I.big*(.35+.65*I.rich))),Lw=lx1-lx0-2;
+/** @type {any[]} */ const S=[];let tw=0;
     for(let q=0;q<nb;q++){const w=I.rich>.35&&I.big>.35&&R()<.55?3+(R()<.5?1:0):4+Math.floor(R()*2);const gap=R()<.35?1:0;if(tw+w>Lw)break;S.push({w,gap});tw+=w+gap;}
     if(I.cap){S.splice(Math.floor(S.length/2),0,{w:7,gap:0,cap:true});tw+=7;while(tw>Lw&&S.length>1){const z=S.findIndex(s=>!s.cap);if(z<0)break;tw-=S[z].w+S[z].gap;S.splice(z,1);}}
     FR=1;let x=lx0+1+Math.max(0,Math.floor((Lw-tw)/2));const mid=x+tw/2,half=Math.max(1,tw/2);let tallX=-1,tallH=0;

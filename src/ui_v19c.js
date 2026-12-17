@@ -43,7 +43,7 @@ function lotOn(){const m=CFG.lot||'auto';if(m==='off'||typeof lottie==='undefine
   try{if(typeof mapMode!=='undefined'&&mapMode&&mapMode!=='gl')return false;if(CFG.mfx===0)return false;}catch(e){}
   return (navigator.hardwareConcurrency||4)>2;}
 // textos del registro (en español, antes de traducir) que marcan cada momento; gana la victoria sobre el ascenso y el ascenso sobre el logro
-const LOT_RX=[[3,/^🥊 Ganas contra|¡Ganas la elección|Ganas el referéndum|¡Campe[oó]n|¡Campeones|Campeón mundial|^🏆|^🥇 |¡GANAS|Ganas el torneo|Ganas el concurso|Ganas el primer lugar|Ganas el título/],
+/** @type {any[][]} */ const LOT_RX=[[3,/^🥊 Ganas contra|¡Ganas la elección|Ganas el referéndum|¡Campe[oó]n|¡Campeones|Campeón mundial|^🏆|^🥇 |¡GANAS|Ganas el torneo|Ganas el concurso|Ganas el primer lugar|Ganas el título/],
  [2,/^¡Ascenso|Te ascienden|^Ascenso a gerente|asciende a la |entra a la |^Ahora gobiernas|te nombran secretari|^⚽ Te ficha|Debutas con el primer equipo|crece y ahora es un banco/],
  [1,/^🏅 Logro:|^⭐ Cumpliste tu ambición|^🏅 Te convocan/]];
 function lotKind(s){s=String(s||'');for(const [k,rx] of LOT_RX)if(rx.test(s))return k;return 0;}

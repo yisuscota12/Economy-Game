@@ -20,7 +20,8 @@ function ntZone(rid){const n=RG[rid]?RG[rid].n:'';if(NT_OC.includes(n))return 'o
   if(/Europe/.test(g))return 'eu';if(/Asia|Pacific/.test(g))return 'as';return '';}
 /* ---------- flora y fauna: [ícono, nombre, a=animal|p=planta, sensibilidad 1 alta·2 media·3 baja, amenazas, variantes por región] ----------
    Variante: 'Nombre' o ['Nombre','ícono']. Regiones: am, ams (Sudamérica), af, me (Medio Oriente y norte de África), eu, as, oc. */
-const NT_SP={
+
+/** @type {{ [k: string]: any[][] }} */ const NT_SP={
  selva:[['🐆','Jaguar','a',1,['agro','dens','guerra','ocup'],{af:'Leopardo',me:'Leopardo',as:'Tigre',oc:['Casuario','🦜']}],
   ['🦜','Guacamaya','a',1,['agro','dens'],{af:'Loro gris',me:'Loro gris',as:'Cálao',oc:'Ave del paraíso'}],
   ['🐒','Mono aullador','a',2,['agro','dens','guerra','ocup'],{af:'Chimpancé',me:'Chimpancé',as:'Orangután',oc:['Canguro arborícola','🦘']}],
@@ -73,7 +74,8 @@ const NT_SP={
   ['🐆','Puma','a',1,['dens','agro','guerra'],{as:'Leopardo de las nieves',eu:'Lince',af:'Leopardo',me:'Leopardo',oc:['Equidna','🐿️']}],
   ['🌲','Pino de montaña','p',3,['dens','ind']],
   ['🌼','Flores alpinas','p',2,['dens','agro'],{eu:'Edelweiss'}]]};
-const NT_SPR=['🐟','Peces de río','a',2,['presa','riego','ind','agro'],{am:'Bagre',ams:'Dorado',eu:'Trucha',as:'Carpa',af:'Tilapia',me:'Tilapia',oc:'Bacalao de Murray'}];
+/** @type {any[][]} */ 
+/** @type {any[]} */ const NT_SPR=['🐟','Peces de río','a',2,['presa','riego','ind','agro'],{am:'Bagre',ams:'Dorado',eu:'Trucha',as:'Carpa',af:'Tilapia',me:'Tilapia',oc:'Bacalao de Murray'}];
 const NT_SPD=[0,10,20,32];   // cuánto puede bajar el ecosistema bajo la base del bioma antes de que la especie esté en riesgo
 const NT_SPS=['Estable','En riesgo','En peligro'];
 const NT_SPC={dens:'Ciudades y población ocupan su hábitat',ind:'Contaminación de la industria',agro:'Su hábitat se convirtió en cultivos',

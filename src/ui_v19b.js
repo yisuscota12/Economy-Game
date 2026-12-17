@@ -170,13 +170,13 @@ body.land .sheet{top:6px;border-radius:var(--r-l) 0 0 var(--r-l)}
 @media (orientation:landscape) and (max-height:440px){body.land .bottom{padding-top:2px}body.land .nav{padding:5px 4px}body.land #ageBtn{padding:7px 4px}}
 `;document.head.appendChild(st);})();
 // contraste del tema activo (texto normal sobre tarjetas): lo usa la prueba y Ajustes → Tema
-function dsLum(c){const m=String(c).match(/\d+(\.\d+)?/g);if(!m)return 0;const v=m.slice(0,3).map(x=>{x=+x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);});return .2126*v[0]+.7152*v[1]+.0722*v[2];}
+function dsLum(c){const m=String(c).match(/\d+(\.\d+)?/g);if(!m)return 0;const v=m.slice(0,3).map(/** @type {(x: any) => number} */(x=>{x=+x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4);}));return .2126*v[0]+.7152*v[1]+.0722*v[2];}
 function dsRatio(a,b){const x=dsLum(a),y=dsLum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
 function dsColor(v){const d=document.createElement('i');d.style.color=v;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c;}
 function dsContrast(){const cs=getComputedStyle(document.documentElement);const g=k=>dsColor(cs.getPropertyValue(k).trim());const o={};let min=99;
   for(const f of ['--ink','--mut','--gold','--teal','--red','--green']){const r=Math.min(dsRatio(g(f),g('--card')),dsRatio(g(f),g('--card2')));o[f.slice(2)]=+r.toFixed(2);min=Math.min(min,r);}
   o.act=+dsRatio(g('--act-ink'),g('--act')).toFixed(2);min=Math.min(min,o.act);o.min=+min.toFixed(2);o.aa=min>=4.5;return o;}
-{const _at=applyTheme;applyTheme=function(){_at();try{const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLElement} *//** @type {HTMLTemplateElement} */((mc)).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}catch(e){}};}
+{const _at=applyTheme;applyTheme=function(){_at();try{const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLMetaElement} */(mc).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}catch(e){}};}
 try{applyTheme();}catch(e){}
 
 /* transiciones con GSAP: entrada de cada pantalla, cambio de pestaña y vista Personaje/País. Solo opacidad y desplazamiento,

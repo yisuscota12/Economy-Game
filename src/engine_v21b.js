@@ -17,9 +17,11 @@
    - Núcleo del mundo de la IA (wmwKernel): actividad económica de las 3,422 provincias según su mezcla de sectores; corre en un
      Web Worker (ui_v21b.js) y aquí tiene su versión síncrona para las pruebas y el respaldo. Solo informa (mapa y fichas). */
 
-const SH_K=['tec','semi','ecom','fin','ener','min','cons','retail','lujo','auto','salud','tel','ind','def','inm','serv','trans','medios'].filter(k=>SECT[k]);/** @type {{ [k: string]: number }} */ const SH_I={};SH_K.forEach((k,i)=>SH_I[k]=i);
+const SH_K=['tec','semi','ecom','fin','ener','min','cons','retail','lujo','auto','salud','tel','ind','def','inm','serv','trans','medios'].filter(k=>SECT[k]);
+/** @type {{ [k: string]: number }} */ const SH_I={};SH_K.forEach((k,i)=>SH_I[k]=i);
 /* clientes de cada sector: de quién depende su demanda ('hog' = consumo de los hogares) */
-const SH_IO={ind:[['auto',.25],['inm',.25],['ener',.1],['def',.1],['hog',.3]],min:[['ind',.45],['inm',.2],['semi',.1],['ener',.1],['hog',.15]],
+
+/** @type {{ [k: string]: any[][] }} */ const SH_IO={ind:[['auto',.25],['inm',.25],['ener',.1],['def',.1],['hog',.3]],min:[['ind',.45],['inm',.2],['semi',.1],['ener',.1],['hog',.15]],
   ener:[['trans',.3],['ind',.3],['serv',.15],['hog',.25]],trans:[['retail',.3],['ind',.25],['ecom',.15],['cons',.1],['hog',.2]],
   fin:[['inm',.3],['ind',.2],['retail',.15],['cons',.1],['hog',.25]],inm:[['fin',.35],['hog',.65]],medios:[['retail',.25],['cons',.25],['tec',.15],['hog',.35]],
   tec:[['fin',.25],['ind',.15],['retail',.15],['medios',.1],['hog',.35]],semi:[['tec',.5],['auto',.3],['def',.2]],tel:[['tec',.2],['hog',.8]],

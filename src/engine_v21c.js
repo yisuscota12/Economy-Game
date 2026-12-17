@@ -102,7 +102,7 @@ function hzContagion(){const S=G.v21c||(G.v21c={cr:{}});if(!S.cr)S.cr={};const f
 /* ---------- personas: el sector donde trabajan ---------- */
 const HZ_JOB={'Mesero':'retail','Mesero (medio tiempo)':'retail','Obrero':'ind','Vendedor':'retail','Albañil':'inm','Campesino':'cons','Oficinista':'fin','Servidor público':'gob','Policía':'gob',
   'Técnico':'ind','Profesor':'gob','Programador':'tec','Ingeniero':'ind','Abogado':'fin','Médico':'salud'};
-const HZ_EMP=[['retail',.16],['cons',.13],['ind',.13],['gob',.11],['inm',.08],['salud',.07],['trans',.06],['fin',.05],['serv',.04],['tec',.04],['auto',.03],['tel',.02],['medios',.02],['ener',.02],['ecom',.02],['min',.01],['lujo',.01],['semi',.005],['def',.005]];
+/** @type {any[][]} */ const HZ_EMP=[['retail',.16],['cons',.13],['ind',.13],['gob',.11],['inm',.08],['salud',.07],['trans',.06],['fin',.05],['serv',.04],['tec',.04],['auto',.03],['tel',.02],['medios',.02],['ener',.02],['ecom',.02],['min',.01],['lujo',.01],['semi',.005],['def',.005]];
 function hzSecH(nid,k){const n=G.nations[nid];if(!n)return 50;return k==='gob'?hzFisc(n).v:G.sh?shOf(nid,k):50;}
 function hzPeople(p){const L=[];(p.parents||[]).forEach(x=>x.alive!==false&&L.push([x,'fam']));if(p.partner)L.push([p.partner,'fam']);(p.children||[]).forEach(x=>L.push([x,'fam']));
   (p.siblings||[]).forEach(x=>L.push([x,'fam']));(p.ppl||[]).forEach(x=>{if(x&&x.name&&x.k!=='rival')L.push([x,'ami']);});return L;}

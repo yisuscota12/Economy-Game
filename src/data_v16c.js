@@ -2,7 +2,7 @@
    Ligas simuladas (formato, divisiones, número de clubes, rango de fuerza, riqueza), patrones de nombres de club por idioma (clubes ficticios en ciudades reales),
    fuerza aproximada de las selecciones (inspirada en el ranking mundial 2025), confederaciones, sedes del Mundial, posiciones, atributos y calendario. */
 // [país, nombre de la liga, formato (eu: agosto–mayo · cal: año calendario · mx: Apertura y Clausura con liguilla), clubes 1.ª, clubes 2.ª (0 = sin 2.ª simulada), fuerza mín–máx de 1.ª, riqueza, idioma de nombres]
-const FT_LG=[['GBR','Liga Premier inglesa','eu',20,20,[70,90],1.7,'en'],['ESP','Primera División de España','eu',20,20,[67,90],1.25,'es'],['ITA','Serie A italiana','eu',20,20,[67,88],1.1,'it'],
+/** @type {any[][]} */ const FT_LG=[['GBR','Liga Premier inglesa','eu',20,20,[70,90],1.7,'en'],['ESP','Primera División de España','eu',20,20,[67,90],1.25,'es'],['ITA','Serie A italiana','eu',20,20,[67,88],1.1,'it'],
   ['DEU','Bundesliga alemana','eu',18,18,[66,89],1.15,'de'],['FRA','Ligue 1 francesa','eu',18,18,[64,86],.95,'fr'],['PRT','Primeira Liga portuguesa','eu',18,0,[58,82],.6,'pt'],['NLD','Eredivisie neerlandesa','eu',18,0,[58,80],.6,'nl'],
   ['BRA','Brasileirão','cal',20,20,[62,80],.55,'pt'],['ARG','Liga Profesional argentina','cal',20,0,[60,78],.35,'es'],['MEX','Liga MX','mx',18,0,[58,77],.5,'es'],['USA','Major League Soccer','cal',20,0,[57,74],.7,'en'],['SAU','Liga Profesional saudí','eu',18,0,[55,78],1,'ar']];
 const FT_2N={GBR:'Championship',ESP:'Segunda División',ITA:'Serie B',DEU:'2. Bundesliga',FRA:'Ligue 2',BRA:'Série B'};
@@ -24,7 +24,7 @@ const FT_CONF={UEFA:'UEFA (Europa)',CONMEBOL:'CONMEBOL (Sudamérica)',CONCACAF:'
 const FT_WCS={UEFA:16,CAF:9,AFC:8,CONMEBOL:6,CONCACAF:6,OFC:1,PO:2};
 const FT_HOST={2026:['USA','MEX','CAN'],2030:['ESP','PRT','MAR'],2034:['SAU']};
 // torneos continentales de selecciones: [nombre, confederación, equipos, grupos, mejores terceros, años: resto de dividir entre el ciclo, ciclo]
-const FT_CT=[['Eurocopa','UEFA',24,6,4,0,4],['Copa América','CONMEBOL',16,4,0,0,4],['Copa de Oro','CONCACAF',16,4,0,1,2],['Copa Africana de Naciones','CAF',24,6,4,3,4],['Copa Asiática','AFC',24,6,4,3,4]];
+/** @type {any[][]} */ const FT_CT=[['Eurocopa','UEFA',24,6,4,0,4],['Copa América','CONMEBOL',16,4,0,0,4],['Copa de Oro','CONCACAF',16,4,0,1,2],['Copa Africana de Naciones','CAF',24,6,4,3,4],['Copa Asiática','AFC',24,6,4,3,4]];
 // posiciones y atributos del futbolista
 const FT_AT=['Velocidad','Técnica','Pase','Tiro','Defensa','Físico','Portería'];
 const FT_ATI=['⚡','🎩','🎯','🥅','🛡️','💪','🧤'];

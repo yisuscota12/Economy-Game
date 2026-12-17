@@ -8,7 +8,7 @@ function dateStr(){ensureClock();const m=monthOfDay(G.day);return `${G.day-MCUM[
 const FTY=p=>p.prison?40:120;
 function ensureFt(p){if(p&&p.ft==null)p.ft=(p.actions!=null?p.actions:3)*40;}
 function syncActs(p){ensureFt(p);p.actions=p.ft>=5?Math.max(1,Math.floor(p.ft/30)):0;}
-const ACT_COST=[[/Estudiar|curso|Universidad|Posgrado|Maestr|Diplomado/i,30],[/Leer|libro/i,7],[/gimnasio|Entrenar|ejercicio|deporte|Yoga|Medita/i,20],[/familia|amigos|Salir|fiesta|Cita|Visitar/i,5],[/pareja/i,10],
+/** @type {any[][]} */ const ACT_COST=[[/Estudiar|curso|Universidad|Posgrado|Maestr|Diplomado/i,30],[/Leer|libro/i,7],[/gimnasio|Entrenar|ejercicio|deporte|Yoga|Medita/i,20],[/familia|amigos|Salir|fiesta|Cita|Visitar/i,5],[/pareja/i,10],
   [/contactos|Networking/i,10],[/hijo/i,15],[/horas extra/i,30],[/Campaña|Postular|Golpe|Poder|Conspir|Mitin|Candidat/i,45],[/Viaj|Vacacion/i,14],[/médic|Doctor|Terapia|Hospital/i,3],
   [/Empleos|Solicitar|Renunciar|aumento|Tu trabajo|Ascenso/i,7],[/Club/i,20],[/Invertir|negocio|Negocio/i,10],[/Préstamo|Vivienda|deudas|Comprar|Vender/i,3]];
 function actCost(t){t=t||'';for(const [rx,c] of ACT_COST)if(rx.test(t))return c;return 15;}

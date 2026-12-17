@@ -52,7 +52,7 @@ const CB_BLK={
 const CB_INT=[['Ligera',.7,.5,.45],['Normal',1,1,1],['Dura',1.3,1.7,2.1]];
 
 // Sesiones especiales: clave, nombre, descripción, costo en US$ (se ajusta por el nivel de la pelea si aplica), días, días de espera, solo deporte (opcional)
-const CB_SES=[
+/** @type {any[][]} */ const CB_SES=[
  ['vid','Análisis de video del rival','Estudias sus peleas con tu entrenador: ves sus atributos exactos y entras con un plan hecho para él.',800,4,0,''],
  ['ley','Clínica con una leyenda de tu escuela','Una semana con un excampeón formado en tu escuela: dominio de la escuela y técnica.',3000,7,180,''],
  ['alt','Campamento en altura','Tres semanas entrenando a más de 2,000 metros: el cuerpo produce más glóbulos rojos.',6000,20,240,''],
