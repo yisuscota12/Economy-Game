@@ -440,7 +440,7 @@ function pickEvent(p){
 function setEvent(p,e){p.seen[e.id]=G.year;const text=e.text(p,natOf(p));p.event={id:e.id,text,opts:e.opts(p).map(o=>o.t)};}
 function resolveEvent(i,by){
   const p=P,e=EV.find(x=>x.id===p.event.id);const o=e.opts(p)[i];
-  const r=o.go(p,natOf(p));log((by?by+' decidió: ':'')+o.t+' → '+r,by?'gift':'');p.event=null;fix(p);flushNews();
+  const r=o.go(p);log((by?by+' decidió: ':'')+o.t+' → '+r,by?'gift':'');p.event=null;fix(p);flushNews();
   if(p.s.salud<=0)die(p.deathCause||'por problemas de salud');
   return r;
 }

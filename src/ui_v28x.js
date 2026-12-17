@@ -20,7 +20,7 @@ function v28xRun(evId,i){
   try{
     G=JSON.parse(JSON.stringify(realG));P=JSON.parse(JSON.stringify(realP));
     const before=V28X_SNAP(P);
-    const o=e.opts(P)[i];o.go(P,natOf(P));
+    const o=e.opts(P)[i];o.go(P);
     out=v28xDiff(before,V28X_SNAP(P));
   }catch(err){out=null;}
   finally{G=realG;P=realP;news.length=n0;V28X_OFF.forEach(k=>{window[k]=saved[k];});}
