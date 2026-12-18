@@ -22,7 +22,7 @@ function cvSkip(){try{return !!navigator.webdriver&&!CFG.covTest;}catch(e){retur
 function cvLogo(){let used=false;const g=`<svg class="cv-glb" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><ellipse cx="50" cy="50" rx="17" ry="41"><animate attributeName="rx" values="41;2;41" dur="7s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="30" ry="41"><animate attributeName="rx" values="2;41;2" dur="7s" repeatCount="indefinite"/></ellipse><path d="M9 50h82M16 30h68M16 70h68"/></svg>`;
   return GAME_NAME.split('').map((ch,i)=>{if(ch==='O'&&!used){used=true;return `<b style="--i:${i}">${g}</b>`;}return `<span style="--i:${i}">${ch===' '?'&nbsp;':ch}</span>`;}).join('');}
 function cvTicker(){try{const L=Object.values(EXCH0).slice(0,18);const it=L.map(e=>{const ch=(Math.random()*4-1.6);return `<span>${e.ix} <b class="${ch>=0?'up':'dn'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)} %</b></span>`;}).join('');return `<div class="cv-tick" data-noi18n><div>${it}${it}</div></div>`;}catch(e){return '';}}
-function coverHTML(){const s=cvStyle();const has=!!(P&&P.alive&&G);const any=typeof SL!=='undefined'&&SL.meta&&SL.meta.some(Boolean);let cont='';
+var coverHTML=function(){const s=cvStyle();const has=!!(P&&P.alive&&G);const any=typeof SL!=='undefined'&&SL.meta&&SL.meta.some(Boolean);let cont='';
   if(has){const n=natOf(P);cont=`<button class="cv-cont" id="cvGo">${face(P,48)}<span class="cv-ct"><b>${CV.prev?'Volver al juego':'Continuar partida'}</b><small>${fullName(P)} · ${P.age} años · ${n.name} · ${G.year}</small></span><i>▶</i></button>`;}
   return `<canvas id="cvC" aria-hidden="true"></canvas><div class="cv-shade"></div>${s==='mercados'?cvTicker():''}${s==='atlas'?cvRose():''}
   <div class="cv-in"><div class="cv-mid"><h1 class="cv-logo" data-noi18n aria-label="${GAME_NAME}">${cvLogo()}</h1><div class="cv-tag">Vive, invierte y gobierna en el mundo real de 2026.</div></div>
@@ -36,19 +36,19 @@ function coverHTML(){const s=cvStyle();const has=!!(P&&P.alive&&G);const any=typ
    <p><b>Datos del mundo</b><br><span>Natural Earth (fronteras, carreteras, relieve), geoBoundaries (distritos), Wikidata (población), Banco Mundial, FMI, OIT, OMS, SIPRI, EIA, IEA, USGS, FAO, WGC y WNA.</span></p>
    <p><b>Íconos</b><br><span>Tabler Icons (licencia MIT) e íconos propios.</span></p>
    <p><b>Ficción</b><br><span>Empresas, clubes, ligas comerciales, organismos, promotoras, premios y marcas son ficticios, inspirados en los reales. Países, ciudades y datos son reales.</span></p>
-   <button class="cv-b" id="cvCrX">↩ Volver</button></div>`;}
+   <button class="cv-b" id="cvCrX">↩ Volver</button></div>`;};
 function cvRose(){return `<svg class="cv-rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="none" stroke="currentColor" stroke-width="1.2"/><circle r="36" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 3"/>
   <g class="cv-ndl"><path d="M0-42L6 0L0 42L-6 0Z" fill="currentColor" opacity=".85"/><path d="M-42 0L0-5L42 0L0 5Z" fill="currentColor" opacity=".45"/></g><text y="-46" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="currentColor">N</text></svg>`;}
-function coverShow(prev){if(typeof autoStop==='function'&&typeof AUTO!=='undefined'&&AUTO.on)autoStop();let c=$('cover');if(!c){c=document.createElement('div');c.id='cover';document.body.appendChild(c);}
+var coverShow=function(prev){if(typeof autoStop==='function'&&typeof AUTO!=='undefined'&&AUTO.on)autoStop();let c=$('cover');if(!c){c=document.createElement('div');c.id='cover';document.body.appendChild(c);}
   CV.prev=!!prev;c.className='cv-'+cvStyle();c.innerHTML=coverHTML();CV.on=true;document.body.classList.add('cvon');requestAnimationFrame(()=>c.classList.add('on'));coverBind(c);cvStart();
-  clearInterval(CV.tick);CV.tick=setInterval(()=>{const l=$('cvLd');if(l&&typeof mapReady!=='undefined'&&mapReady&&l.textContent){l.textContent='';}if(!CV.on)clearInterval(CV.tick);},400);}
-function coverHide(){CV.on=false;cancelAnimationFrame(CV.raf);clearTimeout(CV.to);clearInterval(CV.tick);const c=$('cover');document.body.classList.remove('cvon');if(c){c.classList.remove('on');setTimeout(()=>{if(!CV.on&&c.parentNode){c.remove();}},320);}CV.base=null;CV.bs='';}
-function coverBind(c){const go=c.querySelector('#cvGo');if(go)go.onclick=()=>{coverHide();hideModal();render();};
+  clearInterval(CV.tick);CV.tick=setInterval(()=>{const l=$('cvLd');if(l&&typeof mapReady!=='undefined'&&mapReady&&l.textContent){l.textContent='';}if(!CV.on)clearInterval(CV.tick);},400);};
+var coverHide=function(){CV.on=false;cancelAnimationFrame(CV.raf);clearTimeout(CV.to);clearInterval(CV.tick);const c=$('cover');document.body.classList.remove('cvon');if(c){c.classList.remove('on');setTimeout(()=>{if(!CV.on&&c.parentNode){c.remove();}},320);}CV.base=null;CV.bs='';};
+var coverBind=function(c){const go=c.querySelector('#cvGo');if(go)go.onclick=()=>{coverHide();hideModal();render();};
   c.querySelector('#cvNew').onclick=()=>{coverHide();CV.from=true;showStart(true);};
   const sl=c.querySelector('#cvSl');if(sl)sl.onclick=()=>{coverHide();showSlots();};
   langBind(c.querySelector('#cvLang'));
   c.querySelector('#cvCr').onclick=()=>c.classList.add('cr');c.querySelector('#cvCrX').onclick=()=>c.classList.remove('cr');
-  c.querySelectorAll('[data-cvs]').forEach(b=>b.onclick=()=>{CFG.cover=b.dataset.cvs;saveCfg();coverShow(CV.prev);});}
+  c.querySelectorAll('[data-cvs]').forEach(b=>b.onclick=()=>{CFG.cover=b.dataset.cvs;saveCfg();coverShow(CV.prev);});};
 // arranque: la primera llamada a showStart (al abrir el juego) muestra la portada en lugar del formulario
 {const _st=showStart;let first=true;showStart=function(f,k){if(first){first=false;if(!cvSkip()){coverShow(false);return;}}
   _st(f,k);v19Name();const m=$('modal');if(CV.from&&m&&m.classList.contains('on')&&m.querySelector('#sGo')&&!m.querySelector('#sCv')){const b=document.createElement('button');b.className='opt';b.id='sCv';b.textContent='↩ Volver a la portada';
@@ -63,9 +63,9 @@ function coverBind(c){const go=c.querySelector('#cvGo');if(go)go.onclick=()=>{co
 
 /* fondo de la portada: la imagen de relieve recoloreada una sola vez por estilo (base) y, en cada cuadro, paneo lento + capa animada */
 // v2.2b estilo pixel: la portada se dibuja a 1 pixel por cada 3 px CSS (dpr .5 para trazos y luces) y se agranda sin suavizar
-function cvStart(){cancelAnimationFrame(CV.raf);clearTimeout(CV.to);const c=$('cvC');if(!c)return;const pf=typeof pxOn==='function'&&pxOn()?3:0;const dpr=pf?.5:Math.min(1.5,window.devicePixelRatio||1);
+var cvStart=function(){cancelAnimationFrame(CV.raf);clearTimeout(CV.to);const c=$('cvC');if(!c)return;const pf=typeof pxOn==='function'&&pxOn()?3:0;const dpr=pf?.5:Math.min(1.5,window.devicePixelRatio||1);
   const W=Math.max(2,Math.round(pf?innerWidth/pf:innerWidth*dpr)),H=Math.max(2,Math.round(pf?innerHeight/pf:innerHeight*dpr));c.width=W;c.height=H;Object.assign(CV,{W,H,dpr,pf,s:cvStyle(),t0:performance.now()});
-  cvImg().then(img=>{if(!CV.on||!img)return;try{cvBase(img);cvPrep();cvLoop();}catch(e){console.warn('portada',e);}});}
+  cvImg().then(img=>{if(!CV.on||!img)return;try{cvBase(img);cvPrep();cvLoop();}catch(e){console.warn('portada',e);}});};
 function cvImg(){if(CV.img)return Promise.resolve(CV.img);return new Promise(ok=>{const im=new Image();im.onload=()=>{CV.img=im;ok(im);};im.onerror=()=>ok(null);im.src=REL_IMG;});}
 function cvBase(img){const s=CV.s,key=s+'|'+CV.H+'|'+(CV.pf||0);if(CV.base&&CV.bs===key)return;const BH=Math.round(Math.min(900,CV.H*1.08)),BW=Math.round(BH*img.width/img.height);
   const b=document.createElement('canvas');b.width=BW;b.height=BH;const x=b.getContext('2d');x.drawImage(img,0,0,BW,BH);
@@ -129,11 +129,11 @@ function cityAt(cx,cy){if(typeof CITIES==='undefined'||!mapReady)return -1;const
   return bd<=20?best:-1;}
 // provincia de cada ciudad, leída del mapa de identificadores (el campo 5 de CITIES no es un id de provincia)
 const CREG={a:null,by:null};
-function cityReg(i){if(!CREG.a){if(typeof decodeIds==='function')decodeIds();if(!IDS)return null;CREG.a=new Array(CITIES.length);CREG.by={};
+var cityReg=function(i){if(!CREG.a){if(typeof decodeIds==='function')decodeIds();if(!IDS)return null;CREG.a=new Array(CITIES.length);CREG.by={};
     for(let j=0;j<CITIES.length;j++){const c=CITIES[j];const mx=Math.floor(c[0]),my=Math.floor(c[1]);let k=(mx>=0&&my>=0&&mx<MW&&my<MH)?IDS[my*MW+mx]:0;
       for(let d=1;d<=4&&!k;d++)for(const [dx,dy] of [[d,0],[-d,0],[0,d],[0,-d]]){const x=mx+dx,y=my+dy;if(x>=0&&y>=0&&x<MW&&y<MH&&IDS[y*MW+x]){k=IDS[y*MW+x];break;}}
       const r=k?IDX2RID[k]:null;CREG.a[j]=r;if(r)(CREG.by[r]=CREG.by[r]||[]).push(j);}}
-  return CREG.a[i];}
+  return CREG.a[i];};
 function citiesOf(rid){cityReg(0);return CREG.by&&CREG.by[rid]||[];}
 // botones que ya dibuja la ficha de abajo del mapa (#selInfo): la burbuja y la ficha los «tocan» por ti, así hacen exactamente lo mismo
 const PL_KEY=[['[data-ar="mv"]','🎯'],['[data-pa="move"]','🏠'],['[data-pa="inv"]','💼'],['[data-pa="biz"]','🌮'],['[data-pa="build"]','🏗️'],['[data-na="dip"]','🤝'],['[data-na="peace"]','🕊️'],['[data-na="war"]','⚔️']];
@@ -144,7 +144,7 @@ function mpopHide(){const p=document.querySelector('#mapWrap .mpop');if(p)p.remo
 function mpopTap(cx,cy){if(!mpopOn()||!G||!P||!G.sel||!RG[G.sel]||modalOn()||CV.on)return;const id=pickAt(cx,cy);const ci=cityAt(cx,cy);if((!id||!RG[id])&&ci<0){mpopHide();return;}
   if(ci>=0){const r=cityReg(ci);if(r&&RG[r]&&G.regions[r]&&r!==G.sel){G.sel=r;requestDraw();drawOverlay();renderSel();}}
   PL.city=ci>=0?ci:null;PL.rid=G.sel;mpopShow(cx,cy);}
-function mpopHTML(rid,ci){const r=G.regions[rid],rd=RG[rid],nat=G.nations[r.o];ensureProv(r);const c=ci!=null?CITIES[ci]:null;const pc=r.pop>0?r.gdp/r.pop:0;
+var mpopHTML=function(rid,ci){const r=G.regions[rid],rd=RG[rid],nat=G.nations[r.o];ensureProv(r);const c=ci!=null?CITIES[ci]:null;const pc=r.pop>0?r.gdp/r.pop:0;
   let h=`<div class="mph">${flag(nat.id,13)}<div class="mpn"><b>${c?c[3]:rd.nm}</b><small>${c?`<span>${rd.nm}</span> · `:''}<span>${nat.name}</span></small></div><button class="mpx" data-mp="x" aria-label="Cerrar">✕</button></div>`;
   const chip=(ic,v,lab,col)=>`<span class="mpc"${col?` style="color:${col}"`:''}>${ic} <b>${v}</b>${lab?` <small>${lab}</small>`:''}</span>`;
   h+='<div class="mpcs">'+(c?chip('👥',fmtPop(c[2]),'habitantes')+(c[4]===2?chip('★','Capital del país',''):''):chip('👥',fmtPop(r.pop),'')+chip('💰',fmtN(pc),'por persona')+chip('😊',Math.round(r.hap),'','rgb('+ramp(r.hap/100)+')'))+'</div>';
@@ -155,8 +155,8 @@ function mpopHTML(rid,ci){const r=G.regions[rid],rd=RG[rid],nat=G.nations[r.o];e
   if(c&&acts.length<4&&plClubs(rid,c[3]).length)acts.push(['⚽','Clubes','cl']);
   if(acts.length<4)acts.push(['🔍','Acercar','zm']);
   h+=`<div class="mpa">${acts.map(a=>`<button data-mp="${a[2].replace(/"/g,'&quot;')}"><i>${a[0]}</i><span>${a[1]}</span></button>`).join('')}</div>`;
-  return h;}
-function mpopShow(cx,cy){mpopHide();const w=$('mapWrap');if(!w)return;const b=w.getBoundingClientRect();const p=document.createElement('div');p.className='mpop';p.innerHTML=mpopHTML(PL.rid,PL.city);w.appendChild(p);
+  return h;};
+var mpopShow=function(cx,cy){mpopHide();const w=$('mapWrap');if(!w)return;const b=w.getBoundingClientRect();const p=document.createElement('div');p.className='mpop';p.innerHTML=mpopHTML(PL.rid,PL.city);w.appendChild(p);
   const pw=p.offsetWidth,ph=p.offsetHeight;let x=cx-b.left-pw/2,y=cy-b.top-ph-16,below=false;x=clamp(x,6,b.width-pw-6);if(y<6){y=cy-b.top+16;below=true;}if(y+ph>b.height-4)y=Math.max(4,b.height-ph-4);
   p.style.left=x+'px';p.style.top=y+'px';p.style.setProperty('--ax',clamp(cx-b.left-x,14,pw-14)+'px');p.classList.toggle('below',below);requestAnimationFrame(()=>p.classList.add('on'));
   p.addEventListener('pointerdown',e=>e.stopPropagation());p.addEventListener('pointerup',e=>e.stopPropagation());
@@ -164,7 +164,7 @@ function mpopShow(cx,cy){mpopHide();const w=$('mapWrap');if(!w)return;const b=w.
     if(k==='x'){mpopHide();return;}if(k==='plc'){mpopHide();showPlace(rid,PL.city!=null?'ci':'pr');return;}
     if(k==='cl'){mpopHide();PL.tab='ci';showPlace(rid,'ci');return;}
     if(k==='zm'){mpopHide();const c=PL.city!=null?CITIES[PL.city]:RG[rid].c;const cx2=c[0],cy2=c[1];const nw=clamp(vb.w*.45,ZMIN,MW*1.1),nh=nw*w.clientHeight/w.clientWidth;tweenVB(cx2-nw/2,cy2-nh/2,nw,300);return;}
-    plPress(k);});}
+    plPress(k);});};
 // recuerda dónde tocaste el mapa (el mapa ya cambió la provincia elegida cuando llega aquí)
 (function(){const w=$('mapWrap');if(!w)return;let d=null,n=0,ord=false;
   w.addEventListener('pointerdown',e=>{if(/** @type {Element} */(e.target).closest('.zoom,.mmodes,.mleg,.mpop'))return;n++;if(n===1){d={x:e.clientX,y:e.clientY,t:performance.now()};ord=!!(typeof MO!=='undefined'&&MO&&MO.ord);}else{d=null;mpopHide();}});
@@ -179,7 +179,7 @@ function mpopShow(cx,cy){mpopHide();const w=$('mapWrap');if(!w)return;const b=w.
 {const _rs=renderSel;renderSel=function(){_rs();try{const box=$('selInfo');if(!box||!G||!G.sel||!RG[G.sel]||!P)return;const d=document.createElement('div');d.className='mini-actions plfx';
   d.innerHTML='<button class="btn" data-plf="1">📋 Ficha del lugar</button>';box.appendChild(d);d.querySelector('button').onclick=()=>showPlace(G.sel,'pr');}catch(e){}};}
 
-function plClubs(rid,city){try{const W=G.ft;if(!W||!W.C)return [];const nid=RG[rid].n;const names=city?[city]:citiesOf(rid).map(i=>CITIES[i][3]);if(!names.length)return [];return Object.values(W.C).filter(c=>c.c===nid&&(c.rg===rid||names.some(n=>c.n.indexOf(n)>=0))).slice(0,12);}catch(e){return [];}}
+var plClubs=function(rid,city){try{const W=G.ft;if(!W||!W.C)return [];const nid=RG[rid].n;const names=city?[city]:citiesOf(rid).map(i=>CITIES[i][3]);if(!names.length)return [];return Object.values(W.C).filter(c=>c.c===nid&&(c.rg===rid||names.some(n=>c.n.indexOf(n)>=0))).slice(0,12);}catch(e){return [];}};
 const PL_EXP={pob:['Población','Personas que viven aquí, según censos y estimaciones recientes.','Más población es más mercado para tus negocios, más votos y más impuestos para el gobierno.'],
  pib:['PIB','Valor de todo lo que se produce aquí en un año (producto interno bruto).','Mueve sueldos, ventas de tus negocios e ingresos del gobierno; crece o cae cada año.'],
  ppc:['PIB por persona','El PIB dividido entre la población: la medida más usada del nivel de vida medio.','Define los sueldos y precios de la zona: un negocio rinde más donde es alto, pero cuesta más abrirlo.'],
