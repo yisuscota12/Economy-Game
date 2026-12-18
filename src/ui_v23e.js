@@ -120,8 +120,8 @@ addEventListener('resize',()=>v3eScan());
 /* ---------- 2) riel plegable (solo se ve en el modo horizontal v3m) ---------- */
 function v3eRailLbl(){const t=$('v3rt');if(!t)return;const c=document.documentElement.classList.contains('v3rc');const k=c?'1':'0';if(t._k===k)return;t._k=k;
   t.textContent=c?'☰':'‹';t.setAttribute('aria-label',c?'Abrir menú':'Plegar menú');t.setAttribute('aria-expanded',c?'false':'true');}
-function v3eRailSet(c){document.documentElement.classList.toggle('v3rc',!!c);CFG.rlc=c?1:0;saveCfg();v3eRailLbl();
-  setTimeout(()=>{try{if(typeof drawOverlay==='function'&&mapReady)drawOverlay();}catch(e){}},240);}
+var v3eRailSet=function(c){document.documentElement.classList.toggle('v3rc',!!c);CFG.rlc=c?1:0;saveCfg();v3eRailLbl();
+  setTimeout(()=>{try{if(typeof drawOverlay==='function'&&mapReady)drawOverlay();}catch(e){}},240);};
 function v3eRail(){const inn=document.querySelector('.bottom>.in');if(!inn)return;if(!$('v3rt')){const t=document.createElement('div');t.id='v3rt';t.setAttribute('role','button');t.tabIndex=0;t.setAttribute('data-noi18n','');
     inn.insertBefore(t,inn.firstChild);const tog=e=>{e.stopPropagation();v3eRailSet(!document.documentElement.classList.contains('v3rc'));};t.onclick=tog;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);}};}
   document.documentElement.classList.toggle('v3rc',CFG.rlc===1);v3eRailLbl();}
