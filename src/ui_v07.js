@@ -7,7 +7,7 @@ const pctI=v=>Math.round(v*100)+' %';
 const opCol=v=>v>=30?'#47c26b':v>=-10?'#f2c14e':'#f0565d';
 
 /* ----- avanzar: mes durante la guerra, año en paz ----- */
-function blockedTurn(){return !P||P.event||G.offer||(G.calls&&G.calls.length);}
+var blockedTurn=function(){return !P||P.event||G.offer||(G.calls&&G.calls.length);};
 
 
 
@@ -59,7 +59,7 @@ function bindSelV7(box,nat){box.querySelectorAll('[data-na]').forEach(b=>b.oncli
     save();render();});}
 
 /* ----- hoja de ejércitos y reclutamiento ----- */
-function showArmiesV(){if(!P||!hasCommand(P))return;const me=natOf(P).id,n=natOf(P);ensureMP(n);const L=armiesOf(me).slice().sort((a,b)=>b.n-a.n);
+var showArmiesV=function(){if(!P||!hasCommand(P))return;const me=natOf(P).id,n=natOf(P);ensureMP(n);const L=armiesOf(me).slice().sort((a,b)=>b.n-a.n);
   let h=`<h3>${flag(me,16)} Ejércitos de ${n.name}</h3><div class="hint">${fmtK(soldiersOf(me))} soldados en ${L.length} ejército(s) · reserva de reclutas ${fmtK(n.mp)} (población movilizable) · calidad ${qualOf(me).toFixed(2)} (gasto por soldado ${fmtN(perSoldier(me))}/año, SIPRI)`+
     (P.ruler?`<br>Tesoro ${fmtN(n.treas||0)} · costo de tropas extra ${fmtN(upkeepOf(me))}/año`:'<br>Como General mueves las tropas; reclutar y disolver lo decide el gobierno.')+`</div>`;
   h+=`<div class="sect">Tus ejércitos</div>`+L.map((a,i)=>`<button class="item" data-i="${i}"><span><div class="t">${RG[a.sea?a.sea.to:a.r].nm}${a.sea?' (en el mar)':''}${P.lead===a.id?' ★':''}</div><div class="s">${fmtK(a.n)} · moral ${pctI(a.m)} · abasto ${pctI(a.s)}${a.auto?' · 🤖':''}${a.path.length?' · en marcha':''}${a.train>0?' · entrenando':''}</div></span></button>`).join('');
@@ -69,10 +69,10 @@ function showArmiesV(){if(!P||!hasCommand(P))return;const me=natOf(P).id,n=natOf
       rec.map((o,i)=>`<button class="item" data-r="${i}" ${o.ok&&!blockedTurn()?'':'disabled'}><span><div class="t">Reclutar ${fmtK(o.s)} soldados</div><div class="s">${fmtN(o.cost)} del tesoro · reserva ${fmtK(n.mp)}</div></span></button>`).join('');/** @type {any} */(rec).rid=rid;}
   openSheet(h,b=>{b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const a=L[+x.dataset.i];MO.sel=a.id;G.sel=a.sea?a.sea.to:a.r;centerOn(G.sel,Math.min(vb.w,900),1);closeSheet();render();});
     b.querySelectorAll('.item[data-r]').forEach(x=>x.onclick=()=>{const o=rec[+x.dataset.r];log(recruit(/** @type {any} */(rec).rid,o.s,o.cost),'good');sfx('coin');save();render();showArmies();});
-    const on=b.querySelector('#aAllOn'),off=b.querySelector('#aAllOff');if(on)on.onclick=()=>{L.forEach(a=>{a.auto=true;a.man=0;a.path=[];a.nav=null;});save();render();showArmies();};if(off)off.onclick=()=>{L.forEach(a=>{a.auto=false;a.man=1;});save();render();showArmies();};});}
+    const on=b.querySelector('#aAllOn'),off=b.querySelector('#aAllOff');if(on)on.onclick=()=>{L.forEach(a=>{a.auto=true;a.man=0;a.path=[];a.nav=null;});save();render();showArmies();};if(off)off.onclick=()=>{L.forEach(a=>{a.auto=false;a.man=1;});save();render();showArmies();};});};
 
 /* ----- diplomacia ----- */
-function showDiplomacyV(){if(!P||!P.ruler)return;ensureV07();const me=natOf(P).id,n=natOf(P);
+var showDiplomacyV=function(){if(!P||!P.ruler)return;ensureV07();const me=natOf(P).id,n=natOf(P);
   const rel=[];n.allies.forEach(t=>rel.push([t,'Aliado']));Object.keys(G.dip.nap).forEach(k=>{const [a,b]=k.split('|');if((a===me||b===me)&&G.dip.nap[k]>G.year)rel.push([a===me?b:a,'No agresión hasta '+G.dip.nap[k]]);});
   Object.keys(G.dip.acc).forEach(k=>{const [g,to]=k.split('>');if(to===me)rel.push([g,'Te da acceso militar']);});Object.keys(G.dip.guar).forEach(k=>{const [g,t]=k.split('>');if(g===me)rel.push([t,'Garantizas su independencia']);});
   vassalsOf(me).forEach(t=>rel.push([t,`Tu vasallo (tributo ${fmtN(treasuryIncome(G.nations[t])*.25)}/año)`]));
@@ -83,8 +83,8 @@ function showDiplomacyV(){if(!P||!P.ruler)return;ensureV07();const me=natOf(P).i
   let h=`<h3>🤝 Diplomacia</h3><div class="hint"><span>Te quedan ${P.dip||0} de 3 acciones diplomáticas este año.</span> <span>La opinión de cada país sube con embajadas y tratados y baja con ultimátums y guerras.</span></div>`;
   if(rel.length)h+=`<div class="sect">Tratados vigentes</div>`+rel.map(([t,s])=>`<div class="item"><span><div class="t">${flag(t,12)} ${G.nations[t].name}</div><div class="s">${s}</div></span></div>`).join('');
   h+=`<div class="sect">Países</div>`+list.map((t,i)=>{const o=opOf(t);return `<button class="item" data-i="${i}"><span><div class="t">${flag(t,12)} ${G.nations[t].name}</div><div class="s">Opinión <b style="color:${opCol(o)}">${Math.round(o)}</b> · poder ${pctI(power(t)/Math.max(1,power(me)))} del tuyo ${relChips(t)}</div></span></button>`;}).join('');
-  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>showNationDip(list[+x.dataset.i])));}
-function showNationDipV(t){if(!P)return;const me=natOf(P).id,T=G.nations[t];if(!T)return;const items=P.ruler?dipActions(t):[];const o=P.ruler?opOf(t):0;
+  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>showNationDip(list[+x.dataset.i])));};
+var showNationDipV=function(t){if(!P)return;const me=natOf(P).id,T=G.nations[t];if(!T)return;const items=P.ruler?dipActions(t):[];const o=P.ruler?opOf(t):0;
   const w=warBetween(me,t);const extra=[];
   if(P.ruler&&!w&&canDeclare(t)){const pen=warPenalty(t);extra.push({t:'Declarar guerra',s:pen.nap?'⚠️ Rompe el pacto de no agresión: −10 estabilidad y todos desconfían':pen.cb?'Tienes motivo de guerra: no pierdes estabilidad':'−5 estabilidad · usa una acción de gobierno',can:P.nat>0&&!blockedTurn(),fn:()=>{closeSheet();doDeclare(t);sfx('war');}});}
   if(P.ruler&&w)extra.push({t:'Proponer paz',s:'Usa una acción de gobierno',can:P.nat>0&&!blockedTurn(),fn:()=>{closeSheet();doPeace(t);}});
@@ -92,7 +92,7 @@ function showNationDipV(t){if(!P)return;const me=natOf(P).id,T=G.nations[t];if(!
   let h=`<h3>${flag(t,18)} ${T.name}</h3><div class="hint">${natFacts(T,true)}${P.ruler?`<br>Opinión hacia ti: <b style="color:${opCol(o)}">${Math.round(o)}</b> · su poder es ${pctI(power(t)/Math.max(1,power(me)))} del tuyo<br>${relChips(t)}`:''}</div>`;
   h+=P.ruler?`<div class="sect">Acciones (${P.dip||0} diplomáticas, ${P.nat} de gobierno)</div>`+listHTML(all):'<div class="hint">Solo quien gobierna hace diplomacia.</div>';
   openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const it=all[+x.dataset.i];if(!it.can)return;
-    if(it.k){P.dip--;const r=it.fn();log(r,/rechaza|no quiere|niega/.test(r)?'bad':'good');flushNews();save();render();showNationDip(t);}else it.fn();}));}
+    if(it.k){P.dip--;const r=it.fn();log(r,/rechaza|no quiere|niega/.test(r)?'bad':'good');flushNews();save();render();showNationDip(t);}else it.fn();}));};
 
 /* ----- guerra y paz con Mando ----- */
 function doDeclare(t){const pen=warPenalty(t),me=natOf(P).id;
