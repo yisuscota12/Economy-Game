@@ -1,6 +1,6 @@
 /* ===== v1.2a: reloj con temporalidades, tiempo libre, modos de juego y archivo de noticias ===== */
 const MCUM=[0,31,59,90,120,151,181,212,243,273,304,334,365];
-function ensureClock(){if(!G)return;if(G.day==null)G.day=MCUM[Math.min(11,G.month||0)];}
+var ensureClock=function(){if(!G)return;if(G.day==null)G.day=MCUM[Math.min(11,G.month||0)];};
 function monthOfDay(d){let m=0;while(m<11&&d>=MCUM[m+1])m++;return m;}
 function dateStr(){ensureClock();const m=monthOfDay(G.day);return `${G.day-MCUM[m]+1} ${MES[m].toLowerCase()} ${G.year}`;}
 
@@ -11,7 +11,7 @@ function syncActs(p){ensureFt(p);p.actions=p.ft>=5?Math.max(1,Math.floor(p.ft/30
 /** @type {any[][]} */ const ACT_COST=[[/Estudiar|curso|Universidad|Posgrado|Maestr|Diplomado/i,30],[/Leer|libro/i,7],[/gimnasio|Entrenar|ejercicio|deporte|Yoga|Medita/i,20],[/familia|amigos|Salir|fiesta|Cita|Visitar/i,5],[/pareja/i,10],
   [/contactos|Networking/i,10],[/hijo/i,15],[/horas extra/i,30],[/Campaña|Postular|Golpe|Poder|Conspir|Mitin|Candidat/i,45],[/Viaj|Vacacion/i,14],[/médic|Doctor|Terapia|Hospital/i,3],
   [/Empleos|Solicitar|Renunciar|aumento|Tu trabajo|Ascenso/i,7],[/Club/i,20],[/Invertir|negocio|Negocio/i,10],[/Préstamo|Vivienda|deudas|Comprar|Vender/i,3]];
-function actCost(t){t=t||'';for(const [rx,c] of ACT_COST)if(rx.test(t))return c;return 15;}
+var actCost=function(t){t=t||'';for(const [rx,c] of ACT_COST)if(rx.test(t))return c;return 15;};
 function canAfford(t){if(!P)return false;ensureFt(P);return P.ft>=actCost(t);}
 // rendimientos decrecientes: repetir la misma acción en el año rinde menos
 const DIMR=[1,.6,.35,.2,.12];
@@ -41,12 +41,12 @@ const gmode=()=>(G&&G.gm)||'hib';
 {const _br=becomeRuler;becomeRuler=function(p,gov){if(gmode()==='vida'){p.cab=true;p.s.influencia=clamp(p.s.influencia+12,0,100);
     log((p.sex==='F'?`Llegas a la cima de la política: te nombran secretaria de Gobierno de ${natOf(p).name}. (Modo Vida: el país lo dirige la IA.)`:`Llegas a la cima de la política: te nombran secretario de Gobierno de ${natOf(p).name}. (Modo Vida: el país lo dirige la IA.)`),'big');return;}
   return _br(p,gov);};}
-function setupLeader(p){const n=natOf(p);p.age=RI(46,60);p.s.inteligencia=Math.max(p.s.inteligencia,RI(62,80));p.s.influencia=RI(65,85);p.s.salud=RI(70,90);
+var setupLeader=function(p){const n=natOf(p);p.age=RI(46,60);p.s.inteligencia=Math.max(p.s.inteligencia,RI(62,80));p.s.influencia=RI(65,85);p.s.salud=RI(70,90);
   const want=pick(['Derecho','Economía']),mj=MAJORS.find(x=>x.n===want);p.edu.degree=mj.n;p.edu.degrees=[mj.n];p.dinero=U(p)*RI(20,60);
   const c=p.cult||cultOf(n.id);p.partner={name:rndFirst(p.sex==='M'?'F':'M',c)+' '+rndSur(c),rel:RI(55,85),sex:p.sex==='M'?'F':'M',age:p.age-RI(-2,6)};
   p.children=[];const k=RI(1,3);for(let i=0;i<k;i++){const sx=pick(['M','F']);p.children.push({name:rndFirst(sx,c),sex:sx,age:RI(8,26)});}
   p.career={track:'politica',rank:9,years:22};becomeRuler(p,n.gov==='democracia'?'democracia':'dictadura');p.rulerYears=RI(0,3);
-  log((p.sex==='F'?`Eres la jefe de Estado de ${n.name}. Tienes ${p.age} años.`:`Eres el jefe de Estado de ${n.name}. Tienes ${p.age} años.`),'big');}
+  log((p.sex==='F'?`Eres la jefe de Estado de ${n.name}. Tienes ${p.age} años.`:`Eres el jefe de Estado de ${n.name}. Tienes ${p.age} años.`),'big');};
 function continueAsLeader(){const old=P,n=natOf(old);const r=capitalOf(n.id)||old.r;const c=cultOf(n.id);const sx=pick(['M','F']);
   const np=newPlayer({first:rndFirst(sx,c),surname:rndSur(c),sex:sx,r,age:18,gen:(old.gen||1)});np.log=old.log.slice(-30);P=np;setupLeader(np);
   if(old.dyn)np.dyn={name:'Casa '+np.surname,prest:0,tree:[],law:'igual'};log(`Sucesión en ${n.name}: ${fullName(np)} asume el gobierno.`,'big');return true;}
