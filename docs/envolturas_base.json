@@ -1,5 +1,5 @@
 {
- "total": 158,
+ "total": 153,
  "reasignaciones": {
   "engine_v12.js|becomeRuler": 1,
   "engine_v12.js|flushNews": 1,
@@ -11,7 +11,6 @@
   "engine_v15.js|careerTitle": 1,
   "engine_v15.js|taxOf": 1,
   "engine_v15.js|sentence": 1,
-  "engine_v15b.js|resNat": 1,
   "engine_v15b.js|careerTitle": 1,
   "engine_v16b.js|fcRankMonth": 1,
   "engine_v16b.js|fcStart": 1,
@@ -64,10 +63,6 @@
   "engine_v18a.js|fmt": 1,
   "engine_v19b.js|ftCities": 1,
   "engine_v19b.js|ftEnsure": 1,
-  "engine_v21b.js|bzBankrupt": 1,
-  "engine_v21b.js|bzClose": 1,
-  "engine_v21b.js|bzOpen": 1,
-  "engine_v24c.js|ensureV14": 1,
   "ui_i18n.js|toast": 1,
   "ui_v06.js|face": 1,
   "ui_v12.js|face": 1,

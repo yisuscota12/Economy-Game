@@ -16,11 +16,11 @@ const DEP={};const RESP={};// DEP[provincia][recurso] = unidades al año · RESP
     const kk=Math.max(1,Math.min(rs.length,R[5]==='agr'?Math.ceil(rs.length/2.5):Math.ceil(rs.length/4),R[5]==='agr'?12:6));const top=sc.slice(0,kk);const S=top.reduce((a,b)=>a+b[1],0)||1;
     top.forEach(([r,w])=>{(DEP[r]=DEP[r]||{})[k]=tot*w/S;});});}})();
 const resVal=k=>G.rs?G.rs[k].p:RES0[k][3];
-function resNat(){if(RESN.g===G&&RESN.m===(G.mk?G.mk.mo:0))return RESN.d;const d={},S={};const occ=G.occ||{};
+var resNat=function(){if(RESN.g===G&&RESN.m===(G.mk?G.mk.mo:0))return RESN.d;const d={},S={};const occ=G.occ||{};
   for(const r in DEP){const x=G.regions[r];if(!x)continue;const n=G.nations[x.o];if(!n||!n.alive)continue;const war=warsOf(n.id).length?.9:1;const o=occ[r]?0:war;
     for(const k in DEP[r]){const u=DEP[r][k]*o;(d[n.id]=d[n.id]||{})[k]=(d[n.id][k]||0)+u;}}
   for(const nid in d){const n=G.nations[nid];for(const k in d[nid]){const ban=n.ban&&n.ban[k];S[k]=(S[k]||0)+d[nid][k]*(ban?.3:1);}}
-  RESN.g=G;RESN.m=G.mk?G.mk.mo:0;RESN.d=d;RESN.S=S;return d;}
+  RESN.g=G;RESN.m=G.mk?G.mk.mo:0;RESN.d=d;RESN.S=S;return d;};
 const RESN={};
 const resWorld=k=>{resNat();return RESN.S[k]||1;};
 const RESW0={};for(const k in RES0){let s=0;for(const n in RESP)s+=RESP[n][k]||0;RESW0[k]=s||1;}
@@ -29,11 +29,11 @@ function resValue(nid,k){const d=resNat()[nid];return d&&d[k]?d[k]*resVal(k):0;}
 function resShareGDP(n){let v=0;for(const k in RES0)v+=resValue(n.id,k);return v/Math.max(1,n.gdp*(isReal()?1:1));}
 
 /* ===================== PRECIOS DE MATERIAS PRIMAS (cada mes) ===================== */
-function ensureV14(){if(!G)return;ensureV13();if(!G.rs){G.rs={};for(const k in RES0){const R=RES0[k];const o={p:R[3],p0:R[3],py:R[3],h:[]};let v=R[3];const a=[v];
+var ensureV14=function(){if(!G)return;ensureV13();if(!G.rs){G.rs={};for(const k in RES0){const R=RES0[k];const o={p:R[3],p0:R[3],py:R[3],h:[]};let v=R[3];const a=[v];
       for(let i=0;i<60;i++){v/=Math.exp(R[4]/Math.sqrt(12)*gz()*.8);v=v*.92+R[3]*.08;a.unshift(v);}o.h=a;G.rs[k]=o;}}
   const M=G.mk;ETF0.forEach(([id,ix,k,dy,nm])=>{if(M.C[id])return;const [x,si]=ix.split(':');const s=si!=null?M.X[x].sub[+si]:M.X[x];const f=v=>v*k;
     M.C[id]={nm,x,sec:'fondo',ix,k,p:s.lv*k,eps:s.lv*k/18,pe0:18,sh:1e9,dy,b:1,v:0,d:0,q:mkH(id)%63,h:s.h.map(f),w:s.w.map(f),m:s.m.map(f)};});
-  if(P){bzMigrate(P);bkEnsure(P);const b=P.bk;b.cm=b.cm||{};b.bd=b.bd||[];}}
+  if(P){bzMigrate(P);bkEnsure(P);const b=P.bk;b.cm=b.cm||{};b.bd=b.bd||[];}};
 /** @type {any[][]} */ const ETF0=[['FSP5','US',.1,1.3,'Fondo indexado S&P 500'],['FNDQ','US:0',.02,.7,'Fondo indexado Nasdaq-100'],['FIPC','MX',.001,3,'Fondo indexado IPC México'],['FBOV','BR',.001,6,'Fondo indexado Ibovespa'],
   ['FFTS','UK',.01,3.5,'Fondo indexado FTSE 100'],['FDAX','DE',.01,2.8,'Fondo indexado DAX'],['FNIK','JP',.01,2,'Fondo indexado Nikkei 225'],['FSSE','CN',.01,2.5,'Fondo indexado Shanghái'],['FNIF','IN',.01,1.2,'Fondo indexado Nifty 50'],['FKOS','KR',1,2,'Fondo indexado KOSPI']];
 const RES_LINK={MGER:'iron',SCMN:'iron',MPAC:'copper',LAND:'lith',LGLD:'gold',HVGL:'gold'};
@@ -84,10 +84,10 @@ function bzDep(r,cat){const d=DEP[r];if(!d)return null;let best=null,bv=0;for(co
   if(cat==='ene'&&k!=='oil'&&k!=='gas')continue;const v=d[k]*resVal(k);if(v>bv){bv=v;best=k;}}return best;}
 
 function bzOpenCost(k,r){const T=BZ[BZK[k]];const rv=bzRv(T,r)*bzU(r);return {cap:T.K*rv,wc:rv*((1-T.gm)*1.5+T.L*2+T.rs)/12};}
-function bzOpen(p,k,r,loan){const err=bzCanOpen(p,k,r);if(err)return err;const T=BZ[BZK[k]];const {cap,wc}=bzOpenCost(k,r);const tot=cap+wc;const debt=loan?tot*.5:0;if(p.dinero<tot-debt)return `Te faltan ${fmt(tot-debt-p.dinero)}.`;
+var bzOpen=function(p,k,r,loan){const err=bzCanOpen(p,k,r);if(err)return err;const T=BZ[BZK[k]];const {cap,wc}=bzOpenCost(k,r);const tot=cap+wc;const debt=loan?tot*.5:0;if(p.dinero<tot-debt)return `Te faltan ${fmt(tot-debt-p.dinero)}.`;
   p.dinero-=tot-debt;const res=T.out==='agr'?bzDep(r,'agr')||'corn':T.out?bzDep(r,T.out):null;
   const b={v14:1,k,t:bzTi(k),n:`${T.n} ${p.surname}`,r,br:1,st:T.st,pr:0,q:0,wg:0,mk:2,py:50,rep:45,cash:wc,debt,assets:cap,lc:0,comp:1,m:[],ya:[],lvl:0,_lv:0,luck:1,y:G.year,last:0,res,dq:res&&DEP[r]&&DEP[r][res]?clamp(.9+Math.log10(1+DEP[r][res]*resVal(res)/1e8)*.12,.9,1.25):res?.8:1};
-  if(!p.biz)p.biz=b;else (p.bzx=p.bzx||[]).push(b);return (debt?`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo (crédito bancario de ${fmt(debt)}).`:`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo.`);}
+  if(!p.biz)p.biz=b;else (p.bzx=p.bzx||[]).push(b);return (debt?`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo (crédito bancario de ${fmt(debt)}).`:`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo.`);};
 const PM=[.85,1,1.15],QC=[.85,1,1.22],WGM=[.85,1,1.2];
 var bzMonth=function(p,b){const T=bzT(b);const x=G.regions[b.r];if(!x)return;const no=G.nations[x.o];const real=isReal();const mo=G.mk?((G.mk.doy?monthOfDay(Math.min(364,G.mk.doy-1)):11)):0;
   // eventos de la vida viejos cambian la "suerte": se convierte en reputación; los que suben de nivel regalan una sucursal
@@ -118,8 +118,8 @@ var bzMonth=function(p,b){const T=bzT(b);const x=G.regions[b.r];if(!x)return;con
   b.m.push({y:G.year,mo,rev,cogs,pay,rent,mkt,dep,int,tax,net,paid,util,dem:base*D/Math.max(1,cap)});if(b.m.length>24)b.m.shift();
   const L12=b.m.slice(-12);const ar=L12.reduce((s,z)=>s+z.rev,0)*12/L12.length;const U1=bzU(b.r);b.lvl=ar<3*U1?0:ar<10*U1?1:ar<40*U1?2:3;b._lv=b.lvl;b.last=L12.reduce((s,z)=>s+z.net,0)*12/L12.length;
   if(b.debt>Math.max(b.assets*1.3,ar*2)&&b.debt>U1){bzBankrupt(p,b);}};
-function bzBankrupt(p,b){const T=bzT(b);log(`💥 ${b.n} quiebra: las deudas (${fmt(b.debt)}) superan lo que vale. Cierras ${T.n.toLowerCase()} y pierdes lo invertido.`,'bad');p.s.felicidad-=8;
-  if(p.biz===b){const pub=b.pub;p.biz=null;if(pub)ipoGuard(p,true);}else p.bzx=(p.bzx||[]).filter(z=>z!==b);if(isReal())p.late=(p.late||0)+1;}
+var bzBankrupt=function(p,b){const T=bzT(b);log(`💥 ${b.n} quiebra: las deudas (${fmt(b.debt)}) superan lo que vale. Cierras ${T.n.toLowerCase()} y pierdes lo invertido.`,'bad');p.s.felicidad-=8;
+  if(p.biz===b){const pub=b.pub;p.biz=null;if(pub)ipoGuard(p,true);}else p.bzx=(p.bzx||[]).filter(z=>z!==b);if(isReal())p.late=(p.late||0)+1;};
 function bzValue(b){const T=bzT(b);const pe=T.out?5:/tec|ecom|medios/.test(T.sec)?9:6;return Math.max(0,b.cash-b.debt+b.assets*(T.re?1:.6)+Math.max(0,b.last||0)*pe);}
 function bzYear(p){bzList(p).forEach(b=>{if(!b.v14)return;const L=b.m.slice(-12);const s=k=>L.reduce((a,z)=>a+(z[k]||0),0);
   b.ya.push({y:G.year-1,rev:s('rev'),cogs:s('cogs'),pay:s('pay'),rent:s('rent'),mkt:s('mkt'),dep:s('dep'),int:s('int'),tax:s('tax'),net:s('net'),paid:s('paid'),br:b.br,st:b.st,rep:Math.round(b.rep)});if(b.ya.length>15)b.ya.shift();
@@ -137,8 +137,8 @@ function bzLoan(p,b,d){const no=G.nations[G.regions[b.r].o];const L12=b.m.slice(
 function bzInject(p,b,a){a=Math.min(a,Math.max(0,p.dinero));if(a<=0)return 'No tienes dinero para aportar.';p.dinero-=a;b.cash+=a;return `Aportas ${fmt(a)} a la caja de ${b.n}.`;}
 function bzWithdraw(p,b,a){a=Math.min(a,b.cash);if(a<=0)return 'La empresa no tiene caja.';b.cash-=a;p.dinero+=a;return `Retiras ${fmt(a)} de la caja de ${b.n}.`;}
 function bzSell(p,b){if(p.biz===b&&b.pub)return 'Tu empresa cotiza en bolsa: vende tus acciones desde 📈 Bolsa.';const v=bzValue(b)*R(.85,1.12);p.dinero+=v;if(p.biz===b)p.biz=null;else p.bzx=p.bzx.filter(z=>z!==b);return `Vendes ${b.n} por ${fmt(v)} (después de pagar sus deudas).`;}
-function bzClose(p,b){if(p.biz===b&&b.pub)return 'Una empresa en bolsa no se puede cerrar así: vende tus acciones.';const T=bzT(b);const v=b.cash+b.assets*.3-b.debt;p.dinero+=v;const sev=isReal()?b.st*bzWage(b.r,T.oc)/12*3:0;p.dinero-=sev;
-  if(p.biz===b)p.biz=null;else p.bzx=p.bzx.filter(z=>z!==b);return `Cierras ${b.n}: rematas el equipo, pagas deudas e indemnizaciones (${fmt(sev)}). Te quedan ${fmt(v-sev)}.`;}
+var bzClose=function(p,b){if(p.biz===b&&b.pub)return 'Una empresa en bolsa no se puede cerrar así: vende tus acciones.';const T=bzT(b);const v=b.cash+b.assets*.3-b.debt;p.dinero+=v;const sev=isReal()?b.st*bzWage(b.r,T.oc)/12*3:0;p.dinero-=sev;
+  if(p.biz===b)p.biz=null;else p.bzx=p.bzx.filter(z=>z!==b);return `Cierras ${b.n}: rematas el equipo, pagas deudas e indemnizaciones (${fmt(sev)}). Te quedan ${fmt(v-sev)}.`;};
 // el motor viejo (v0.4) sumaba la ganancia del negocio una vez al año; ahora la empresa reparte cada mes
 let BZ_AGE=false;{const _br=bizRevenue;bizRevenue=function(p){const b=p&&p.biz;if(b&&b.v14)return BZ_AGE?0:Math.max(0,b.last||0);return _br(p);};}
 
