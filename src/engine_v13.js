@@ -80,26 +80,26 @@ x.q+=-.025*x.q+x.v/Math.sqrt(12)*gzt()-.0012*clamp(rr-rrUS,-15,15)+mp*.004+sh+(m
     if(x.reg==='flot')x.fx=fxF;else if(x.reg==='adm')x.fx=x.fx*Math.pow(fxF/x.fx,.35);else if(x.anc){x.fx=x.peg*G.cx[x.anc].fx;cxCrisisCheck(c,fxF);}
     x.h.push(x.fx);if(x.h.length>132)x.h.splice(0,12);}
   cxAI();}
-function cxCrisisCheck(c,fxF){const x=G.cx[c];const mis=Math.log(fxF/x.fx);const m=cxMembers(c);const war=m.some(n=>warsOf(n.id).length);
+var cxCrisisCheck=function(c,fxF){const x=G.cx[c];const mis=Math.log(fxF/x.fx);const m=cxMembers(c);const war=m.some(n=>warsOf(n.id).length);
   const p=(x.reg==='caja'?.0002:.0006)+Math.max(0,mis-(x.reg==='caja'?.35:.15))*.5+(war?.004:0)+(m.some(n=>n.stab<25)?.003:0);
   if(!chance(p))return;const ruled=m.find(n=>playerRules(n.id));
   if(ruled&&P&&P.alive&&!P.event){G._atk={c,fxF};const e=EV.find(e=>e.id==='m_ataque');if(e)setEvent(P,e);return;}
-  cxDevalue(c,fxF*1.12,chance(.5)?'flot':x.reg,'ataque especulativo');}
-function cxDevalue(c,nf,reg,why){const x=G.cx[c];const f0=x.fx;const pc=Math.round((nf/f0-1)*100);if(pc<=0)return;
+  cxDevalue(c,fxF*1.12,chance(.5)?'flot':x.reg,'ataque especulativo');};
+var cxDevalue=function(c,nf,reg,why){const x=G.cx[c];const f0=x.fx;const pc=Math.round((nf/f0-1)*100);if(pc<=0)return;
   x.fx=nf;if(reg&&reg!==x.reg){x.reg=reg;if(reg==='flot'||reg==='adm'){x.anc=null;x.peg=null;}}if(x.anc)x.peg=nf/G.cx[x.anc].fx;
   x.q=Math.log(nf/(x.b*(x.cp/G.cx.USD.cp)));const m=cxMembers(c);
   m.forEach(n=>{n._pt=(n._pt||0)+25*Math.log(nf/f0);if(isReal())n.rec=Math.max(n.rec||0,1);n.stab=clamp(n.stab-RI(5,10),0,100);if(isReal())n.approval=clamp(n.approval-RI(4,9),3,95);mkLocalShock(n.id,-R(.18,.32),RI(6,14),'crisis cambiaria');});
-  const who=m.length?m.map(n=>n.name).slice(0,3).join(', '):(x.nm==='dólar de Hong Kong'?'Hong Kong':((G.nations[x.iss]||{}).name||x.nm)); /* v1.7o: el HKD no tiene país miembro (antes «Crisis cambiaria en : …») */mkNews((why==='ataque especulativo'?(x.reg==='flot'?`Crisis cambiaria en ${who}: tras un ataque especulativo, ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar) y pasa a flotar.`:`Crisis cambiaria en ${who}: tras un ataque especulativo, ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar).`):(x.reg==='flot'?`Crisis cambiaria en ${who}: ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar) y pasa a flotar.`:`Crisis cambiaria en ${who}: ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar).`)),true);}
+  const who=m.length?m.map(n=>n.name).slice(0,3).join(', '):(x.nm==='dólar de Hong Kong'?'Hong Kong':((G.nations[x.iss]||{}).name||x.nm)); /* v1.7o: el HKD no tiene país miembro (antes «Crisis cambiaria en : …») */mkNews((why==='ataque especulativo'?(x.reg==='flot'?`Crisis cambiaria en ${who}: tras un ataque especulativo, ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar) y pasa a flotar.`:`Crisis cambiaria en ${who}: tras un ataque especulativo, ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar).`):(x.reg==='flot'?`Crisis cambiaria en ${who}: ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar) y pasa a flotar.`:`Crisis cambiaria en ${who}: ${elC(x.nm)} se devalúa ${pc} % (${rp(f0)} → ${rp(nf)} por dólar).`)),true);};
 /* ----- reformas ----- */
-function cxRedenom(c,zeros,nm){const x=G.cx[c];const f=Math.pow(10,zeros);const old=x.nm;
+var cxRedenom=function(c,zeros,nm){const x=G.cx[c];const f=Math.pow(10,zeros);const old=x.nm;
   x.b/=f;x.fx/=f;if(x.peg)x.peg/=f;x.h=x.h.map(v=>rp(v/f));for(const k in G.cx){const y=G.cx[k];if(y.anc===c&&y.peg)y.peg*=f;}
   cxMembers(c).forEach(n=>n.D/=f);for(const id in G.nations){const n=G.nations[id];if(!n.alive&&n.cur===c)n.D/=f;}
   if(nm)x.nm=nm;x.rd.push({y:G.year,z:zeros,a:old});mkCurScale(c,1/f);
-  mkNews(((w_,u_)=>zeros===1?(nm?`Reforma monetaria: ${w_} quita un cero a su moneda; nace ${elC(nm)}. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`:`Reforma monetaria: ${w_} quita un cero a su moneda. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`):(nm?`Reforma monetaria: ${w_} quita ${zeros} ceros a su moneda; nace ${elC(nm)}. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`:`Reforma monetaria: ${w_} quita ${zeros} ceros a su moneda. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`))(cxMembers(c).map(n=>n.name).slice(0,2).join(', ')||'el emisor',f.toLocaleString('es-MX')),true);}
-function natAdopt(nid,c,why){const n=G.nations[nid];const old=n.cur;if(old===c)return;const k=fxOf(c)/fxOf(old);n.D*=k;n.cur=c;n.mpr=0;cxDirty();
+  mkNews(((w_,u_)=>zeros===1?(nm?`Reforma monetaria: ${w_} quita un cero a su moneda; nace ${elC(nm)}. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`:`Reforma monetaria: ${w_} quita un cero a su moneda. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`):(nm?`Reforma monetaria: ${w_} quita ${zeros} ceros a su moneda; nace ${elC(nm)}. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`:`Reforma monetaria: ${w_} quita ${zeros} ceros a su moneda. Cada ${x.nm} equivale a ${u_} unidades de la moneda anterior.`))(cxMembers(c).map(n=>n.name).slice(0,2).join(', ')||'el emisor',f.toLocaleString('es-MX')),true);};
+var natAdopt=function(nid,c,why){const n=G.nations[nid];const old=n.cur;if(old===c)return;const k=fxOf(c)/fxOf(old);n.D*=k;n.cur=c;n.mpr=0;cxDirty();
   const x=G.cx[c];n.spr=Math.max(.5,n.spr);n.rate=Math.max(1,x.pr+n.spr);mkExCur(nid,old,c);
   if(P&&P.alive&&natOf(P).id===nid&&P._cur===nid)log(`Tu país cambia de moneda: ahora usas ${elC(x.nm)}. Tu dinero se convierte al tipo del día (${rp(1/k)} ${G.cx[old].nm} por ${x.nm}).`,'big');
-  mkNews(((a_,b_,c_)=>({'para frenar la hiperinflación':`${a_} adopta ${b_} para frenar la hiperinflación. ${c_} deja de circular.`,'tras cumplir los criterios de Maastricht':`${a_} adopta ${b_} tras cumplir los criterios de Maastricht. ${c_} deja de circular.`,'como miembro de la zona euro':`${a_} adopta ${b_} como miembro de la zona euro. ${c_} deja de circular.`,'como moneda propia':`${a_} adopta ${b_} como moneda propia. ${c_} deja de circular.`})[why]||(why?`${a_} adopta ${b_} ${why}. ${c_} deja de circular.`:`${a_} adopta ${b_}. ${c_} deja de circular.`))(n.name,elC(x.nm),ElC(G.cx[old].nm)),true);}
+  mkNews(((a_,b_,c_)=>({'para frenar la hiperinflación':`${a_} adopta ${b_} para frenar la hiperinflación. ${c_} deja de circular.`,'tras cumplir los criterios de Maastricht':`${a_} adopta ${b_} tras cumplir los criterios de Maastricht. ${c_} deja de circular.`,'como miembro de la zona euro':`${a_} adopta ${b_} como miembro de la zona euro. ${c_} deja de circular.`,'como moneda propia':`${a_} adopta ${b_} como moneda propia. ${c_} deja de circular.`})[why]||(why?`${a_} adopta ${b_} ${why}. ${c_} deja de circular.`:`${a_} adopta ${b_}. ${c_} deja de circular.`))(n.name,elC(x.nm),ElC(G.cx[old].nm)),true);};
 function natNewCur(nid,nm,sym){const n=G.nations[nid];const old=n.cur,o=G.cx[old];const oc=OLD_CUR[nid];let code=oc?oc[0]:nid.slice(0,2)+'N';while(G.cx[code]&&!G.cx[code].dead)code=code.slice(0,2)+String.fromCharCode(65+RI(0,25));
   const fx=o.fx;G.cx[code]={sym:sym||(oc?oc[1]:'$'),nm:nm||(oc?oc[2]:`nueva moneda de ${n.name}`),fx,b:fx/(o.cp/G.cx.USD.cp),cp:o.cp,q:0,reg:'flot',anc:null,v:.14,pr:o.pr+2,h:[rp(fx)],y0:G.year,rd:[],iss:nid};
   natAdopt(nid,code,'como moneda propia');G.cx[code].q=.25;n.stab=clamp(n.stab-10,0,100);if(isReal())n.rec=Math.max(n.rec||0,1);mkLocalShock(nid,-.25,10,'salida de la unión monetaria');return code;}
@@ -180,7 +180,7 @@ function mkDay(k){const M=G.mk;M.dc++;const wd=(M.dc+3)%7;M.doy++;
 function mkRun(n){const M=G.mk;let i=0;while(i<n){const wd=(M.dc+1+3)%7;if(n-i>200&&wd===1&&n-i>=7){for(let d=0;d<7;d++)mkDay(1);i+=7;}else{mkDay();i++;}}}
 
 /** @type {any} */ let MKL=null;function mkLists(){const M=G.mk;if(!MKL||MKL.m!==M||MKL.n!==Object.keys(M.C).length){MKL={m:M,n:Object.keys(M.C).length,ids:Object.keys(M.C),xs:Object.keys(M.X)};MKL.cs=MKL.ids.map(i=>M.C[i]);}return MKL;}
-function mkTrade(wd,K){K=K||1;const M=G.mk;const t0=M.t;M.t+=K;const t=M.t;const real=isReal();const LL=mkLists();const sK=Math.sqrt(K);
+var mkTrade=function(wd,K){K=K||1;const M=G.mk;const t0=M.t;M.t+=K;const t=M.t;const real=isReal();const LL=mkLists();const sK=Math.sqrt(K);
   // crac mundial: más probable cuando las valuaciones de Wall Street están infladas
   if(!M.cr){const sU=M.X.US.s;if(Math.random()<K*(.025+.25*Math.max(0,sU-.15))/252){const tot=-R(.15,.32),d=RI(15,50);M.cr={left:d,dd:tot/d};M.ncr=(M.ncr||0)+1;mkNews((sU>.2?'Crac bursátil: Wall Street entra en pánico tras años de valuaciones infladas; los mercados del mundo caen.':'Crac bursátil: Wall Street entra en pánico por una ola de ventas; los mercados del mundo caen.'),true);}}
   const zg=gzt();const crd=M.cr?M.cr.dd*Math.min(K,M.cr.left):0;if(M.cr&&(M.cr.left-=K)<=0)M.cr=null;const XI={};
@@ -203,7 +203,7 @@ function mkTrade(wd,K){K=K||1;const M=G.mk;const t0=M.t;M.t+=K;const t=M.t;const
     c.h.push(c.p);if(c.h.length>150)c.h.splice(0,20);}
   if(wd===5){M.wk++;for(const k in M.X){const x=M.X[k];x.w.push(x.lv);if(x.w.length>60)x.w.splice(0,8);x.sub.forEach(s=>{s.w.push(s.lv);if(s.w.length>60)s.w.splice(0,8);});}
     for(const id in M.C){const c=M.C[id];if(c.dead)continue;c.w.push(c.p);if(c.w.length>60)c.w.splice(0,8);}}
-  if(P&&P.bk)bkDay();}
+  if(P&&P.bk)bkDay();};
 var mkMonthEnd=function(){const M=G.mk;M.mo++;for(const k in M.X){const x=M.X[k];x.m.push(x.lv);if(x.m.length>180)x.m.shift();x.sub.forEach(s=>{s.m.push(s.lv);if(s.m.length>180)s.m.shift();});}
   for(const id in M.C){const c=M.C[id];if(c.dead)continue;c.m.push(c.p);if(c.m.length>180)c.m.shift();}
   cxMonth();mkWatch();if(P&&P.bk)bkMonth();};
