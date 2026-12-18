@@ -39,7 +39,7 @@ function renderLog(p){const lg=$('log');const L=p.log;const ref=L.length?L[0]:nu
   LG.ref=ref;LG.n=L.length;lg.scrollTop=lg.scrollHeight;}
 function tweenMoney(el,v){const from=el._v==null?v:el._v;el._v=v;if(el._raf)cancelAnimationFrame(el._raf);if(Math.abs(v-from)<1){el.textContent=fmt(v);return;}const t0=performance.now();
   const go=t=>{const e=Math.min(1,(t-t0)/600),k=1-Math.pow(1-e,3);el.textContent=fmt(from+(v-from)*k);if(e<1)el._raf=requestAnimationFrame(go);};el._raf=requestAnimationFrame(go);}
-function render(){
+var render=function(){
   if(!P)return;syncMando();const p=P,n=natOf(p),real=isReal();
   if(lastR&&lastR!==p.r)centerOn(p.r,Math.min(vb.w,1400),1);lastR=p.r;
   const fk=[p.first,p.age,Math.round(p.s.felicidad/10),p.ruler,p.alive,outfitOf(p)].join('|');if($('pAv')._k!==fk){$('pAv')._k=fk;$('pAv').innerHTML=face(p,54,{mood:p.s.felicidad,crown:p.ruler,dead:!p.alive});}$('pName').textContent=fullName(p)+(p.gen>1?` · Gen. ${p.gen}`:'');
@@ -61,7 +61,7 @@ function render(){
   refreshMap();renderSel();renderCmd();if(typeof renderView==='function')renderView();
   $('ffBtn').disabled=!!p.event||!p.alive;
   if(paperDue())showPaper();else if(p.event)showEvent();else if(p.dlg&&p.alive&&typeof showDialog==='function')showDialog();else if(p.alive&&(G.offer||(G.calls&&G.calls.length)||(mandoActive()&&!G.mhelp)))showMandoPrompt();else if(!p.alive)showDeath();else hideModal();
-}
+};
 
 /* ----- acciones ----- */
 function useAct(fn,t){if(P.event||!P.alive)return;let dim=1,s0=null;if(typeof actCost==='function'){const c=actCost(t);if(!canAfford(t)){toast('⏳ Sin tiempo libre',`Esto toma ${c} días y te quedan ${Math.floor(P.ft)}. Avanza el reloj para recuperar tiempo.`);return;}P.ft-=/** @type {number} */(c);syncActs(P);dim=actDim(P,t);s0=Object.assign({},P.s);}else{if(P.actions<=0)return;P.actions--;}const r=fn();if(s0&&dim<1)for(const k in s0)if(typeof P.s[k]==='number')P.s[k]=s0[k]+(P.s[k]-s0[k])*dim;if(r)log(r);fix(P);if(P.s.salud<=0)die(P.deathCause||'por problemas de salud');
