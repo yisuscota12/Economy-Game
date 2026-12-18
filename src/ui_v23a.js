@@ -21,7 +21,7 @@ function ntResRows(nid,max){const L=ntRes(nid).filter(e=>e.pr>0||e.need>0).sort(
   return `<div class="ntrs">${L.map(e=>{const w=Math.min(100,e.r*50);return `<div class="ntr"><span class="ntrn">${RES0[e.k][1]} <span>${RES0[e.k][0]}</span></span>${ntPill(e.st)}<span class="ntrb"><i style="width:${w}%;background:${NT_RCL[e.st]}"></i><u></u></span><small>${e.r>=10?'×'+Math.round(e.r):Math.round(e.r*100)+' %'}</small></div>`;}).join('')}</div>
    <div class="hint">La barra compara lo que produce con lo que consume (la raya marca el 100 %). El consumo se estima con su peso en la economía y en la población del mundo.</div>`;}
 /* ---------- 🌿 en la ficha de la provincia ---------- */
-function ntPlaceHTML(rid){ntFresh();const x=G.regions[rid],o=ntProv(rid);if(!o)return '';const n=G.nations[x.o];const N=ntNat(x.o);const B=NT_BIO[o.k];
+var ntPlaceHTML=function(rid){ntFresh();const x=G.regions[rid],o=ntProv(rid);if(!o)return '';const n=G.nations[x.o];const N=ntNat(x.o);const B=NT_BIO[o.k];
   const E=o.eco,W=ntWater(rid),F=ntFood(rid);const fed=o.fed*N.fk;const ex=!!CFG.pexp;const pr=ntExpD(rid)/.675/(o.b.riv?.7:1);
   let h=`<div id="ntpl"><div class="ntbio"><span class="ntbi">${B[1]}</span><div><b>${B[0]}</b><small>${terrName(rid)} · ${ntNum(o.b.a)} km²</small></div>${o.sq?`<span class="ntsq">🌵 <span>Sequía este año</span></span>`:''}</div>`;
   h+=hzMeter('nte'+rid,'🌿','Salud del ecosistema',E,'nat',{note:'Qué tan conservada está la naturaleza: baja con la población, la industria, los cultivos, la guerra y la sequía.'});
@@ -39,10 +39,10 @@ function ntPlaceHTML(rid){ntFresh();const x=G.regions[rid],o=ntProv(rid);if(!o)r
     ['Agua dulce renovable','El agua de lluvia que escurre por ríos y se filtra a los acuíferos cada año, más la que traen los ríos de aguas arriba.','Con poca agua por persona, la sequía pega más fuerte a las cosechas, los servicios públicos y la felicidad.'],
     ['Seguridad alimentaria','Que la población tenga suficientes alimentos: produciéndolos o pudiendo comprarlos fuera.','Un país que importa mucha comida sufre cuando los granos se encarecen en el mundo.']].map(e=>`<div class="ple"><b>${e[0]}</b><span>${e[1]}</span> <span>${e[2]}</span></div>`).join('')+`</div>`;
   if(x.o===natOf(P).id)h+=`<div class="pla"><button data-ntv="1"><i>🌿</i><span>Naturaleza de tu país</span></button></div>`;
-  return h+`</div>`;}
-function ntPlace(rid){const B=$('sheetIn');if(!B)return;const tb=B.querySelector('.pltabs');if(!tb)return;let el=tb.nextSibling;while(el){const nx=el.nextSibling;el.remove();el=nx;}
+  return h+`</div>`;};
+var ntPlace=function(rid){const B=$('sheetIn');if(!B)return;const tb=B.querySelector('.pltabs');if(!tb)return;let el=tb.nextSibling;while(el){const nx=el.nextSibling;el.remove();el=nx;}
   tb.insertAdjacentHTML('afterend',ntPlaceHTML(rid));hzBind(B);B.querySelectorAll('[data-ntv]').forEach(x=>x.onclick=()=>{closeSheet();VIEW.tab='nat';CFG.vtab='nat';saveCfg();setView('pa');});
-  ntLrn('Bioma','Agua renovable','Seguridad alimentaria');}
+  ntLrn('Bioma','Agua renovable','Seguridad alimentaria');};
 function ntTabBtn(rid){const B=$('sheetIn');if(!B)return;const tb=B.querySelector('.pltabs');if(!tb)return;let b=tb.querySelector('[data-plt="na"]');
   if(!b){b=document.createElement('button');b.dataset.plt='na';b.innerHTML='🌿 <span>Naturaleza</span>';b.onclick=()=>{PL.tab='na';PL.city=null;showPlace(rid);};tb.appendChild(b);}
   tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.plt===PL.tab));}
@@ -52,7 +52,7 @@ function ntTabBtn(rid){const B=$('sheetIn');if(!B)return;const tb=B.querySelecto
 /* ---------- 🌿 en la vista País ---------- */
 NTABS.push(['nat','🌿 Naturaleza']);
 if(typeof SB_TAB!=='undefined')SB_TAB.nat=['nat'];
-function ntNatHTML(nid){ntFresh();const n=G.nations[nid];const N=ntNat(nid);if(!N)return '';const W=ntWaterN(nid),F=ntFoodN(nid),E=ntEcoN(nid);
+var ntNatHTML=function(nid){ntFresh();const n=G.nations[nid];const N=ntNat(nid);if(!N)return '';const W=ntWaterN(nid),F=ntFoodN(nid),E=ntEcoN(nid);
   let h=`<div id="ntpa"><div class="sect">🌿 <span>Naturaleza y recursos de ${n.name}</span></div>`+
    v19Tiles([['Agua por persona',ntNum(N.wpc)+' m³','al año'],['Autosuficiencia alimentaria',ntPct(N.ss)],['Tierra cultivable',ntPct(N.ar/Math.max(1,N.area)),ntNum(N.ar)+' km²'],
      ['Provincias con sequía',`${N.nd} / ${N.nr}`,N.nd?ntPct(N.dsh)+' de la población':'']],2)+
@@ -66,7 +66,7 @@ function ntNatHTML(nid){ntFresh();const n=G.nations[nid];const N=ntNat(nid);if(!
   if(N.dr.length)h+=`<div class="sect">🌵 <span>Provincias con sequía este año</span></div>`+N.dr.slice(0,12).map(r=>`<button class="item" data-ntr="${r}"><span><div class="t">${RG[r].nm}</div><div class="s"><span>Severidad</span> <b>${Math.round(ntProv(r).sq*100)} %</b></div></span>›</button>`).join('');
   const dry=rs.slice().sort((a,b)=>a[1].wpc-b[1].wpc).slice(0,5);
   if(rs.length>1)h+=`<div class="sect">💧 <span>Provincias con menos agua por persona</span></div>`+dry.map(([r,o])=>`<button class="item" data-ntr="${r}"><span><div class="t">${NT_BIO[o.k][1]} ${RG[r].nm}</div><div class="s"><b>${ntNum(o.wpc)}</b> <span>m³ por persona</span> · <span>ecosistema</span> <b>${o.eco.v}</b></div></span>›</button>`).join('');
-  return h+`<div class="hint">Toca una provincia en el mapa y abre la pestaña 🌿 Naturaleza de su ficha para ver el detalle. El modo de mapa 🌿 pinta la salud del ecosistema en todo el mundo.</div></div>`;}
+  return h+`<div class="hint">Toca una provincia en el mapa y abre la pestaña 🌿 Naturaleza de su ficha para ver el detalle. El modo de mapa 🌿 pinta la salud del ecosistema en todo el mundo.</div></div>`;};
 {const _rv=renderView;renderView=function(...a){const on=P&&G&&VIEW.v==='pa'&&VIEW.tab==='nat';if(on){try{$('natBody').innerHTML=ntNatHTML(natOf(P).id);}catch(e){console.warn('v23a país',e);}}
   const r=_rv(...a);if(on){try{const body=$('natBody');hzBind(body);body.querySelectorAll('[data-ntr]').forEach(x=>x.onclick=()=>{PL.tab='na';showPlace(x.dataset.ntr,'na');});ntLrn('Estrés hídrico','Seguridad alimentaria');}catch(e){}}return r;};}
 /* ---------- ficha de abajo del mapa ---------- */

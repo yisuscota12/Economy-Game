@@ -1,5 +1,5 @@
 {
- "total": 228,
+ "total": 222,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -182,13 +182,7 @@
   "ui_v21c.js|ezGo": 1,
   "ui_v22d.js|hideModal": 1,
   "ui_v22f.js|applyOrient": 1,
-  "ui_v23b.js|ntPlaceHTML": 1,
-  "ui_v23b.js|ntPlace": 1,
-  "ui_v23b.js|ntNatHTML": 1,
   "ui_v23b.js|composeLite": 1,
-  "ui_v23c.js|ntPlaceHTML": 1,
-  "ui_v23c.js|ntPlace": 1,
-  "ui_v23c.js|ntNatHTML": 1,
   "ui_v23d.js|setView": 1,
   "ui_v23d.js|setMapMode": 1,
   "ui_v23d.js|onMapPick": 1,
