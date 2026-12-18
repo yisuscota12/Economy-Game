@@ -103,7 +103,7 @@ function budgetYear(n){ensureBud(n);ensureEco(n);const I=treasuryIncome(n),b=n.b
   const bie=sh('bie');n.budHap=Math.min(15,bie/Math.max(1,I*.15)*5);n.stab=clamp(n.stab+Math.min(3,n.budHap/5),0,100);}
 
 /* ----- economía: crecimiento con ideología e inversión; ingresos con núcleos ----- */
-function ecoBonus(n){ensureEco(n);let b=.25*n.tech.c+TAXL[n.taxL].g+tradeBonus(n.id)-embargoHit(n.id)+IDEO[ideoOf(n)].g;if(n.debtR>1.2)b-=(n.debtR-1.2)*.6;if(playerRules(n.id)&&n.budInv)b+=Math.min(.8,n.budInv);return b;}
+var ecoBonus=function(n){ensureEco(n);let b=.25*n.tech.c+TAXL[n.taxL].g+tradeBonus(n.id)-embargoHit(n.id)+IDEO[ideoOf(n)].g;if(n.debtR>1.2)b-=(n.debtR-1.2)*.6;if(playerRules(n.id)&&n.budInv)b+=Math.min(.8,n.budInv);return b;};
 function treasuryIncome(n){ensureEco(n);let nc=0;regionsOf(n.id).forEach(r=>{if(!isCore(r,n.id))nc+=G.regions[r].gdp;});const eff=1-.5*nc/Math.max(1,n.gdp);
   return n.gdp*.006*(isReal()?clamp(N0[n.id].tax/15,.5,1.6):1)*TAXL[n.taxL].k*IDEO[ideoOf(n)].tax*eff;}
 
