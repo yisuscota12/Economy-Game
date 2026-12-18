@@ -3,8 +3,8 @@
 const $=id=>document.getElementById(id);
 const SAVE_KEY='imperioVida_v3';
 let lastR=null;
-let saveT=0;function saveNow(){clearTimeout(saveT);saveT=0;try{const pl=Object.assign({},P);delete pl._paper;localStorage.setItem(SAVE_KEY,JSON.stringify({G:packG(G),P:pl}));}catch(e){}}
-function save(){if(!saveT)saveT=setTimeout(saveNow,600);}
+let saveT=0;var saveNow=function(){clearTimeout(saveT);saveT=0;try{const pl=Object.assign({},P);delete pl._paper;localStorage.setItem(SAVE_KEY,JSON.stringify({G:packG(G),P:pl}));}catch(e){}};
+var save=function(){if(!saveT)saveT=setTimeout(saveNow,600);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)saveNow();});window.addEventListener('pagehide',()=>{if(saveT)saveNow();});
 function load(){try{const s=localStorage.getItem(SAVE_KEY);if(!s)return false;const d=JSON.parse(s);if(!d||!d.G||!d.P||d.G.ver!==3)return false;G=unpackG(d.G);P=d.P;invalidate();migrateP(P);natTotals();return true;}catch(e){return false;}}
 /* ----- panel de selección ----- */
@@ -33,12 +33,12 @@ var renderSel=function(){
 };
 const STAT_UI=[['salud','Salud','#47c26b'],['felicidad','Felicidad','#f2c14e'],['inteligencia','Inteligencia','#5aa2f0'],['apariencia','Apariencia','#e07ad8'],['influencia','Influencia','#f08a4b']];
 const LG={ref:null,n:0};
-function renderLog(p){const lg=$('log');const L=p.log;const ref=L.length?L[0]:null;const row=x=>`<div class="lg ${x.c==='age'?'age':x.c}">${x.t}</div>`;
+var renderLog=function(p){const lg=$('log');const L=p.log;const ref=L.length?L[0]:null;const row=x=>`<div class="lg ${x.c==='age'?'age':x.c}">${x.t}</div>`;
   if(LG.ref!==ref||L.length<LG.n||L.length-LG.n>120){lg.innerHTML=L.slice(-120).map(row).join('');}
   else if(L.length>LG.n){lg.insertAdjacentHTML('beforeend',L.slice(LG.n).map(x=>row(x).replace('class="lg','class="lg new')).join(''));while(lg.childElementCount>160)lg.firstElementChild.remove();}
-  LG.ref=ref;LG.n=L.length;lg.scrollTop=lg.scrollHeight;}
-function tweenMoney(el,v){const from=el._v==null?v:el._v;el._v=v;if(el._raf)cancelAnimationFrame(el._raf);if(Math.abs(v-from)<1){el.textContent=fmt(v);return;}const t0=performance.now();
-  const go=t=>{const e=Math.min(1,(t-t0)/600),k=1-Math.pow(1-e,3);el.textContent=fmt(from+(v-from)*k);if(e<1)el._raf=requestAnimationFrame(go);};el._raf=requestAnimationFrame(go);}
+  LG.ref=ref;LG.n=L.length;lg.scrollTop=lg.scrollHeight;};
+var tweenMoney=function(el,v){const from=el._v==null?v:el._v;el._v=v;if(el._raf)cancelAnimationFrame(el._raf);if(Math.abs(v-from)<1){el.textContent=fmt(v);return;}const t0=performance.now();
+  const go=t=>{const e=Math.min(1,(t-t0)/600),k=1-Math.pow(1-e,3);el.textContent=fmt(from+(v-from)*k);if(e<1)el._raf=requestAnimationFrame(go);};el._raf=requestAnimationFrame(go);};
 var render=function(){
   if(!P)return;syncMando();const p=P,n=natOf(p),real=isReal();
   if(lastR&&lastR!==p.r)centerOn(p.r,Math.min(vb.w,1400),1);lastR=p.r;
@@ -64,8 +64,8 @@ var render=function(){
 };
 
 /* ----- acciones ----- */
-function useAct(fn,t){if(P.event||!P.alive)return;let dim=1,s0=null;if(typeof actCost==='function'){const c=actCost(t);if(!canAfford(t)){toast('⏳ Sin tiempo libre',`Esto toma ${c} días y te quedan ${Math.floor(P.ft)}. Avanza el reloj para recuperar tiempo.`);return;}P.ft-=/** @type {number} */(c);syncActs(P);dim=actDim(P,t);s0=Object.assign({},P.s);}else{if(P.actions<=0)return;P.actions--;}const r=fn();if(s0&&dim<1)for(const k in s0)if(typeof P.s[k]==='number')P.s[k]=s0[k]+(P.s[k]-s0[k])*dim;if(r)log(r);fix(P);if(P.s.salud<=0)die(P.deathCause||'por problemas de salud');
-  if(P._dx&&!P.event){const e=EV.find(x=>x.id==='diagnostico');setEvent(P,e);}save();render();}
+var useAct=function(fn,t){if(P.event||!P.alive)return;let dim=1,s0=null;if(typeof actCost==='function'){const c=actCost(t);if(!canAfford(t)){toast('⏳ Sin tiempo libre',`Esto toma ${c} días y te quedan ${Math.floor(P.ft)}. Avanza el reloj para recuperar tiempo.`);return;}P.ft-=/** @type {number} */(c);syncActs(P);dim=actDim(P,t);s0=Object.assign({},P.s);}else{if(P.actions<=0)return;P.actions--;}const r=fn();if(s0&&dim<1)for(const k in s0)if(typeof P.s[k]==='number')P.s[k]=s0[k]+(P.s[k]-s0[k])*dim;if(r)log(r);fix(P);if(P.s.salud<=0)die(P.deathCause||'por problemas de salud');
+  if(P._dx&&!P.event){const e=EV.find(x=>x.id==='diagnostico');setEvent(P,e);}save();render();};
 function useNat(it){if(P.nat<=0||!P.ruler||P.event)return;P.nat--;const n=natOf(P);let r;
   if(isReal()&&it.vote&&n.gov==='democracia'&&!chance(congressVote(n))){r=`El congreso rechaza tu propuesta: “${it.t}”. (Apoyo en el congreso: ${Math.round(n.congress)} %)`;log(r,'bad');}
   else{r=it.fn();if(r)log(r);}
@@ -112,15 +112,15 @@ $('nMore').onclick=()=>{const real=isReal();openSheet(`<h3>Más</h3>
   <button class="item" id="mNew"><span><div class="t">Nueva partida</div><div class="s">Borra la partida guardada</div></span></button>`,b=>{
   b.querySelector('#mFam').onclick=showPeople;b.querySelector('#mAss').onclick=showAssets;b.querySelector('#mAch').onclick=showAch;b.querySelector('#mCfg').onclick=showSettings;b.querySelector('#mFin').onclick=showFinance;b.querySelector('#mSrc').onclick=showSources;b.querySelector('#mNew').onclick=()=>{closeSheet();showStart(true);};b.querySelector('#mLite').onclick=()=>{try{localStorage.setItem('imperioLite',mapMode==='gl'?'1':'0');}catch(e){}save();location.reload();};});};
 function achHTML(p){const got=ACH.filter(a=>p.ach.includes(a[0]));return `<div class="sect">Legado: ${legacy(p)} puntos</div>`+(p.amb?`<div class="hint">Ambición: ${AMB[p.amb].n} — ${p.ambOk?'cumplida en '+p.ambOk+' ✓':'no cumplida'}</div>`:'')+(got.length?`<div class="achs">${got.map(a=>`<span class="ach">🏅 ${a[1]}</span>`).join('')}</div>`:'<div class="hint">Sin logros en esta vida.</div>');}
-function showAch(){const p=P;openSheet(`<h3>Ambición y logros</h3>`+achHTML(p)+`<div class="sect">Todos los logros</div>`+ACH.map(a=>`<div class="item"><span><div class="t">${p.ach.includes(a[0])?'🏅':(G.ach&&G.ach[/** @type {string} */(a[0])]?'🥈':'⬜')} ${a[1]}</div><div class="s">${a[2]}${!p.ach.includes(a[0])&&G.ach&&G.ach[/** @type {string} */(a[0])]?' · lo logró un antepasado':''}</div></span></div>`).join(''));}
-function showFamily(){const p=P;const row=(t,s,r)=>`<div class="item"><span><div class="t">${t}</div><div class="s">${s}</div></span>${r!=null?`<span class="r">Relación ${Math.round(r)}</span>`:''}</div>`;
+var showAch=function(){const p=P;openSheet(`<h3>Ambición y logros</h3>`+achHTML(p)+`<div class="sect">Todos los logros</div>`+ACH.map(a=>`<div class="item"><span><div class="t">${p.ach.includes(a[0])?'🏅':(G.ach&&G.ach[/** @type {string} */(a[0])]?'🥈':'⬜')} ${a[1]}</div><div class="s">${a[2]}${!p.ach.includes(a[0])&&G.ach&&G.ach[/** @type {string} */(a[0])]?' · lo logró un antepasado':''}</div></span></div>`).join(''));};
+var showFamily=function(){const p=P;const row=(t,s,r)=>`<div class="item"><span><div class="t">${t}</div><div class="s">${s}</div></span>${r!=null?`<span class="r">Relación ${Math.round(r)}</span>`:''}</div>`;
   let h='<h3>Familia</h3>';
   h+='<div class="sect">Padres</div>'+(p.parents.map(x=>row(x.name,`${x.role} · ${x.alive?x.age+' años':'fallecido'}`,x.alive?x.rel:null)).join('')||'<div class="hint">—</div>');
   h+='<div class="sect">Pareja</div>'+(p.partner?row(p.partner.name,p.married?'Cónyuge':'Pareja',p.partner.rel):'<div class="hint">Sin pareja. Usa “Buscar pareja” en Acciones.</div>');
   h+='<div class="sect">Hijos (herederos)</div>'+(p.children.map(c=>row(c.name,`${c.sex==='F'?'Hija':'Hijo'} · ${c.age} años`)).join('')||'<div class="hint">Sin hijos. Si mueres sin hijos, termina tu dinastía.</div>');
   if(p.siblings.length)h+='<div class="sect">Hermanos</div>'+p.siblings.map(c=>row(c.name,`${c.sex==='F'?'Hermana':'Hermano'} · ${c.age} años`)).join('');
-  openSheet(h);}
-function showFinance(){const p=P,real=isReal(),n=natOf(p),g=grossIncome(p),tax=taxOf(p,g),liv=livingCost(p),dp=real?debtPay(p):0;
+  openSheet(h);};
+var showFinance=function(){const p=P,real=isReal(),n=natOf(p),g=grossIncome(p),tax=taxOf(p,g),liv=livingCost(p),dp=real?debtPay(p):0;
   const row=(a,b,c)=>`<div class="frow ${c||''}"><span>${a}</span><span>${b}</span></div>`;
   let h=`<h3>Finanzas</h3><div class="hint">Salario medio en tu región: ${fmt(U(p))}/año (${N0[regOf(p).w0].wsrc}).${real?` Índice de precios de ${n.name}: ${(n.price).toFixed(2)} (inflación ${pct(n.infl)}).`:''}</div>`;
   h+=`<div class="fin">`+row('Ingreso bruto',fmt(g))+(real?row(`Impuestos (recaudación del país: ${N0[regOf(p).w0].tax} % del PIB)`,'−'+fmt(tax)):'')+row('Gastos de vida','−'+fmt(liv))+(real?row('Pagos de préstamos','−'+fmt(dp)):'')+row('Neto del año',fmt(g-tax-liv-dp),'tot')+`</div>`;
@@ -130,7 +130,7 @@ function showFinance(){const p=P,real=isReal(),n=natOf(p),g=grossIncome(p),tax=t
   if(p.late)h+=`<div class="hint"><span class="pill war">${p.late} año(s) de atraso en pagos</span></div>`;
   const items=financeOptions();items.forEach(it=>it.can=it.can&&!P.event&&P.alive);
   h+=listHTML(items,'sec')+`<div class="hint">Tasas basadas en la tasa de préstamos real del país (${pct(n.rate)}, Banco Mundial). Si te quedas en números rojos, el banco cobra la tasa de tarjeta de crédito (${pct(n.rate+12)}). Con más de ${fmt(1.5*U(p))} en contra durante 2 años, te demandan.</div>`;
-  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const r=items[+x.dataset.i].fn();if(r)log(r);fix(P);save();render();showFinance();}));}
+  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const r=items[+x.dataset.i].fn();if(r)log(r);fix(P);save();render();showFinance();}));};
 function showSources(){const d=N0[regOf(P).w0];
   openSheet(`<h3>Datos reales (Mundo 2026)</h3><div class="hint">Foto fechada del mundo actual. Los valores iniciales de ${d.nm} y de cada país vienen de:</div>
   <div class="fin stack">
@@ -151,19 +151,19 @@ function onGift(user,gift,coins){/* apagado hasta después de la v0.6 */}
 
 /* ----- toast y modales ----- */
 const tq=[];let tBusy=false;
-function toast(u,r){tq.push([u,r]);if(!tBusy)nextToast();}
+var toast=function(u,r){tq.push([u,r]);if(!tBusy)nextToast();};
 function nextToast(){const x=tq.shift();if(!x){tBusy=false;return;}tBusy=true;$('tU').textContent=x[0];$('tR').textContent=x[1];$('toast').classList.add('on');setTimeout(()=>{$('toast').classList.remove('on');setTimeout(nextToast,350);},3600);}
-function hideModal(){$('modal').classList.remove('on');if(!$('sheet').classList.contains('on'))$('ov').classList.remove('on');}
+var hideModal=function(){$('modal').classList.remove('on');if(!$('sheet').classList.contains('on'))$('ov').classList.remove('on');};
 var showModal=function(html,bind){const m=$('modal');m.innerHTML=html;m.classList.add('on');$('ov').classList.add('on');$('sheet').classList.remove('on');m.scrollTop=0;if(bind)bind(m);};
-function showEvent(){const e=P.event;const [ik,icc]=evIcon(e.id,e.text);showModal(`<div class="evh"><span class="evi" style="color:${icc};border-color:${icc}">${ico(ik,26)}</span><h2>${P.age} años · ${G.year}</h2></div><p class="evt">${e.text}</p>`+e.opts.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join(''),m=>m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{resolveEvent(+b.dataset.i);if(P._dx&&!P.event&&P.alive)setEvent(P,EV.find(x=>x.id==='diagnostico'));save();render();}));}
-function showDeath(){const h=heir(P);const best=P.ruler?'gobernante':careerTitle(P);const d=N0[regOf(P).w0];const le=P.sex==='F'?d.lef:d.lem;
+var showEvent=function(){const e=P.event;const [ik,icc]=evIcon(e.id,e.text);showModal(`<div class="evh"><span class="evi" style="color:${icc};border-color:${icc}">${ico(ik,26)}</span><h2>${P.age} años · ${G.year}</h2></div><p class="evt">${e.text}</p>`+e.opts.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join(''),m=>m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{resolveEvent(+b.dataset.i);if(P._dx&&!P.event&&P.alive)setEvent(P,EV.find(x=>x.id==='diagnostico'));save();render();}));};
+var showDeath=function(){const h=heir(P);const best=P.ruler?'gobernante':careerTitle(P);const d=N0[regOf(P).w0];const le=P.sex==='F'?d.lef:d.lem;
   showModal(`<div class="pp">${face(P,64,{dead:1,crown:P.ruler})}<div><h2>Fin de una vida</h2><p>${fullName(P)} murió a los ${P.age} años en ${G.year}. Último cargo: ${best}. Patrimonio: ${fmt(netWorth(P))}.</p></div></div><p class="src">Esperanza de vida real en ${d.nm} para ${P.sex==='F'?'mujeres':'hombres'}: ${le} años.</p>`+achHTML(P)+
    (h?`<button class="opt" id="dH">Continuar como ${h.name} (${h.age} años)</button>`:`<p>No dejaste herederos. Tu dinastía termina aquí.</p>`)+
    (typeof gmode==='function'&&gmode()==='lider'?`<button class="opt" id="dL">Continuar como el siguiente líder de ${natOf(P).name}</button>`:'')+
    `<button class="opt" id="dN">Nueva vida en este mismo mundo</button><button class="opt" id="dW">Mundo nuevo</button>`,m=>{
    if(h)m.querySelector('#dH').onclick=()=>{continueAsHeir();save();render();};
    const dl=m.querySelector('#dL');if(dl)dl.onclick=()=>{continueAsLeader();hideModal();save();render();};
-   m.querySelector('#dN').onclick=()=>showStart(false,true);m.querySelector('#dW').onclick=()=>showStart(true);});}
+   m.querySelector('#dN').onclick=()=>showStart(false,true);m.querySelector('#dW').onclick=()=>showStart(true);});};
 var showStart=function(fresh,keepWorld){
   const world=keepWorld&&G?G:null;
   const nats=Object.values(world?world.nations:N0).map(x=>world?x:{id:Object.keys(N0).find(k=>N0[k]===x),name:x.nm,alive:true}).filter(x=>x.alive).sort((a,b)=>a.name.localeCompare(b.name,'es'));

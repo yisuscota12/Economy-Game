@@ -1,5 +1,5 @@
 {
- "total": 76,
+ "total": 53,
  "reasignaciones": {
   "engine_v12.js|becomeRuler": 1,
   "engine_v12.js|flushNews": 1,
@@ -53,29 +53,6 @@
   "engine_v18a.js|fmt": 1,
   "engine_v19b.js|ftCities": 1,
   "engine_v19b.js|ftEnsure": 1,
-  "ui_i18n.js|toast": 1,
-  "ui_v13.js|showFinance": 1,
-  "ui_v15b.js|showFinance": 1,
-  "ui_v16d.js|hideModal": 1,
-  "ui_v16d.js|useAct": 1,
-  "ui_v17a.js|saveNow": 1,
-  "ui_v17b.js|useAct": 1,
-  "ui_v18a.js|useAct": 1,
-  "ui_v18b.js|renderLog": 1,
-  "ui_v18b.js|saveNow": 1,
-  "ui_v18b.js|save": 1,
-  "ui_v19d.js|toast": 1,
-  "ui_v19d.js|tweenMoney": 1,
-  "ui_v20b.js|showAch": 1,
-  "ui_v20b.js|showDeath": 1,
-  "ui_v21c.js|showFamily": 1,
-  "ui_v22d.js|hideModal": 1,
-  "ui_v26f.js|save": 1,
-  "ui_v26h.js|hideModal": 1,
-  "ui_v28ac.js|renderLog": 1,
-  "ui_v28ad.js|renderLog": 1,
-  "ui_v28w.js|showDeath": 1,
-  "ui_v28x.js|showEvent": 1,
   "ui_v28z.js|resolveEvent": 1
  }
 }
