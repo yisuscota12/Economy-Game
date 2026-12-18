@@ -1,5 +1,5 @@
 {
- "total": 309,
+ "total": 308,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -80,7 +80,6 @@
   "engine_v18a.js|bankList": 1,
   "engine_v18a.js|startDialog": 1,
   "engine_v18a.js|dlgRoll": 1,
-  "engine_v18a.js|monthTick": 1,
   "engine_v18a.js|dlgNode": 1,
   "engine_v19b.js|ftCities": 1,
   "engine_v19b.js|ftEnsure": 1,

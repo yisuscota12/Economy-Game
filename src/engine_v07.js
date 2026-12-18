@@ -157,7 +157,7 @@ function aiReinforce(nid){const n=G.nations[nid];ensureMP(n);if(playerRules(nid)
   if(soldiersOf(nid)<fieldOf(nid)*.5&&n.mp>5000&&chance(.25)){const cap=capitalOf(nid);if(cap&&ctrlOf(cap)===nid){const add=Math.min(n.mp*.3,fieldOf(nid)*.25);if(add>2000){n.mp-=add;newArmy(nid,cap,add,{m:.5,train:isReal()?2:1});n.fs0=(n.fs0||0);}}}}
 
 /* ----- el mes ----- */
-function monthTick(auto){ensureV07();const rep=[];const wars=mandoWars();const me=cmdNat();G._loss={};if(me&&typeof mptMax==='function')G.mpt=mptMax(me);
+var monthTick=function(auto){ensureV07();const rep=[];const wars=mandoWars();const me=cmdNat();G._loss={};if(me&&typeof mptMax==='function')G.mpt=mptMax(me);
   if(!wars.length){G.month=(G.month||0)+1;return {rep,yearEnd:G.month>=12};}
   const sides=new Set();wars.forEach(w=>{sides.add(w.a);sides.add(w.b);});
   G._idx=armyIndex();
@@ -204,7 +204,7 @@ function monthTick(auto){ensureV07();const rep=[];const wars=mandoWars();const m
     else if(w.years>=2&&Math.abs(s)<30&&chance(.07)){G.offer={kind:'white',foe,rs:[],war:pk(w.a,w.b)};w.offT=tm+6;}});
   G.month=(G.month||0)+1;G._idx=null;
   if(P&&P.alive){rep.forEach(x=>{if(x.big)log(`${MES[(G.month-1)%12]}: ${x.t}`,x.c);});fix(P);if(P.s.salud<=0)die(P.deathCause||'en combate');}
-  return {rep,yearEnd:G.month>=12};}
+  return {rep,yearEnd:G.month>=12};};
 function capitulate(w,win,lose,rep){const me=P&&P.alive?natOf(P).id:null;
   if(playerRules(win)){G.offer={kind:'capit',foe:lose,rs:[],war:pk(w.a,w.b)};return;}
   w.win=win;const rs=occBy(win,lose);rs.forEach(r=>transfer(r,win));if(playerRules(win)||(P&&P.alive&&natOf(P).id===win&&isGeneral(P)))P.s.influencia+=10;
