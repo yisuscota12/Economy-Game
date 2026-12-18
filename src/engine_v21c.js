@@ -111,7 +111,7 @@ function hzEc(p,x){if(!x||x.age==null||x.age<18||!x.name)return null;
     const W=HZ_EMP.map(([k,w])=>[k,w*(k==='cons'?1.6-rich:/tec|fin|semi|ecom|medios/.test(k)?.4+rich:1)]);const t=W.reduce((s,e)=>s+e[1],0);let u=h21(x.name+'|sec')*t,k=W[0][0];
     for(const e of W){u-=e[1];if(u<=0){k=e[0];break;}}x.ec={s:k,e:x.age>=65?-1:h21(x.name+'|emp')<.06?0:1,m:0,y:0};}
   const e=x.ec;if(e.e!==-1&&x.age>=65){e.e=-1;delete e.hp;}return e;}
-function hzPpMonth(p,t){if(!p||!p.alive||!G.sh)return;const nid=natOf(p).id;let un=0;
+var hzPpMonth=function(p,t){if(!p||!p.alive||!G.sh)return;const nid=natOf(p).id;let un=0;
   hzPeople(p).forEach(([x,g])=>{const e=hzEc(p,x);if(!e||e.e<0)return;const h=hzSecH(nid,e.s);const r=h21(x.name+'|'+t);const gob=e.s==='gob';
     if(e.e===1){const risk=h<35?(35-h)/35*.03*(gob?.3:1):0;
       if(r<risk){e.e=0;e.m=0;log(gob?`🏛️ ${x.name} se queda sin empleo en el gobierno: la salud fiscal está en ${Math.round(h)}/100.`:`📉 ${x.name} pierde su empleo en ${SECT[e.s][0]}: el sector está en ${Math.round(h)}/100.`,'bad');}
@@ -120,7 +120,7 @@ function hzPpMonth(p,t){if(!p||!p.alive||!G.sh)return;const nid=natOf(p).id;let 
       if(r<f){e.e=1;if(e.hp){x.rel=clamp((x.rel||50)+3,0,100);delete e.hp;}const mm=e.m;e.m=0;
         log(gob?(mm===1?`💼 ${x.name} consigue empleo en el gobierno después de 1 mes.`:`💼 ${x.name} consigue empleo en el gobierno después de ${mm} meses.`):(mm===1?`💼 ${x.name} consigue empleo en ${SECT[e.s][0]} después de 1 mes.`:`💼 ${x.name} consigue empleo en ${SECT[e.s][0]} después de ${mm} meses.`),'good');}}
     if(e.e===0&&g==='fam')un++;});
-  if(un)p.s.felicidad=clamp(p.s.felicidad-Math.min(.75,.25*un),0,100);}
+  if(un)p.s.felicidad=clamp(p.s.felicidad-Math.min(.75,.25*un),0,100);};
 // ayudar con dinero a quien busca empleo
 const HZ_HELP=.15;
 {const _it=interactions;interactions=function(p,it){const a=_it(p,it);try{const x=it.ref;const e=x&&x.ec;if(e&&e.e===0&&p.age>=18&&!p.prison){const T=U(p),c=HZ_HELP*T;const done=x.iy===G.year;
