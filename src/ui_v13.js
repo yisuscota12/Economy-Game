@@ -57,11 +57,11 @@ function seriesChart(wrap,id,tf,ty,cur,isIx){const [a,n,,ma]=TF[tf];const C=mkCa
   drawChart(wrap,C,{ty,ma,vol:!isIx,fp,label:(c,i)=>`${dBack(a,C.length-1-i)} · A ${fp(c.o)} · M ${fp(c.h)} · m ${fp(c.l)} · C ${fp(c.c)}${isIx?'':' · Vol '+fmtK(c.v)}`});}
 
 /* ----- hoja principal de la Bolsa ----- */
-function showMarket(tab){if(!P||!G)return;ensureV13();bkEnsure(P);if(tab)MKV.tab=tab;if(!MKV.ex)MKV.ex=homeEx();const t=MKV.tab;
+var showMarket=function(tab){if(!P||!G)return;ensureV13();bkEnsure(P);if(tab)MKV.tab=tab;if(!MKV.ex)MKV.ex=homeEx();const t=MKV.tab;
   const tabs=MKTABS;
   let h=`<h3>📈 Bolsa de valores <small style="color:var(--mut);font-size:12px">${dateStr()}${G.mk.cr?' · <span class="dn">mercados en pánico</span>':''}</small></h3><div class="mkt">${tabs.map(([k,n])=>`<button data-tb="${k}" class="${k===t?'on':''}">${n}</button>`).join('')}</div>`;
   const F=MKTAB_FN[t]||MKTAB_FN.mk;h+=F[0]();
-  openSheetRaw(h,b=>{b.querySelectorAll('[data-tb]').forEach(x=>x.onclick=()=>showMarket(x.dataset.tb));F[1](b);});}
+  openSheetRaw(h,b=>{b.querySelectorAll('[data-tb]').forEach(x=>x.onclick=()=>showMarket(x.dataset.tb));F[1](b);});};
 const MKTABS=[['mk','Mercados'],['pf','Cartera'],['or','Órdenes'],['fx','Divisas']];const MKTAB_FN={mk:[()=>mkTabHTML(),b=>mkTabBind(b)],pf:[()=>pfTabHTML(),b=>pfTabBind(b)],or:[()=>orTabHTML(),b=>orTabBind(b)],fx:[()=>fxTabHTML(),b=>fxTabBind(b)]};
 function mkTabHTML(){const M=G.mk,k=MKV.ex,x=M.X[k],e=EXCH0[k];const cur=x.cur;
   const chips=Object.keys(EXCH0).map(q=>`<button data-ex="${q}" class="${q===k?'on':''}">${flag(EXCH0[q].n,14)} ${EXCH0[q].ix}</button>`).join('');
@@ -79,7 +79,7 @@ function mkTabBind(b){b.querySelectorAll('[data-ex]').forEach(x=>x.onclick=()=>{
   const w=b.querySelector('#ixCv');const sel=MKV.ixSel&&MKV.ixSel.split(':')[0]===MKV.ex?MKV.ixSel:MKV.ex;requestAnimationFrame(()=>seriesChart(w,sel,MKV.tf,MKV.ty,'',true));}
 
 /* ----- ficha de una empresa: gráfica y operar ----- */
-function showStock(id){MKV.id=id;const M=G.mk,c=M.C[id];if(!c)return showMarket('mk');const cur=coCur(id),hc=cxOf(homeN());const b=P.bk,ps=b.pos[id];const e=EXCH0[c.x];
+var showStock=function(id){MKV.id=id;const M=G.mk,c=M.C[id];if(!c)return showMarket('mk');const cur=coCur(id),hc=cxOf(homeN());const b=P.bk,ps=b.pos[id];const e=EXCH0[c.x];
   const y52=c.w.slice(-52).concat(c.h.slice(-5));const hi=Math.max(...y52),lo=Math.min(...y52);const capUSD=c.p*c.sh/fxOf(cur);const avgV=mkCandles(id,'h',20).reduce((s,x)=>s+x.v,0)/20;
   const foreign=cur!==homeN().cur;let h=`<button class="btn" id="bkBack" style="margin-bottom:6px">← ${e.ix}</button><div style="display:flex;gap:10px;align-items:center">${gxLogo(c.nm,c.sec,40)}<h3 style="margin:2px 0">${c.pl!=null?'⭐ ':''}${c.nm} <small style="color:var(--mut);font-size:12px">${id} · ${e.nm}</small></h3></div>
     <div class="ixc"><div class="h"><span class="lv">${fmtPx(c.p,cur)}</span>${pctC(mkChg(id,1))}</div><div class="h" style="font-size:12px;color:var(--mut)"><span>${SECT[c.sec][0]}</span><span>${foreign?'≈ '+fmt(toInt(c.p,cur))+' en tu moneda':''}</span></div></div>`;
@@ -105,7 +105,7 @@ function showStock(id){MKV.id=id;const M=G.mk,c=M.C[id];if(!c)return showMarket(
       else{const V=bkVals();const room=b.mg?Math.max(0,2*V.E-(V.L+V.S)):Math.max(0,P.dinero);q=Math.floor(room/(toInt(px,cur)*1.0035));}qI.value=q;est();};
     requestAnimationFrame(()=>seriesChart(B.querySelector('#stCv'),id,MKV.tf,MKV.ty,cur,false));
     B.querySelector('#tGo').onclick=()=>{const q=Math.floor(+qI.value||0);if(q<=0){toast('📈 Bolsa','Escribe cuántas acciones.');return;}const r=bkTrade(id,MKV.side,q,MKV.ot,pI?+pI.value:null);
-      if(r.err){toast('⚠️ Orden rechazada',r.err);return;}log('📈 '+r.ok,'good');sfx('coin');fix(P);save();render();MKV.px='';showStock(id);toast('📈 Listo',r.ok);};});}
+      if(r.err){toast('⚠️ Orden rechazada',r.err);return;}log('📈 '+r.ok,'good');sfx('coin');fix(P);save();render();MKV.px='';showStock(id);toast('📈 Listo',r.ok);};});};
 
 /* ----- cartera ----- */
 function pfTabHTML(){const b=P.bk,M=G.mk,V=bkVals();const ids=Object.keys(b.pos);const req=.25*V.L+.3*V.S;
@@ -188,7 +188,7 @@ function withAppend(extra,bindX,fn){const o=openSheet;openSheet=function(h,bd){o
 {const _se=showEconomy;showEconomy=function(){if(!P||!G){_se();return;}ensureV13();const n=natOf(P);withAppend(mpHTML(n),b=>mpBind(b,n),_se);};}
 
 /* ----- columna de Bolsa en el portal de noticias ----- */
-function mkColumnHTML(formal){const M=G.mk,home=homeN();const xs=[...new Set([homeEx(),'US','UK','DE','JP','CN','BR','IN'])];
+var mkColumnHTML=function(formal){const M=G.mk,home=homeN();const xs=[...new Set([homeEx(),'US','UK','DE','JP','CN','BR','IN'])];
   let h=`<div class="nwh"><div style="font-size:26px">📈</div><div class="mast">${formal?'Mercados y finanzas':'La columna de la Bolsa'}<small>Cierre del ${dateStr()}</small></div></div>`;
   h+=`<table class="tbl"><tr><th>Índice</th><th>Nivel</th><th>Día</th><th>Semana</th><th>Año</th></tr>${xs.map(k=>`<tr><td>${flag(EXCH0[k].n,13)} ${EXCH0[k].ix}</td><td>${lvF(M.X[k].lv)}</td><td>${pctC(mkChg(k,1))}</td><td>${pctC(mkChg(k,5))}</td><td>${pctC(mkYtd(k))}</td></tr>`).join('')}</table>`;
   const evi=e=>`<div class="nwi"><div class="cat" style="background:${e.k==='e'?'#5aa2f0':NEG_RX.test(e.t)||/cae|devalú|pánico|quiebra/.test(e.t)?'#f0565d':'#3ccf8e'}"></div><div class="tx"><div class="dt">${nwDate(e)}</div>${e.t}</div></div>`;
@@ -199,7 +199,7 @@ function mkColumnHTML(formal){const M=G.mk,home=homeN();const xs=[...new Set([ho
   const row=([id,v])=>`<tr><td>${M.C[id].nm} <span style="color:var(--mut);font-size:11px">${EXCH0[M.C[id].x].ix}</span></td><td>${pctC(v)}</td></tr>`;
   h+=`<div class="sect">Las que más subieron en la semana</div><table class="tbl">${all.slice(0,5).map(row).join('')}</table><div class="sect">Las que más cayeron</div><table class="tbl">${all.slice(-5).reverse().map(row).join('')}</table>`;
   const cs=[...new Set([home.cur,'USD','EUR'])];h+=`<div class="sect">Tasas y divisas</div><table class="tbl"><tr><th>Moneda</th><th>Por dólar</th><th>Mes</th><th>Tasa</th></tr>${cs.map(c=>{const x=G.cx[c];const a=fxChg(c,1);return `<tr><td>${x.nm} <span style="color:var(--mut);font-size:11px">${cbName(c)}</span></td><td>${c==='USD'?'1':lvF(x.fx)}</td><td class="${a>0?'dn':'up'}">${c==='USD'?'—':(a*100).toFixed(1)+' %'}</td><td>${x.pr.toFixed(2)} %</td></tr>`;}).join('')}</table>`;
-  return h+`<button class="btn gold" id="nwMk" style="width:100%;margin-top:10px">Abrir la Bolsa</button>`;}
+  return h+`<button class="btn gold" id="nwMk" style="width:100%;margin-top:10px">Abrir la Bolsa</button>`;};
 {const _sn=showNews;showNews=function(tab){if(!P||!G)return;ensureV13();const formal=VIEW.v==='pa';
   if(tab==='mk'){_sn(formal?'int':'reg');const b=$('sheetIn');const nwt=b.querySelector('.nwt');const tabsH=nwt?nwt.outerHTML:'';
     b.innerHTML=`<div class="${formal?'formal':''}">${tabsH}${mkColumnHTML(formal)}</div>`;b.querySelectorAll('.nwt [data-t]').forEach(x=>{x.classList.toggle('on',x.dataset.t==='mk');x.onclick=()=>showNews(x.dataset.t);});
