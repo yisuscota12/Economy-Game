@@ -2,7 +2,7 @@
    Muestra la agencia del jugador: fundarla, subir de nivel y ver comisiones, gastos, envíos gestionados y reputación.
    Los botones llevan data-agx; un solo oyente de clics (delegado) los atiende. Motor: engine_v24g.js.
    Textos nuevos en español (pendientes de traducción). */
-function agHTML(){
+var agHTML=function(){
   const A=P.ag;
   if(!A){
     const k=agCanOpen();
@@ -17,7 +17,7 @@ function agHTML(){
   v19Tiles([['Nivel',A.lvl+' de '+AG_P.maxLv,'',''],['Envíos gestionados',A.ids.length+' de '+cap,'',''],['Comisiones del mes',fmtN(A.ing||0),'',''],['Gastos del mes',fmtN(A.gas||0),'','']],2)+
   `<p class="hint">Reputación ${Math.round(A.rep||50)} · sus envíos tienen ${rd} % menos de retrasos y pérdidas.</p>`+
   (next?`<button class="btn gold" data-agx="up">Subir a nivel ${A.lvl+1} (${fmtN(next)})</button>`:'<p class="hint">Nivel máximo.</p>');
-}
+};
 document.addEventListener('click',e=>{
   const b=/** @type {Element} */(e.target).closest&&/** @type {Element} */(e.target).closest('[data-agx]');if(!b||/** @type {HTMLButtonElement} */(b).disabled)return;
   const k=b.dataset.agx;const r=k==='open'?agOpen():agUp();
