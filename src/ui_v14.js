@@ -23,7 +23,7 @@ var showBiz=function(){if(!P||!G)return;ensureV14();const L=bzList(P);let h=`<h3
   h+=`<button class="btn gold" id="bzNew" style="width:100%;margin-top:8px" ${L.length>=MAXBZ?'disabled':''}>➕ Abrir un negocio en ${RG[P.r].nm}</button><div class="hint">Para abrir en otra provincia, tócala en el mapa → Abrir negocio. El modo ⛏️ del mapa muestra dónde hay minas, petróleo y cultivos.</div>`;
   openSheetRaw(h,B=>{B.querySelectorAll('[data-bi]').forEach(x=>x.onclick=()=>showBizD(+x.dataset.bi));B.querySelector('#bzNew').onclick=()=>showBizNew(P.r);});};
 /* ----- abrir negocio ----- */
-function showBizNew(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id="bkB" style="margin-bottom:6px">← Mis empresas</button><h3>Abrir negocio en ${RG[r].nm}</h3><div class="hint">Salario medio local: ${fmt(U0)}/año · tienes ${fmt(P.dinero)}. Con crédito, el banco pone la mitad (tasa ${(Math.max(1,G.nations[G.regions[r].o].rate)+2).toFixed(1)} %).</div>`;
+var showBizNew=function(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id="bkB" style="margin-bottom:6px">← Mis empresas</button><h3>Abrir negocio en ${RG[r].nm}</h3><div class="hint">Salario medio local: ${fmt(U0)}/año · tienes ${fmt(P.dinero)}. Con crédito, el banco pone la mitad (tasa ${(Math.max(1,G.nations[G.regions[r].o].rate)+2).toFixed(1)} %).</div>`;
   const dep=DEP[r]?Object.keys(DEP[r]).map(k=>RES0[k][1]+' '+RES0[k][0]).join(', '):'';if(dep)h+=`<div class="tip2">Yacimientos aquí: ${dep}</div>`;
   h+=BZ.map(T=>{const {cap,wc}=bzOpenCost(T.k,r);const rv=bzRv(T,r)*U0;const err=bzCanOpen(P,T.k,r);const tot=cap+wc;const mg=Math.round((T.gm-T.L-T.rs-.02-(T.re?.24:T.fin?0:T.K/10)-(T.roy||0))*100);
     return `<div class="bzc"><div class="h"><b>${T.ic} ${T.n}</b><span>${fmt(tot)}</span></div><div class="s">Ventas ~${fmt(rv)}/año · margen típico ${mg} % · ${T.st} empleados · ${SECT[T.sec][0]}${T.in&&T.in.length?' · insumos: '+T.in.map(([k])=>RES0[k][0].toLowerCase()).join(', '):''}${T.out?' · vende a precio mundial':''}${T.rc===1?' · resiste recesiones':T.rc===-1?' · sufre en recesiones':''}</div>
@@ -31,7 +31,7 @@ function showBizNew(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id
   openSheetRaw(h,B=>{B.querySelector('#bkB').onclick=showBiz;B.querySelectorAll('[data-op]').forEach(x=>x.onclick=()=>{const [k,l]=x.dataset.op.split(':');
     const go=()=>{const r2=bzOpen(P,k,r,l==='1');log(r2,/Abres/.test(r2)?'good':'bad');sfx('coin');fix(P);save();render();if(/Abres/.test(r2)){try{toast('🏪',r2);}catch(e){}showBizD(bzList(P).length-1);}else toast('⚠️',r2);};
     if(typeof useAct==='function'&&typeof actCost==='function'&&!canAfford('negocio')){toast('⏳ Sin tiempo libre','Abrir un negocio toma 10 días de tu tiempo.');return;}
-    if(typeof useAct==='function')useAct(()=>{go();return null;},'Abrir negocio');else go();});});}
+    if(typeof useAct==='function')useAct(()=>{go();return null;},'Abrir negocio');else go();});});};
 /* ----- detalle de una empresa ----- */
 var showBizD=function(i){const b=bzList(P)[i];if(!b)return showBiz();const T=bzT(b);const m=b.m[b.m.length-1];const L12=b.m.slice(-12);const S=k=>L12.reduce((s,z)=>s+(z[k]||0),0);const ya=b.ya[b.ya.length-1];
   const need=T.st*b.br;const val=bzValue(b);let inF=1;(T.in||[]).forEach(([rk,w])=>{const o=G.rs[rk];inF+=w*(o.p/(o.p0*(isReal()?G.cx.USD.cp:1))-1);});
