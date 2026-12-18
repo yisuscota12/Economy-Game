@@ -22,7 +22,7 @@ function v21Biz(){const B=$('sheetIn');if(!B||!P||!B.querySelector('#bzNew')||B.
   nb.before(d);d.querySelector('#v21m').onclick=showBzMarket;d.querySelector('#v21g').onclick=()=>showGroups();d.querySelectorAll('[data-ctl]').forEach(x=>x.onclick=()=>showStock(x.dataset.ctl));}
 
 /* ---------- 🛒 Empresas en venta ---------- */
-function showBzMarket(){if(!P||!G)return;ensureV14();const M=bzmEnsure(P);let h=`<button class="btn" id="v21bk" style="margin-bottom:6px">← Mis empresas</button><h3>🛒 Empresas en venta</h3>
+var showBzMarket=function(){if(!P||!G)return;ensureV14();const M=bzmEnsure(P);let h=`<button class="btn" id="v21bk" style="margin-bottom:6px">← Mis empresas</button><h3>🛒 Empresas en venta</h3>
   <div class="hint"><span>Negocios de ${natOf(P).name} cuyos dueños quieren vender. Las cifras son las que declara el vendedor: pueden estar maquilladas.</span> <span>Una auditoría revisa libros y deudas antes de comprar.</span> <span>La lista se renueva cada 6 meses.</span></div>`;
   if(!M.L.length)h+=`<div class="hint">Por ahora no hay empresas en venta.</div>`;
   M.L.forEach(o=>{const b=o.b,T=bzT(b),D=bzmDecl(o);
@@ -37,7 +37,7 @@ function showBzMarket(){if(!P||!G)return;ensureV14();const M=bzmEnsure(P);let h=
     B.querySelectorAll('[data-aud]').forEach(x=>x.onclick=()=>{const r=bzmAudit(P,+x.dataset.aud);if(r){log(r,'news');save();toast('🔍 Auditoría',r);}showBzMarket();});
     B.querySelectorAll('[data-of]').forEach(x=>x.onclick=()=>{const s=x.dataset.of,k=s.lastIndexOf(':');const id=+s.slice(0,k),i=+s.slice(k+1);const ln=B.querySelector(`[data-ln="${id}"]`);
       const r=bzmOffer(P,id,i,!!(ln&&ln.checked));if(r.ok){const L=lrnEnsure(P);['Patrimonio','Utilidad'].forEach(c=>L.c[c]=L.c[c]||G.year);if(ln&&ln.checked)L.c['Compra apalancada']=L.c['Compra apalancada']||G.year;}
-      if(r.roll==null&&r.t){toast('🛒',r.t);return;}v21Res(r,r.ok?showBiz:showBzMarket);});});}
+      if(r.roll==null&&r.t){toast('🛒',r.t);return;}v21Res(r,r.ok?showBiz:showBzMarket);});});};
 
 /* ---------- 🏛️ Grupos ---------- */
 function showGroups(gid){if(!P||!G)return;ensureV14();const G2=grpEnsure(P);if(gid!=null){const g=G2.find(x=>x.id===gid);if(g)return showGroup(g);}
