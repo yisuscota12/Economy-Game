@@ -21,9 +21,9 @@ CB_AUTO=false;
 
 /* ----- barra del reloj dentro de la barra de abajo: siempre visible ----- */
 (function(){const c=$('clk'),b=document.querySelector('.bottom');if(!c||!b)return;const ci=document.createElement('div');ci.className='ci';ci.id='clkInfo';c.insertBefore(ci,c.firstChild);b.insertBefore(c,b.firstChild);setTimeout(navH,30);})();
-function clockInfo(){const el=$('clkInfo');if(!el||!P||!G)return;ensureFt(P);const c=cbC(P);let fg='';
+var clockInfo=function(){const el=$('clkInfo');if(!el||!P||!G)return;ensureFt(P);const c=cbC(P);let fg='';
   if(c&&c.fight){const d=c.fight.dt-absDay();fg=d<=0?' · <span class="fg">🥊 ¡Hoy peleas!</span>':` · <span class="fg">🥊 pelea en ${d} día${d===1?'':'s'}</span>`;}
-  el.innerHTML=`📅 <b>${dateStr()}</b> · ⏳ ${Math.floor(P.ft)} días libres${fg}`;}
+  el.innerHTML=`📅 <b>${dateStr()}</b> · ⏳ ${Math.floor(P.ft)} días libres${fg}`;};
 {const _cu=clockUI;clockUI=function(){_cu();try{clockInfo();const ab=$('ageBtn');if(cbDue()&&P.alive){ab.textContent='🥊 PELEAR';ab.style.fontSize='14px';}}catch(e){}};}
 {const _bt=blockedTurn;blockedTurn=function(){return _bt()||cbDue();};}
 {const _r=render;render=function(){_r();try{if(CB_NOTE&&!$('modal').classList.contains('on')&&!P.dlg&&!P.event){CB_NOTE=0;toast('📨 Nueva oferta','El reloj se detuvo: tienes una oferta nueva en ⭐ Tu carrera.');setTimeout(()=>{if(!$('modal').classList.contains('on')){CBV.tab=P.fc.cb.po&&P.fc.cb.po.length&&!P.fc.cb.offers.length?'tra':'pre';showCB();}},80);}
@@ -41,7 +41,7 @@ function cbAtBars(at,base,sp){return `<div class="atb">${CB_AT[sp].map((n,i)=>{c
 
 /* ----- panel del peleador ----- */
 {const _sf=showFame;showFame=function(){if(P&&cbSp(P)){cbEnsure(P);showCB();return;}_sf();};}
-function showCB(tab){const p=P,f=p.fc,c=cbEnsure(p),sp=cbSp(p),W=G.cb;if(tab)CBV.tab=tab;const C=FC[f.k];const tier=fcTier(f),fama=fcFama(f);
+var showCB=function(tab){const p=P,f=p.fc,c=cbEnsure(p),sp=cbSp(p),W=G.cb;if(tab)CBV.tab=tab;const C=FC[f.k];const tier=fcTier(f),fama=fcFama(f);
   const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;const days=t=>{const k=actCost(t);return (k===1?`⏳ ${k} día`:`⏳ ${k} días`);};const can=t=>!fcCanAct(p)&&!p.event&&canAfford(t);
   const it=(code,t,s,ok,lab,lock)=>`<button class="item" data-a="${code}" ${ok?'':'disabled'}><span><div class="t">${lab}</div><div class="s">${s}${!ok&&lock?` · 🔒 ${lock}`:''}</div></span></button>`;
   const bs=cbBelts('P');const pos=c.pro?(bs.length?'campeón':f.rk<=15?`#${f.rk} ${sp==='mma'?CB_LG[c.lg][0]:'mundial'}`:`sin clasificar${sp==='mma'?' en '+CB_LG[c.lg][0]:''}`):'';
@@ -89,21 +89,21 @@ function showCB(tab){const p=P,f=p.fc,c=cbEnsure(p),sp=cbSp(p),W=G.cb;if(tab)CBV
     b.querySelectorAll('[data-po]').forEach(x=>x.onclick=()=>{const r=cbSignProm(P,+x.dataset.po);log(r,'good');toast('✍️',r);save();render();showCB();});
     b.querySelectorAll('[data-ag]').forEach(x=>x.onclick=()=>{P.fc.ag=+x.dataset.ag;save();showCB();});
     b.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>askText((+x.dataset.mv>0?'¿Subir de división?':'¿Bajar de división?'),null,()=>{const r=cbMoveDiv(P,+x.dataset.mv);log(r);toast('⚖️',r);save();render();showCB();},'Sí, cambiar'));
-    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText(`¿Retirarte de ${C.n.toLowerCase()}?`,null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});}
-function cbFightCard(p){const c=p.fc.cb,o=c.fight,sp=cbSp(p);const op=cbF(o.o);if(!op)return '';const me=cbMe(p);const d=o.dt-absDay();const pr=cbOdds(me,op);
+    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText(`¿Retirarte de ${C.n.toLowerCase()}?`,null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});};
+var cbFightCard=function(p){const c=p.fc.cb,o=c.fight,sp=cbSp(p);const op=cbF(o.o);if(!op)return '';const me=cbMe(p);const d=o.dt-absDay();const pr=cbOdds(me,op);
   let h=`<div class="sect">Próxima pelea</div><div class="ofr"><div class="k">${o.mand?'DEFENSA OBLIGATORIA':CB_KN[o.k].toUpperCase()}${o.t.length?' · '+o.t.map(cbOrgN).join('/'):''} · ${o.ev}</div>
    <div class="tp">${cbFace(op)}<div style="flex:1"><b>${flag(op.c)} ${op.n}</b>${op.ap?` «${op.ap}»`:''}<div class="s" style="font-size:12px;color:var(--mut)">${cbRec(op)} (${op.ko} KO) · ${CB_ST[sp][op.s].n} · ${op.g} años</div></div></div>
    <div class="hint" style="margin:6px 0">${d>0?`En <b>${d} días</b>`:'<b>¡Hoy!</b>'} · ${o.rd} rounds · ${CB_POS[o.ps]} en ${o.ven[0]}, ${o.ven[1]} · Bolsa ${cbUSD(o.$)}${sp==='mma'?` + ${cbUSD(o.$)} si ganas`:''}${o.ppv?` + ${Math.round(o.ppv*100)} % del PPV (~${cbUSD(cbPPVEst(p,o).rev)})`:''} · Campamento ${Math.round(o.cq*100)} %${o.hy?` · Expectativa +${o.hy}`:''}</div>
    <div class="hint" style="margin:0">Informe de tu entrenador: probabilidad estimada de ganar <b>${Math.round(pr*100)} %</b>.</div>${cbVS(me,op,sp)}`;
   h+=`<div class="sect" style="position:static">Equipo de esquina</div>`+['cut','pf','nut'].map(k=>`<button class="item" data-tm="${k}"><span><div class="t">${o.team[k]?'✅':'⬜'} ${CB_TEAM[k][0]}</div><div class="s">${cbUSD(cbTeamCost(o,k))} · ${k==='cut'?'las cortadas crecen menos':k==='pf'?'+5 de resistencia al empezar':'baja el riesgo de no dar el peso'}</div></span></button>`).join('');
-  h+=`<div class="sect" style="position:static">Plan de pelea</div><div class="seg" style="flex-wrap:wrap">${Object.entries(CB_PLAN[sp]).filter(([k])=>k!=='cuida').map(([k,v])=>`<button data-pl="${k}" class="${(c.plan||CB_ST[sp][c.st].pl)===k?'on':''}">${v.n}</button>`).join('')}</div></div>`;return h;}
+  h+=`<div class="sect" style="position:static">Plan de pelea</div><div class="seg" style="flex-wrap:wrap">${Object.entries(CB_PLAN[sp]).filter(([k])=>k!=='cuida').map(([k,v])=>`<button data-pl="${k}" class="${(c.plan||CB_ST[sp][c.st].pl)===k?'on':''}">${v.n}</button>`).join('')}</div></div>`;return h;};
 function cbVS(a,b,sp){return `<div class="vsb">${CB_AT[sp].map((n,i)=>`<div class="l"><i style="width:${a.at[i]}%"></i></div><span>${CB_ATI[sp][i]} ${Math.round(a.at[i])}–${Math.round(b.at[i]/5)*5}</span><div class="r"><i style="width:${Math.round(b.at[i]/5)*5}%"></i></div>`).join('')}</div><div class="hint" style="font-size:11px;margin:0">Azul: tú. Rojo: tu rival (estimado por video, redondeado a 5).</div>`;}
-function cbOfferHTML(p,o,i){const sp=cbSp(p);const op=cbF(o.o);if(!op)return '';const me=cbMe(p);const pr=cbOdds(me,op);const d=o.dt-absDay();const pp=q=>cbNegoPct(p,i,q);
+var cbOfferHTML=function(p,o,i){const sp=cbSp(p);const op=cbF(o.o);if(!op)return '';const me=cbMe(p);const pr=cbOdds(me,op);const d=o.dt-absDay();const pp=q=>cbNegoPct(p,i,q);
   const pos=cbPos(op.i,op.d,sp==='mma'?op.lg:-1);
   return `<div class="ofr"><div class="k">${o.mand?'DEFENSA OBLIGATORIA':CB_KN[o.k].toUpperCase()}${o.t.length?' · TÍTULO '+o.t.map(cbOrgN).join('/'):''}${o.last?' · ÚLTIMA OFERTA':''}</div>
    <div class="tp">${cbFace(op,36)}<div style="flex:1"><b>${flag(op.c)} ${op.n}</b><div style="font-size:12px;color:var(--mut)">${cbRec(op)} (${op.ko} KO) · ${CB_ST[sp][op.s].n} · ${op.jm?'sin clasificar':pos?'#'+pos:'campeón'}${cbBeltsD(op.i,op.d).length?' '+cbBeltHTML(cbBeltsD(op.i,op.d)):''}</div></div><div style="text-align:right"><b style="color:${pr>.6?'#3ccf8e':pr>.4?'#0a84ff':'#ff5a5a'}">${Math.round(pr*100)} %</b><div style="font-size:10.5px;color:var(--mut)">de ganar</div></div></div>
    <div class="hint" style="margin:6px 0 0">${o.rd} rounds · ${CB_POS[o.ps]} · ${o.ven[0]}, ${o.ven[1]} · en ${d} días · <b>Bolsa ${cbUSD(o.$)}</b>${sp==='mma'?` + ${cbUSD(o.$)} por ganar`:''}${o.ppv?` · ${Math.round(o.ppv*100)} % del PPV`:''}${o.rmc?' · cláusula de revancha':''} · ${o.pr}</div>
-   <div class="bt"><button class="g" data-of="ok" data-i="${i}">✍️ Aceptar</button>${o.last?'':`<button data-of="ng" data-i="${i}" data-q="1">+15 % · ${pp(1)} %</button><button data-of="ng" data-i="${i}" data-q="2">+35 % · ${pp(2)} %</button>${pp(3)?`<button data-of="ng" data-i="${i}" data-q="3">% del PPV · ${pp(3)} %</button>`:''}<button data-of="ng" data-i="${i}" data-q="4">Revancha · ${pp(4)} %</button><button data-of="ng" data-i="${i}" data-q="5">Más campamento · ${pp(5)} %</button>`}<button data-of="no" data-i="${i}">Rechazar</button></div></div>`;}
+   <div class="bt"><button class="g" data-of="ok" data-i="${i}">✍️ Aceptar</button>${o.last?'':`<button data-of="ng" data-i="${i}" data-q="1">+15 % · ${pp(1)} %</button><button data-of="ng" data-i="${i}" data-q="2">+35 % · ${pp(2)} %</button>${pp(3)?`<button data-of="ng" data-i="${i}" data-q="3">% del PPV · ${pp(3)} %</button>`:''}<button data-of="ng" data-i="${i}" data-q="4">Revancha · ${pp(4)} %</button><button data-of="ng" data-i="${i}" data-q="5">Más campamento · ${pp(5)} %</button>`}<button data-of="no" data-i="${i}">Rechazar</button></div></div>`;};
 function cbOfferAct(a,i,q){const c=P.fc.cb;if(a==='ok'){const r=cbAccept(P,i);log(r,'good');toast('✍️ Pelea firmada',r);save();render();CBV.tab='pel';showCB();return;}
   if(a==='no'){const o=c.offers[i];if(o&&o.mand){c.mand++;}c.offers.splice(i,1);save();showCB();return;}
   const r=cbNego(P,i,q);if(r.roll==null){toast('🤝',r.t);showCB();return;}
@@ -119,9 +119,9 @@ function cbRankHTML(p){const W=G.cb,sp=W.sp,c=p.fc.cb;const D=CB_DIVS[sp][W.sx];
   rows+=cbRank(d,org).filter(id=>{const x=cbF(id);return x&&!x.jm;}).slice(0,15).map((id,i)=>row(id,i+1)).join('');h+=`<table class="rkt">${rows}</table>`;
   h+=`<div class="sect">Campeones de todas las divisiones</div><table class="rkt">${D.map(x=>`<tr><td></td><td>${cbDivN(sp,x)}</td><td colspan="2">${[...Array(nb).keys()].map(b=>{const id=W.ch[cbKey(b,x)];const f=id&&cbF(id);return f?`<span title="${cbOrgN(b)}">${flag(f.c,11)} ${cbSur(f)}</span>`:'—';}).filter((v,i,a)=>sp==='mma'||a.indexOf(v)===i).join(' · ')}</td></tr>`).join('')}</table>`;
   if(W.ev.length)h+=`<div class="sect">Resultados recientes</div><div class="hint">${W.ev.slice(-10).reverse().map(e=>`${e.y} · ${e.t}`).join('<br>')}</div>`;return h;}
-function cbFighterCard(id){const x=cbF(id);if(!x)return;const sp=G.cb.sp;const bs=cbBelts(id);const pr=x.pr>=0&&sp==='box'?CB_PROM[x.pr][0]:sp==='mma'?CB_LG[x.lg][1]:'Independiente';const me=id!=='P'&&cbC(P)?cbOdds(cbMe(P),x):null;
+var cbFighterCard=function(id){const x=cbF(id);if(!x)return;const sp=G.cb.sp;const bs=cbBelts(id);const pr=x.pr>=0&&sp==='box'?CB_PROM[x.pr][0]:sp==='mma'?CB_LG[x.lg][1]:'Independiente';const me=id!=='P'&&cbC(P)?cbOdds(cbMe(P),x):null;
   showModal(`<div class="cbh">${id==='P'?face(P,56):cbFace(x,56)}<div><h2 style="margin:0">${flag(x.c)} ${x.n}</h2><small>${x.ap?`«${x.ap}» · `:''}${cbNm(x.c)} · ${x.g} años · ${CB_ST[sp][x.s].n}</small><small>${cbRec(x)} (${x.ko} KO) · ${cbDivN(sp,x.d)} · ${pr}</small>${bs.length?`<div>${cbBeltHTML(bs)}</div>`:''}</div></div>
-    <div class="hint">${CB_ST[sp][x.s].d}</div>${cbAtBars(id==='P'?x.at:x.at.map(v=>Math.round(v/5)*5),null,sp)}${me!=null?`<div class="hint">Si pelearan hoy, tu probabilidad estimada de ganar: <b>${Math.round(me*100)} %</b>.</div>`:''}<button class="btn" id="fcX" style="width:100%;padding:10px">Cerrar</button>`,m=>m.querySelector('#fcX').onclick=()=>hideModal());}
+    <div class="hint">${CB_ST[sp][x.s].d}</div>${cbAtBars(id==='P'?x.at:x.at.map(v=>Math.round(v/5)*5),null,sp)}${me!=null?`<div class="hint">Si pelearan hoy, tu probabilidad estimada de ganar: <b>${Math.round(me*100)} %</b>.</div>`:''}<button class="btn" id="fcX" style="width:100%;padding:10px">Cerrar</button>`,m=>m.querySelector('#fcX').onclick=()=>hideModal());};
 function cbCareerHTML(p){const f=p.fc,c=p.fc.cb,sp=cbSp(p);const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;let h='';
   h+=`<div class="sect">Contrato de promotora</div>`;
   if(c.prom)h+=`<div class="kv">${kv(sp==='mma'?'Liga':'Promotora',c.prom.nm)+kv('Años restantes',String(c.prom.yrs-(G.year-c.prom.y0)))+kv('Peleas al año',String(c.prom.fpy))+kv('Bolsa mínima',cbUSD(c.prom.min))}</div>`;else h+=`<div class="hint">${c.pro?'Sin contrato.':'Las promotoras firman a profesionales: primero debuta.'}</div>`;
@@ -136,7 +136,7 @@ function cbCareerHTML(p){const f=p.fc,c=p.fc.cb,sp=cbSp(p);const kv=(a,v)=>`<div
   h+=`<button class="item" id="fcRet"><span><div class="t">🎬 Retirarte</div><div class="s">Terminas tu carrera; tu fama se irá apagando poco a poco</div></span></button>`;return h;}
 
 /* ===================== NOCHE DE PELEA ===================== */
-function cbNight(){const p=P,c=cbC(p);if(!c||!c.fight){render();return;}closeSheet();const o=c.fight;const op=cbF(o.o);const sp=cbSp(p);if(!op){c.fight=null;render();return;}
+var cbNight=function(){const p=P,c=cbC(p);if(!c||!c.fight){render();return;}closeSheet();const o=c.fight;const op=cbF(o.o);const sp=cbSp(p);if(!op){c.fight=null;render();return;}
   if(!o.step)o.step='press';
   const head=`<div class="dlg"><span class="cat" style="color:#ff6b3d">🥊 ${o.ev.toUpperCase()}</span><div style="font-size:12px;opacity:.7">${dateStr()} · ${o.ven[0]}, ${o.ven[1]}</div>`;
   if(o.step==='press'&&!o.press){const pct=chkPct(p,'carisma',52);showModal(`${head}<h2 style="margin:4px 0">Rueda de prensa</h2><div class="who">${cbFace(op,52)}<div><b>${flag(op.c)} ${op.n}</b><small>${cbRec(op)} · ${CB_ST[sp][op.s].n}${op.ap?` · «${op.ap}»`:''}</small></div></div>
@@ -153,13 +153,13 @@ function cbNight(){const p=P,c=cbC(p);if(!c||!c.fight){render();return;}closeShe
       <div style="display:flex;gap:8px;margin-top:6px"><button class="btn" id="sim" style="flex:1;padding:12px">Simular toda la pelea</button><button class="btn gold" id="go" style="flex:1;padding:12px">🔔 ¡A pelear!</button></div></div>`,
       m=>{m.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{P.fc.cb.plan=x.dataset.p;save();cbNight();});
         const start=()=>{c.live=cbSetup(P);o.step='fight';save();};m.querySelector('#go').onclick=()=>{start();sfx('click');cbRoundUI();};m.querySelector('#sim').onclick=()=>{start();cbSimAll(c.live);cbResultUI();};});return;}
-  if(o.step==='fight'){if(!c.live)c.live=cbSetup(p);if(c.live.end)cbResultUI();else cbRoundUI();}}
+  if(o.step==='fight'){if(!c.live)c.live=cbSetup(p);if(c.live.end)cbResultUI();else cbRoundUI();}};
 function cbPlanTip(sp,k){return ({pres:'Mucho volumen y castigo; gasta mucha energía. Bueno contra estilistas si tienes resistencia.',dist:'Jab y piernas: acumulas puntos y recibes poco. Bueno contra pegadores.',cont:'Esperas el error y respondes con precisión. Muy bueno contra los que presionan.',
   ko:'Golpes de poder para terminar la pelea; te descubres y te cansas.',eq:'Te adaptas a lo que pase.',pie:'Evitas el suelo y buscas ganar con golpes.',derr:'Derribas y controlas: ganas rounds con control y castigo en el suelo.',sub:'Llevas la pelea al suelo para buscar una llave o estrangulación.',reja:'Clinch contra la reja: desgastas al rival y le quitas espacio.'})[k]||'';}
 function cbBarsHTML(S){const A=S.f[0],B=S.f[1];const bar=(v,c)=>`<div class="hp"><i style="width:${clamp(v,0,100)}%;background:${c}"></i></div>`;
   return `<div class="bars"><div><div class="lb">Salud ${Math.round(Math.max(0,A.hp))}</div>${bar(A.hp,'#3ccf8e')}<div class="lb">Energía ${Math.round(A.sta)}${A.cut>0?` · 🩸 cortada ${A.cut>=2?'grave':'leve'}`:''}</div>${bar(A.sta,'#3b82f6')}</div>
    <div><div class="lb">Salud ${Math.round(Math.max(0,B.hp))}</div>${bar(B.hp,'#3ccf8e')}<div class="lb">Energía ${Math.round(B.sta)}${B.cut>0?` · 🩸 cortada ${B.cut>=2?'grave':'leve'}`:''}</div>${bar(B.sta,'#3b82f6')}</div></div>`;}
-function cbRoundUI(){const p=P,c=cbC(p);const S=c.live;const sp=S.sp;const A=S.f[0],B=S.f[1];const op=cbF(B.i)||B;const last=S.tx[S.tx.length-1];const st=S.st[S.st.length-1];
+var cbRoundUI=function(){const p=P,c=cbC(p);const S=c.live;const sp=S.sp;const A=S.f[0],B=S.f[1];const op=cbF(B.i)||B;const last=S.tx[S.tx.length-1];const st=S.st[S.st.length-1];
   const cards=cbCards(S);const ahead=cards.filter(x=>x[0]>x[1]).length,behind=cards.filter(x=>x[1]>x[0]).length;
   const corner=S.rd===0?'Suena la campana. Tu esquina te recuerda el plan: '+CB_PLAN[sp][A.pl].n.toLowerCase()+'.':ahead>=2?'Tu esquina cree que vas ganando en las tarjetas.':behind>=2?'Tu esquina cree que vas perdiendo: hay que cambiar algo.':'Tu esquina ve la pelea muy pareja.';
   let h=`<div class="dlg fn"><div class="hd"><div>${face(p,44)}<b>${cbSur({n:fullName(p)})}</b><small>${cbRec(c)}</small></div><div class="vs">VS</div><div>${cbFace(op,44)}<b>${cbSur(B)}</b><small>${B.rec}</small></div></div>
@@ -169,8 +169,8 @@ function cbRoundUI(){const p=P,c=cbC(p);const S=c.live;const sp=S.sp;const A=S.f
    <div class="hint" style="margin:4px 0">🗣️ ${corner}</div><div class="cor">${CB_CORNER[sp].map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('')}</div>
    <button class="btn" id="simR" style="width:100%;padding:10px;margin-top:8px">Simular el resto de la pelea</button></div>`;
   showModal(h,m=>{m.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{cbRound(S,x.dataset.k);save();const L=S.tx[S.tx.length-1];if(L&&L.l.some(t=>/CAÍDA|NOCAUT|rinde/.test(t)))sfx('bad');else sfx('click');if(S.end)cbResultUI();else cbRoundUI();});
-    m.querySelector('#simR').onclick=()=>{cbSimAll(S);cbResultUI();};});}
-function cbResultUI(){const p=P,c=cbC(p);const S=c.live;if(!S){render();return;}const sp=S.sp;const B=S.f[1];const res=cbFinish(p,S);CBV.lastS=S;save();
+    m.querySelector('#simR').onclick=()=>{cbSimAll(S);cbResultUI();};});};
+var cbResultUI=function(){const p=P,c=cbC(p);const S=c.live;if(!S){render();return;}const sp=S.sp;const B=S.f[1];const res=cbFinish(p,S);CBV.lastS=S;save();
   const e=S.end;const win=e.w==='a',loss=e.w==='b';const T=cbTotals(S);const fin=/KO|TKO|SUB|RTD|DOC/.test(e.m);
   let h=`<div class="dlg fn"><div class="big ${win?'w':loss?'l':'d'}">${win?'¡GANAS!':loss?'PIERDES':'EMPATE'}</div><div style="text-align:center;font-size:14px;margin-bottom:6px">${win?'Vences a':loss?'Pierdes ante':'Empatas con'} ${B.n} por <b>${CB_M[e.m]}</b>${fin?` en el round ${e.rd}`:''}${e.m==='SUB'&&S.subN?` (${S.subN})`:''}.</div>`;
   if(res.titleTxt)h+=`<div class="hint" style="text-align:center;color:#0a84ff;font-weight:800">${res.titleTxt}</div>`;
@@ -184,7 +184,7 @@ function cbResultUI(){const p=P,c=cbC(p);const S=c.live;if(!S){render();return;}
   h+=`<div class="hint">Récord ${cbRec(c)} · Elo ${res.da>=0?'+':''}${res.da} · +${fmtK(res.add)} fans${res.susp?` · Suspensión médica de ${res.susp} días`:''}${p.fc.inj?` · Lesión: ${p.fc.inj} mes(es)`:''}.${res.dope?' '+res.dope:''}</div>`;
   if(res.card&&res.card.length)h+=`<div class="sect" style="position:static">Resto de la cartelera</div><div class="hint">${res.card.join('<br>')}</div>`;
   h+=`<div class="sect" style="position:static">Entrevista en el ring</div><button class="opt" data-t="0">Agradecer a tu equipo y a tu rival</button>${win?`<button class="opt" data-t="1">Retar al campeón frente al público</button>`:''}${loss?`<button class="opt" data-t="2">Pedir la revancha</button>`:''}</div>`;
-  sfx(win?'good':'bad');showModal(h,m=>m.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const r=cbPostTalk(P,+x.dataset.t);if(r){log(r);toast('🎤',r);}hideModal();save();render();CBV.tab='pel';showCB();}));}
+  sfx(win?'good':'bad');showModal(h,m=>m.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{const r=cbPostTalk(P,+x.dataset.t);if(r){log(r);toast('🎤',r);}hideModal();save();render();CBV.tab='pel';showCB();}));};
 
 /* ----- carrera: accesos y guía ----- */
 {const _co=careerOptions;careerOptions=function(){const a=_co();const p=P;if(p&&cbSp(p)){const x=a.find(o=>/^⭐ Tu carrera/.test(o.t));if(x){const c=cbEnsure(p);x.s=`${c.pro?'Pro '+cbRec(c):'Amateur '+c.am.w+'-'+c.am.l} · ${cbDivN(cbSp(p),c.d).toLowerCase()} · nivel ${Math.round(p.fc.sk)}${c.fight?' · 🥊 pelea en '+Math.max(0,c.fight.dt-absDay())+' días':''}${c.offers.length?' · 📨 '+c.offers.length+' oferta(s)':''}`;}}return a;};}
