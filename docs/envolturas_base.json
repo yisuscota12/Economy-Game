@@ -1,5 +1,5 @@
 {
- "total": 288,
+ "total": 287,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -283,7 +283,6 @@
   "ui_v28z.js|resolveEvent": 1,
   "ui_v30a.js|fitCanvas": 1,
   "ui_v30b.js|fitCanvas": 1,
-  "ui_v30c.js|mapDpr": 1,
   "ui_v30c.js|cloudStart": 1,
   "ui_v30c.js|tweenVB": 1
  }
