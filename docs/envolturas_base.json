@@ -1,5 +1,5 @@
 {
- "total": 319,
+ "total": 315,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -86,7 +86,6 @@
   "engine_v18a.js|dlgNode": 1,
   "engine_v19b.js|ftCities": 1,
   "engine_v19b.js|ftEnsure": 1,
-  "engine_v21a.js|log": 2,
   "engine_v21a.js|mkTrade": 1,
   "engine_v21b.js|bzBankrupt": 1,
   "engine_v21b.js|bzClose": 1,
@@ -212,7 +211,6 @@
   "ui_v19b.js|applyTheme": 1,
   "ui_v19b.js|pxOn": 1,
   "ui_v19c.js|coverHTML": 1,
-  "ui_v19c.js|log": 1,
   "ui_v19c.js|setupLeader": 1,
   "ui_v19c.js|mpopHTML": 1,
   "ui_v19c.js|mpopShow": 1,
@@ -225,7 +223,6 @@
   "ui_v19c.js|rankTab": 1,
   "ui_v19d.js|tone": 1,
   "ui_v19d.js|toast": 1,
-  "ui_v19d.js|log": 1,
   "ui_v19d.js|lotFlush": 1,
   "ui_v19d.js|tweenMoney": 1,
   "ui_v19d.js|animateMonth": 1,

@@ -170,7 +170,7 @@ function newPlayer(o){
   if(o.age>=18){p.age=18;p.s.inteligencia=clamp(p.s.inteligencia+10,0,100);p.dinero=0.3*U(p);p.parents.forEach(x=>x.age+=18);}
   return p;
 }
-function log(t,c){P.log.push({y:G.year,a:P.age,t,c:c||''});if(P.log.length>400)P.log.splice(0,P.log.length-400);}
+var log=function(t,c){P.log.push({y:G.year,a:P.age,t,c:c||''});if(P.log.length>400)P.log.splice(0,P.log.length-400);};
 function fix(p){for(const k in p.s)p.s[k]=Math.round(clamp(p.s[k],0,100));if(!isFinite(p.dinero))p.dinero=0;}
 function careerTitle(p){if(p.ruler&&typeof rulerTitle==='function')return rulerTitle(p,natOf(p));
   const n=natOf(p);
