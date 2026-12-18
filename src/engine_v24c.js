@@ -63,7 +63,7 @@ function aeCache(){if(AEC.g!==G||AEC.y!==G.year){AEC.g=G;AEC.y=G.year;AEC.N=null
 function aeNodes(){const C=aeCache();if(C.N)return C.N;const L=[];for(const r in G.regions){const l=aeLvl(r);if(!l)continue;const x=G.regions[r],n=G.nations[x.o];if(!n||!n.alive||(G.occ&&G.occ[r]))continue;
   const pc=x.gdp/Math.max(1,x.pop);L.push({r,o:x.o,l,w:l*Math.sqrt(Math.max(.05,x.pop/1e6))*Math.sqrt(clamp(pc/1e4,.05,8))});}C.N=L;return L;}
 const AE_PAX=3e6;   // pasajeros al año por unidad de gravedad
-function aeRoutes(){const C=aeCache();if(C.R)return C.R;const N=aeNodes();const me=P&&P.alive&&G.regions[P.r]?natOf(P).id:null;const W={};const atW=o=>W[o]!=null?W[o]:(W[o]=warsOf(o).length>0);
+var aeRoutes=function(){const C=aeCache();if(C.R)return C.R;const N=aeNodes();const me=P&&P.alive&&G.regions[P.r]?natOf(P).id:null;const W={};const atW=o=>W[o]!=null?W[o]:(W[o]=warsOf(o).length>0);
   const seen=new Set(),cand=[];
   for(let i=0;i<N.length;i++){const a=N[i];let t=[];for(let j=0;j<N.length;j++){if(i===j)continue;const b=N[j];const d=lgDist(a.r,b.r);if(d<120)continue;const dom=a.o===b.o;
       if(!dom&&atW(a.o)&&atW(b.o)&&warBetween(a.o,b.o))continue;const s=a.w*b.w/Math.pow(d+300,1.1)*(dom?1.4:1);
@@ -73,7 +73,7 @@ function aeRoutes(){const C=aeCache();if(C.R)return C.R;const N=aeNodes();const 
   for(const [s,a,b,d] of cand){const dom=a.o===b.o;const mine=me&&(a.o===me||b.o===me);let ok=false;
     if(dom){if(nd<40){nd++;ok=true;}}else if(ni<90){ni++;ok=true;}if(!ok&&mine&&nm<16){nm++;ok=true;}if(!ok)continue;
     const id='A'+a.r+'>'+b.r;R.push({id,a:a.r,b:b.r,na:a.o,nb:b.o,m:'aer',d,dom:dom?1:0,pax:Math.round(s*AE_PAX),c:lgCarrierAI('aer',a.r,id),air:1});}
-  C.R=R;return R;}
+  C.R=R;return R;};
 // conectividad aérea de un país contra la de sus aeropuertos base (1 = sin obras del jugador)
 function aeIdx(nid,base){let s=0;for(const r of regionsOf(nid)){const l=base?aeBase(r):aeLvl(r);if(l)s+=l*Math.sqrt(Math.max(.05,G.regions[r].pop/1e6));}return s;}
 function aeRel(nid){const C=aeCache();if(C.ix[nid]!=null)return C.ix[nid];const b=aeIdx(nid,true),c=aeIdx(nid,false);return C.ix[nid]=b>0?c/b:(c>0?1.3:1);}
@@ -206,9 +206,9 @@ function seYear(){const S=seEnsure();if(!S)return;const Y=G.year,R=shRefs();cons
     else if(!e.qb&&e.lq>=2){e.qb=Y;if(e.n===me)try{log(`⚠️ ${e.nm} está en quiebra (2 años con pérdidas grandes): rescátala, privatízala o ciérrala en la Secretaría de inversiones.`,'bad');}catch(q){}}}
   S.L=S.L.filter(e=>!e.dead);S.ch=(S.ch||0)+1;seAIYear(S);}
 // la IA: funda (3 % al año con tradición estatal, 1 % el resto con PIB ≥ 50 mil M; hasta 4) con h21
-function seAIYear(S){const Y=G.year;const cnt={};S.L.forEach(e=>cnt[e.n]=(cnt[e.n]||0)+1);const ks=['transporte','financiera','fabrica','aerocarga','constructora','hotel','granja','petrolera','mina','farmacia'];
+var seAIYear=function(S){const Y=G.year;const cnt={};S.L.forEach(e=>cnt[e.n]=(cnt[e.n]||0)+1);const ks=['transporte','financiera','fabrica','aerocarga','constructora','hotel','granja','petrolera','mina','farmacia'];
   for(const nid in G.nations){const n=G.nations[nid];if(!n.alive||playerRules(nid)||n.gdp<5e10)continue;const st=SE_AI0.includes(nid)||n.ideo==='com';if(h21(nid+'|'+Y+'|sef')>=(st?.03:.01)||(cnt[nid]||0)>=4)continue;
-    const k=ks[Math.floor(h21(nid+'|'+Y+'|sek')*ks.length)];if(seCan(nid,k)||S.L.some(e=>e.n===nid&&e.k===k))continue;seNew(S,nid,k,n.gdp*SE_SZ[1][1],{ai:1});}}
+    const k=ks[Math.floor(h21(nid+'|'+Y+'|sek')*ks.length)];if(seCan(nid,k)||S.L.some(e=>e.n===nid&&e.k===k))continue;seNew(S,nid,k,n.gdp*SE_SZ[1][1],{ai:1});}};
 /* ---------- acciones del gobierno del jugador ---------- */
 function seFound(nid,k,sz){const S=seEnsure();const n=G.nations[nid];const err=seCan(nid,k);if(err)return err;if(S.L.some(e=>e.n===nid&&e.k===k&&!e.dead))return 'Ya tienes una empresa estatal de ese giro: invierte en ella.';
   const cap=n.gdp*SE_SZ[sz][1];if((n.treas||0)<cap)return `El tesoro no alcanza: hacen falta ${fmtN(cap)}.`;const e=seNew(S,nid,k,cap,{pl:1});if(!e)return 'No hay una provincia adecuada.';n.treas-=cap;S.ch=(S.ch||0)+1;
@@ -252,7 +252,7 @@ function mrShares(nid){if(MRS[nid])return MRS[nid];const d=N0[nid]||{};const pc=
   const S={};let t=0;for(const k in MR_W){if(!SECT[k])continue;let w=MR_W[k];if(k==='cons')w*=1.7-rich;else if(/tec|fin|semi|ecom|medios/.test(k))w*=.4+1.2*rich;else if(k==='salud')w*=.6+.6*rich;
     if(k==='ener')w+=.6*ene/Math.max(1,d.gdp||1);if(k==='min')w+=.6*met/Math.max(1,d.gdp||1);S[k]=w;t+=w;}for(const k in S)S[k]/=t;return MRS[nid]=S;}
 // N = clamp(round(170 × PIB^0.75 / Σ PIB^0.75), 2, 40) con el PIB de los datos (fijo: las empresas no aparecen ni desaparecen con el PIB)
-function mrCounts(){const ns=Object.keys(EXN).filter(n=>N0[n]);const S=ns.reduce((s,n)=>s+Math.pow(N0[n].gdp||1,MR_A),0);const o={};ns.forEach(n=>o[n]=clamp(Math.round(MR_T*Math.pow(N0[n].gdp||1,MR_A)/S),MR_MIN,MR_MAX));return o;}
+var mrCounts=function(){const ns=Object.keys(EXN).filter(n=>N0[n]);const S=ns.reduce((s,n)=>s+Math.pow(N0[n].gdp||1,MR_A),0);const o={};ns.forEach(n=>o[n]=clamp(Math.round(MR_T*Math.pow(N0[n].gdp||1,MR_A)/S),MR_MIN,MR_MAX));return o;};
 const MR_ES={tec:'Tecnologías',semi:'Semiconductores',ecom:'Comercio Digital',fin:'Financiera',ener:'Energía',min:'Minera',cons:'Alimentos',retail:'Comercial',lujo:'Lujo',auto:'Automotriz',salud:'Salud',tel:'Telecom',ind:'Industrial',def:'Aeroespacial',inm:'Constructora',serv:'Servicios Públicos',trans:'Transportes',medios:'Medios'};
 const MR_EN={tec:'Technologies',semi:'Semiconductor',ecom:'Digital Commerce',fin:'Financial',ener:'Energy',min:'Mining',cons:'Foods',retail:'Retail',lujo:'Luxury',auto:'Motors',salud:'Health',tel:'Telecom',ind:'Industries',def:'Aerospace',inm:'Construction',serv:'Utilities',trans:'Logistics',medios:'Media'};
 const MR_SC={tec:'T',semi:'S',ecom:'D',fin:'F',ener:'E',min:'M',cons:'A',retail:'C',lujo:'L',auto:'V',salud:'H',tel:'K',ind:'I',def:'X',inm:'B',serv:'U',trans:'R',medios:'Q'};
@@ -263,7 +263,7 @@ function mrTicker(nm,nid,sc){const M=G.mk;const base=(nm.normalize('NFD').replac
 function mrHist(id,p,vol,mu){const N=1260,a=new Array(N);let v=p;a[N-1]=v;const sd=vol/TD;let s=mkH(id)||1;const rn=()=>{s=(Math.imul(s,1103515245)+12345)>>>0;return (s>>>8)/16777216;};
   const gn=()=>{const u=Math.max(1e-9,rn()),w=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*w);};for(let i=N-2;i>=0;i--){v/=Math.exp(mu/252+sd*gn()-sd*sd/2);a[i]=v;}
   const h=a.slice(-130),w=[],m=[];for(let i=N-1;i>=0;i-=5)w.unshift(a[i]);for(let i=N-1;i>=0;i-=21)m.unshift(a[i]);return {h,w:w.slice(-60),m:m.slice(-60)};}
-function mrEnsure(){const M=G&&G.mk;if(!M||M.rp)return;M.rp=1;const C=mrCounts();
+var mrEnsure=function(){const M=G&&G.mk;if(!M||M.rp)return;M.rp=1;const C=mrCounts();
   for(const nid in C){const xs=EXN[nid];if(!xs||!xs.length||!M.X[xs[0]])continue;const S=mrShares(nid);const cnt={};let have=0;
     for(const id in M.C){const c=M.C[id];if(c.ix||!EXCH0[c.x]||EXCH0[c.x].n!==nid)continue;cnt[c.sec]=(cnt[c.sec]||0)+1;have++;}
     const need=C[nid]-have;if(need<=0)continue;const cities=mrCities(nid);const x=xs[0],cur=M.X[x].cur,fx=G.cx[cur]?G.cx[cur].fx:1;const d=N0[nid]||{};const es=(d.cult==='hisp'||nid==='BRA');
@@ -273,7 +273,7 @@ function mrEnsure(){const M=G&&G.mk;if(!M||M.rp)return;M.rp=1;const C=mrCounts()
       const pe=Math.round(clamp(15*(1+SECT[bk][1]*.07),7,35)*(.85+.3*h('e'))*10)/10;const dy=/fin|serv|tel|ener/.test(bk)?3.5+1.5*h('d'):/tec|semi/.test(bk)?.5+.8*h('d'):1.5+1.5*h('d');
       const vol=Math.sqrt(Math.pow((.8+.5*h('b'))*(EXCH0[x].vol||.2),2)+Math.pow(.15+.15*h('v'),2));const mu=((d.gdpg||2)*.8+clamp(d.infl||3,0,40)+1.5+SECT[bk][1])/100;
       M.C[id]=Object.assign({nm,x,sec:bk,p,eps:p/pe,pe0:pe,sh:cap*fx/p,dy:Math.round(dy*10)/10,b:Math.round((.8+.5*h('b'))*100)/100,v:Math.round((.15+.15*h('v'))*100)/100,d:(h('g')-.5)*.04,q:mkH(id)%63,rp:1},mrHist(id,p,vol,mu));}}
-  try{MKL=null;}catch(e){}}
+  try{MKL=null;}catch(e){}};
 {const _e=ensureV14;ensureV14=function(...a){const r=_e(...a);try{if(G&&G.mk&&!G.mk.rp)mrEnsure();}catch(e){console.warn('v24c bolsa',e);}return r;};}
 // representación: participación del sector en el PIB / empresas vivas del sector, normalizada para que las del país sumen el 100 %
 const MRC={k:'',M:null};
