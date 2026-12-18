@@ -1,5 +1,5 @@
 {
- "total": 285,
+ "total": 282,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -121,11 +121,8 @@
   "engine_v25c.js|aeRoutes": 1,
   "engine_v25e.js|mrCounts": 1,
   "engine_v25e.js|mrEnsure": 1,
-  "engine_v25h.js|lgMonth": 1,
   "engine_v25i.js|canBuild": 1,
   "engine_v25i.js|build": 1,
-  "engine_v25i.js|lgNat": 1,
-  "engine_v25i.js|lgMonth": 1,
   "engine_v25l.js|seAIYear": 1,
   "engine_v26c.js|shTerms": 1,
   "events_v06.js|yearV04": 1,

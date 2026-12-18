@@ -117,18 +117,18 @@ function lgBizF(b){const g=b.lg;if(!g)return .92;const n=g.rt.length,s=lgSlots(b
 
 /* ---------- eficiencia de la red de un país y efecto en precios ---------- */
 const LG_WAR=1.1,LG_KR=30,LG_KI=15,LG_CAP=1.5;
-function lgNat(nid){const C=lgCache();const t=G.lg?G.lg.t:0;if(C.nt!==t){C.nt=t;C.nat={};}if(C.nat[nid])return C.nat[nid];lgFlows();const n=G.nations[nid];
+var lgNat=function(nid){const C=lgCache();const t=G.lg?G.lg.t:0;if(C.nt!==t){C.nt=t;C.nat={};}if(C.nat[nid])return C.nat[nid];lgFlows();const n=G.nations[nid];
   const em=(G.lg&&G.lg.em)||{ter:1,mar:1,aer:1};const war=!!(n&&warsOf(nid).length);let sv=0,sd=0,st=0,s0=0,nI=0;const I=[];
   (C.byN[nid]||[]).forEach(f=>{if(f.nb!==nid||f.dom)return;const c=lgCarrier(f);const cf=(em[f.m]||1)/Math.max(.5,c.e)*(war?LG_WAR:1);sv+=f.v;sd+=f.v*(cf-1);st+=f.v*f.tc0*cf;s0+=f.v*f.tc0;nI++;I.push(f);});
   let dep=0;try{let a=0,q=0;lgRes(nid).forEach(e=>{const v=resVal(e.k);a+=Math.max(0,e.need-e.pr)*v;q+=e.need*v;});dep=q>0?clamp(a/q,0,1):0;}catch(e){}
-  const D=sv?sd/sv:0;const o={nid,n:nI,I,dep,D,tc:sv?st/sv:0,tc0:sv?s0/sv:0,war,v:sv,sc:Math.round(clamp(50-250*D,0,100))};C.nat[nid]=o;return o;}
+  const D=sv?sd/sv:0;const o={nid,n:nI,I,dep,D,tc:sv?st/sv:0,tc0:sv?s0/sv:0,war,v:sv,sc:Math.round(clamp(50-250*D,0,100))};C.nat[nid]=o;return o;};
 function lgSect(n){const o=lgNat(n.id);if(!o||!o.n)return null;return {r:-clamp(LG_KR*o.dep*o.D,-LG_CAP,LG_CAP),i:-clamp(LG_KI*o.dep*o.D,-LG_CAP,LG_CAP)};}
 {const _c=shCtx;shCtx=function(n){const c=_c(n);try{c.lg=lgSect(n);}catch(e){c.lg=null;}return c;};}
 {const _t=shTerms;shTerms=function(c,R,k,L){let t=_t(c,R,k,L);const z=c&&c.lg;if(!z)return t;let v=k==='retail'?z.r:k==='ind'?z.i:0;
   if(v>=.5||v<=-.5){t+=v;if(L)L.push(['nlog',v]);}return t;};}
 
 /* ---------- 3) cada mes: envíos a tiempo, retrasados o perdidos ---------- */
-function lgMonth(t){const L=lgEnsure();const F=lgFlows();L.t=(L.t||0)+1;const dl=[];const em={ter:[0,0],mar:[0,0],aer:[0,0]};const Y=G.year;
+var lgMonth=function(t){const L=lgEnsure();const F=lgFlows();L.t=(L.t||0)+1;const dl=[];const em={ter:[0,0],mar:[0,0],aer:[0,0]};const Y=G.year;
   const me=P&&P.alive&&G.regions[P.r]?natOf(P).id:null;const warN={};const isW=id=>warN[id]!=null?warN[id]:(warN[id]=warsOf(id).length>0);
   const nc={};for(const f of F){const c=lgCarrier(f);if(!c.p)nc[c.id]=(nc[c.id]||0)+1;}
   for(const f of F){const c=lgCarrier(f);const w=isW(f.na)||isW(f.nb)?1.8:1;const sc=(1+2*Math.max(0,1-c.e))*w;const dm=((typeof lgDisF==='function')?lgDisF(f):1)*((typeof lgAgF==='function')?lgAgF(f):1)*((typeof rutF==='function')?rutF(f):1);const pl=.005*sc*dm,pd=.035*sc*dm;const u=h21(f.id+'|'+t+'|lg');
@@ -140,7 +140,7 @@ function lgMonth(t){const L=lgEnsure();const F=lgFlows();L.t=(L.t||0)+1;const dl
     if(ev){dl.push([f.id,ev]);if(me&&(f.na===me||f.nb===me)&&(ev===2||c.p))L.ev.push([t,f.id,ev,c.id]);}}
   for(const id in L.ai){const a=L.ai[id];a.e=clamp(a.e+(1.07-a.e)*.06+(h21(id+'|'+t+'|e')-.5)*.02,.6,1.25);const m=LGA[id]&&LGA[id][2];if(m){em[m][0]+=a.e;em[m][1]++;}}
   for(const m in em)L.em[m]=em[m][1]?em[m][0]/em[m][1]:1;
-  L.dl=dl.slice(0,60);if(L.ev.length>14)L.ev.splice(0,L.ev.length-14);}
+  L.dl=dl.slice(0,60);if(L.ev.length>14)L.ev.splice(0,L.ev.length-14);};
 function lgTick(){const L=lgEnsure();if(!L)return;const c=L.c||(L.c={y:G.year,mi:monthOfDay(G.day||0)});if(c.y!==G.year){c.y=G.year;c.mi=0;}if(c.mi>=12)return;const t=G.year*12+c.mi;c.mi++;try{if(typeof lgDisRoll==='function')lgDisRoll(t);}catch(e){}try{if(typeof lgAgRoll==='function')lgAgRoll();}catch(e){}lgMonth(t);try{if(typeof rutMonth==='function')rutMonth();}catch(e){}}
 const LG_GOOD={food:'alimentos'};
 function lgGood(k){return LG_GOOD[k]||(RES0[k]?RES0[k][0].toLowerCase():k);}
