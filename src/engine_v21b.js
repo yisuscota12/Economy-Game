@@ -36,9 +36,9 @@ function shHog(n,war){const S=G.sh;const x=S&&S.x[n.id];if(war==null)war=warsOf(
 function shOf(nid,k){const S=G&&G.sh;const a=S&&S.h[nid];return a&&SH_I[k]!=null?a[SH_I[k]]:50;}
 // lo que no cambia entre sectores de un país (se calcula una vez por país y por mes)
 var shCtx=function(n){const S=G.sh;const war=warsOf(n.id).length>0;const pr=cxOf(n).pr;return {g:shG(n),rec:n.rec>0,dpr:pr-(S.pr[n.id]!=null?S.pr[n.id]:pr),war,bk:n.bk,hog:shHog(n,war),x:S.x[n.id]||null,a:S.h[n.id]};};
-function shRefs(){return {oil:Math.log(shRef('oil')),met:(Math.log(shRef('copper'))+Math.log(shRef('iron'))+Math.log(shRef('gold'))+Math.log(shRef('lith')))/4};}
+var shRefs=function(){return {oil:Math.log(shRef('oil')),met:(Math.log(shRef('copper'))+Math.log(shRef('iron'))+Math.log(shRef('gold'))+Math.log(shRef('lith')))/4};};
 /* causas del objetivo de un sector: devuelve la suma; si recibe L, anota [clave, puntos] (la interfaz pone el nombre). Solo cuentan las de ±0.5 o más */
-function shTerms(c,R,k,L){const sc=SECT[k];let t=0,v;
+var shTerms=function(c,R,k,L){const sc=SECT[k];let t=0,v;
   v=c.g*2.5;v=(v<-15?-15:v>12?12:v)*(1+sc[1]*.08);if(v>=.5||v<=-.5){t+=v;if(L)L.push(['g',v]);}
   if(c.rec){v=16*sc[4];if(v>=.5||v<=-.5){t+=v;if(L)L.push(['rec',v]);}}
   v=c.dpr*sc[2]*2;v=v<-14?-14:v>14?14:v;if(v>=.5||v<=-.5){t+=v;if(L)L.push(['tasa',v]);}
@@ -49,14 +49,14 @@ function shTerms(c,R,k,L){const sc=SECT[k];let t=0,v;
   const io=SH_IO[k]||SH_HOG,a=c.a;let cl=0,hg=0;for(let i=0;i<io.length;i++){const e=io[i];if(e[0]==='hog')hg+=e[1]*(c.hog-50);else cl+=e[1]*((a?a[SH_I[e[0]]]:50)-50);}
   v=cl*.3;if(v>=.5||v<=-.5){t+=v;if(L)L.push(['cli',v]);}v=hg*.3;if(v>=.5||v<=-.5){t+=v;if(L)L.push(['hog',v]);}
   if(c.x&&c.x[k]){v=c.x[k];if(v>=.5||v<=-.5){t+=v;if(L)L.push(['qb',v]);}}
-  if(sc[1]){v=sc[1]*1.2;if(v>=.5||v<=-.5){t+=v;if(L)L.push(['tend',v]);}}return t;}
+  if(sc[1]){v=sc[1]*1.2;if(v>=.5||v<=-.5){t+=v;if(L)L.push(['tend',v]);}}return t;};
 const SH_HOG=[['hog',1]];
 function shParts(n,k){const L=[];shTerms(shCtx(n),shRefs(),k,L);return L;}
 function shLoans(n){const c=shCtx(n);let v=0;SH_IO.fin.forEach(([k,w])=>{v+=w*((k==='hog'?c.hog:(c.a?c.a[SH_I[k]]:50))-50);});return v;}
 function shTarget(n,k){return clamp(50+shTerms(shCtx(n),shRefs(),k,null),5,95);}
 function shHit(nid,k,v){const S=G.sh;if(!S)return;const x=S.x[nid]||(S.x[nid]={});x[k]=clamp((x[k]||0)+v,-25,15);}
 function lxAdd(rid,d,m,why){if(!G.regions[rid])return;G.lx=G.lx||{};const L=G.lx[rid];if(L){L[0]=clamp(L[0]+d,-.3,.2);L[1]=Math.max(L[1],m);L[2]=why;}else G.lx[rid]=[clamp(d,-.3,.2),m,why];}
-function shMonth(){const S=shEnsure();if(!S)return;const nw={},CX={};const R=shRefs();const K=SH_K.length;
+var shMonth=function(){const S=shEnsure();if(!S)return;const nw={},CX={};const R=shRefs();const K=SH_K.length;
   for(const id in S.h){const n=G.nations[id];if(!n||!n.alive)continue;const a=S.h[id];const c=shCtx(n);CX[id]=c;const o=new Array(K);
     for(let i=0;i<K;i++){let t=50+shTerms(c,R,SH_K[i],null);t=t<5?5:t>95?95:t;o[i]=Math.round((a[i]+(t-a[i])*.25)*10)/10;}nw[id]=o;}
   S.h=nw;
@@ -65,7 +65,7 @@ function shMonth(){const S=shEnsure();if(!S)return;const nw={},CX={};const R=shR
   const M=G.mk;for(const cid in M.C){const c=M.C[cid];if(c.ix||c.sec==='fondo'||SH_I[c.sec]==null)continue;const nid=EXCH0[c.x]&&EXCH0[c.x].n;
     if(c.dead){if(!c._x21){c._x21=1;if(nid&&G.nations[nid]&&G.nations[nid].alive){shHit(nid,c.sec,-6);const b=bnkEnsure(G.nations[nid]);b.h=clamp(b.h-1.5,0,100);}}continue;}
     if(nid&&nw[nid])c.eps*=Math.exp((nw[nid][SH_I[c.sec]]-50)/50*.005);}
-  for(const rid in G.lx){const L=G.lx[rid];L[1]--;L[0]*=.9;if(L[1]<=0||Math.abs(L[0])<.004)delete G.lx[rid];}}
+  for(const rid in G.lx){const L=G.lx[rid];L[1]--;L[0]*=.9;if(L[1]<=0||Math.abs(L[0])<.004)delete G.lx[rid];}};
 
 /* ---------- tus empresas: demanda según su sector y su provincia, integración vertical ---------- */
 function bzShF(b){const T=bzT(b);if(T.out||!G.sh)return 1;const x=G.regions[b.r];if(!x)return 1;let f=1+(shOf(x.o,T.sec)-50)/50*.12;const L=G.lx&&G.lx[b.r];if(L)f*=1+L[0];return clamp(f,.7,1.25);}
