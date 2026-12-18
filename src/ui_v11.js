@@ -11,7 +11,7 @@
 .dynk{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.dynk button{font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #334155;background:#0f1722;color:#e2e8f0}.dynk button.on{border-color:#0a84ff;color:#0a84ff}`;document.head.appendChild(st);})();
 
 /* ----- Dinastía ----- */
-function showDynasty(){const p=P;(p.children||[]).forEach(c=>kidInit(c,p));const d=p.dyn||{name:'Casa '+p.surname,prest:0,tree:[],law:'igual'};const n=natOf(p),h=heir(p),inh=INH[n.id];
+var showDynasty=function(){const p=P;(p.children||[]).forEach(c=>kidInit(c,p));const d=p.dyn||{name:'Casa '+p.surname,prest:0,tree:[],law:'igual'};const n=natOf(p),h=heir(p),inh=INH[n.id];
   let s=`<h3>👑 ${d.name}</h3><div class="hint">Generación ${p.gen} · prestigio ${d.prest} (suma del legado de tus antepasados; cada 15 puntos dan +1 de influencia inicial a tu heredero)${p.trait?` · tu rasgo: ${RASGOS[p.trait].ic} ${RASGOS[p.trait].n}`:''}</div>`;
   if(p.regentTo)s+=`<div class="hint">⏳ Regencia: gobierna un regente hasta ${p.regentTo}, cuando cumplas 18 años.</div>`;
   s+=`<div class="sect">Testamento</div><div class="hint">Impuesto a la herencia en ${n.name}: ${inh?`${Math.round(inh[1]*100)} % sobre lo que pase de ${fmt(inh[0])}`:'no hay (0 %)'}.</div>
@@ -25,7 +25,7 @@ function showDynasty(){const p=P;(p.children||[]).forEach(c=>kidInit(c,p));const
   s+=`<div class="hint">Tus hijos heredan inteligencia y apariencia de ti y de tu pareja, más un rasgo. La escuela privada o de élite sube su inteligencia cada año (de 4 a 22 años). En monarquías absolutas y dictaduras tu heredero hereda el poder; si es menor de edad, gobierna un regente hasta que cumpla 18.</div>`;
   openSheet(s,b=>{b.querySelectorAll('[data-law]').forEach(x=>x.onclick=()=>{p.dyn=Object.assign({},d,{law:x.dataset.law});save();showDynasty();});
     b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{p.heirN=p.children[+x.dataset.h].name;save();showDynasty();});
-    b.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{const [i,k]=x.dataset.e.split(':').map(Number);p.children[i].edu=k;save();showDynasty();});});}
+    b.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{const [i,k]=x.dataset.e.split(':').map(Number);p.children[i].edu=k;save();showDynasty();});});};
 
 /* ----- Guía ----- */
 const GUIA=[
@@ -57,16 +57,16 @@ const TOUR=[
  ['#nNat','Tu país','Datos de tu nación y, cuando gobiernas, la vista 🏛️ País: provincias, ejército, economía, diplomacia y guerra.'],
  ['#nMore','Más','Personas, bienes, finanzas, 👑 Dinastía y herencia, 📘 Guía, ajustes y prueba de velocidad. ¡Buena suerte!']];
 let TUR=null;
-function startTour(){endTour();TUR={i:0,dim:document.createElement('div'),hole:document.createElement('div'),box:document.createElement('div')};TUR.dim.className='tutDim';TUR.hole.className='tutHole';TUR.box.className='tutBox';
-  document.body.append(TUR.dim,TUR.hole,TUR.box);TUR.dim.onclick=()=>tourStep(1);tourShow();window.addEventListener('resize',tourShow);}
+var startTour=function(){endTour();TUR={i:0,dim:document.createElement('div'),hole:document.createElement('div'),box:document.createElement('div')};TUR.dim.className='tutDim';TUR.hole.className='tutHole';TUR.box.className='tutBox';
+  document.body.append(TUR.dim,TUR.hole,TUR.box);TUR.dim.onclick=()=>tourStep(1);tourShow();window.addEventListener('resize',tourShow);};
 function endTour(done){if(!TUR)return;[TUR.dim,TUR.hole,TUR.box].forEach(e=>e.remove());window.removeEventListener('resize',tourShow);TUR=null;try{CFG.tut=1;saveCfg();}catch(e){}}
 function tourStep(d){if(!TUR)return;TUR.i+=d;if(TUR.i>=TOUR.length||TUR.i<0){endTour(1);return;}tourShow();}
-function tourShow(){if(!TUR)return;const [sel,t,x]=TOUR[TUR.i];const el=sel&&document.querySelector(sel);const r=el?el.getBoundingClientRect():null;const H=window.innerHeight;
+var tourShow=function(){if(!TUR)return;const [sel,t,x]=TOUR[TUR.i];const el=sel&&document.querySelector(sel);const r=el?el.getBoundingClientRect():null;const H=window.innerHeight;
   if(r&&r.width>0){const pad=6;Object.assign(TUR.hole.style,{display:'block',left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(Math.min(r.height,H*.7)+pad*2)+'px'});}
   else Object.assign(TUR.hole.style,{display:'block',left:'50%',top:'40%',width:'0px',height:'0px'});
   TUR.box.innerHTML=`<h4>${t}</h4><p>${x}</p><div class="row"><button class="sk" id="tSk">Saltar</button><span>${TUR.i+1} / ${TOUR.length}</span><button id="tNx">${TUR.i===TOUR.length-1?'Terminar':'Siguiente'}</button></div>`;
   const below=!r||r.top+r.height/2<H/2;TUR.box.style.top=below?Math.min(H-200,(r?Math.min(r.bottom,H*.7):H*.3)+14)+'px':'auto';TUR.box.style.bottom=below?'auto':(H-r.top+14)+'px';
-  TUR.box.querySelector('#tNx').onclick=e=>{e.stopPropagation();tourStep(1);};TUR.box.querySelector('#tSk').onclick=e=>{e.stopPropagation();endTour(1);};}
+  TUR.box.querySelector('#tNx').onclick=e=>{e.stopPropagation();tourStep(1);};TUR.box.querySelector('#tSk').onclick=e=>{e.stopPropagation();endTour(1);};};
 // se ofrece solo la primera vez que hay partida en pantalla
 (function(){let tried=false;setInterval(()=>{if(tried||TUR||document.body.classList.contains('cvon'))return;try{if(!P||!P.alive||CFG.tut)return;}catch(e){return;}
   if($('modal').classList.contains('on')||$('sheet').classList.contains('on'))return;tried=true;setTimeout(startTour,600);},1500);})();
