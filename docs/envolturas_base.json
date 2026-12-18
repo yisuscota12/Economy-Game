@@ -1,5 +1,5 @@
 {
- "total": 280,
+ "total": 278,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -195,14 +195,12 @@
   "ui_v19c.js|showNationDipV": 2,
   "ui_v19c.js|showDiplomacyV": 1,
   "ui_v19c.js|relSummary": 1,
-  "ui_v19c.js|cabTab": 1,
   "ui_v19c.js|rankTab": 1,
   "ui_v19d.js|tone": 1,
   "ui_v19d.js|toast": 1,
   "ui_v19d.js|tweenMoney": 1,
   "ui_v19d.js|animateMonth": 1,
   "ui_v19d.js|mpopShow": 1,
-  "ui_v19d.js|showBanks": 1,
   "ui_v19d.js|showServices": 1,
   "ui_v19d.js|showDesk": 1,
   "ui_v20b.js|showGlossary": 1,

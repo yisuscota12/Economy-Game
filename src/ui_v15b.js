@@ -4,7 +4,7 @@
 .mn{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 10px;margin:6px 0}.mn .ic{font-size:22px}.mn .tt{flex:1}.mn .tt b{display:block;font-size:13.5px}.mn .tt span{font-size:11.5px;color:var(--mut)}
 .mb{display:inline-block;width:46px;height:5px;border-radius:3px;background:#0e141c;overflow:hidden;vertical-align:middle;margin:0 4px 0 2px}.mb i{display:block;height:100%}`;document.head.appendChild(st);})();
 const BKV={tab:'acc',amt:.2,yrs:5,bid:null};
-function showBanks(tab){if(!P||!G)return;ensureV14();if(tab)BKV.tab=tab;const t=BKV.tab;const tabs=[['acc','Cuentas'],['cr','Créditos'],['mf','Fondos'],['own','Tu banco']];
+var showBanks=function(tab){if(!P||!G)return;ensureV14();if(tab)BKV.tab=tab;const t=BKV.tab;const tabs=[['acc','Cuentas'],['cr','Créditos'],['mf','Fondos'],['own','Tu banco']];
   let h=`<h3>🏦 Bancos y fondos</h3><div class="mkt">${tabs.map(([k,n])=>`<button data-bt="${k}" class="${k===t?'on':''}">${n}</button>`).join('')}</div>`;
   const L=bankList(P);const tier=b=>`<span class="tier ${b.t}">${BTIER[b.t].n.toUpperCase()}</span>`;
   if(t==='acc'){const tot=accValue(P);h+=`<div class="hint">Efectivo ${fmt(P.dinero)} · en bancos ${fmt(tot)}. Los bancos chicos pagan más, pero quiebran más; el seguro de depósitos de tu país cubre hasta ${fmt(25*U(P))}${bnkEnsure(natOf(P)).di?'':' (hoy está desactivado)'} por banco.</div>
@@ -32,7 +32,7 @@ function showBanks(tab){if(!P||!G)return;ensureV14();if(tab)BKV.tab=tab;const t=
     b.querySelectorAll('[data-fb]').forEach(x=>x.onclick=()=>askText('Nombre de tu banco',`Banco ${P.surname}`,nm=>done(bankFound(P,x.dataset.fb,nm)),'Solicitar'));
     b.querySelectorAll('[data-bz]').forEach(x=>x.onclick=()=>{const [k,v]=x.dataset.bz.split(':');P.bank[k]=+v;save();showBanks();});
     const cp=b.querySelector('#bkCap');if(cp)cp.onclick=()=>{const a=Math.max(0,P.dinero)*.2;P.dinero-=a;P.bank.K+=a;done(`Aportas ${fmt(a)} de capital a ${P.bank.nm}.`);};
-    const sl=b.querySelector('#bkSell');if(sl)sl.onclick=()=>askText(`¿Vender ${P.bank.nm}?`,null,()=>done(bankSell(P)),'Vender');});}
+    const sl=b.querySelector('#bkSell');if(sl)sl.onclick=()=>askText(`¿Vender ${P.bank.nm}?`,null,()=>done(bankSell(P)),'Vender');});};
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
   x.innerHTML='<span><div class="t">🏦 Bancos y fondos</div><div class="s">Cuentas, créditos, fondos de inversión, banca privada y tu propio banco</div></span>';x.onclick=()=>showBanks();if(first)b.insertBefore(x,first);else b.append(x);};})();
 {const _sf=showFinance;showFinance=function(){_sf();const b=$('sheetIn');const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">🏦 Bancos y fondos</div><div class="s">Historial crediticio ${csOf(P)} · en bancos ${fmt(accValue(P))} · fondos ${fmt(mfValue(P))}</div></span>`;x.onclick=()=>showBanks();const h3=b.querySelector('h3');if(h3)h3.after(x);};}
@@ -57,7 +57,7 @@ function bnkBind(el,n){const go=(t,fn,v)=>{useNat({t,fn,vote:v});save();render()
 /* ----- gabinete: pestaña nueva en la vista País ----- */
 NTABS.push(['gab','Gabinete']);
 const bar=(v,col)=>`<span class="mb"><i style="width:${Math.round(v)}%;background:${col}"></i></span>${Math.round(v)} `;
-function cabTab(body,n){minEnsure(n);const rule=P.ruler&&natOf(P)===n;const me=P.career.track==='gob'?P.career.min:null;
+var cabTab=function(body,n){minEnsure(n);const rule=P.ruler&&natOf(P)===n;const me=P.career.track==='gob'?P.career.min:null;
   let h=`<div class="hint"><span>${rule?'Tú nombras a los secretarios y das directivas (cada nombramiento o directiva usa una acción de gobierno).':`Gabinete de ${n.leader}.`}</span> <span>La capacidad mejora el área de cada secretaría, la honestidad baja la corrupción y la lealtad evita crisis al removerlos.</span>${me?` <span>Tú trabajas en la Secretaría de ${MINS[MINK[me]].n}.</span>`:''}</div>`; /* v1.7o: una frase por <span> y sin «; » (la capa corta por «; » antes de las plantillas) */
   h+=MINS.map(m=>{const x=n.min[m.k];const c=minC(n,m.k);const act=Object.keys(n.dv||{}).filter(k=>k.startsWith(m.k)&&dvOn(n,k)).map(k=>m.dir[+k.slice(3)][0]);
     return `<div class="mn"><div class="ic">${m.ic}</div><div class="tt"><b>${m.n}: ${x?x.nm:'vacante'}${x&&x.pl?' (tú)':''}</b><span>Capacidad${bar(c,'#3ccf8e')}Honestidad${bar(x?x.h:0,'#5aa2f0')}Lealtad${bar(x?x.l:0,'#f2c14e')}${x&&x.tp?' · '+x.tp:''}${act.length?'<br>En marcha: '+act.join(', '):''}</span></div>${rule&&!(x&&x.pl)?`<button class="btn" data-ap="${m.k}" style="font-size:12px;padding:6px 8px">Nombrar</button>`:''}${rule?`<button class="btn" data-dv="${m.k}" style="font-size:12px;padding:6px 8px">Directivas</button>`:''}</div>`;}).join('');
@@ -67,7 +67,7 @@ function cabTab(body,n){minEnsure(n);const rule=P.ruler&&natOf(P)===n;const me=P
       b=>b.querySelectorAll('[data-cd]').forEach(y=>y.onclick=()=>{closeSheet();useNat({t:'Nombramiento',fn:()=>minAppoint(n,k,C[+y.dataset.cd])});renderView();}));});
   body.querySelectorAll('[data-dv]').forEach(x=>x.onclick=()=>{const k=x.dataset.dv,m=MINS[MINK[k]];
     openSheetRaw(`<h3>${m.ic} Directivas de ${m.n}</h3><div class="hint">Se pagan del tesoro (${fmtN(n.treas||0)}).</div>`+m.dir.map(([t,c,s],i)=>`<button class="item" data-di="${i}" ${(n.treas||0)>=n.gdp*c/100&&P.nat>0?'':'disabled'}><span><div class="t">${t}</div><div class="s">${s} · ${fmtN(n.gdp*c/100)}</div></span></button>`).join(''),
-      b=>b.querySelectorAll('[data-di]').forEach(y=>y.onclick=()=>{closeSheet();useNat({t:'Directiva',fn:()=>minDirective(n,k,+y.dataset.di)});renderView();}));});}
+      b=>b.querySelectorAll('[data-di]').forEach(y=>y.onclick=()=>{closeSheet();useNat({t:'Directiva',fn:()=>minDirective(n,k,+y.dataset.di)});renderView();}));});};
 {const _rv=renderView;renderView=function(){_rv();if(VIEW.v==='pa'&&VIEW.tab==='gab'&&P&&G){try{cabTab($('natBody'),natOf(P));}catch(e){}}};}
 GUIA.splice(6,0,['🏦 Bancos, fondos y secretarías',`<b>Bancos (Más → 🏦):</b> cajas populares, bancos regionales y nacionales de tu país, y bancos internacionales, MEGA y GIGA del mundo, además de banca privada para patrimonios grandes. Los chicos pagan más intereses, pero quiebran más; el seguro de depósitos cubre hasta 25 salarios medios por banco. Tu historial crediticio (300–850) define tasa y monto de tus créditos.<br>
 <b>Fondos:</b> de dinero, conservador, balanceado, crecimiento, materias primas y de cobertura; rinden lo que hacen sus activos en el juego, menos comisión.<br><b>Tu banco:</b> capital mínimo y licencia; fijas tasas, riesgo y reparto; crece de local a GIGA si lo haces bien, y puede sufrir corridas.<br>
