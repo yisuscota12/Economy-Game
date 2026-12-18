@@ -1,5 +1,5 @@
 {
- "total": 282,
+ "total": 280,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -148,8 +148,6 @@
   "ui_v16d.js|clockInfo": 1,
   "ui_v16f_gx.js|showCB": 1,
   "ui_v16f_gx.js|showFB": 1,
-  "ui_v16f_gx.js|showFM": 1,
-  "ui_v16f_gx.js|fmWorkCard": 1,
   "ui_v16f_gx.js|ftWorldBody": 1,
   "ui_v17a.js|saveNow": 1,
   "ui_v17b.js|advanceUnit": 1,
