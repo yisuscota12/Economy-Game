@@ -123,13 +123,13 @@ function ezSabias(th){if(typeof SABIAS==='undefined')return null;const L=SABIAS.
  ['cuenta',p=>p.age>=18&&p.dinero>=1.5*U(p)&&accValue(p)<=0,'🏦 Tienes efectivo sin rendir: en una cuenta de banco gana intereses.','bk'],
  ['divers',p=>p.age>=18&&accValue(p)+p.dinero>=4*U(p)&&!ezHasPos(p),'📈 Diversifica: pon una parte de tus ahorros en un fondo de inversión.','mf'],
  ['empresa',p=>p.age>=22&&netWorth(p)>=8*U(p)&&!bzList(p).length,'🏪 Ya podrías emprender: una empresa puede darte más que un sueldo.','biz']];
-function ezTip(){if(!ezOn())return null;const z=ezEnsure();if(!z.next||!P.alive||P.ruler)return null;for(const t of EZ_TIPS){if(z.tx[t[0]]===G.year)continue;try{if(t[1](P))return t;}catch(e){}}return null;}
-function ezGo(k){if(k==='act')$('nAct').click();else if(k==='car')$('nCar').click();else if(k==='bk')showBanks('acc');else if(k==='mf')showBanks('mf');else if(k==='biz')showBiz();}
-function ezTipPaint(){let el=$('ezTip');const t=ezTip();const tc=$('topCard');if(!t){if(el)el.style.display='none';return;}
+var ezTip=function(){if(!ezOn())return null;const z=ezEnsure();if(!z.next||!P.alive||P.ruler)return null;for(const t of EZ_TIPS){if(z.tx[t[0]]===G.year)continue;try{if(t[1](P))return t;}catch(e){}}return null;};
+var ezGo=function(k){if(k==='act')$('nAct').click();else if(k==='car')$('nCar').click();else if(k==='bk')showBanks('acc');else if(k==='mf')showBanks('mf');else if(k==='biz')showBiz();};
+var ezTipPaint=function(){let el=$('ezTip');const t=ezTip();const tc=$('topCard');if(!t){if(el)el.style.display='none';return;}
   if(!el){if(!tc)return;el=document.createElement('div');el.id='ezTip';tc.after(el);}
   if(el.dataset.k!==t[0]){el.dataset.k=t[0];el.innerHTML=`<button class="ezgo"><span class="ezl">Te conviene:</span> <span>${t[2]}</span></button><button class="ezx" aria-label="Ahora no">✕</button>`;
     el.querySelector('.ezgo').onclick=()=>ezGo(t[3]);el.querySelector('.ezx').onclick=()=>{ezEnsure().tx[t[0]]=G.year;save();ezTipPaint();};}
-  el.style.display='';}
+  el.style.display='';};
 {const _r=render;render=function(...a){const r=_r(...a);try{if(G&&P){const pm=$('pMode');const k=lvlOf();if(pm)pm.textContent=k==='p'?'⚙️ Personalizado':LVLS[k].ic+' '+LVLS[k].n;}ezTipPaint();}catch(e){}return r;};}
 
 /* ---------- 6) cada año en Fácil: resumen con causa y efecto, opciones nuevas, avisos y «¿Sabías que…?» ---------- */
@@ -171,12 +171,12 @@ function ezBankWarn(p,quiet){const acc=p.acc;if(!acc)return;const z=ezEnsure();c
  ['Historial crediticio','Calificación de qué tan buen pagador eres. Con un buen historial te prestan más y con menos interés.',['historial crediticio']],
  ['Impuestos','Lo que pagas al gobierno sobre tus ingresos y compras. Con eso se pagan escuelas, hospitales, ejército y obras.',['impuestos']],
  ['Quiebra','Cuando una empresa o un banco no puede pagar lo que debe y cierra o es intervenido.',['quiebra','quiebran']]];
-function showGlossary(){let h=`<h3>📖 Glosario</h3><div class="hint">Términos de economía y finanzas que usa el juego. En el modo Fácil aparecen subrayados en las pantallas de dinero y del país: tócalos para ver qué significan.</div><div class="glsl">`;
-  GLOS.forEach(([t,d])=>{h+=`<div class="glsi"><b>${t}</b><p>${d}</p></div>`;});openSheet(h+'</div>');}
+var showGlossary=function(){let h=`<h3>📖 Glosario</h3><div class="hint">Términos de economía y finanzas que usa el juego. En el modo Fácil aparecen subrayados en las pantallas de dinero y del país: tócalos para ver qué significan.</div><div class="glsl">`;
+  GLOS.forEach(([t,d])=>{h+=`<div class="glsi"><b>${t}</b><p>${d}</p></div>`;});openSheet(h+'</div>');};
 const GLS_SCR=/^(🏦 Bancos y fondos|📈 Bolsa de valores|🏪 Mis empresas|🧑‍💼 Servicios|Finanzas|Bienes y negocios|<img class="flag")/;
 function glsTerms(){if(V20.gt&&V20.gtl===LANG)return V20.gt;const tr=s=>{try{return (typeof I18!=='undefined'&&I18)?I18.T(s):s;}catch(e){return s;}};const L=[];
   GLOS.forEach(([t],i)=>{const vs=(typeof LANG==='undefined'||LANG==='es')?GLOS[i][2]:[tr(t).replace(/\s*[(（][^)）]*[)）]\s*$/,'')];vs.forEach(v=>{if(v&&v.length>=2)L.push([v,i]);});});L.sort((a,b)=>b[0].length-a[0].length);V20.gt=L;V20.gtl=typeof LANG==='undefined'?'es':LANG;return L;}
-function glsMark(root,h){if(!root||!ezOn())return;const i=h.indexOf('<h3');const j=h.indexOf('>',i);if(i<0||!GLS_SCR.test(h.slice(j+1,j+200)))return;if(root.querySelector('.gls'))return;
+var glsMark=function(root,h){if(!root||!ezOn())return;const i=h.indexOf('<h3');const j=h.indexOf('>',i);if(i<0||!GLS_SCR.test(h.slice(j+1,j+200)))return;if(root.querySelector('.gls'))return;
   const terms=glsTerms(),used=new Set();const cjk=typeof LANG!=='undefined'&&/^(zh|ja|ko)$/.test(LANG);
   const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const e=n.parentElement;if(!e||e.closest('button,a,input,select,textarea,h3,.ib,.gls,.ezc,label,summary'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim().length>3?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
   const nodes=[];let n;while((n=W.nextNode())&&nodes.length<400)nodes.push(n);let cnt=0;
@@ -185,7 +185,7 @@ function glsMark(root,h){if(!root||!ezOn())return;const i=h.indexOf('<h3');const
       while(k>=0&&!cjk){const a=k?lo[k-1]:' ',b=lo[k+vl.length]||' ';if(!/[\p{L}\p{N}]/u.test(a)&&!/[\p{L}\p{N}]/u.test(b))break;k=lo.indexOf(vl,k+1);}
       if(k<0)continue;used.add(gi);cnt++;const sp=document.createElement('span');sp.className='gls';sp.dataset.g=gi;sp.setAttribute('data-noi18n','');sp.setAttribute('role','button');sp.textContent=tx.slice(k,k+v.length);
       const rest=/** @type {Text} */(nd).splitText(k);rest.nodeValue=rest.nodeValue.slice(v.length);rest.parentNode.insertBefore(sp,rest);
-      sp.onclick=ev=>{ev.stopPropagation();const g=GLOS[+sp.dataset.g];toast('📖 '+g[0],g[1]);};break;}}}
+      sp.onclick=ev=>{ev.stopPropagation();const g=GLOS[+sp.dataset.g];toast('📖 '+g[0],g[1]);};break;}}};
 
 /* ---------- 8) ayuda ⓘ y Guía ---------- */
 (function(){const H=[
