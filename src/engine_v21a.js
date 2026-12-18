@@ -10,10 +10,10 @@
      barrer caja hacia ti y préstamo interno. */
 
 const BZ_ATT=5;              // empresas que puedes dirigir en persona sin perder atención
-function bzCanOpen(p,k,r){const T=BZ[BZK[k]];if(p.age<(k==='comida'?16:18))return 'Necesitas 18 años (16 para un puesto de comida).';if(p.prison)return 'Desde prisión no puedes abrir negocios.';
+var bzCanOpen=function(p,k,r){const T=BZ[BZK[k]];if(p.age<(k==='comida'?16:18))return 'Necesitas 18 años (16 para un puesto de comida).';if(p.prison)return 'Desde prisión no puedes abrir negocios.';
   if(T.ed&&!(p.edu&&(p.edu.degree||(p.edu.degrees||[]).length)))return 'Requiere estudios universitarios.';
   if(T.out==='met'&&!bzDep(r,'met'))return 'En esta provincia no hay yacimientos minerales. Busca una con ⛏️ en el mapa de recursos.';
-  if(T.out==='ene'&&!bzDep(r,'ene'))return 'En esta provincia no hay petróleo ni gas.';if(warBetween(G.regions[r].o,natOf(p).id))return 'No puedes invertir en un país con el que estás en guerra.';return null;}
+  if(T.out==='ene'&&!bzDep(r,'ene'))return 'En esta provincia no hay petróleo ni gas.';if(warBetween(G.regions[r].o,natOf(p).id))return 'No puedes invertir en un país con el que estás en guerra.';return null;};
 function bzSelf(p){return bzList(p).filter(b=>b.v14&&!grpOf(p,b)).length;}
 function grpOf(p,b){if(!b||b.g==null||!p.grp)return null;return p.grp.find(g=>g.id===b.g)||null;}
 function bzCosts(m){return m?(m.cogs+m.pay+m.rent+m.mkt):0;}
@@ -58,7 +58,7 @@ function bzmGen(p){const n=natOf(p);const rs=regionsOf(n.id).filter(r=>G.regions
   try{for(let i=0,tries=0;L.length<6&&tries<30;tries++){const r=i===0?p.r:pick(pool);const T=pick(BZ.filter(t=>!(t.out==='met'&&!bzDep(r,'met'))&&!(t.out==='ene'&&!bzDep(r,'ene'))));
       const o=bzmMake(p,T,r);if(o){L.push(o);i++;}}}finally{log=lg;}
   G.bzm={n:n.id,t:bzmNow(),L,k:(G.bzm&&G.bzm.k||0)+L.length};return G.bzm;}
-function bzmMake(p,T,r){const k=T.k;const U0=bzU(r);const rv=bzRv(T,r)*U0;const br=Math.min(T.mx,RI(1,4));const cap=T.K*rv*br,wc=rv*br*((1-T.gm)*1.5+T.L*2+T.rs)/12;
+var bzmMake=function(p,T,r){const k=T.k;const U0=bzU(r);const rv=bzRv(T,r)*U0;const br=Math.min(T.mx,RI(1,4));const cap=T.K*rv*br,wc=rv*br*((1-T.gm)*1.5+T.L*2+T.rs)/12;
   const res=T.out==='agr'?bzDep(r,'agr')||'corn':T.out?bzDep(r,T.out):null;const c=cultOf(G.regions[r].o||natOf(p).id);
   const b={v14:1,k,t:bzTi(k),n:`${T.n} ${rndSur(c)}`,r,br,st:T.st*br,pr:0,q:RI(-1,1),wg:0,mk:RI(1,4),py:0,rep:RI(30,80),cash:wc*R(.6,1.6),debt:cap*R(0,.5),assets:cap*R(.7,1),lc:0,comp:1,m:[],ya:[],lvl:0,_lv:0,luck:1,y:G.year-RI(2,25),last:0,res,
     dq:res&&DEP[r]&&DEP[r][res]?clamp(.9+Math.log10(1+DEP[r][res]*resVal(res)/1e8)*.12,.9,1.25):res?.8:1};
@@ -66,24 +66,24 @@ function bzmMake(p,T,r){const k=T.k;const U0=bzU(r);const rv=bzRv(T,r)*U0;const 
   for(let i=0;i<12;i++){bzMonth(dp,b);if(!dp.bzx.includes(b))return null;}
   b.py=50;b.m=b.m.slice(-12);const val=bzValue(b);if(!(val>U0*.3))return null;
   const urg=chance(.25),hd=chance(.3)?val*R(.1,.35):0;const ask=val*R(1.05,1.35)*(urg?.92:1);
-  return {id:(G.bzm&&G.bzm.k||0)+Math.floor(R(1,1e6)),b,ask,hd,inf:hd?R(1.1,1.3):1,urg,neg:0,aud:0};}
+  return {id:(G.bzm&&G.bzm.k||0)+Math.floor(R(1,1e6)),b,ask,hd,inf:hd?R(1.1,1.3):1,urg,neg:0,aud:0};};
 function bzmDecl(o){const L=o.b.m.slice(-12);const k=o.aud?1:o.inf;const rev=L.reduce((s,z)=>s+z.rev,0)*12/Math.max(1,L.length),net=L.reduce((s,z)=>s+z.net,0)*12/Math.max(1,L.length);
   return {rev:rev*k,net:net>0?net*k:net,debt:o.b.debt+(o.aud?o.hd:0),cash:o.b.cash};}
 function bzmAuditCost(p,o){return Math.max(.05*U(p),o.ask*.015);}
-function bzmAudit(p,id){const o=G.bzm&&G.bzm.L.find(x=>x.id===id);if(!o||o.aud)return '';const c=bzmAuditCost(p,o);if(p.dinero<c)return `Te faltan ${fmt(c-p.dinero)} para la auditoría.`;p.dinero-=c;o.aud=1;
+var bzmAudit=function(p,id){const o=G.bzm&&G.bzm.L.find(x=>x.id===id);if(!o||o.aud)return '';const c=bzmAuditCost(p,o);if(p.dinero<c)return `Te faltan ${fmt(c-p.dinero)} para la auditoría.`;p.dinero-=c;o.aud=1;
   return o.hd?`La auditoría de ${o.b.n} (${fmt(c)}) encuentra una deuda oculta de ${fmt(o.hd)} y resultados inflados: las ventas reales son ${Math.round((1/o.inf)*100)} % de lo que declaraba el vendedor.`
-    :`La auditoría de ${o.b.n} (${fmt(c)}) confirma las cifras del vendedor: no hay deudas ocultas.`;}
+    :`La auditoría de ${o.b.n} (${fmt(c)}) confirma las cifras del vendedor: no hay deudas ocultas.`;};
 const BZM_PCT=[[.8,25],[.9,55],[1,95]];
 function bzmChance(o,i){return clamp(BZM_PCT[i][1]+(o.urg?20:0)-15*o.neg,5,98);}
 function bzmPrice(o,i,loan){const pr=o.ask*BZM_PCT[i][0];return {pr,cash:loan?pr*.5:pr,debt:loan?pr*.5:0};}
-function bzmOffer(p,id,i,loan){const M=G.bzm;const o=M&&M.L.find(x=>x.id===id);if(!o)return {t:''};const P2=bzmPrice(o,i,loan);if(p.dinero<P2.cash)return {t:`Te faltan ${fmt(P2.cash-p.dinero)}.`};
+var bzmOffer=function(p,id,i,loan){const M=G.bzm;const o=M&&M.L.find(x=>x.id===id);if(!o)return {t:''};const P2=bzmPrice(o,i,loan);if(p.dinero<P2.cash)return {t:`Te faltan ${fmt(P2.cash-p.dinero)}.`};
   if(p.age<18)return {t:'Necesitas 18 años.'};const pc=bzmChance(o,i),roll=RI(1,100);
   if(roll>pc){o.neg++;if(o.neg>=2){M.L=M.L.filter(x=>x!==o);return {t:`El vendedor rechaza tu oferta por ${o.b.n} y la retira del mercado.`,roll,pc,ok:false};}
     return {t:`El vendedor rechaza ${fmt(P2.pr)} por ${o.b.n}. Puedes volver a intentarlo una vez más.`,roll,pc,ok:false};}
   p.dinero-=P2.cash;const b=o.b;b.debt+=P2.debt;b.y0=G.year;M.L=M.L.filter(x=>x!==o);
   if(!p.biz)p.biz=b;else (p.bzx=p.bzx||[]).push(b);let t=`Compras ${b.n} por ${fmt(P2.pr)}${P2.debt?` (pagas ${fmt(P2.cash)}; ${fmt(P2.debt)} de crédito quedan como deuda de la empresa)`:''}.`;
   if(!o.aud&&o.hd){b.debt+=o.hd;t+=` Al revisar los libros descubres una deuda oculta de ${fmt(o.hd)}: no hiciste auditoría.`;}
-  return {t,roll,pc,ok:true};}
+  return {t,roll,pc,ok:true};};
 
 /* ---------- control de empresas en bolsa (OPA) ---------- */
 const OPA_P=[[.2,45],[.3,70],[.4,90]];

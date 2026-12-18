@@ -1,5 +1,5 @@
 {
- "total": 214,
+ "total": 210,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -74,8 +74,6 @@
   "engine_v21b.js|bzBankrupt": 1,
   "engine_v21b.js|bzClose": 1,
   "engine_v21b.js|bzOpen": 1,
-  "engine_v21b.js|bzmOffer": 1,
-  "engine_v21b.js|bzmAudit": 1,
   "engine_v21c.js|interactions": 1,
   "engine_v23b.js|ntProv": 1,
   "engine_v23b.js|ntNat": 1,
@@ -89,11 +87,9 @@
   "engine_v23c.js|ntWater": 1,
   "engine_v23c.js|ntWaterN": 1,
   "engine_v23c.js|ntPjTick": 1,
-  "engine_v24a.js|bzCanOpen": 1,
   "engine_v24c.js|canBuild": 1,
   "engine_v24c.js|build": 1,
   "engine_v24c.js|ensureV14": 1,
-  "engine_v25a.js|bzmMake": 1,
   "engine_v25c.js|aeRoutes": 1,
   "engine_v25e.js|mrCounts": 1,
   "engine_v25e.js|mrEnsure": 1,
