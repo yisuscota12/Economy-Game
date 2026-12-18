@@ -30,7 +30,7 @@ var clockUI=function(){if(!P||!G)return;if(P.ft==null){ensureFt(P);syncActs(P);}
   const ab=$('ageBtn');if(P.alive)ab.textContent=(G&&G.clkRem&&G.clkRem.u===CFG.tu)?'▶ '+G.clkRem.n+' d':'+1 '+TUN[CFG.tu][1];ab.style.fontSize=CFG.tu==='s'||CFG.tu==='5'?'14px':'';
   document.body.classList.toggle('gmvida',gmode()==='vida');if(gmode()==='vida'&&VIEW.v==='pa'){VIEW.v='pj';try{renderView();}catch(e){}}
   tickerUI();};
-function advanceUnit(u){if(!P)return;if(!P.alive){showDeath();return;}if(typeof FF_ON!=='undefined'&&FF_ON)return;if(blockedTurn()){render();return;}
+var advanceUnit=function(u){if(!P)return;if(!P.alive){showDeath();return;}if(typeof FF_ON!=='undefined'&&FF_ON)return;if(blockedTurn()){render();return;}
   if(u==='5'){fastForward(5);return;}ensureClock();const mando=mandoActive();if(mando)ANIM.prev=snapPositions();const m=monthOfDay(G.day);
   let n=u==='d'?1:u==='s'?7:u==='m'?MCUM[m+1]-MCUM[m]:365; // v1.6d2: un mes o un año completo desde la fecha actual (antes saltaba al día 1 del mes o al 1 de enero)
   // si el avance anterior se pausó por una decisión, este toque completa lo que faltaba (la fecha conserva su secuencia)
@@ -39,7 +39,7 @@ function advanceUnit(u){if(!P)return;if(!P.alive){showDeath();return;}if(typeof 
   if((u==='m'||u==='a'||u==='s')&&res.done<n&&res.stop&&res.stop!=='muerte'&&P.alive){G.clkRem={u,n:n-res.done};setTimeout(()=>toast('⏸️ Pausa',(u==='a'?`El año se detuvo para una decisión. Faltan ${n-res.done} día(s): vuelve a tocar el botón para completarlo.`:u==='m'?`El mes se detuvo para una decisión. Faltan ${n-res.done} día(s): vuelve a tocar el botón para completarlo.`:`La semana se detuvo para una decisión. Faltan ${n-res.done} día(s): vuelve a tocar el botón para completarlo.`)),400);}
   if(res.months&&typeof MO!=='undefined')MO.rep=res.rep.filter(x=>x.big).slice(-4);if(MO&&MO.sel&&!armyById(MO.sel))MO.sel=null;
   save();if(G.year!==y0||P.event)sfx(P.event?'bad':'year');render();pulseConquests();if(res.months&&mando)animateMonth(res.rep.filter(x=>x.big));
-  if(res.stop==='aviso'){const x=res.rep.filter(x=>x.big&&STOP_RX.test(x.t)).pop();if(x)toast('⏸️ Pausa automática',x.t);}}
+  if(res.stop==='aviso'){const x=res.rep.filter(x=>x.big&&STOP_RX.test(x.t)).pop();if(x)toast('⏸️ Pausa automática',x.t);}};
 $('ageBtn').onclick=()=>advanceUnit(CFG.tu);
 {const _r=render;render=function(){_r();try{clockUI();}catch(e){}};}
 
@@ -52,17 +52,17 @@ function nwFilter(sc){const A=(G.nw||[]).slice().reverse();const me=natOf(P).id;
   if(sc==='int')return A.filter(x=>x.s==='int');if(sc==='nac')return A.filter(x=>x.s==='nac');
   if(sc==='reg')return A.filter(x=>x.s==='prov'&&(x.r===P.r||(RG[P.r]&&RG[P.r].adj.includes(x.r))));return A.filter(x=>x.s==='prov');}
 function nwImg(x){if(!P)return '';const yk=yoKey();if(IMG[yk]&&x.t.includes(fullName(P)))return `<img src="${IMG[yk]}" alt="">`;if(IMG.logo&&P.biz&&/negocio|empresa|sucursal/i.test(x.t)&&x.t.includes(P.surname))return `<img src="${IMG.logo}" alt="">`;return '';}
-function showNews(tab){if(!P||!G)return;const formal=VIEW.v==='pa';const tabs=formal?[['int','Internacional'],['nac','Nacional'],['prov','Provincias']]:[['reg','Regional'],['nac','Nacional'],['int','Internacional']];
+var showNews=function(tab){if(!P||!G)return;const formal=VIEW.v==='pa';const tabs=formal?[['int','Internacional'],['nac','Nacional'],['prov','Provincias']]:[['reg','Regional'],['nac','Nacional'],['int','Internacional']];
   tab=tab||tabs[0][0];const L=nwFilter(tab).slice(0,90);const pr=RG[P.r]?RG[P.r].nm:'';
   const head=formal?`<div class="nwh"><div style="font-size:26px">🌐</div><div class="mast">Agencia Internacional de Noticias<small>Boletín oficial · ${dateStr()}</small></div></div>`
     :`<div class="nwh"><div style="font-size:26px">📰</div><div class="mast">El Diario de ${pr}<small>Edición regional · ${dateStr()}</small></div></div>`;
   const body=L.length?L.map(x=>`<div class="nwi"><div class="cat" style="background:${nwColor(x)}"></div>${nwImg(x)}<div class="tx"><div class="dt"><span class="tg" style="color:${nwColor(x)}">${NWC[x.k][1]}</span>${nwDate(x)}${x.s==='prov'&&RG[x.r]?' · '+RG[x.r].nm:''}</div>${x.t}</div></div>`).join('')
     :`<div class="hint">Sin noticias en esta sección todavía. Avanza el reloj: la simulación genera las notas a partir de lo que ocurre.</div>`;
-  openSheet(`<div class="${formal?'formal':''}">${head}<div class="nwt">${tabs.map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div>${body}</div>`,b=>b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>showNews(x.dataset.t)));}
-function tickerUI(){let t=$('tick');if(!t){const vt=$('viewTabs');if(!vt)return;t=document.createElement('div');t.id='tick';vt.parentNode.insertBefore(t,vt.nextSibling);t.onclick=()=>showNews();}
+  openSheet(`<div class="${formal?'formal':''}">${head}<div class="nwt">${tabs.map(([k,n])=>`<button data-t="${k}" class="${k===tab?'on':''}">${n}</button>`).join('')}</div>${body}</div>`,b=>b.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>showNews(x.dataset.t)));};
+var tickerUI=function(){let t=$('tick');if(!t){const vt=$('viewTabs');if(!vt)return;t=document.createElement('div');t.id='tick';vt.parentNode.insertBefore(t,vt.nextSibling);t.onclick=()=>showNews();}
   const formal=VIEW.v==='pa';const L=(G.nw||[]).slice(-40).reverse().filter(x=>formal?x.s!=='prov'||RG[x.r]&&RG[x.r].n===natOf(P).id:true).slice(0,7);
   const k=L.map(x=>x.t).join('|')+formal;if(t._k===k)return;t._k=k;
-  t.innerHTML=`<div class="lb">${formal?'AGENCIA':'NOTICIAS'}</div><div class="rl">${L.length?L.map(x=>`<span><b style="color:${nwColor(x)}">●</b>${trCut(x.t,140)}</span>`).join(''):'<span>Toca para abrir el portal de noticias.</span>'}</div>`;}
+  t.innerHTML=`<div class="lb">${formal?'AGENCIA':'NOTICIAS'}</div><div class="rl">${L.length?L.map(x=>`<span><b style="color:${nwColor(x)}">●</b>${trCut(x.t,140)}</span>`).join(''):'<span>Toca para abrir el portal de noticias.</span>'}</div>`;};
 
 /* ----- imágenes propias (IndexedDB; reducidas a 256 px) ----- */
 const IMG={};const IMGDB={db:null};const FLAG0={};
