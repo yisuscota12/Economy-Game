@@ -464,7 +464,7 @@ function mortQ(p){
 const CAL=a=>a<15?1:a<30?0.8:a<75?0.62:a<85?0.72:0.9;
 
 /* ===== TURNO ===== */
-function ageUp(){
+var ageUp=function(){
   const p=P;if(!p||!p.alive||p.event)return;
   G.year++;p.age++;const li=p.log.length;G._news=[];log(`${p.age} años · ${G.year}`,'age');
   const real=isReal(),n=natOf(p);
@@ -527,7 +527,7 @@ function ageUp(){
   const e=pickEvent(p);if(e)setEvent(p,e);
   p._paper=makePaper(p,p.log.slice(li),G._news||[]);
   p.actions=p.prison?1:3;p.nat=2;p.dip=Math.min(6,(p.dip||0)+3);G.month=0;
-}
+};
 function parentQ(p,x){const d=N0[regOf(p).w0],sx=x.role==='Madre'?'F':'M';if(isReal())return 1-Math.exp(-d.mort[sx][AGE_IDX(x.age)]);
   const le=sx==='F'?d.lef:d.lem,a=x.age+(77-le);return a<40?0.0008:Math.min(.6,0.0008*Math.pow(1.095,a-40));}
 function die(cause){const p=P;p.alive=false;p.event=null;log(`Mueres ${cause} a los ${p.age} años.`,'bad');if(p.ruler)natOf(p).leader=rndName(natOf(p).id);}
