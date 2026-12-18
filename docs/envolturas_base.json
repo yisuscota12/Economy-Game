@@ -1,5 +1,5 @@
 {
- "total": 186,
+ "total": 180,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -94,8 +94,6 @@
   "ui_v16d.js|useAct": 1,
   "ui_v16d.js|clockInfo": 1,
   "ui_v16f_gx.js|showCB": 1,
-  "ui_v16f_gx.js|showFB": 1,
-  "ui_v16f_gx.js|ftWorldBody": 1,
   "ui_v17a.js|saveNow": 1,
   "ui_v17b.js|useAct": 1,
   "ui_v17b.js|clockInfo": 1,
@@ -106,10 +104,6 @@
   "ui_v17r.js|cbOfferHTML": 1,
   "ui_v17r.js|cbFighterCard": 1,
   "ui_v17r.js|showCB": 1,
-  "ui_v17s.js|ftTableHTML": 1,
-  "ui_v17s.js|showFTWorld": 1,
-  "ui_v17s.js|ftWorldBody": 1,
-  "ui_v17s.js|showFB": 1,
   "ui_v18a.js|useAct": 1,
   "ui_v18b.js|renderLog": 1,
   "ui_v18b.js|refreshMap": 1,

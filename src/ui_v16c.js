@@ -12,11 +12,11 @@
 const FBV={tab:'jug',wtab:'lig',lg:null};
 const crest=(cid,big)=>{const c=FTW()&&FTW().C[cid];if(!c)return '';return gxCrest(cid,big?46:17);}; /* v1.7q: escudo vectorial (ui_v16f_gx.js) */
 const ftUSD=v=>fmt(toInt(v,'USD'));
-function ftTableHTML(L,me){const T=ftTable(L);const n=T.length;const W=FTW();
+var ftTableHTML=function(L,me){const T=ftTable(L);const n=T.length;const W=FTW();
   return `<table class="ftt"><tr><th></th><th>${L.n}${L.f==='mx'&&L.tor?' · '+L.tor:''}</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>DG</th><th>Pts</th></tr>${T.map((c,i)=>{const t=L.tb[c]||[0,0,0,0,0,0,0];
     const z=L.f==='mx'?(i<8?'z1':''):L.t===1&&i<(L.c==='GBR'||L.c==='ESP'||L.c==='ITA'||L.c==='DEU'?4:L.c==='FRA'||L.c==='PRT'?3:L.c==='NLD'?2:L.c==='BRA'?6:L.c==='ARG'?5:0)?'z1':L.dn&&i>=n-3?'z3':L.up&&i<3?'z2':'';
     return `<tr class="${z}${c===me?' me':''}"><td>${i+1}</td><td>${crest(c)}${W.C[c].n}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[4]-t[5]>0?'+':''}${t[4]-t[5]}</td><td><b>${t[6]}</b></td></tr>`;}).join('')}</table>
-    <div class="hint" style="font-size:11px;margin-top:4px">${L.f==='mx'?'Verde: liguilla (los 8 primeros).':'Verde: copa continental'+(L.dn?' · Rojo: descenso':'')+(L.up?' · Azul: ascenso':'')+'.'}${L.ph==='off'?' Temporada terminada.':L.ph==='lig'?' En liguilla.':''}</div>`;}
+    <div class="hint" style="font-size:11px;margin-top:4px">${L.f==='mx'?'Verde: liguilla (los 8 primeros).':'Verde: copa continental'+(L.dn?' · Rojo: descenso':'')+(L.up?' · Azul: ascenso':'')+'.'}${L.ph==='off'?' Temporada terminada.':L.ph==='lig'?' En liguilla.':''}</div>`;};
 function ftGroupHTML(g,nat){const T=ftGT(g);return `<table class="ftt" style="margin-bottom:6px"><tr><th></th><th></th><th>PJ</th><th>DG</th><th>Pts</th></tr>${T.map((c,i)=>{const t=g.tb[c];return `<tr class="${i<2?'z1':''}${(nat&&P&&natOf(P).id===c)||(!nat&&fbOf(P)&&fbOf(P).cl===c)?' me':''}"><td>${i+1}</td><td>${nat?flag(c,11)+' '+ftNm(c):crest(c)+ftCN(c)}</td><td>${t[0]}</td><td>${t[4]-t[5]}</td><td><b>${t[6]}</b></td></tr>`;}).join('')}</table>`;}
 function ftCompHTML(K){let h=`<div class="sect" style="position:static">${K.n}${K.y?' '+K.y:''}</div>`;const nat=K.k==='nat';
   if(K.k==='cup'){h+=`<div class="hint">${K.done?`🏆 Campeón: ${crest(K.ch)}${ftCN(K.ch)}`:`Ronda ${K.r+1} · quedan ${K.t.length} clubes`}</div>`;if(K.res&&K.res.length)h+=`<div class="res">${K.res.slice(0,8).join('<br>')}</div>`;return h;}
@@ -33,10 +33,10 @@ function ftHistHTML(){const W=FTW(),H=W.hist;const lg=(lid,n)=>{const h=(H.lg[li
   h+=Object.entries(H.ct).map(([k,v])=>`<div class="hint"><b>${k}:</b> ${v.slice(-6).reverse().map(x=>`${x.y} ${ftNm(x.c)}`).join(' · ')}</div>`).join('');
   h+=`<div class="sect" style="position:static">Campeones de liga</div>`+Object.keys(W.L).filter(k=>W.L[k].t===1).map(k=>lg(k)).join('');return h;}
 // visor del fútbol mundial (para cualquier personaje)
-function showFTWorld(tab){const W=ftEnsure();if(!W){return;}if(tab)FBV.wtab=tab;const Ls=Object.values(W.L);if(!FBV.lg||!W.L[FBV.lg]){const me=P?natOf(P).id:null;const fb=fbOf(P);FBV.lg=fb&&fb.cl&&W.C[fb.cl].l?W.C[fb.cl].l:(Ls.find(L=>L.c===me&&L.t===1)||Ls[0]).i;}
+var showFTWorld=function(tab){const W=ftEnsure();if(!W){return;}if(tab)FBV.wtab=tab;const Ls=Object.values(W.L);if(!FBV.lg||!W.L[FBV.lg]){const me=P?natOf(P).id:null;const fb=fbOf(P);FBV.lg=fb&&fb.cl&&W.C[fb.cl].l?W.C[fb.cl].l:(Ls.find(L=>L.c===me&&L.t===1)||Ls[0]).i;}
   let h=`<h3>⚽ Fútbol mundial</h3><div class="ntabs">${[['lig','Ligas'],['cop','Copas'],['sel','Selecciones'],['his','Historial']].map(([k,n])=>`<button data-wt="${k}" class="${FBV.wtab===k?'on':''}">${n}</button>`).join('')}</div>`;h+=ftWorldBody(FBV.wtab);
-  openSheetRaw(h,b=>{b.querySelectorAll('[data-wt]').forEach(x=>x.onclick=()=>showFTWorld(x.dataset.wt));b.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{FBV.lg=x.dataset.lg;showFTWorld();});});}
-function ftWorldBody(t){const W=FTW();const fb=fbOf(P);let h='';
+  openSheetRaw(h,b=>{b.querySelectorAll('[data-wt]').forEach(x=>x.onclick=()=>showFTWorld(x.dataset.wt));b.querySelectorAll('[data-lg]').forEach(x=>x.onclick=()=>{FBV.lg=x.dataset.lg;showFTWorld();});});};
+var ftWorldBody=function(t){const W=FTW();const fb=fbOf(P);let h='';
   if(t==='lig'){h+=`<div class="chips" style="margin-bottom:8px">${Object.values(W.L).map(L=>`<button data-lg="${L.i}" class="${FBV.lg===L.i?'on':''}">${flag(L.c,11)} ${L.n}</button>`).join('')}</div>`;const L=W.L[FBV.lg];h+=ftTableHTML(L,fb&&fb.cl);
     const last=(L.last||[]).slice(-1)[0];if(last)h+=`<div class="sect" style="position:static">Última jornada</div><div class="res">${last.map(([a,b,x,y])=>`${crest(a)}${ftCN(a)} <b>${x}-${y}</b> ${ftCN(b)}${crest(b)}`).join('<br>')}</div>`;
     if(L.lig&&L.lig.res.length)h+=`<div class="sect" style="position:static">Liguilla</div><div class="res">${L.lig.res.map(r=>r.join('<br>')).join('<br><br>')}</div>`;
@@ -47,7 +47,7 @@ function ftWorldBody(t){const W=FTW();const fb=fbOf(P);let h='';
     K.sort((a,b)=>a[0]==='wc'?-1:1).forEach(([k,v])=>{h+=ftCompHTML(v);});
     const R=Object.keys(W.NT).filter(n=>G.nations[n]&&G.nations[n].alive!==false).sort((a,b)=>W.NT[b]-W.NT[a]);const myi=R.indexOf(me);
     h+=`<div class="sect" style="position:static">Ranking de selecciones (fuerza)</div><table class="ftt">${R.slice(0,15).map((n,i)=>`<tr class="${n===me?'me':''}"><td>${i+1}</td><td>${flag(n,11)} ${ftNm(n)}</td><td colspan="5" style="text-align:left;color:var(--mut)">${FT_CONF[ftConf(n)].split(' ')[0]}</td><td><b>${Math.round(W.NT[n])}</b></td></tr>`).join('')}${myi>=15?`<tr class="me"><td>${myi+1}</td><td>${flag(me,11)} ${ftNm(me)}</td><td colspan="5"></td><td><b>${Math.round(W.NT[me])}</b></td></tr>`:''}</table>`;}
-  else h+=ftHistHTML();return h;}
+  else h+=ftHistHTML();return h;};
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
   x.innerHTML=`<span><div class="t">⚽ Fútbol mundial</div><div class="s">Ligas, tablas, copas, Mundial, selecciones y campeones</div></span>`;x.onclick=()=>showFTWorld();if(first)b.insertBefore(x,first.nextSibling||null);else b.append(x);};})();
 
@@ -55,7 +55,7 @@ function ftWorldBody(t){const W=FTW();const fb=fbOf(P);let h='';
 {const _sf=showFame;showFame=function(){if(fbOf(P)){showFB();return;}_sf();};}
 function fbStars(pt){const n=pt>=88?5:pt>=80?4:pt>=72?3:pt>=64?2:1;return '★'.repeat(n)+'☆'.repeat(5-n);}
 function fbWindow(){const m=FTW().cm;return [5,6,7].includes(m)?'Ventana de verano abierta':m===0?'Ventana de invierno abierta':(m<5?'Próxima ventana: verano (junio)':'Próxima ventana: invierno (enero)');}
-function showFB(tab){const p=P,f=p.fc,fb=fbOf(p),W=ftEnsure();if(tab)FBV.tab=tab;const c=fb.cl&&W.C[fb.cl];const L=fbLeague(fb);const tier=fcTier(f),fama=fcFama(f);
+var showFB=function(tab){const p=P,f=p.fc,fb=fbOf(p),W=ftEnsure();if(tab)FBV.tab=tab;const c=fb.cl&&W.C[fb.cl];const L=fbLeague(fb);const tier=fcTier(f),fama=fcFama(f);
   const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;const days=t=>{const k=actCost(t);return (k===1?`⏳ ${k} día`:`⏳ ${k} días`);};const can=t=>!fcCanAct(p)&&!p.event&&canAfford(t);
   const it=(code,t,s,ok,lab,lock)=>`<button class="item" data-a="${code}" ${ok?'':'disabled'}><span><div class="t">${lab}</div><div class="s">${s}${!ok&&lock?` · 🔒 ${lock}`:''}</div></span></button>`;
   let h=`<div class="cbh">${face(p,52)}<div style="flex:1"><h3>⚽ Fútbol<span class="fch">${FTIT[tier]}</span></h3><small>${FT_POS[fb.pos][1]} · #${fb.num}${fb.cap?' · capitán':''}</small><small>${c?`${crest(fb.cl)}${c.n} · ${L?L.n:''}`:'Sin club'}${fb.loan?' (cedido)':''}</small><small>${FT_ROLE[fb.role]}${fb.call?' · 🇺🇳 convocado a la selección':''}</small></div><div class="ovr">${fb.ovr}<small>MEDIA</small></div></div>`;
@@ -99,7 +99,7 @@ function showFB(tab){const p=P,f=p.fc,fb=fbOf(p),W=ftEnsure();if(tab)FBV.tab=tab
     b.querySelectorAll('[data-rn]').forEach(x=>x.onclick=()=>{const r=fbRenew(P,x.dataset.rn==='1');log(r);toast('📝',r);save();showFB();});
     b.querySelectorAll('[data-of]').forEach(x=>x.onclick=()=>{const i=+x.dataset.i,a=x.dataset.of;if(a==='ok'){const r=fbAccept(P,i);log(r,'big');toast('✍️ Fichaje',r);save();render();FBV.tab='jug';showFB();}
       else if(a==='no'){fbOf(P).off.splice(i,1);save();showFB();}else{const r=fbNego(P,i,+x.dataset.q);if(r.roll!=null)fbDice(r);else{toast('🤝',r.t);showFB();}}});
-    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText('¿Retirarte del fútbol?',null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});}
+    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText('¿Retirarte del fútbol?',null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});};
 function fbDice(r){showModal(`<div class="dlg"><div class="dice" id="nD">🎲 --</div><div class="dres" id="nR" style="visibility:hidden;color:${r.roll<=r.pct?'#3ccf8e':'#ff5a5a'}">${r.roll<=r.pct?'Éxito':'Fallo'} · sacaste ${r.roll}, necesitabas ${r.pct} o menos</div><div class="txt">${r.t}</div><button class="btn gold" id="nOk" style="width:100%;padding:12px">Continuar</button></div>`,
   m=>{let k=0;const iv=setInterval(()=>{k++;m.querySelector('#nD').textContent='🎲 '+(k<10?RI(1,100):r.roll);if(k>=10){clearInterval(iv);m.querySelector('#nR').style.visibility='visible';}},70);m.querySelector('#nOk').onclick=()=>{clearInterval(iv);hideModal();save();showFB();};});sfx(r.roll<=r.pct?'good':'bad');}
 
