@@ -199,11 +199,11 @@ function v3LayLbl(){const t=document.querySelector('#mapWrap .mmodes .v3lt');if(
 /* ---------- 3) ficha flotante: minimizar y volver a abrir ---------- */
 function v3SxPrep(mc){if(!mc||$('v3sx'))return;const x=document.createElement('div');x.id='v3sx';x.setAttribute('role','button');x.tabIndex=0;x.setAttribute('data-noi18n','');
   mc.insertBefore(x,mc.firstChild);const tog=e=>{e.stopPropagation();v3H().classList.toggle('v3sm');v3SxLbl();};x.onclick=tog;x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);}};v3SxLbl();}
-function v3SxLbl(){const x=$('v3sx');if(!x)return;const min=v3H().classList.contains('v3sm');const cb=$('cmdBar');const cmd=!!(cb&&cb.style.display!=='none'&&cb.innerHTML);
+var v3SxLbl=function(){const x=$('v3sx');if(!x)return;const min=v3H().classList.contains('v3sm');const cb=$('cmdBar');const cmd=!!(cb&&cb.style.display!=='none'&&cb.innerHTML);
   const has=!!(G&&G.sel&&typeof RG!=='undefined'&&RG[G.sel]);x.hidden=!has&&!cmd;
   const k=min+'|'+(has?G.sel:'');if(x._k===k)return;x._k=k;
   if(min){x.innerHTML=`<span aria-hidden="true">📍</span><span>${has?v3E(RG[G.sel].nm):''}</span>`;x.setAttribute('aria-label',has?RG[G.sel].nm:'');x.setAttribute('aria-expanded','false');}
-  else{x.innerHTML='<span aria-hidden="true">✕</span>';x.setAttribute('aria-label','Cerrar');x.setAttribute('aria-expanded','true');}}
+  else{x.innerHTML='<span aria-hidden="true">✕</span>';x.setAttribute('aria-label','Cerrar');x.setAttribute('aria-expanded','true');}};
 // al tocar una provincia en el mapa la ficha vuelve a abrirse
 if(typeof onMapPick==='function'){const _p=onMapPick;onMapPick=function(){const r=_p.apply(this,arguments);try{if(V3.on){v3H().classList.remove('v3sm');v3SxLbl();}}catch(e){}return r;};}
 {const _rs=renderSel;renderSel=function(){const r=_rs.apply(this,arguments);try{const s=G&&G.sel||null;if(V3.sel!==undefined&&s!==V3.sel&&V3.on)v3H().classList.remove('v3sm');V3.sel=s;v3SxLbl();}catch(e){}return r;};}
