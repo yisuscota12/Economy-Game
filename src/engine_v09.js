@@ -17,11 +17,11 @@ function ensureProvAll(){if(G.pv9)return;for(const r in G.regions)ensureProv(G.r
 const coresOf=x=>x.cores||[x.w0];
 const isCore=(r,nid)=>coresOf(G.regions[r]).includes(nid);
 function addCore(r,nid){const x=G.regions[r];const c=coresOf(x).slice();if(!c.includes(nid))c.push(nid);x.cores=c;}
-function provBonus9(r,x){ensureProv(x);let b=(x.hap-50)/10000;const pc=x.gdp/Math.max(1,x.pop);if(x.dev>devFromPc(pc)+.3)b+=Math.min(.01,(x.dev-devFromPc(pc))*.004);if(!isCore(r,x.o))b-=.003;
+var provBonus9=function(r,x){ensureProv(x);let b=(x.hap-50)/10000;const pc=x.gdp/Math.max(1,x.pop);if(x.dev>devFromPc(pc)+.3)b+=Math.min(.01,(x.dev-devFromPc(pc))*.004);if(!isCore(r,x.o))b-=.003;
   // freno de convergencia: las provincias ya muy ricas crecen menos (evita economías desbocadas por edificios)
-  const lim=typeof FPC==='function'?FPC()*1.3:50000;if(pc>lim)b-=Math.log2(pc/lim)*.03;return b;}
+  const lim=typeof FPC==='function'?FPC()*1.3:50000;if(pc>lim)b-=Math.log2(pc/lim)*.03;return b;};
 function provPop9(x){ensureProv(x);let g=.25*((x.b&&x.b.granja)||0)+(x.gwu&&x.gwu>=G.year?.3:0)+(x.hap-50)/50*.1;return 1+g/100;}
-function provYear(){const me=P&&P.alive?natOf(P).id:null;const NB={};
+var provYear=function(){const me=P&&P.alive?natOf(P).id:null;const NB={};
   for(const id in G.nations){const n=G.nations[id];if(!n.alive)continue;NB[id]=50+IDEO[ideoOf(n)].hap+(n.stab-50)/3+(playerRules(id)?(n.budHap||0):0)-(warsOf(id).length?5:0)+(n.taxL===1?-6:n.taxL===-1?5:0);}
   for(const r in G.regions){const x=G.regions[r];const n=G.nations[x.o];if(!n||!n.alive)continue;ensureProv(x);const core=isCore(r,x.o);const bb=x.b;
     if(NB[x.o]==null){const m=G.nations[x.o];NB[x.o]=50+IDEO[ideoOf(m)].hap+(m.stab-50)/3;}
@@ -29,7 +29,7 @@ function provYear(){const me=P&&P.alive?natOf(P).id:null;const NB={};
     x.hap=clamp(x.hap+(t-x.hap)*.3+R(-2,2),0,100);if(x.hb)x.hb=Math.max(0,x.hb-5);
     x.dev=clamp(x.dev+(bb?.05*(bb.biblio||0)+.04*(bb.taller||0):0)+Math.max(0,devFromPc(x.gdp/Math.max(1,x.pop))-x.dev)*.04,.3,10);
     if(!core&&x.hap>65&&x.cq!=null&&G.year-x.cq>=20&&chance(.05))addCore(r,x.o);
-    if(x.hap<20&&chance(.03)){if(!core&&G.nations[x.w0]&&!G.nations[x.w0].alive&&!(G.occ&&G.occ[r]))revolt(r);else{n.stab=clamp(n.stab-1.5,0,100);x.gdp*=.97;if(x.o===me)pushNews(`Disturbios en ${RG[r].nm}: la felicidad está en ${Math.round(x.hap)}.`,'bad');}}}}
+    if(x.hap<20&&chance(.03)){if(!core&&G.nations[x.w0]&&!G.nations[x.w0].alive&&!(G.occ&&G.occ[r]))revolt(r);else{n.stab=clamp(n.stab-1.5,0,100);x.gdp*=.97;if(x.o===me)pushNews(`Disturbios en ${RG[r].nm}: la felicidad está en ${Math.round(x.hap)}.`,'bad');}}}};
 function revolt(r){const x=G.regions[r],own=G.nations[x.o],old=G.nations[x.w0];if(!old||old.alive)return;
   const rs=Object.keys(G.regions).filter(k=>G.regions[k].o===x.o&&G.regions[k].w0===x.w0&&(k===r||(G.regions[k].hap<40&&chance(.6))));
   old.alive=true;old.leader=rndName(x.w0);old.gov='democracia';old.ideo='rep';old.stab=40;old.allies=[];old.army=Math.max(1.5,armyIdx(N0[x.w0].milx)*.3);old.nextElec=G.year+old.term;
@@ -104,8 +104,8 @@ function budgetYear(n){ensureBud(n);ensureEco(n);const I=treasuryIncome(n),b=n.b
 
 /* ----- economía: crecimiento con ideología e inversión; ingresos con núcleos ----- */
 var ecoBonus=function(n){ensureEco(n);let b=.25*n.tech.c+TAXL[n.taxL].g+tradeBonus(n.id)-embargoHit(n.id)+IDEO[ideoOf(n)].g;if(n.debtR>1.2)b-=(n.debtR-1.2)*.6;if(playerRules(n.id)&&n.budInv)b+=Math.min(.8,n.budInv);return b;};
-function treasuryIncome(n){ensureEco(n);let nc=0;regionsOf(n.id).forEach(r=>{if(!isCore(r,n.id))nc+=G.regions[r].gdp;});const eff=1-.5*nc/Math.max(1,n.gdp);
-  return n.gdp*.006*(isReal()?clamp(N0[n.id].tax/15,.5,1.6):1)*TAXL[n.taxL].k*IDEO[ideoOf(n)].tax*eff;}
+var treasuryIncome=function(n){ensureEco(n);let nc=0;regionsOf(n.id).forEach(r=>{if(!isCore(r,n.id))nc+=G.regions[r].gdp;});const eff=1-.5*nc/Math.max(1,n.gdp);
+  return n.gdp*.006*(isReal()?clamp(N0[n.id].tax/15,.5,1.6):1)*TAXL[n.taxL].k*IDEO[ideoOf(n)].tax*eff;};
 
 /* ----- puntos de movimiento por turno (mes de guerra) ----- */
 const mptMax=nid=>clamp(6+Math.floor(regionsOf(nid).length/10),6,30);
