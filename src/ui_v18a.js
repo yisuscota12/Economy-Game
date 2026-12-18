@@ -20,9 +20,9 @@ const AUTO={on:false,t:null,last:0};
 const AUTO_SP={1:[1000,1],2:[500,1],5:[400,2]};
 const autoSp=()=>AUTO_SP[CFG.asp]?CFG.asp:1;
 function autoStop(){AUTO.on=false;if(AUTO.t){clearTimeout(AUTO.t);AUTO.t=null;}autoUI();}
-function autoStart(){if(!P||!P.alive||(typeof FF_ON!=='undefined'&&FF_ON))return;if(blockedTurn()){render();return;}AUTO.on=true;if(G)G.clkRem=null;autoUI();AUTO.t=setTimeout(autoTick,250);}
+var autoStart=function(){if(!P||!P.alive||(typeof FF_ON!=='undefined'&&FF_ON))return;if(blockedTurn()){render();return;}AUTO.on=true;if(G)G.clkRem=null;autoUI();AUTO.t=setTimeout(autoTick,250);};
 function autoToggle(){if(AUTO.on)autoStop();else{autoStart();if(AUTO.on){const s=autoSp();toast('▶️ Avance automático',(s===1?'Velocidad ×1: un día por segundo.':s===2?'Velocidad ×2: dos días por segundo.':'Velocidad ×5: cinco días por segundo.')+' Se pausa solo ante diálogos, eventos y decisiones.');}}}
-function autoTick(){AUTO.t=null;if(!AUTO.on)return;
+var autoTick=function(){AUTO.t=null;if(!AUTO.on)return;
   if(!P||!P.alive||document.hidden||modalOn()||(typeof FF_ON!=='undefined'&&FF_ON)){autoStop();if(P&&!P.alive)render();return;}
   if(blockedTurn()){autoStop();render();return;}
   const [ms,n]=AUTO_SP[autoSp()];const t0=performance.now();let res;
@@ -34,8 +34,8 @@ function autoTick(){AUTO.t=null;if(!AUTO.on)return;
   }catch(e){console.error(e);autoStop();return;}
   if(res.stop||P.event||P.dlg||!P.alive){autoStop();if(res.stop==='aviso'){const x=res.rep.filter(x=>x.big&&STOP_RX.test(x.t)).pop();if(x)toast('⏸️ Pausa automática',x.t);}save();return;}
   // si el pulso tardó (cierre de mes en una laptop lenta), el siguiente espera lo que falte para no saturar
-  AUTO.t=setTimeout(autoTick,Math.max(60,ms-(performance.now()-t0)));}
-function autoUI(){const b=$('apB'),s=$('apS');if(!b)return;b.textContent=AUTO.on?'⏸':'▶';b.classList.toggle('run',AUTO.on);s.textContent='×'+autoSp();const c=$('clk');if(c)c.classList.toggle('auto',AUTO.on);}
+  AUTO.t=setTimeout(autoTick,Math.max(60,ms-(performance.now()-t0)));};
+var autoUI=function(){const b=$('apB'),s=$('apS');if(!b)return;b.textContent=AUTO.on?'⏸':'▶';b.classList.toggle('run',AUTO.on);s.textContent='×'+autoSp();const c=$('clk');if(c)c.classList.toggle('auto',AUTO.on);};
 (function(){const st=document.createElement('style');st.textContent=`
 #clk .cirow{display:flex;align-items:center;gap:6px;max-width:100%}
 #clk .ap{display:flex;gap:3px;flex:0 0 auto}
