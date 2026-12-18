@@ -2,8 +2,8 @@
 const VIEW={v:CFG.view||'pj',tab:CFG.vtab||'res',want:null,force:false,sub:null,sort:'pop'};
 const sheetIsOpen=()=>$('sheet').classList.contains('on');
 // las hojas pueden dibujarse dentro de la pestaña activa de la Vista País
-function openSheet(h,bind){const k=VIEW.want;VIEW.want=null;const inl=k&&VIEW.v==='pa'&&VIEW.tab===k&&(VIEW.force||!sheetIsOpen());
-  if(inl){const b=$('natBody');VIEW.force=false;b.innerHTML=h;if(bind)bind(b);}else openSheetRaw(h,bind);}
+var openSheet=function(h,bind){const k=VIEW.want;VIEW.want=null;const inl=k&&VIEW.v==='pa'&&VIEW.tab===k&&(VIEW.force||!sheetIsOpen());
+  if(inl){const b=$('natBody');VIEW.force=false;b.innerHTML=h;if(bind)bind(b);}else openSheetRaw(h,bind);};
 function showArmies(){VIEW.want='arm';showArmiesV();}
 function showDiplomacy(){VIEW.want='dip';VIEW.sub=null;showDiplomacyV();}
 function showNationDip(t){const inl=VIEW.v==='pa'&&VIEW.tab==='dip'&&(VIEW.force||!sheetIsOpen());VIEW.want='dip';showNationDipV(t);
