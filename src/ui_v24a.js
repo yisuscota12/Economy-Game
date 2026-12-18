@@ -53,7 +53,7 @@ function lgBizD(i){const B=$('sheetIn');const b=bzList(P)[i];if(!B||!b||!b.v14||
 
 /* ---------- 🚚 Logística ---------- */
 const LGV={tab:'red'};
-function showLogi(tab){if(!P||!G)return;lgEnsure();lgFlows();if(tab)LGV.tab=tab;const T=LGV.tab;const n=natOf(P);const o=lgNat(n.id);
+var showLogi=function(tab){if(!P||!G)return;lgEnsure();lgFlows();if(tab)LGV.tab=tab;const T=LGV.tab;const n=natOf(P);const o=lgNat(n.id);
   let h=`<h3>🚚 Logística</h3><div class="ntabs">${[['red','Red de tu país'],['emp','Transportistas'],['ag','Agencia de transporte']].map(([k,t])=>`<button data-lgt="${k}" class="${T===k?'on':''}">${t}</button>`).join('')}</div>`;
   if(T==='ag'){h+=agHTML();}else if(T==='red'){const F=(LGC.byN[n.id]||[]).slice().sort((a,b)=>b.v-a.v);const imp=F.filter(f=>f.nb===n.id&&!f.dom),exp=F.filter(f=>f.na===n.id&&!f.dom),dom=F.filter(f=>f.dom);
     h+=`<div class="sect">${flag(n.id,14)} <span>${n.name}</span></div>`+v19Tiles([['Eficiencia de la red',o.n?o.sc+'/100':'—',o.n?'50 = normal':'sin importaciones en la red',o.n?shCol(o.sc):''],
@@ -78,7 +78,7 @@ function showLogi(tab){if(!P||!G)return;lgEnsure();lgFlows();if(tab)LGV.tab=tab;
   openSheetRaw(h,B=>{B.querySelectorAll('[data-lgt]').forEach(x=>x.onclick=()=>showLogi(x.dataset.lgt));
     B.querySelectorAll('[data-lgb]').forEach(x=>x.onclick=()=>showBizD(+x.dataset.lgb));B.querySelectorAll('[data-lgs]').forEach(x=>x.onclick=()=>showStock(x.dataset.lgs));
     B.querySelectorAll('[data-lgr]').forEach(x=>x.onclick=()=>{const f=lgFlowById(x.dataset.lgr);if(!f)return;closeSheet();lgFocus(f);});
-    try{v21bLrn('Logística','Flete');}catch(e){}});}
+    try{v21bLrn('Logística','Flete');}catch(e){}});};
 function lgFocus(f){const p=RG[f.a].c,q=RG[f.b].c;let dx=q[0]-p[0];if(Math.abs(dx)>MW/2)dx-=Math.sign(dx)*MW;const w=clamp(Math.max(Math.abs(dx),Math.abs(q[1]-p[1])*1.6)*1.5,260,MW);
   if(!lgOn()){CFG.lgv=1;saveCfg();lgBtn();}const cx=p[0]+dx/2,cy=(p[1]+q[1])/2;try{const h=w*wrap().clientHeight/Math.max(1,wrap().clientWidth);tweenVB(cx-w/2,cy-h/2,w);}catch(e){}LGD.hi=f.id;LGD.hiT=performance.now();lgKick();}
 
@@ -98,7 +98,7 @@ function lgStock(id){const B=$('sheetIn');if(!B||B.querySelector('#lgst'))return
 const LGD={cv:null,raf:0,last:0,P:{},F:null,sea:null,seaTry:0,q:[],qt:0,hi:null,hiT:0};
 function lgOn(){try{return CFG.lgv!==0;}catch(e){return true;}}
 function lgCv(){if(LGD.cv&&LGD.cv.isConnected)return LGD.cv;const w=$('mapWrap');if(!w)return null;const c=document.createElement('canvas');c.id='lgc';const ov=$('mapOv');if(ov&&ov.parentNode===w)w.insertBefore(c,ov);else w.appendChild(c);LGD.cv=c;return c;}
-function lgBtn(){const b=document.querySelector('.mmodes button.lgt');if(!b)return;const on=lgOn();b.classList.toggle('lgon',on);b.setAttribute('aria-pressed',on?'true':'false');/** @type {HTMLElement} */(b).title=on?'Envíos (tocar para ocultar)':'Envíos (tocar para mostrar)';}
+var lgBtn=function(){const b=document.querySelector('.mmodes button.lgt');if(!b)return;const on=lgOn();b.classList.toggle('lgon',on);b.setAttribute('aria-pressed',on?'true':'false');/** @type {HTMLElement} */(b).title=on?'Envíos (tocar para ocultar)':'Envíos (tocar para mostrar)';};
 (function(){const mm=document.querySelector('.mmodes');if(!mm||mm.querySelector('.lgt'))return;const x=document.createElement('button');x.className='lgt';x.textContent='🚢';
   x.onclick=e=>{e.stopPropagation();CFG.lgv=lgOn()?0:1;saveCfg();lgBtn();lgKick();};const lt=mm.querySelector('.v3lt');if(lt&&lt.parentNode)lt.parentNode.insertBefore(x,lt);else mm.appendChild(x);lgBtn();})();
 // rejilla de agua (4 px) sacada del mapa de identificadores + canales y estrechos abiertos a mano
@@ -139,7 +139,7 @@ function lgPick(max){if(!G||!G.lg)return [];const F=lgFlows();if(LGD.F!==F){LGD.
   const L=[];for(const f of F){const pr=(pm[f.id]?3e14:0)+(me&&(f.na===me||f.nb===me)?1e13:0)+(f.id===LGD.hi?1e15:0)+f.v;L.push([pr,f]);}L.sort((a,b)=>b[0]-a[0]);
   const out=[];let dots=0;let budget=1;for(const [,f] of L){if(dots>=max)break;if(f.m==='mar'&&(!LGD.P[f.id]||LGD.P[f.id].fb)&&lgSeaReady()){if(budget<=0){LGD.q.push(1);continue;}budget--;}const o=lgPathOf(f);if(!lgVisible(o))continue;
     const n=f.v>5e10?3:f.v>1e10?2:1;out.push([f,o,n]);dots+=n;}return out;}
-function lgDraw(now,still){const c=lgCv();if(!c)return;const w=$('mapWrap');const dpr=mapDpr();const cw=Math.round(w.clientWidth*dpr),ch=Math.round(w.clientHeight*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}
+var lgDraw=function(now,still){const c=lgCv();if(!c)return;const w=$('mapWrap');const dpr=mapDpr();const cw=Math.round(w.clientWidth*dpr),ch=Math.round(w.clientHeight*dpr);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;}
   const x=c.getContext('2d');x.clearRect(0,0,cw,ch);if(!lgOn()||!G||!G.lg||!mapReady)return;LGD.q=[];
   const lite=mapMode!=='gl';const L=lgPick(lite?20:80);const k=cw/vb.w;const DL={};(G.lg.dl||[]).forEach(([id,e])=>DL[id]=e);
   const sx=X=>(X-vb.x)*k,sy=Y=>(Y-vb.y)*k;x.lineCap='round';x.lineJoin='round';
@@ -153,7 +153,7 @@ function lgDraw(now,still){const c=lgCv();if(!c)return;const w=$('mapWrap');cons
       let X2=X;if(X<-10||X>cw+10){const a=sx(lgMod(p[0])-MW),b=sx(lgMod(p[0])+MW);X2=a>=-10&&a<=cw+10?a:b;}if(X2<-10||X2>cw+10||Y<-10||Y>ch+10)continue;
       x.beginPath();x.arc(X2,Y,r,0,6.2832);x.fillStyle=c2;x.fill();x.lineWidth=Math.max(1,dpr*.8);x.strokeStyle=e===1?'#f08a4b':'rgba(8,12,18,.85)';x.stroke();}
     if(e===2){const p=lgAt(o,.5);const X=sx(lgMod(p[0])),Y=sy(p[1]);if(X>=0&&X<=cw&&Y>=0&&Y<=ch){x.strokeStyle='#e74c3c';x.lineWidth=1.6*dpr;const s=r*1.2;x.beginPath();x.moveTo(X-s,Y-s);x.lineTo(X+s,Y+s);x.moveTo(X+s,Y-s);x.lineTo(X-s,Y+s);x.stroke();}}}
-  if(LGD.hi&&now-LGD.hiT>9000)LGD.hi=null;}
+  if(LGD.hi&&now-LGD.hiT>9000)LGD.hi=null;};
 function lgActive(){if(!lgOn()||!mapReady||!G||document.hidden)return false;const w=$('mapWrap');return !!(w&&w.clientWidth>0&&w.offsetParent!==null);}
 function lgLoop(now){LGD.raf=0;if(!lgActive()){const c=LGD.cv;if(c&&!lgOn()){c.getContext('2d').clearRect(0,0,c.width,c.height);}return;}
   if(mapMode==='gl'){if(now-LGD.last>=45){LGD.last=now;lgDraw(now,false);}LGD.raf=requestAnimationFrame(lgLoop);}
