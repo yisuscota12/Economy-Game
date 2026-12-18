@@ -102,22 +102,22 @@ const NT_PJ={
 const NT_PJK=Object.keys(NT_PJ);
 const ntPjOf=(rid,k)=>(G.np&&G.np[rid]&&G.np[rid][k])||null;
 const ntPjLv=(rid,k)=>{const e=ntPjOf(rid,k);return e?e.l:0;};
-function ntPjCost(rid,k){const x=G.regions[rid];return x?x.gdp*NT_PJ[k].c*(1+ntPjLv(rid,k)*.6):0;}
+var ntPjCost=function(rid,k){const x=G.regions[rid];return x?x.gdp*NT_PJ[k].c*(1+ntPjLv(rid,k)*.6):0;};
 // ¿se puede construir? (sin contar el dinero)
-function ntPjCan(rid,k){const J=NT_PJ[k],x=G.regions[rid];if(!x)return {ok:false,why:'Provincia desconocida.'};const e=ntPjOf(rid,k);const b=ntBase(rid);
+var ntPjCan=function(rid,k){const J=NT_PJ[k],x=G.regions[rid];if(!x)return {ok:false,why:'Provincia desconocida.'};const e=ntPjOf(rid,k);const b=ntBase(rid);
   if(e&&e.q)return {ok:false,why:'Ya está en construcción.'};if((e?e.l:0)>=J.max)return {ok:false,why:'Ya está al máximo.'};
   if(J.req==='co'&&!RG[rid].co)return {ok:false,why:'Solo en provincias con costa.'};
   if(J.req==='ar'&&b.ar<1)return {ok:false,why:'No hay tierra que se pueda cultivar.'};
   if(J.req==='riv'&&!b.riv&&TRN(rid)[0]<1)return {ok:false,why:'Necesita un río grande o un valle entre cerros.'};
   if(G.occ&&G.occ[rid])return {ok:false,why:'La provincia está ocupada.'};
-  return {ok:true};}
+  return {ok:true};};
 function ntPjStart(rid,k,by,usd){G.np=G.np||{};const R=G.np[rid]||(G.np[rid]={});const e=R[k]||(R[k]={l:0,q:0});e.q=ntMonthKey()+NT_PJ[k].m;e.b=by;if(usd)e.u=Math.round((e.u||0)+usd);return e;}
 const ntPjLeft=(rid,k)=>{const e=ntPjOf(rid,k);return e&&e.q?Math.max(0,e.q-ntMonthKey()):0;};
 // termina los proyectos cuyo plazo ya se cumplió (cada mes y al cerrar el año; en avance rápido el mes avanza 12 por año)
-function ntPjTick(){if(!G.np)return 0;const now=ntMonthKey();const me=P&&P.alive?natOf(P).id:null;let c=0;
+var ntPjTick=function(){if(!G.np)return 0;const now=ntMonthKey();const me=P&&P.alive?natOf(P).id:null;let c=0;
   for(const r in G.np){const R=G.np[r];for(const k in R){const e=R[k];if(!e.q||e.q>now)continue;e.q=0;e.l++;c++;
     const x=G.regions[r];if(me&&x&&x.o===me&&RG[r])pushNews(`🏗️ Termina ${NT_PJ[k].n.toLowerCase()} en ${RG[r].nm}${NT_PJ[k].max>1?' (nivel '+e.l+')':''}: ${NT_PJ[k].ty==='agua'?'más agua dulce':'más alimentos'} para la provincia.`,'good');}}
-  if(c)NTC.g=null;return c;}
+  if(c)NTC.g=null;return c;};
 /* efecto de los proyectos terminados en una provincia (se aplica a ntProv: agua, tierra, alimentos y ecosistema) */
 function ntPjFx(rid,o){const R=G.np&&G.np[rid];if(!R)return null;const L=k=>(R[k]&&R[k].l)||0;const ds=L('desal'),ri=L('riego'),iv=L('inver'),pr=L('presa');
   if(!(ds||ri||iv||pr))return null;const b=o.b,W0=b.Wr+b.Wv;
@@ -140,9 +140,9 @@ function ntPjFx(rid,o){const R=G.np&&G.np[rid];if(!R)return null;const L=k=>(R[k
   if(Math.abs(d)>=.5){M.L.push(['proy',d]);M.v=Math.round(clamp(M.v+d,2,98));}}}catch(e){}return M;};}
 /* ---------- quién construye ---------- */
 // el jugador: si gobierna, con el tesoro nacional (US$); si no, con su dinero como inversión privada (la presa solo la hace el gobierno)
-function ntPjPay(rid,k){const x=G.regions[rid];const n=G.nations[x.o];const me=natOf(P);if(x.o!==me.id)return {ok:false,why:'Solo en provincias de tu país.'};
+var ntPjPay=function(rid,k){const x=G.regions[rid];const n=G.nations[x.o];const me=natOf(P);if(x.o!==me.id)return {ok:false,why:'Solo en provincias de tu país.'};
   const usd=ntPjCost(rid,k);if(playerRules(me.id))return {by:'g',usd,ok:(n.treas||0)>=usd,why:'No alcanza el tesoro nacional.'};
-  if(NT_PJ[k].gov)return {ok:false,why:'Solo el gobierno puede construir una presa.'};const loc=toInt(usd,'USD');return {by:'p',usd,loc,ok:P.dinero>=loc,why:'No te alcanza el dinero.'};}
+  if(NT_PJ[k].gov)return {ok:false,why:'Solo el gobierno puede construir una presa.'};const loc=toInt(usd,'USD');return {by:'p',usd,loc,ok:P.dinero>=loc,why:'No te alcanza el dinero.'};};
 function ntPjBuild(rid,k){const c=ntPjCan(rid,k);if(!c.ok)return c.why;const p=ntPjPay(rid,k);if(!p.ok)return p.why;const J=NT_PJ[k];
   if(p.by==='g'){const n=natOf(P);n.treas-=p.usd;P.built=(P.built||0)+1;}else{P.dinero-=p.loc;P.npj=P.npj||[];P.npj.push({r:rid,k,u:Math.round(p.usd),y:G.year});P.s.influencia=clamp((P.s.influencia||0)+1,0,100);}
   ntPjStart(rid,k,p.by,p.usd);return `Empieza la obra: ${J.n.toLowerCase()} en ${RG[rid].nm}. Tarda ${J.m} meses${p.by==='p'?'; es tu inversión privada y te dejará cerca del '+Math.round(J.r*100)+' % al año cuando funcione':''}.`;}
