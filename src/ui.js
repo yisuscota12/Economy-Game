@@ -164,7 +164,7 @@ function showDeath(){const h=heir(P);const best=P.ruler?'gobernante':careerTitle
    if(h)m.querySelector('#dH').onclick=()=>{continueAsHeir();save();render();};
    const dl=m.querySelector('#dL');if(dl)dl.onclick=()=>{continueAsLeader();hideModal();save();render();};
    m.querySelector('#dN').onclick=()=>showStart(false,true);m.querySelector('#dW').onclick=()=>showStart(true);});}
-function showStart(fresh,keepWorld){
+var showStart=function(fresh,keepWorld){
   const world=keepWorld&&G?G:null;
   const nats=Object.values(world?world.nations:N0).map(x=>world?x:{id:Object.keys(N0).find(k=>N0[k]===x),name:x.nm,alive:true}).filter(x=>x.alive).sort((a,b)=>a.name.localeCompare(b.name,'es'));
   const opts=nats.map(c=>`<option value="${c.id}" ${c.id==='MEX'?'selected':''}>${c.name}</option>`).join('');
@@ -201,7 +201,7 @@ function showStart(fresh,keepWorld){
      G.sel=r;centerOn(r,1100);lastR=r;const n=natOf(P);if(G.mode&&!G.ach)G.ach={};
      if(gm!=='lider')log(P.age?`Tienes 18 años y vives en ${RG[r].nm}, ${n.name}. Es ${G.year}. Modo ${MODES[G.mode]}.`:`Naces en ${RG[r].nm}, ${n.name}, en ${G.year}. Tus padres: ${P.parents.map(x=>x.name).join(' y ')}. Modo ${MODES[G.mode]}.`,'big');
      log(`${n.name}: ${fmtPop(n.pop)} habitantes, PIB por persona ${fmtN(gdppc(n))}, salario medio ${fmt(U(P))} al año.`,'news');
-     save();hideModal();render();};});}
+     save();hideModal();render();};});};
 
 $('ageBtn').onclick=()=>advanceTurn();
 $('ffBtn').onclick=()=>fastForward(5);
