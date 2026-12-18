@@ -14,7 +14,7 @@ function jbChart(h,pr0){if(!h||h.length<2)return '<div class="hint">La gráfica 
   const pl=a=>a.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--well);border-radius:8px"><polyline fill="none" stroke="#f2c14e" stroke-width="2" points="${pl(nom)}"/><polyline fill="none" stroke="#5aa9ff" stroke-width="2" stroke-dasharray="4 3" points="${pl(rea)}"/></svg>
     <div class="jbp"><span>🟡 Sueldo (nominal) · 🔵 Sueldo real (descontando la inflación)</span></div><div class="jbp"><span>${h[0].y}</span><b>${h[h.length-1].y}</b></div>`;}
-function showJob(tab){const p=P;if(!p||!p.job){toast('💼','No tienes un empleo común. Busca uno en Carrera → Empleos.');return;}const w=jbEnsure(p);if(!w)return;if(tab)JBV.tab=tab;
+var showJob=function(tab){const p=P;if(!p||!p.job){toast('💼','No tienes un empleo común. Busca uno en Carrera → Empleos.');return;}const w=jbEnsure(p);if(!w)return;if(tab)JBV.tab=tab;
   const F=jbOfi(p),L=jbLey(p),b=jbBoss(p),tg=jbTarget(p);const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;
   const days=t=>{const k=actCost(t);return k?(k===1?`⏳ ${k} día`:`⏳ ${k} días`):'';};const can=t=>!p.event&&canAfford(t);
   const it=(code,t,s,ok,lab,lock)=>`<button class="item" data-a="${code}" ${ok?'':'disabled'}><span><div class="t">${lab}</div><div class="s">${t&&days(t)?days(t)+' · ':''}${s}${!ok&&lock?` · 🔒 ${lock}`:''}</div></span></button>`;
@@ -48,7 +48,7 @@ function showJob(tab){const p=P;if(!p||!p.job){toast('💼','No tienes un empleo
     const A={ap:['💼 Postularte',()=>jbApply(p)],ra:['💼 Pedir aumento',()=>jbRaise(p)],va:['💼 Vacaciones',()=>jbVac(p)],ce:['💼 Certificación',()=>jbCert(p)],un:['💼 Sindicato',()=>jbJoin(p)],bu:['💼 Buscar empleo',()=>{JB_NOTE=null;return jbSearch(p);}],
       oa:['💼 Oferta',()=>jbOfferAccept(p)],on:['💼 Oferta',()=>jbOfferUse(p)],or:['💼 Oferta',()=>{w.off=null;const m='Rechazas la oferta.';log(m);return m;}]};
     B.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=A[x.dataset.a];if(!a)return;useAct(()=>{a[1]();save&&save();return null;},a[0]);showJob();});
-    B.querySelectorAll('[data-mx]').forEach(x=>x.onclick=()=>{useAct(()=>{jbMix(p,+x.dataset.mx);return null;},'💼 Convivir');showJob();});});}
+    B.querySelectorAll('[data-mx]').forEach(x=>x.onclick=()=>{useAct(()=>{jbMix(p,+x.dataset.mx);return null;},'💼 Convivir');showJob();});});};
 {const _co=careerOptions;careerOptions=function(){const a=_co();const p=P;if(p&&p.job&&!p.prison&&!p.ruler){const w=jbEnsure(p);if(w){const i=a.findIndex(o=>o.sec==='Tu trabajo');
   const o={sec:'Tu trabajo',t:'💼 Tu empleo',s:`${jbRank(p)} · ${w.nm} · desempeño ${Math.round(w.pf)}${w.va?' · 📢 vacante':''}${w.off?' · 📨 oferta':''}`,can:true,fn:()=>{setTimeout(()=>showJob('pue'),0);return null;}};
   if(i>=0)a.splice(i,0,o);else a.push(o);}}return a;};}

@@ -1,5 +1,5 @@
 {
- "total": 296,
+ "total": 295,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -220,7 +220,6 @@
   "ui_v21a.js|showStock": 1,
   "ui_v21b.js|setMapMode": 1,
   "ui_v21b.js|drawOverlay": 1,
-  "ui_v21c.js|showJob": 1,
   "ui_v21c.js|showPeople": 1,
   "ui_v21c.js|showPerson": 1,
   "ui_v21c.js|showFamily": 1,
