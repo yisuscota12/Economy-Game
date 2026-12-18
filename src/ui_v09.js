@@ -4,7 +4,7 @@ const sheetIsOpen=()=>$('sheet').classList.contains('on');
 // las hojas pueden dibujarse dentro de la pestaña activa de la Vista País
 var openSheet=function(h,bind){const k=VIEW.want;VIEW.want=null;const inl=k&&VIEW.v==='pa'&&VIEW.tab===k&&(VIEW.force||!sheetIsOpen());
   if(inl){const b=$('natBody');VIEW.force=false;b.innerHTML=h;if(bind)bind(b);}else openSheetRaw(h,bind);};
-function showArmies(){VIEW.want='arm';showArmiesV();}
+var showArmies=function(){VIEW.want='arm';showArmiesV();};
 function showDiplomacy(){VIEW.want='dip';VIEW.sub=null;showDiplomacyV();}
 function showNationDip(t){const inl=VIEW.v==='pa'&&VIEW.tab==='dip'&&(VIEW.force||!sheetIsOpen());VIEW.want='dip';showNationDipV(t);
   if(inl){VIEW.sub=t;const b=$('natBody');b.insertAdjacentHTML('afterbegin','<button class="btn" id="dipBack" style="margin-bottom:6px">← Todos los países</button>');b.querySelector('#dipBack').onclick=()=>{VIEW.sub=null;showDiplomacy();};}}
@@ -19,7 +19,7 @@ function showWarLog(){VIEW.want='war';showWarLogV();}
   nv.innerHTML='<div class="ntabs" id="natTabs"></div><div id="natBody"></div>';mapCard.parentNode.insertBefore(nv,mapCard.nextSibling);
   document.body.classList.toggle('vpa',VIEW.v==='pa');})();
 const NTABS=[['res','Resumen'],['prov','Provincias'],['arm','Ejército'],['eco','Economía'],['dip','Diplomacia'],['war','Guerra'],['rank','Ranking']];
-function setView(v){VIEW.v=v;CFG.view=v;saveCfg();document.body.classList.toggle('vpa',v==='pa');if(mapReady){fitCanvas();setVB();drawOverlay();}render();window.scrollTo({top:0,behavior:'smooth'});}
+var setView=function(v){VIEW.v=v;CFG.view=v;saveCfg();document.body.classList.toggle('vpa',v==='pa');if(mapReady){fitCanvas();setVB();drawOverlay();}render();window.scrollTo({top:0,behavior:'smooth'});};
 function setTab(k){VIEW.tab=k;CFG.vtab=k;saveCfg();VIEW.sub=null;renderView();}
 var renderView=function(){if(!P||!G)return;document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW.v));if(VIEW.v!=='pa')return;
   const n=natOf(P),me=n.id,I=IDEO[ideoOf(n)];const rk=rankOf(me);
@@ -39,8 +39,8 @@ var renderView=function(){if(!P||!G)return;document.querySelectorAll('#viewTabs 
   else if(k==='war'){VIEW.force=true;showWarLog();}};
 const stat2=(a,b,c)=>`<div class="nst"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
 function avgHap(nid){let s=0,p=0;regionsOf(nid).forEach(r=>{const x=G.regions[r];ensureProv(x);s+=x.hap*x.pop;p+=x.pop;});return p?s/p:50;}
-function relSummary(n){const me=n.id;const al=n.allies.map(t=>G.nations[t].name),vs=vassalsOf(me).map(t=>G.nations[t].name),ws=warsOf(me).map(w=>G.nations[enemyIn(w,me)].name);const ov=overlordOf(me);
-  return `<div class="hint">${ws.length?`<span class="neg">En guerra con ${ws.join(', ')}</span><br>`:''}Aliados: ${al.join(', ')||'ninguno'} · Vasallos: ${vs.join(', ')||'ninguno'}${ov?` · Eres vasallo de ${G.nations[ov].name}`:''}</div>`;}
+var relSummary=function(n){const me=n.id;const al=n.allies.map(t=>G.nations[t].name),vs=vassalsOf(me).map(t=>G.nations[t].name),ws=warsOf(me).map(w=>G.nations[enemyIn(w,me)].name);const ov=overlordOf(me);
+  return `<div class="hint">${ws.length?`<span class="neg">En guerra con ${ws.join(', ')}</span><br>`:''}Aliados: ${al.join(', ')||'ninguno'} · Vasallos: ${vs.join(', ')||'ninguno'}${ov?` · Eres vasallo de ${G.nations[ov].name}`:''}</div>`;};
 function resumenHTML(n){const me=n.id,real=isReal(),I=IDEO[ideoOf(n)];ensureEco(n);const rs=regionsOf(me);const cores=rs.filter(r=>isCore(r,me)).length;
   let h=`<div class="ngrid">`+stat2('Población',fmtPop(n.pop))+stat2('PIB',fmtN(n.gdp))+stat2('Por persona',fmtN(gdppc(n)))+stat2('Crecimiento',pct(n.g||0),(n.g||0)<0?'neg':'pos')+
     (real?stat2('Inflación',pct(n.infl)):'')+stat2('Estabilidad',Math.round(n.stab),n.stab<30?'neg':'')+(real&&P.ruler?stat2('Aprobación',Math.round(n.approval)+' %'):'')+stat2('Felicidad',Math.round(avgHap(me)))+
@@ -66,10 +66,10 @@ function provTab(b,n){const me=n.id;const rs=regionsOf(me).map(r=>{const x=G.reg
         <div class="s">${fmtPop(x.pop)} hab. · desarrollo ${x.dev.toFixed(1)} · crecimiento ${pct((x.gl||0)*100)} ${ic}</div><div class="hb"><i style="width:${x.hap}%;background:rgb(${ramp(x.hap/100)})"></i></div></span><span class="hv">${Math.round(x.hap)}</span></button>`;}).join('')+(rs.length>60?`<div class="hint">Mostrando 60 de ${rs.length}.</div>`:'');
   b.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{VIEW.sort=x.dataset.s;provTab(b,n);});
   b.querySelectorAll('.prow').forEach(x=>x.onclick=()=>{G.sel=x.dataset.r;centerOn(G.sel,Math.min(vb.w,900),1);renderSel();drawOverlay();requestDraw();window.scrollTo({top:$('mapWrap').getBoundingClientRect().top+window.scrollY-60,behavior:'smooth'});});}
-function rankTab(b,n){const L=ranking();const me=n.id;const i=L.findIndex(x=>x.id===me);
+var rankTab=function(b,n){const L=ranking();const me=n.id;const i=L.findIndex(x=>x.id===me);
   b.innerHTML=`<div class="hint">Puntaje: 40 % economía, 30 % población, 30 % poder militar. Tu país está en el lugar <b>#${i+1}</b> de ${L.length}.</div>`+
     L.slice(0,40).map((x,k)=>{const N=G.nations[x.id];return `<div class="item ${x.id===me?'mine':''}"><span><div class="t">${k+1}. ${flag(x.id,12)} ${N.name}</div><div class="s">${Math.round(x.s)} pts · PIB ${fmtN(N.gdp)} · ${regionsOf(x.id).length} prov. · ${IDEO[ideoOf(N)].n}</div></span>${warsOf(x.id).length?'<span class="pill war">en guerra</span>':''}</div>`;}).join('')+
-    (i>=40?`<div class="item mine"><span><div class="t">${i+1}. ${flag(me,12)} ${n.name}</div></span></div>`:'');}
+    (i>=40?`<div class="item mine"><span><div class="t">${i+1}. ${flag(me,12)} ${n.name}</div></span></div>`:'');};
 
 /* ----- economía: presupuesto en porcentajes + lo de la v0.8 ----- */
 var showEconomy=function(){if(!P)return;const n=natOf(P);if(!P.ruler){VIEW.want='eco';openSheet(`<div class="ngrid">${stat2('PIB',fmtN(n.gdp))+stat2('Crecimiento',pct(n.g||0))+stat2('Deuda',Math.round((n.debtR||.5)*100)+' % del PIB')+stat2('Impuestos',TAXL[n.taxL||0].n)}</div><div class="hint">El presupuesto lo decide quien gobierna.</div>`);return;}
@@ -132,9 +132,9 @@ function dipColor(x,id){const me=P&&P.alive?natOf(P).id:null;const o=(G.occ&&G.o
 const LEG={dip:[['#f2c14e','tú'],['#47c26b','aliados'],['#3cbeaa','tus vasallos'],['#5aa0f0','no agresión'],['#eb5050','en guerra'],['#aa6edc','tu señor']],
   core:[['#50aa64','núcleo'],['#eb963c','no núcleo'],['#dc4646','ocupada']],
   mil:[['#6eaf5a','llano'],['#cdb45a','colinas'],['#8c5f3c','montaña'],['#dec478','desierto'],['#1e6e32','selva'],['#e1ebf5','frío']]};
-function setMapMode(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',b.dataset.mm===k));const md=MODES_MAP[k];
+var setMapMode=function(k){MMODE=k;document.querySelectorAll('.mmodes button').forEach(b=>b.classList.toggle('on',b.dataset.mm===k));const md=MODES_MAP[k];
   const sw=(c,t)=>`<span class="mlk"><i style="background:${c}"></i>${t}</span>`;
   if(LEG[k])$('mLeg').innerHTML=`<span>${md.n}</span>`+LEG[k].map(([c,t])=>sw(c,t)).join('');
   else if(k==='ideo')$('mLeg').innerHTML=`<span>${md.n}</span>`+Object.values(IDEO).map(I=>sw(`rgb(${I.col})`,I.n.replace('República ','Rep. ').replace('Monarquía ','Mon. '))).join('');
   else $('mLeg').innerHTML=md.lo?`<span>${md.n}</span><div class="lg-bar"></div><div class="lg-lab"><span>${md.lo}</span><span>${md.hi}</span></div>`:'';
-  $('mLeg').style.display=$('mLeg').innerHTML?'block':'none';refreshMap();}
+  $('mLeg').style.display=$('mLeg').innerHTML?'block':'none';refreshMap();};
