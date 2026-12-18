@@ -1,5 +1,5 @@
 {
- "total": 298,
+ "total": 297,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -206,7 +206,6 @@
   "ui_v19c.js|rankTab": 1,
   "ui_v19d.js|tone": 1,
   "ui_v19d.js|toast": 1,
-  "ui_v19d.js|lotFlush": 1,
   "ui_v19d.js|tweenMoney": 1,
   "ui_v19d.js|animateMonth": 1,
   "ui_v19d.js|mpopShow": 1,

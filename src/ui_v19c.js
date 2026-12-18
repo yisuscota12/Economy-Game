@@ -51,8 +51,8 @@ function lotKind(s){s=String(s||'');for(const [k,rx] of LOT_RX)if(rx.test(s))ret
 // al empezar una partida en modo Líder (setupLeader → «Ahora gobiernas…») no hay nada que celebrar todavía
 {const _sl=setupLeader;setupLeader=function(...a){LOTX.mute++;try{return _sl(...a);}finally{LOTX.mute--;}};}
 function lotQueue(k){LOTX.best=Math.max(LOTX.best,k);clearTimeout(LOTX.t);LOTX.t=setTimeout(lotFlush,380);}
-function lotFlush(){const k=LOTX.best;LOTX.best=0;if(!k||!lotOn())return;try{if(document.hidden)return;}catch(e){}
-  if(performance.now()-LOTX.last<2400&&k<=LOTX.lastK)return;lotPlay(LOT_K[k]);}
+var lotFlush=function(){const k=LOTX.best;LOTX.best=0;if(!k||!lotOn())return;try{if(document.hidden)return;}catch(e){}
+  if(performance.now()-LOTX.last<2400&&k<=LOTX.lastK)return;lotPlay(LOT_K[k]);};
 // color de acento del tema (relleno de lo que actúa) → los rellenos «A» de la animación
 function lotAcc(){try{const c=dsColor(getComputedStyle(document.documentElement).getPropertyValue('--act').trim()||'#f2c14e');const m=c.match(/\d+(\.\d+)?/g).map(Number);return [m[0]/255,m[1]/255,m[2]/255,1];}catch(e){return [.949,.757,.306,1];}}
 function lotData(name){const acc=lotAcc();const key=name+'|'+acc.map(v=>v.toFixed(3)).join(',');if(LOTX.cache[key])return LOTX.cache[key];
