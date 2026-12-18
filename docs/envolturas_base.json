@@ -1,29 +1,12 @@
 {
- "total": 53,
+ "total": 34,
  "reasignaciones": {
-  "engine_v12.js|becomeRuler": 1,
-  "engine_v12.js|flushNews": 1,
-  "engine_v13.js|fmt": 1,
-  "engine_v13.js|packG": 1,
-  "engine_v13.js|unpackG": 1,
-  "engine_v13.js|newPlayer": 1,
-  "engine_v15.js|trackPay": 1,
-  "engine_v15.js|careerTitle": 1,
-  "engine_v15.js|taxOf": 1,
-  "engine_v15.js|sentence": 1,
-  "engine_v15b.js|careerTitle": 1,
   "engine_v16c.js|ftCupApply": 1,
   "engine_v16c.js|ftContApply": 1,
   "engine_v16c.js|ftCWCApply": 1,
   "engine_v16c.js|ftNatApply": 1,
   "engine_v16c.js|ftLigApply": 1,
   "engine_v16c.js|ftSeasonEnd": 1,
-  "engine_v16e.js|jobPay": 1,
-  "engine_v16e.js|careerTitle": 1,
-  "engine_v17a.js|grossIncome": 1,
-  "engine_v17a.js|livingCost": 1,
-  "engine_v17a.js|declareWar": 1,
-  "engine_v17b.js|personalActions": 1,
   "engine_v17r.js|cbEnsure": 1,
   "engine_v17r.js|cbInit": 1,
   "engine_v17r.js|cbTrain": 1,
@@ -50,9 +33,7 @@
   "engine_v17s.js|ftSeasonEnd": 1,
   "engine_v17s.js|ftStars": 1,
   "engine_v17s.js|ftYear": 1,
-  "engine_v18a.js|fmt": 1,
   "engine_v19b.js|ftCities": 1,
-  "engine_v19b.js|ftEnsure": 1,
-  "ui_v28z.js|resolveEvent": 1
+  "engine_v19b.js|ftEnsure": 1
  }
 }

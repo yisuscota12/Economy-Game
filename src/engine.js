@@ -7,11 +7,11 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const chance=p=>Math.random()<p;
 const clean=t=>String(t).replace(/[<>&"'`]/g,'');
-function fmt(v){if(!isFinite(v))v=0;const a=Math.abs(v),s=v<0?'-$':'$';
+var fmt=function(v){if(!isFinite(v))v=0;const a=Math.abs(v),s=v<0?'-$':'$';
   if(a>=1e12)return s+(a/1e12).toLocaleString('es-MX',{maximumFractionDigits:1})+' billones';
   if(a>=1e9)return s+(a/1e9).toLocaleString('es-MX',{maximumFractionDigits:1})+' mil M';
   if(a>=1e7)return s+(a/1e6).toLocaleString('es-MX',{maximumFractionDigits:1})+' M';
-  return s+Math.round(a).toLocaleString('es-MX');}
+  return s+Math.round(a).toLocaleString('es-MX');};
 const fmtPop=v=>v>=1e9?(v/1e9).toLocaleString('es-MX',{maximumFractionDigits:2})+' mil M':v>=1e6?(v/1e6).toLocaleString('es-MX',{maximumFractionDigits:1})+' M':Math.round(v).toLocaleString('es-MX');
 const pct=v=>(Math.round(v*10)/10).toLocaleString('es-MX')+' %';
 
@@ -97,13 +97,13 @@ function newWorld(mode){
   return {ver:3,mode:mode||'rapido',nations,regions,wars:[],year:2026,conquest:null,sel:null};
 }
 let BASE=null;function regionBase(){if(!BASE){const w=newWorld('rapido');BASE={};for(const r in w.regions)BASE[r]=[w.regions[r].g0,w.regions[r].p0];}return BASE;}
-function packG(g){const R={};for(const id in g.regions){const r=g.regions[id];const a=[r.o,Math.round(r.gdp),Math.round(r.pop)];const x={};if(r.hap!=null)x.h=Math.round(r.hap);if(r.dev!=null)x.d=Math.round(r.dev*10);if(r.cores)x.c=r.cores;if(r.hb)x.hb=r.hb;if(r.gwu)x.gw=r.gwu;if(r.plY)x.pl=r.plY;const ex=Object.keys(x).length>0;
+var packG=function(g){const R={};for(const id in g.regions){const r=g.regions[id];const a=[r.o,Math.round(r.gdp),Math.round(r.pop)];const x={};if(r.hap!=null)x.h=Math.round(r.hap);if(r.dev!=null)x.d=Math.round(r.dev*10);if(r.cores)x.c=r.cores;if(r.hb)x.hb=r.hb;if(r.gwu)x.gw=r.gwu;if(r.plY)x.pl=r.plY;const ex=Object.keys(x).length>0;
   if(r.cq!=null||r.b||ex)a.push(r.cq==null?0:r.cq);if(r.b||ex)a.push(r.b||0);if(ex)a.push(x);R[id]=a;}
-  const o={};for(const k in g)if(k!=='regions'&&k[0]!=='_')o[k]=g[k];o.R=R;o._ov=g._ov;return o;}
-function unpackG(o){if(!o.R)return o;const B=regionBase();const g={};for(const k in o)if(k!=='R')g[k]=o[k];g.regions={};
+  const o={};for(const k in g)if(k!=='regions'&&k[0]!=='_')o[k]=g[k];o.R=R;o._ov=g._ov;return o;};
+var unpackG=function(o){if(!o.R)return o;const B=regionBase();const g={};for(const k in o)if(k!=='R')g[k]=o[k];g.regions={};
   for(const id in o.R){const a=o.R[id];const b=B[id]||[a[1],a[2]];g.regions[id]={o:a[0],w0:RG[id]?RG[id].n:a[0],gdp:a[1],pop:a[2],g0:b[0],p0:b[1]};if(a[3])g.regions[id].cq=a[3];if(a[4])g.regions[id].b=a[4];const x=a[5];if(x){const q=g.regions[id];if(x.h!=null)q.hap=x.h;if(x.d!=null)q.dev=x.d/10;if(x.c)q.cores=x.c;if(x.hb)q.hb=x.hb;if(x.gw)q.gwu=x.gw;if(x.pl)q.plY=x.pl;}}
   if(typeof migrateSplit==='function')migrateSplit(g);
-  return g;}
+  return g;};
 function ownMap(){if(!CACHE.own){const m={};for(const id in G.regions){const o=G.regions[id].o;(m[o]||(m[o]=[])).push(id);}CACHE.own=m;}return CACHE.own;}
 const regionsOf=nid=>ownMap()[nid]||[];
 function neighborsOf(nid){CACHE.nb=CACHE.nb||{};if(CACHE.nb[nid])return CACHE.nb[nid];const s=new Set();
@@ -130,21 +130,21 @@ const priceOf=p=>isReal()?natOf(p).price:1;
 function W(p,occ){const r=regOf(p);const d=N0[r.w0];return (d.w[occ]||d.w.T)*prosp(r)*priceOf(p);}
 const U=p=>W(p,'T'); // salario medio anual de tu región (OIT)
 function bizRoll(p){const b=BIZ[p.career.rank];p.bizK=Array.isArray(b[1])?R(b[1][0],b[1][1]):b[1];}
-function trackPay(p){const c=p.career,T=TRACKS[c.track];
+var trackPay=function(p){const c=p.career,T=TRACKS[c.track];
   if(c.track==='negocios'){const b=BIZ[c.rank];if(p.bizK==null)bizRoll(p);return W(p,b[0])*p.bizK;}
-  return W(p,T.base)*T.k[c.rank];}
-function jobPay(p,j){j=j||p.job;return W(p,j.o)*j.k*(j.bonus||1);}
-function grossIncome(p){
+  return W(p,T.base)*T.k[c.rank];};
+var jobPay=function(p,j){j=j||p.job;return W(p,j.o)*j.k*(j.bonus||1);};
+var grossIncome=function(p){
   if(p.prison)return 0;const n=natOf(p);
   if(p.ruler)return U(p)*(n.gov==='dictadura'?25:8);
   if(p.career.track)return trackPay(p);
   if(p.job)return jobPay(p);
   if(p.pension)return p.pension*U(p);
-  return 0;}
-function taxOf(p,inc){if(!isReal()||inc<=0)return 0;const t=clamp(N0[regOf(p).w0].tax*1.5,6,30)/100,T=U(p);
+  return 0;};
+var taxOf=function(p,inc){if(!isReal()||inc<=0)return 0;const t=clamp(N0[regOf(p).w0].tax*1.5,6,30)/100,T=U(p);
   const br=[[0.5*T,0.3],[1.5*T,1],[4*T,1.5],[Infinity,2]];let tax=0,prev=0;
-  for(const [lim,k] of br){if(inc>prev){tax+=(Math.min(inc,lim)-prev)*t*k;}prev=lim;}return tax;}
-function livingCost(p){
+  for(const [lim,k] of br){if(inc>prev){tax+=(Math.min(inc,lim)-prev)*t*k;}prev=lim;}return tax;};
+var livingCost=function(p){
   if(p.age<18||(p.age<23&&p.edu.uni))return 0;
   const W9=W(p,'9'),gi=grossIncome(p);let c=gi>0?0.55*W9+0.22*gi:(isReal()?0.3*W9:0); // sin ingresos: vives con tu familia
   if(p.house)c-=0.2*W9;
@@ -152,14 +152,14 @@ function livingCost(p){
   if(p.partner)c+=0.12*W9;
   if(isReal())p.cond.forEach(x=>{if(x.t)c+=COND[x.k].cost*U(p)*(x.pub?0.25:1);});
   if(p.prison)c=0;
-  return c;}
+  return c;};
 function debtPay(p){return p.debts.reduce((s,d)=>s+Math.min(d.pay,d.bal*(1+d.rate)),0);}
 function netIncome(p){const g=grossIncome(p);return g-taxOf(p,g)-livingCost(p)-(isReal()?debtPay(p):0);}
 function annuity(P0,r,n){return r===0?P0/n:P0*r/(1-Math.pow(1+r,-n));}
 var netWorth=function(p){return p.dinero+(p.house?p.house.val:0)-p.debts.reduce((s,d)=>s+d.bal,0)+(p.inv||[]).reduce((s,v)=>s+v.val,0)+(p.assets||[]).reduce((s,a)=>s+a.val,0)+(p.biz?(p.biz.last||0)*3:0);};
 
 /* ===== PERSONAJE ===== */
-function newPlayer(o){
+var newPlayer=function(o){
   const cult=cultOf(G.regions[o.r].w0);
   const p={first:o.first,surname:o.surname,sex:o.sex,age:0,r:o.r,alive:true,cult,
     s:{salud:RI(70,95),felicidad:RI(60,90),inteligencia:RI(20,75),apariencia:RI(20,90),influencia:0},
@@ -169,10 +169,10 @@ function newPlayer(o){
     cond:[],debts:[],house:null,late:0,bankrupt:0,corrupt:0,prison:0,bizK:null,inv:[],biz:null,ppl:[],sch:{g:7,club:null},assets:[],amb:null,ach:[],born:G.regions[o.r].w0,annexed:0,built:0};p.edu.degrees=[];
   if(o.age>=18){p.age=18;p.s.inteligencia=clamp(p.s.inteligencia+10,0,100);p.dinero=0.3*U(p);p.parents.forEach(x=>x.age+=18);}
   return p;
-}
+};
 var log=function(t,c){P.log.push({y:G.year,a:P.age,t,c:c||''});if(P.log.length>400)P.log.splice(0,P.log.length-400);};
 function fix(p){for(const k in p.s)p.s[k]=Math.round(clamp(p.s[k],0,100));if(!isFinite(p.dinero))p.dinero=0;}
-function careerTitle(p){if(p.ruler&&typeof rulerTitle==='function')return rulerTitle(p,natOf(p));
+var careerTitle=function(p){if(p.ruler&&typeof rulerTitle==='function')return rulerTitle(p,natOf(p));
   const n=natOf(p);
   if(p.prison)return p.sex==='F'?'En prisión':'En prisión';
   if(p.ruler)return n.gov==='dictadura'?(p.sex==='F'?'Dictadora':'Dictador'):(p.sex==='F'?'Presidenta':'Presidente');
@@ -183,14 +183,14 @@ function careerTitle(p){if(p.ruler&&typeof rulerTitle==='function')return rulerT
   if(p.age<18)return 'Estudiante';
   if(p.pension)return p.sex==='F'?'Jubilada':'Jubilado';
   return p.sex==='F'?'Desempleada':'Desempleado';
-}
+};
 function clearPower(p,why){
   if(p.ruler){p.ruler=false;p.lastTermEnd=G.year;natOf(p).leader=rndName(natOf(p).id);if(why)log(why,'bad');}
   if(p.career.track==='politica'||p.career.track==='militar')p.career={track:null,rank:0,years:0};
 }
-function becomeRuler(p,gov){const n=natOf(p);p.ruler=true;p.rulerYears=0;p.terms=(G.year-p.lastTermEnd<=1&&gov==='democracia')?p.terms+1:1;n.gov=gov;n.leader=fullName(p);p.career={track:null,rank:0,years:0};p.job=null;p.s.influencia=clamp(p.s.influencia+10,0,100);
+var becomeRuler=function(p,gov){const n=natOf(p);p.ruler=true;p.rulerYears=0;p.terms=(G.year-p.lastTermEnd<=1&&gov==='democracia')?p.terms+1:1;n.gov=gov;n.leader=fullName(p);p.career={track:null,rank:0,years:0};p.job=null;p.s.influencia=clamp(p.s.influencia+10,0,100);
   if(gov==='democracia'){n.nextElec=G.year+n.term;n.congress=clamp(n.approval+R(-8,12),20,80);}
-  log(`Ahora gobiernas ${n.name} como ${careerTitle(p)}.`,'big');}
+  log(`Ahora gobiernas ${n.name} como ${careerTitle(p)}.`,'big');};
 function moveTo(p,nid){const r=capitalOf(nid);if(!r)return;p.r=r;G.sel=r;clearPower(p);}
 function canRun(p){const n=natOf(p);if(!isReal())return true;
   if(n.rule==='no')return p.terms===0&&!p.ruler;
@@ -248,10 +248,10 @@ function battleMonths(w){ // modo Realista: 12 meses con abastecimiento, moral y
   const cnt={};taken.forEach(([a])=>cnt[a]=(cnt[a]||0)+1);
   for(const a in cnt){const b=a===w.a?w.b:w.a;pushNews(`${G.nations[a].name} tomó ${cnt[a]} provincia(s) de ${G.nations[b].name} este año.`);}
 }
-function declareWar(a,b){if(warBetween(a,b))return;CACHE.wk=null;CACHE.fr=null;G.wars.push({a,b,score:0,years:0,ma:1,mb:1,na0:regionsOf(a).length,nb0:regionsOf(b).length});G.nations[a].allies=G.nations[a].allies.filter(x=>x!==b);G.nations[b].allies=G.nations[b].allies.filter(x=>x!==a);
+var declareWar=function(a,b){if(warBetween(a,b))return;CACHE.wk=null;CACHE.fr=null;G.wars.push({a,b,score:0,years:0,ma:1,mb:1,na0:regionsOf(a).length,nb0:regionsOf(b).length});G.nations[a].allies=G.nations[a].allies.filter(x=>x!==b);G.nations[b].allies=G.nations[b].allies.filter(x=>x!==a);
   pushNews(`${G.nations[a].name} declara la guerra a ${G.nations[b].name}.`,'bad');
   if(isReal()&&G.nations[a].gdp<G.nations[b].gdp*3&&chance(.5)){G.nations[a].sanc=Math.max(G.nations[a].sanc,RI(3,6));pushNews(`Varios países imponen sanciones comerciales a ${G.nations[a].name}.`);}
-  if(typeof onWarDeclared==='function')onWarDeclared(a,b);}
+  if(typeof onWarDeclared==='function')onWarDeclared(a,b);};
 function makePeace(w,quiet){G.wars=G.wars.filter(x=>x!==w);CACHE.wk=null;if(w.mando&&typeof onPeace==='function')onPeace(w);if(!quiet)pushNews(`Paz entre ${G.nations[w.a].name} y ${G.nations[w.b].name}.`,'good');}
 var simWorld=function(){
   natTotals();
@@ -423,7 +423,7 @@ const EV=[
  {id:'comercio',pr:.8,when:p=>p.ruler&&isReal(),text:p=>{const n=natOf(p);const c=Object.values(G.nations).filter(x=>x.alive&&x.id!==n.id&&!warBetween(x.id,n.id)).sort((a,b)=>b.gdp-a.gdp).slice(0,12);p._tp=pick(c).id;return `${G.nations[p._tp].name} propone un tratado de libre comercio.`;},
   opts:p=>[{t:'Firmarlo',go:p=>{const n=natOf(p);n.trade=10;n.approval-=3;return 'El tratado impulsa las exportaciones (+0.8 % de crecimiento al año durante 10 años). Algunos sectores protestan.';}},{t:'Rechazarlo',go:p=>{natOf(p).approval+=2;return 'Proteges a la industria nacional.';}}]}
 ];
-function sentence(p){const y=RI(2,8);p.prison=y;p.corrupt=0;clearPower(p);p.job=null;p.career={track:null,rank:0,years:0};p.s.felicidad-=20;p.s.influencia-=25;return `Te declaran culpable: ${y} años de prisión.`;}
+var sentence=function(p){const y=RI(2,8);p.prison=y;p.corrupt=0;clearPower(p);p.job=null;p.career={track:null,rank:0,years:0};p.s.felicidad-=20;p.s.influencia-=25;return `Te declaran culpable: ${y} años de prisión.`;};
 function candChance(p){const n=natOf(p);let c=(p.s.influencia*.55+p.s.apariencia*.15+p.s.felicidad*.1+(p.career.rank===4?10:0)+(n.stab-50)*.2)/100;if(isReal())c=c*0.8+(p.corrupt?-.05*p.corrupt:0);if(p.ppl&&p.ppl.some(x=>x.k==='rival'&&x.rel<25))c-=.04;return clamp(c,.05,.85);}
 function canRunAgain(p){const n=natOf(p);if(!isReal())return true;if(n.rule==='no'||n.rule==='alt')return false;if(n.rule==='max2')return p.terms<2;return true;}
 function payDebts(p){p.debts.forEach(d=>{const x=Math.min(Math.max(p.dinero,0),d.bal);d.bal-=x;p.dinero-=x;});p.debts=p.debts.filter(d=>d.bal>1);}
@@ -438,13 +438,13 @@ function pickEvent(p){
   for(const e of pool){r-=e.pr;if(r<=0)return e;}return pool[0];
 }
 function setEvent(p,e){p.seen[e.id]=G.year;const text=e.text(p,natOf(p));p.event={id:e.id,text,opts:e.opts(p).map(o=>o.t)};}
-function resolveEvent(i,by){
+var resolveEvent=function(i,by){
   const p=P,e=EV.find(x=>x.id===p.event.id);const o=e.opts(p)[i];
   const r=o.go(p);log((by?by+' decidió: ':'')+o.t+' → '+r,by?'gift':'');p.event=null;fix(p);flushNews();
   if(p.s.salud<=0)die(p.deathCause||'por problemas de salud');
   return r;
-}
-function flushNews(){while(news.length){const x=news.shift();if(G){(G._news=G._news||[]).push(x.t);}if(P)log(x.t,x.cls);}}
+};
+var flushNews=function(){while(news.length){const x=news.shift();if(G){(G._news=G._news||[]).push(x.t);}if(P)log(x.t,x.cls);}};
 
 /* ===== MORTALIDAD ===== */
 const AGE_IDX=a=>a<1?0:a<5?1:Math.min(18,1+Math.floor(a/5));
@@ -547,7 +547,7 @@ function continueAsHeir0(){
 }
 
 /* ===== ACCIONES ===== */
-function personalActions(){
+var personalActions=function(){
   const p=P,a=[],T=U(p),real=isReal();
   const add=(t,s,can,fn)=>a.push({t,s,can:can&&!(p.prison&&!/Estudiar|Leer|gimnasio/.test(t)),fn});
   add('Estudiar','+Inteligencia'+(p.age<=17?', mejores calificaciones':''),p.age>=6,()=>{p.s.inteligencia+=RI(2,5);p.s.felicidad-=1;p._studied=true;return 'Estudias duro.';});
@@ -562,7 +562,7 @@ function personalActions(){
   add('Trabajar horas extra','+Dinero, −Salud',!!(p.job||p.career.track),()=>{const x=grossIncome(p)*.15;p.dinero+=x;p.s.salud-=2;p.career.years+=.5;return `Ganas ${fmt(x)} extra.`;});
   if(p.career.track==='politica')add(`Hacer campaña (${fmt(0.3*T)})`,'+Influencia',true,()=>{p.dinero-=0.3*T;p.s.influencia+=RI(3,6);return 'Recorres colonias y das discursos.';});
   return a;
-}
+};
 function financeOptions(){ // solo Realista
   const p=P,n=natOf(p),T=U(p),a=[],inc=grossIncome(p);
   const add=(sec,t,s,can,fn)=>a.push({sec,t,s,can,fn});
