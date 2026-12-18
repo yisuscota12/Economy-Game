@@ -1,5 +1,5 @@
 {
- "total": 311,
+ "total": 310,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -7,7 +7,6 @@
   "engine_v13.js|fmt": 1,
   "engine_v13.js|packG": 1,
   "engine_v13.js|unpackG": 1,
-  "engine_v13.js|continueAsHeir": 1,
   "engine_v13.js|newPlayer": 1,
   "engine_v14.js|bizRevenue": 1,
   "engine_v15.js|trackPay": 1,

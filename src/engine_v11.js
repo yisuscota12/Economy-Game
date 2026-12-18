@@ -48,7 +48,7 @@ function dynYear(p){if(!p||!p.alive)return;(p.children||[]).forEach(c=>{kidInit(
   if(p.regentTo&&G.year>=p.regentTo){const n=natOf(p);delete p.regentTo;if(n.gov==='dictadura'&&chance(clamp(.72+(p.trait==='leal'?.18:0)+(n.stab-50)/300,.3,.97))){p.ruler=true;p.rulerYears=0;p.terms=1;n.leader=fullName(p);log(`Cumples la mayoría de edad: termina la regencia y asumes el poder de ${n.name}.`,'big');}
     else log('El regente se niega a entregarte el poder. Tendrás que recuperarlo por tu cuenta.','bad');}}
 {const _yv11=yearV04;yearV04=function(p){_yv11(p);dynYear(p);};}
-function continueAsHeir(){const old=P,h=heir(old);if(!h)return false;kidInit(h,old);
+var continueAsHeir=function(){const old=P,h=heir(old);if(!h)return false;kidInit(h,old);
   const n0=natOf(old),kids=old.children.length,law=(old.dyn&&old.dyn.law)||'igual',share=law==='primo'?(kids>1?.7:1):1/Math.max(1,kids);
   const cash=old.dinero,houseV=old.house?old.house.val:0,assetsV=(old.assets||[]).reduce((s,a)=>s+a.val,0),debt=old.debts.reduce((s,d)=>s+d.bal,0);
   const gross=Math.max(0,netWorth(old))*share,tax=inhTax(n0.id,gross);const wasRuler=old.ruler,ideo=typeof ideoOf==='function'?ideoOf(n0):null;
@@ -70,4 +70,4 @@ function continueAsHeir(){const old=P,h=heir(old);if(!h)return false;kidInit(h,o
   if(wasRuler&&n0.gov==='democracia'){np.s.influencia=clamp(np.s.influencia+10,0,100);log('Creces en una familia política: tu apellido abre puertas (+10 influencia).','good');}
   if(np.ruler&&np.trait==='leal')n0.stab=clamp(n0.stab+5,0,100);
   {const pc=Math.round(share*100),net=fmt(Math.max(0,gross-tax));log(law==='primo'?(tax>0?`Herencia (heredero principal, ${pc} %): recibes ${net} tras pagar ${fmt(tax)} de impuesto a la herencia.`:`Herencia (heredero principal, ${pc} %): recibes ${net}.`):(tax>0?`Herencia (reparto igual, ${pc} %): recibes ${net} tras pagar ${fmt(tax)} de impuesto a la herencia.`:`Herencia (reparto igual, ${pc} %): recibes ${net}.`),'big');}
-  return true;}
+  return true;};
