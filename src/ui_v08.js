@@ -39,8 +39,8 @@ function renderArmies(k){const g=ARMYG;if(!g||!G)return;while(g.firstChild)g.rem
   ANIM.fx.forEach(f=>{const c=RG[f.r]&&RG[f.r].c;if(!c)return;const q=(now-f.t0)/1600;
     el('circle',{cx:c[0],cy:c[1],r:(6+22*q)*u,fill:'none',stroke:f.c,'stroke-width':(3*(1-q)+.5)*u,opacity:1-q},g);
     const t=el('text',{x:c[0],y:c[1]+5*u,'text-anchor':'middle','font-size':14*u,opacity:1-q*.8},g);t.textContent='⚔️';});}
-function animateMonth(rep){ANIM.t0=performance.now();ANIM.fx=rep.filter(x=>x.r&&/Batalla|ocupa|libera|guerrilla/i.test(x.t)).slice(0,8).map(x=>({r:x.r,t0:ANIM.t0,c:/Batalla/.test(x.t)?'#ff6a3d':x.c==='bad'?'#f0565d':'#f2c14e'}));
-  if(ANIM.on)return;ANIM.on=true;const step=()=>{const k=(performance.now()-ANIM.t0)/650;renderArmies(Math.min(1,k));if(k<1||ANIM.fx.length)requestAnimationFrame(step);else{ANIM.on=false;ANIM.prev=null;renderArmies(1);}};requestAnimationFrame(step);}
+var animateMonth=function(rep){ANIM.t0=performance.now();ANIM.fx=rep.filter(x=>x.r&&/Batalla|ocupa|libera|guerrilla/i.test(x.t)).slice(0,8).map(x=>({r:x.r,t0:ANIM.t0,c:/Batalla/.test(x.t)?'#ff6a3d':x.c==='bad'?'#f0565d':'#f2c14e'}));
+  if(ANIM.on)return;ANIM.on=true;const step=()=>{const k=(performance.now()-ANIM.t0)/650;renderArmies(Math.min(1,k));if(k<1||ANIM.fx.length)requestAnimationFrame(step);else{ANIM.on=false;ANIM.prev=null;renderArmies(1);}};requestAnimationFrame(step);};
 function snapPositions(){const m={};(G.armies||[]).forEach(a=>m[a.id]=armyPos(a).slice());return m;}
 
 /* ----- sonidos de guerra ----- */
@@ -59,26 +59,26 @@ function advanceTurn(){if(!P)return;if(!P.alive){showDeath();return;}if(blockedT
   ageUp();syncMando();save();sfx(P.event?'bad':'year');render();pulseConquests();}
 // avance rápido repartido entre cuadros: la pantalla no se congela en equipos lentos
 let FF_ON=false;
-function fastForward(n){if(FF_ON||!P||!P.alive||blockedTurn())return;FF_ON=true;let i=0,last=null;const btn=$('ffBtn');const lbl=btn.textContent;btn.disabled=true;$('ageBtn').disabled=true;
+var fastForward=function(n){if(FF_ON||!P||!P.alive||blockedTurn())return;FF_ON=true;let i=0,last=null;const btn=$('ffBtn');const lbl=btn.textContent;btn.disabled=true;$('ageBtn').disabled=true;
   const stepYear=()=>{let k=0;while(mandoActive()&&G.month<12&&P.alive&&!G.offer&&!(G.calls&&G.calls.length)&&k<12){monthTick(true);k++;}
     if(!P.alive||G.offer||(G.calls&&G.calls.length))return false;ageUp();syncMando();if(P._paper&&P._paper.imp)last=P._paper;
     if(P.event&&CFG.ff!=='todo'){const e=EV.find(x=>x.id===P.event.id);if(e&&!e.prio&&P.event.id!=='diagnostico'){resolveEvent(Math.floor(Math.random()*P.event.opts.length),'Avance rápido');if(P._dx&&P.alive)setEvent(P,EV.find(x=>x.id==='diagnostico'));}}
     return P.alive&&!P.event;};
   const tick=()=>{const ok=stepYear();i++;btn.textContent=`⏳ ${i}/${n}`;if(ok&&i<n){setTimeout(tick,16);return;}
     FF_ON=false;btn.textContent=lbl;P._paper=P.event||!P.alive?null:last;save();sfx('year');render();pulseConquests();};
-  setTimeout(tick,16);}
+  setTimeout(tick,16);};
 function autoRest(){if(!P||!P.alive||blockedTurn())return;let n=0;const all=[];ANIM.prev=snapPositions();
   while(mandoActive()&&G.month<12&&P.alive&&!G.offer&&!(G.calls&&G.calls.length)&&n<12){const r=monthTick(true);all.push(...r.rep);MO.rep=r.rep.filter(x=>x.big).slice(-4);n++;}
   if(P.alive&&!G.offer&&!(G.calls&&G.calls.length)){ageUp();syncMando();}
   save();sfx('year');render();pulseConquests();animateMonth(all.filter(x=>x.big));}
 
 /* ----- órdenes rápidas: toca tu ejército y luego el destino ----- */
-function onMapPick(id){const me=cmdNat();
+var onMapPick=function(id){const me=cmdNat();
   if(MO.ord){const a=armyById(MO.ord);MO.ord=null;if(a){const r=orderMove(a,id);MO.rep=[{t:r,c:/No hay|Sin ruta|Solo|marina/.test(r)?'bad':'good'}];MO.sel=a.id;sfxWar('march');}G.sel=id;save();render();return true;}
   const mine=me?armiesOf(me).filter(a=>a.r===id&&!a.sea):[];const sel=armyById(MO.sel);
   if(mine.length){if(sel&&sel.r===id&&G.sel===id){const i=mine.findIndex(a=>a.id===MO.sel);if(i===mine.length-1){MO.sel=null;}else MO.sel=mine[i+1].id;}else MO.sel=mine[0].id;return false;}
   if(CFG.quick&&sel&&sel.o===me&&hasCommand(P)&&!blockedTurn()&&!sel.sea&&!(sel.train>0)){const r=orderMove(sel,id);MO.rep=[{t:r,c:/No hay|Sin ruta|Solo|marina/.test(r)?'bad':'good'}];G.sel=id;sfxWar('march');save();render();return true;}
-  return false;}
+  return false;};
 
 /* ----- barra de Mando ----- */
 function renderCmd(){const box=$('cmdBar');if(!box)return;if(!P||!hasCommand(P)){box.innerHTML='';box.style.display='none';return;}box.style.display='block';
@@ -108,7 +108,7 @@ function showWarLogV(){const me=P&&P.alive?natOf(P).id:null;const L=(G.blog||[])
     `<div class="sect">En el mundo</div>`+(world.length?world.slice(0,20).map(row).join(''):'<div class="hint">El mundo está en calma.</div>'));}
 
 /* ----- economía nacional ----- */
-function showEconomyV(){if(!P||!P.ruler)return;const n=natOf(P),me=n.id;ensureEco(n);ensureV07();const real=isReal();const inc=treasuryIncome(n),bi=n.bonds*bondRate(n),up=upkeepOf(me),trib=vassalsOf(me).reduce((s,v)=>s+treasuryIncome(G.nations[v])*.25,0);
+var showEconomyV=function(){if(!P||!P.ruler)return;const n=natOf(P),me=n.id;ensureEco(n);ensureV07();const real=isReal();const inc=treasuryIncome(n),bi=n.bonds*bondRate(n),up=upkeepOf(me),trib=vassalsOf(me).reduce((s,v)=>s+treasuryIncome(G.nations[v])*.25,0);
   const row=(a,b,c)=>`<div class="frow ${c||''}"><span>${a}</span><span>${b}</span></div>`;
   const trs=Object.keys(G.dip.tr||{}).filter(k=>G.dip.tr[k]>G.year&&k.split('|').includes(me)).map(k=>{const t=k.split('|').find(x=>x!==me);return `${G.nations[t].name} (hasta ${G.dip.tr[k]})`;});
   const embs=Object.keys(G.dip.emb||{}).filter(k=>k.split('>').includes(me)).map(k=>{const [x,y]=k.split('>');return x===me?`impones a ${G.nations[y].name}`:`${G.nations[x].name} te lo impone`;});
@@ -120,7 +120,7 @@ function showEconomyV(){if(!P||!P.ruler)return;const n=natOf(P),me=n.id;ensureEc
   if(n.bonds>0)items.push({sec:'Deuda',t:`Pagar bonos (${fmtN(Math.min(n.bonds,Math.max(0,n.treas||0)))})`,s:`Debes ${fmtN(n.bonds)} en bonos propios`,can:!busy&&(n.treas||0)>0,fn:()=>repayBonds(n)});
   [['c','civil','+0.25 % de crecimiento por nivel'],['m','militar','+6 % de calidad de tus tropas por nivel']].forEach(([k,nm,d])=>{const c=researchCost(n,k);items.push({sec:'Tecnología',t:`Investigación ${nm}: nivel ${Math.floor(n.tech[k])} → ${Math.floor(n.tech[k])+1}`,s:`${fmtN(c)} · ${d}`,can:!busy&&n.tech[k]<10&&(n.treas||0)>=c,fn:()=>research(n,k)});});
   h+=listHTML(items,'sec')+`<div class="sect">Comercio</div><div class="hint">Tratados: ${trs.join(', ')||'ninguno'} (+${tradeBonus(me).toFixed(2)} % al año)<br>Embargos: ${embs.join(', ')||'ninguno'}${embargoHit(me)?` (−${embargoHit(me).toFixed(2)} % al año)`:''}<br>Firma tratados o impón embargos desde 🤝 Diplomacia.</div>`;
-  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const it=items[+x.dataset.i];if(!it.can)return;if(it.nat){useNat({t:it.t,vote:1,fn:it.fn});}else{log(it.fn(),'good');save();render();}showEconomy();}));}
+  openSheet(h,b=>b.querySelectorAll('.item[data-i]').forEach(x=>x.onclick=()=>{const it=items[+x.dataset.i];if(!it.can)return;if(it.nat){useNat({t:it.t,vote:1,fn:it.fn});}else{log(it.fn(),'good');save();render();}showEconomy();}));};
 
 /* ----- leyenda del mapa militar ----- */
 
