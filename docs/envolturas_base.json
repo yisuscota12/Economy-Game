@@ -1,5 +1,5 @@
 {
- "total": 218,
+ "total": 214,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -37,7 +37,6 @@
   "engine_v16d.js|fcScandal": 1,
   "engine_v16e.js|jobPay": 1,
   "engine_v16e.js|careerTitle": 1,
-  "engine_v17a.js|chkPct": 1,
   "engine_v17a.js|grossIncome": 1,
   "engine_v17a.js|livingCost": 1,
   "engine_v17a.js|declareWar": 1,
@@ -69,9 +68,6 @@
   "engine_v17s.js|ftStars": 1,
   "engine_v17s.js|ftYear": 1,
   "engine_v18a.js|fmt": 1,
-  "engine_v18a.js|startDialog": 1,
-  "engine_v18a.js|dlgRoll": 1,
-  "engine_v18a.js|dlgNode": 1,
   "engine_v19b.js|ftCities": 1,
   "engine_v19b.js|ftEnsure": 1,
   "engine_v21a.js|mkTrade": 1,

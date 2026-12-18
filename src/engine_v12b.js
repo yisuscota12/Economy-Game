@@ -21,7 +21,7 @@ const inPolitics=p=>p.ruler||(p.career&&p.career.track==='politica')||p.cab;
 // pruebas de habilidad
 const STAT_N={inteligencia:'Inteligencia',carisma:'Carisma',salud:'Salud',influencia:'Influencia',apariencia:'Apariencia',felicidad:'Ánimo'};
 function statV(p,s){return s==='carisma'?p.s.apariencia*.45+p.s.felicidad*.3+p.s.influencia*.25:p.s[s];}
-function chkPct(p,s,dc,b){return clamp(Math.round(50+(statV(p,s)+(b||0)-dc)*2.5),5,95);}
+var chkPct=function(p,s,dc,b){return clamp(Math.round(50+(statV(p,s)+(b||0)-dc)*2.5),5,95);};
 // efectos y resumen visible
 const sgn=v=>(v>0?'+':'')+Math.round(v);
 const SIC={salud:'❤️‍🩹',felicidad:'🙂',inteligencia:'🧠',apariencia:'✨',influencia:'📣'};
@@ -43,9 +43,9 @@ function dfx(p,e,c){const out=[];if(!e)return out;const x=c.npc;
 const DLG=[];const DLG_RATE={baja:4,normal:8,alta:14};
 const dlgRate=()=>{try{return DLG_RATE[CFG.dlg]||8;}catch(e){return 8;}};
 function onCool(p,d){p.dseen=p.dseen||{};const t=p.dseen[d.id];return t!=null&&absDay()-t<(d.cool||365);}
-function startDialog(p,d,c0){const n=natOf(p);const x=d.npc?d.npc(p,n):null;if(d.npc&&!x)return false;p.dseen=p.dseen||{};p.dseen[d.id]=absDay();
-  const c=Object.assign({},c0||{});if(d.init)d.init(p,n,c,x);p.dlg={id:d.id,node:d.start||'a',ref:nref(p,x),c,res:null};return true;}
-function dlgRoll(days){const p=P;if(!p||!p.alive||p.dlg||p.event||p.age<5||(G.calls&&G.calls.length)||G.offer)return 0;const n=natOf(p);
+var startDialog=function(p,d,c0){const n=natOf(p);const x=d.npc?d.npc(p,n):null;if(d.npc&&!x)return false;p.dseen=p.dseen||{};p.dseen[d.id]=absDay();
+  const c=Object.assign({},c0||{});if(d.init)d.init(p,n,c,x);p.dlg={id:d.id,node:d.start||'a',ref:nref(p,x),c,res:null};return true;};
+var dlgRoll=function(days){const p=P;if(!p||!p.alive||p.dlg||p.event||p.age<5||(G.calls&&G.calls.length)||G.offer)return 0;const n=natOf(p);
   // 1) suerte y mala suerte: probabilidad anual real, convertida al periodo
   for(const d of DLG){if(!d.luck||onCool(p,d))continue;let py=0;try{py=d.luck(p,n)||0;}catch(e){}if(py<=0)continue;const pr=1-Math.pow(1-py,days/365);
     if(Math.random()<pr){const roll=RI(1,100);if(startDialog(p,d,{py,roll}))return RI(1,days);}}
@@ -53,13 +53,13 @@ function dlgRoll(days){const p=P;if(!p||!p.alive||p.dlg||p.event||p.age<5||(G.ca
   const L=[];let S=0;for(const d of DLG){if(d.luck||onCool(p,d))continue;let w=0;try{w=d.w(p,n)||0;}catch(e){w=0;}if(w>0){L.push([d,w]);S+=w;}}
   if(!S)return 0;const lam=dlgRate()/365*Math.min(2.5,.5+S/6);const pr=1-Math.exp(-lam*days);if(Math.random()>=pr)return 0;
   let k=Math.random()*S,ch=L[0][0];for(const [d,w] of L){k-=w;if(k<=0){ch=d;break;}}
-  if(!startDialog(p,ch))return 0;return clamp(Math.ceil(-Math.log(1-Math.random()*pr)/lam),1,days);}
+  if(!startDialog(p,ch))return 0;return clamp(Math.ceil(-Math.log(1-Math.random()*pr)/lam),1,days);};
 // nodo actual (texto y opciones evaluadas)
-function dlgNode(p){const D=p.dlg;if(!D)return null;const d=DLG.find(x=>x.id===D.id);if(!d){p.dlg=null;return null;}const n=natOf(p),x=nget(p,D.ref);const c=D.c;c.npc=x;
+var dlgNode=function(p){const D=p.dlg;if(!D)return null;const d=DLG.find(x=>x.id===D.id);if(!d){p.dlg=null;return null;}const n=natOf(p),x=nget(p,D.ref);const c=D.c;c.npc=x;
   const N=d.N[D.node];if(!N){p.dlg=null;return null;}const txt=typeof N.t==='function'?N.t(p,n,c,x):N.t;
   const opts=(N.o||[]).map((o,i)=>{const ok=!o.req||o.req(p,n,c,x);const k=o.k?(typeof o.k==='function'?o.k(p,n,c,x):o.k):null;
     return {i,t:typeof o.t==='function'?o.t(p,n,c,x):o.t,ok,lock:ok?null:(typeof o.lock==='function'?o.lock(p,n,c,x):o.lock||'No disponible'),k,pct:k?chkPct(p,k[0],k[1],k[2]):null};});
-  return {d,N,txt,opts,x,c,luck:!!d.luck,cat:d.cat};}
+  return {d,N,txt,opts,x,c,luck:!!d.luck,cat:d.cat};};
 // elegir opción → efectos + siguiente nodo
 function dlgChoose(i){const p=P,V=dlgNode(p);if(!V)return null;const o=V.N.o[i];const vo=V.opts[i];if(!vo||!vo.ok)return null;const n=natOf(p),c=V.c,x=V.x;
   let roll=null,succ=true;if(vo.k){roll=RI(1,100);succ=roll<=vo.pct;}
