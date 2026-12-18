@@ -1,21 +1,4 @@
 {
- "total": 16,
- "reasignaciones": {
-  "engine_v17r.js|cbEnsure": 1,
-  "engine_v17r.js|cbInit": 1,
-  "engine_v17r.js|cbTrain": 1,
-  "engine_v17r.js|cbSpar": 1,
-  "engine_v17r.js|cbWeighRisk": 1,
-  "engine_v17r.js|cbSetup": 1,
-  "engine_v17r.js|cbRound": 1,
-  "engine_v17r.js|cbFinish": 1,
-  "engine_v17r.js|cbAmFight": 1,
-  "engine_v17r.js|cbAmReq": 1,
-  "engine_v17r.js|cbTourney": 1,
-  "engine_v17r.js|cbMkOffer": 1,
-  "engine_v17r.js|cbPromOffers": 1,
-  "engine_v17r.js|cbGym": 1,
-  "engine_v17r.js|cbApply": 1,
-  "engine_v17r.js|cbAutoManage": 1
- }
+ "total": 0,
+ "reasignaciones": {}
 }

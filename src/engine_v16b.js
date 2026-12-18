@@ -66,11 +66,11 @@ function cbQuick(A,B){const sp=G.cb.sp;const d=cbPw(A)-cbPw(B)+cbStyleMod(A,B)*6
   if(chance(pf)){const sub=sp==='mma'&&W.at[7]>W.at[0]&&chance(.6);return {w:aw?'a':'b',m:sub?'SUB':chance(.55)?'KO':'TKO',rd:RI(1,mx)};}
   return {w:aw?'a':'b',m:Math.abs(d)>4?'DU':chance(.6)?'DU':chance(.6)?'DD':'DM',rd:mx};}
 // aplica un resultado del mundo (no del jugador): récords, elo, fama, cinturones en juego
-function cbApply(A,B,r,bodies){const W=G.cb;cbElo.m=r.m;const [da,db]=cbElo(A,B,r.w||'d');if(A.i!=='P'){A.e+=da;A.lf=cbNow();}if(B.i!=='P'){B.e+=db;B.lf=cbNow();}
+var cbApply=function(A,B,r,bodies){const W=G.cb;cbElo.m=r.m;const [da,db]=cbElo(A,B,r.w||'d');if(A.i!=='P'){A.e+=da;A.lf=cbNow();}if(B.i!=='P'){B.e+=db;B.lf=cbNow();}
   const fin=/KO|TKO|SUB|RTD/.test(r.m);
   if(!r.w){if(A.i!=='P')A.dr++;if(B.i!=='P')B.dr++;}else{const X=r.w==='a'?A:B,Y=r.w==='a'?B:A;if(X.i!=='P'){X.w++;if(fin)X.ko++;X.hy=Math.round(X.hy*(fin?1.12:1.06));}if(Y.i!=='P'){Y.l++;Y.hy=Math.round(Y.hy*.93);}
     if(bodies&&bodies.length)for(const b of bodies){const k=cbKey(b,A.d);if(W.ch[k]===Y.i||W.ch[k]==null){W.ch[k]=X.i;if(X.i!=='P')X.hy=Math.round(X.hy*1.4);}}}
-  return r;}
+  return r;};
 function cbNews(t,nids,big){const W=G.cb;W.ev.push({y:G.year,d:G.day||0,t});if(W.ev.length>60)W.ev.shift();if(typeof archiveNews!=='function'||!P)return;const me=natOf(P).id;
   if(nids.includes(me))archiveNews(t,'news','nac');else if(big)archiveNews(t,'news','int');}
 function cbResTxt(X,Y,r){return r.w?(/KO|TKO|SUB|RTD/.test(r.m)?`${X.n} (${cbNm(X.c)}) vence a ${Y.n} por ${CB_M[r.m]} en el round ${r.rd}`:`${X.n} (${cbNm(X.c)}) vence a ${Y.n} por ${CB_M[r.m]}`):`${X.n} y ${Y.n} empatan`;}
@@ -108,13 +108,13 @@ function cbWorldYear(){const W=G.cb;if(!W)return;const sp=W.sp;
 
 /* ===================== LA CARRERA DEL JUGADOR ===================== */
 function cbDefDiv(sp,sx){return sp==='box'?(sx==='F'?RI(2,8):RI(6,12)):(sx==='F'?RI(0,3):RI(3,6));}
-function cbInit(p){const sp=cbSp(p);if(!sp)return;const f=p.fc;cbEnsureWorld(p);const sx=p.sex==='F'?'F':'M';
+var cbInit=function(p){const sp=cbSp(p);if(!sp)return;const f=p.fc;cbEnsureWorld(p);const sx=p.sex==='F'?'F':'M';
   const st=RI(0,CB_ST[sp].length-1);const at=CB_ST[sp][st].t.map(m=>clamp(Math.round(f.sk*m+R(-3,3)),5,99));at[4]=clamp(Math.round(52+gz()*11),25,88); // la quijada es casi toda natural
   f.cb={st,d:cbDefDiv(sp,sx),at,am:{w:0,l:0,ko:0,md:[],ty:{},nat:0},pro:false,w:0,l:0,dr:0,ko:0,e:900,lg:2,prom:null,po:[],gym:0,gyms:null,chem:.85,fight:null,offers:[],hist:[],dmg:0,susp:0,lf:0,ap:'',mand:0,dope:0,fix:0,rm:null,callout:0};
   // migración de la v1.6: si ya peleabas, eres profesional
   if(f.rec&&f.rec[0]+f.rec[1]>0){Object.assign(f.cb,{pro:true,w:f.rec[0],l:f.rec[1],ko:f.rec[2],e:Math.round(900+Math.max(0,99-(f.rk||90))*6)});}
-  cbGymsGen(p);cbSync(p);}
-function cbEnsure(p){if(!cbSp(p))return null;if(!p.fc.cb)cbInit(p);cbEnsureWorld(p);if(!p.fc.cb.gyms)cbGymsGen(p);return p.fc.cb;}
+  cbGymsGen(p);cbSync(p);};
+var cbEnsure=function(p){if(!cbSp(p))return null;if(!p.fc.cb)cbInit(p);cbEnsureWorld(p);if(!p.fc.cb.gyms)cbGymsGen(p);return p.fc.cb;};
 function cbSync(p){const f=p.fc,c=f.cb;f.sk=+(c.at.reduce((s,v)=>s+v,0)/c.at.length).toFixed(1);if(G.cb&&c.pro){const pos=cbPos('P',c.d,G.cb.sp==='mma'?c.lg:-1);f.rk=cbBelts('P').length?1:pos||99;}else f.rk=99;
   f.rec=[c.w,c.l,c.ko];}
 // atributos efectivos: el daño acumulado erosiona la quijada; el dopaje los infla
@@ -128,7 +128,7 @@ function cbGymsGen(p){const c=p.fc.cb,sp=cbSp(p);const n=natOf(p);const city=RG[
   const e=pick(ex);const sp2=box?[0,1,2,3,5]:[0,2,5,6,7];
   c.gyms=[{nm:`Gimnasio comunitario de ${city}`,t:0,co:coach(),spec:pick(sp2)},{nm:`${box?'Box':'MMA'} ${rndSur(cu)} (${city})`,t:1,co:coach(),spec:pick(sp2)},{nm:`${pick(['Club','Academia','Team'])} ${pick(['Titanes','Leones','Puño de Hierro','Guerreros','Fénix','Cobras','Halcones'])} (${city})`,t:2,co:coach(),spec:pick(sp2)},
     {nm:`Centro de Alto Rendimiento de ${cap}`,t:3,co:coach(),spec:pick(sp2)},{nm:e[0],t:4,co:Object.assign(coach(),{name:rndFirst('M',cultOf(e[1]))+' '+rndSur(cultOf(e[1]))}),spec:pick(sp2),abroad:e[1]}];}
-function cbGym(p){const c=p.fc.cb;return c.gyms[c.gym]||c.gyms[0];}
+var cbGym=function(p){const c=p.fc.cb;return c.gyms[c.gym]||c.gyms[0];};
 function cbGymCost(p,g){return g.t===4?toInt(1.2e5,'USD'):Math.round(CB_GT[g.t][1]*U(p));}
 function cbGymReq(p,g){const c=p.fc.cb;if(g.t===3&&!(p.fc.sk>=42||c.am.nat||c.am.md.length))return 'Pide nivel 42 o una medalla nacional.';if(g.t===4&&!(p.fc.sk>=58||(c.pro&&p.fc.rk<=30)))return 'Pide nivel 58 o estar en el top 30 mundial.';
   if(p.dinero<cbGymCost(p,g)/4)return `Necesitas al menos ${fmt(cbGymCost(p,g)/4)} para la inscripción.`;return '';}
@@ -136,28 +136,28 @@ function cbSetGym(p,i){const c=p.fc.cb,g=c.gyms[i];const rq=cbGymReq(p,g);if(rq)
   return `Te cambias a ${g.nm}. Tu entrenador ahora es ${g.co.name}. La química con el nuevo equipo tarda meses en construirse (rendimiento ×${c.chem}).`;}
 
 /* ----- entrenamiento ----- */
-function cbTrain(p,i){const f=p.fc,c=f.cb,sp=cbSp(p);const g=cbGym(p);if(f.trY!==G.year){f.trY=G.year;f.trN=0;}
+var cbTrain=function(p,i){const f=p.fc,c=f.cb,sp=cbSp(p);const g=cbGym(p);if(f.trY!==G.year){f.trY=G.year;f.trN=0;}
   const lvl=f.sk<40?1.4:f.sk<55?1:f.sk<70?.62:f.sk<82?.32:.14;const base=.75*CB_GT[g.t][2]*c.chem*f.tal*(1+p.s.salud/120)*lvl*(p.age<18?.85:1)/(1+.12*f.trN++);
   const n=cbNA(sp);const sp1=g.spec===i?1.3:1;for(let k=0;k<n;k++){const m=(k===i?(k===4?.6:1.7*sp1):k===4?.12:.42*(g.spec===k?1.2:1))*clamp((100-c.at[k])/40,.08,1);c.at[k]=clamp(c.at[k]+base*m,0,99);}
   p.s.salud=clamp(p.s.salud+1,0,100);cbSync(p);
   if(chance(.022*(g.t<1?1.6:1)*(p.age>32?1.4:1))){f.inj=RI(1,3);return `Te lesionas entrenando: ${f.inj} mes(es) fuera. (Un gimnasio mejor cuida más la carga de trabajo.)`;}
-  return `Entrenas ${CB_AT[sp][i].toLowerCase()} en ${g.nm}: ${CB_AT[sp][i]} ${Math.round(c.at[i])} · nivel general ${f.sk.toFixed(1)}.`;}
-function cbSpar(p){const f=p.fc,c=f.cb,sp=cbSp(p);const g=cbGym(p);const q=CB_GT[g.t][3];const gain=(.35+q*.5)*f.tal*(f.sk<50?1:f.sk<70?.55:.3);
+  return `Entrenas ${CB_AT[sp][i].toLowerCase()} en ${g.nm}: ${CB_AT[sp][i]} ${Math.round(c.at[i])} · nivel general ${f.sk.toFixed(1)}.`;};
+var cbSpar=function(p){const f=p.fc,c=f.cb,sp=cbSp(p);const g=cbGym(p);const q=CB_GT[g.t][3];const gain=(.35+q*.5)*f.tal*(f.sk<50?1:f.sk<70?.55:.3);
   c.at[5]=clamp(c.at[5]+gain*clamp((100-c.at[5])/40,.08,1),0,99);c.at[2]=clamp(c.at[2]+gain*.6*clamp((100-c.at[2])/40,.08,1),0,99);if(sp==='mma'){c.at[6]=clamp(c.at[6]+gain*.4,0,99);c.at[7]=clamp(c.at[7]+gain*.4,0,99);}c.dmg+=.15;cbSync(p);
   if(chance(.03)){f.inj=1;return 'Una lesión menor en el sparring te deja un mes fuera.';}
-  return (q>=.85?`Haces sparring con peleadores profesionales de primer nivel: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`:q>=.6?`Haces sparring con profesionales del gimnasio: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`:`Haces sparring con compañeros del gimnasio: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`);}
+  return (q>=.85?`Haces sparring con peleadores profesionales de primer nivel: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`:q>=.6?`Haces sparring con profesionales del gimnasio: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`:`Haces sparring con compañeros del gimnasio: tu técnica sube a ${Math.round(c.at[5])} y tu defensa a ${Math.round(c.at[2])}.`);};
 
 /* ----- amateur ----- */
 const cbMyPw=p=>cbPw(cbMe(p));
-function cbAmFight(p){const c=p.fc.cb,sp=cbSp(p);if(c.pro)return 'Ya eres profesional.';const me=cbMyPw(p);const opp=clamp(me+R(-12,10),15,80);const pw=clamp(.5+(me-opp)/22,.04,.96);const cu=cultOf(natOf(p).id);const nm=rndFirst(p.sex==='F'?'F':'M',cu)+' '+rndSur(cu);
+var cbAmFight=function(p){const c=p.fc.cb,sp=cbSp(p);if(c.pro)return 'Ya eres profesional.';const me=cbMyPw(p);const opp=clamp(me+R(-12,10),15,80);const pw=clamp(.5+(me-opp)/22,.04,.96);const cu=cultOf(natOf(p).id);const nm=rndFirst(p.sex==='F'?'F':'M',cu)+' '+rndSur(cu);
   const win=chance(pw);const ko=win&&chance(sp==='box'?.18:.35);if(win){c.am.w++;if(ko)c.am.ko++;}else c.am.l++;c.at[5]=clamp(c.at[5]+.2*(p.fc.sk<60?1:.4),0,99);c.dmg+=.05;fcAddFans(p,win?40:20,.25);cbSync(p);
-  return ((r_,pp_)=>win?(ko?(sp==='box'?`Pelea amateur contra ${nm}: ¡ganas por RSC (el réferi detiene el combate)! (probabilidad ${pp_} %). Récord amateur ${r_}.`:`Pelea amateur contra ${nm}: ¡ganas por sumisión! (probabilidad ${pp_} %). Récord amateur ${r_}.`):`Pelea amateur contra ${nm}: ganas por decisión (probabilidad ${pp_} %). Récord amateur ${r_}.`):`Pelea amateur contra ${nm}: pierdes por decisión (probabilidad ${pp_} %). Récord amateur ${r_}.`)(`${c.am.w}-${c.am.l}`,Math.round(pw*100));}
-function cbAmReq(p,k){const c=p.fc.cb,sp=cbSp(p);const T=CB_AMT[sp][k];if(c.pro)return 'Solo para amateurs.';if(c.am.ty[k]===G.year)return 'Ya participaste este año.';
+  return ((r_,pp_)=>win?(ko?(sp==='box'?`Pelea amateur contra ${nm}: ¡ganas por RSC (el réferi detiene el combate)! (probabilidad ${pp_} %). Récord amateur ${r_}.`:`Pelea amateur contra ${nm}: ¡ganas por sumisión! (probabilidad ${pp_} %). Récord amateur ${r_}.`):`Pelea amateur contra ${nm}: ganas por decisión (probabilidad ${pp_} %). Récord amateur ${r_}.`):`Pelea amateur contra ${nm}: pierdes por decisión (probabilidad ${pp_} %). Récord amateur ${r_}.`)(`${c.am.w}-${c.am.l}`,Math.round(pw*100));};
+var cbAmReq=function(p,k){const c=p.fc.cb,sp=cbSp(p);const T=CB_AMT[sp][k];if(c.pro)return 'Solo para amateurs.';if(c.am.ty[k]===G.year)return 'Ya participaste este año.';
   if(T[3]==='nac'&&c.am.w<4)return 'Pide 4 victorias amateur.';if(T[3]==='cont'&&!(c.am.nat>=G.year-1))return 'Pide ser campeón nacional (este año o el anterior).';
   if(T[3]==='mund'&&sp==='box'&&G.year%2===0)return 'El mundial amateur es en años impares.';if(T[3]==='mund'&&!(c.am.nat>=G.year-1))return 'Pide ser campeón nacional.';
   if(T[3]==='olim'&&G.year%4!==0)return `Los próximos Juegos Olímpicos son en ${G.year+(4-G.year%4)}.`;if(T[3]==='olim'&&!(c.am.nat>=G.year-1||c.am.md.some(m=>m.y>=G.year-2&&/continental|mundial/i.test(m.t))))return 'Pide título nacional o medalla continental/mundial reciente (clasificatorio).';
-  return '';}
-function cbTourney(p,k){const c=p.fc.cb,sp=cbSp(p);const rq=cbAmReq(p,k);if(rq)return rq;const T=CB_AMT[sp][k];c.am.ty[k]=G.year;const me=cbMyPw(p);const n=T[2];const rn=['Final','Semifinal','Cuartos de final','Octavos de final','Dieciseisavos'];const out=[];let res=0;
+  return '';};
+var cbTourney=function(p,k){const c=p.fc.cb,sp=cbSp(p);const rq=cbAmReq(p,k);if(rq)return rq;const T=CB_AMT[sp][k];c.am.ty[k]=G.year;const me=cbMyPw(p);const n=T[2];const rn=['Final','Semifinal','Cuartos de final','Octavos de final','Dieciseisavos'];const out=[];let res=0;
   for(let i=0;i<n;i++){const opp=T[1][0]+(T[1][1]-T[1][0])*i/Math.max(1,n-1)+R(-5,5);const nid=k<2?natOf(p).id:cbNatPick(sp,c.d,null);const cu=cultOf(nid);const nm=rndFirst(p.sex==='F'?'F':'M',cu)+' '+rndSur(cu);
     const pw=clamp(.5+(me-opp)/22,.03,.97);const win=chance(pw);const who=k>=2?`${nm} (${cbNm(nid)})`:nm;out.push((win?`${rn[n-1-i]}: vences a ${who}`:`${rn[n-1-i]}: pierdes ante ${who}`)+` · ${Math.round(pw*100)} %`);
     if(win){c.am.w++;res=i+1;}else{c.am.l++;break;}}
@@ -165,14 +165,14 @@ function cbTourney(p,k){const c=p.fc.cb,sp=cbSp(p);const rq=cbAmReq(p,k);if(rq)r
   if(res===n)md='oro';else if(res===n-1)md='plata';else if(res===n-2&&sp==='box'&&n>=4)md='bronce';
   if(md){c.am.md.push({y:G.year,t:T[0],m:md});if(T[3]==='nac'&&md==='oro')c.am.nat=G.year;const big=[.05,.12,.25,.45,1][k]*(md==='oro'?1:md==='plata'?.6:.4);fcBump(p,big);p.fc.aw.push({y:G.year,t:`${md==='oro'?'🥇':md==='plata'?'🥈':'🥉'} ${T[0]}`});
     if(k>=3)mkNews(`${fullName(p)} gana la medalla de ${md} en ${T[0].toLowerCase()} para ${natOf(p).name}.`,k===4||md==='oro');}
-  return `${T[0]}:\n${out.join('\n')}\n${md?`🏅 ¡Medalla de ${md}!`:'Te quedas sin medalla.'}`;}
+  return `${T[0]}:\n${out.join('\n')}\n${md?`🏅 ¡Medalla de ${md}!`:'Te quedas sin medalla.'}`;};
 function cbGoPro(p){const c=p.fc.cb;if(c.pro)return 'Ya eres profesional.';if(p.age<18)return 'Debes tener 18 años para debutar como profesional.';c.pro=true;
   const bon=c.am.md.reduce((s,m)=>s+({oro:1,plata:.65,bronce:.45}[m.m]||0)*(/Olímp/.test(m.t)?220:/mundial/i.test(m.t)?150:/continental/i.test(m.t)?80:/nacional/i.test(m.t)?30:8),0);
   c.e=Math.round(900+Math.min(260,bon+Math.min(80,c.am.w*2)));c.lg=2;c.lf=absDay();cbPromOffers(p,true);cbSync(p);
   return (c.am.md.length?`Debutas como profesional. Tu historial amateur (${c.am.w}-${c.am.l}, ${c.am.md.length} medalla(s)) define cuánto interés despiertas en las promotoras. Revisa las ofertas de contrato.`:`Debutas como profesional. Tu historial amateur (${c.am.w}-${c.am.l}) define cuánto interés despiertas en las promotoras. Revisa las ofertas de contrato.`);}
 
 /* ----- promotoras y ligas ----- */
-function cbPromOffers(p,force){const c=p.fc.cb,sp=cbSp(p);const n=natOf(p);const cu=cultOf(n.id);c.po=[];const fans=fcFans(p.fc);const md=c.am.md;
+var cbPromOffers=function(p,force){const c=p.fc.cb,sp=cbSp(p);const n=natOf(p);const cu=cultOf(n.id);c.po=[];const fans=fcFans(p.fc);const md=c.am.md;
   const olim=md.some(m=>/Olímp/.test(m.t)),mund=md.some(m=>/mundial/i.test(m.t));const rk=p.fc.rk||99;
   if(sp==='box'){c.po.push({nm:`Promociones ${rndSur(cu)}`,i:-1,t:2,yrs:2,fpy:3,min:1500,bono:1000});
     if(c.e>=1040||c.am.nat||fans>2e4||rk<=40){const j=CB_PROM.findIndex(x=>x[1]===n.id&&x[2]===1);c.po.push({nm:j>=0?CB_PROM[j][0]:`${n.name} Box Promociones`,i:j,t:1,yrs:3,fpy:3,min:6000,bono:Math.round(R(8e3,2.5e4))});}
@@ -182,7 +182,7 @@ function cbPromOffers(p,force){const c=p.fc.cb,sp=cbSp(p);const n=natOf(p);const
     if((c.lg===2&&(streak||cbBelts('P').length))||w>=6||mund)c.po.push({nm:CB_LG[1][1],i:1,lg:1,t:1,yrs:2,fpy:3,min:5000,bono:5000});
     if((c.lg<=1&&(streak||cbBelts('P').length))||(w>=10&&c.l<=1)||fans>2e5)c.po.push({nm:CB_LG[0][1],i:0,lg:0,t:0,yrs:2,fpy:3,min:12000,bono:0});}
   if(!force&&c.prom)c.po=c.po.filter(o=>o.t<c.prom.t);
-  return c.po.length;}
+  return c.po.length;};
 function cbSignProm(p,i){const c=p.fc.cb,sp=cbSp(p);const o=c.po[i];if(!o)return '';let x='';if(c.prom&&G.year-c.prom.y0<c.prom.yrs){const pen=Math.round(c.prom.min*c.prom.fpy*(c.prom.yrs-(G.year-c.prom.y0))*.5);p.dinero-=toInt(pen,'USD');x=` Rompes tu contrato anterior: pagas ${fmt(toInt(pen,'USD'))} de penalización.`;}
   c.prom=Object.assign({},o,{y0:G.year});c.po=[];if(sp==='mma'){if(c.lg!==o.lg)for(const k in G.cb.ch)if(G.cb.ch[k]==='P')delete G.cb.ch[k];c.lg=o.lg;}if(o.bono){p.dinero+=fcNet(p,o.bono);p.fc.earn+=o.bono;}
   c.offers=[];cbSync(p);return ((o.bono?`Firmas con ${o.nm} por ${o.yrs} años: ${o.fpy} peleas al año garantizadas, bolsa mínima de ${fmt(toInt(o.min,'USD'))} y bono por firma de ${fmt(toInt(o.bono,'USD'))}.`:`Firmas con ${o.nm} por ${o.yrs} años: ${o.fpy} peleas al año garantizadas, bolsa mínima de ${fmt(toInt(o.min,'USD'))}.`)+x);}
@@ -195,7 +195,7 @@ function cbMV(f){const W=G.cb;const pos=cbPos(f.i,f.d,W.sp==='mma'?f.lg:-1)||40;
   const dv=W.sp==='box'?(f.d<6?.35:f.d<10?.7:f.d===16?2.5:1):(f.d>=8?1.4:f.d<=1?.6:1);const fanV=Math.pow(Math.max(1,f.hy),.85)*1.2;return (base*dv+fanV)*(W.sx==='F'?.4:1);}
 function cbRounds(p,kind){const c=p.fc.cb;if(cbSp(p)==='mma')return kind===3?5:3;if(kind===3)return 12;const n=c.w+c.l+c.dr;return n<4?4:n<8?6:n<12?8:kind>=2?12:10;}
 const CB_POS=['Preliminar','Semifondo','Pelea estelar'];
-function cbMkOffer(p,kind,free,oid){const c=p.fc.cb,W=G.cb,sp=W.sp;const me=cbMe(p);const L=cbRank(c.d,sp==='mma'?c.lg:-1);const pos=L.indexOf('P');const n=c.w+c.l+c.dr;let opp=oid&&W.F[oid]||null,bodies=[];
+var cbMkOffer=function(p,kind,free,oid){const c=p.fc.cb,W=G.cb,sp=W.sp;const me=cbMe(p);const L=cbRank(c.d,sp==='mma'?c.lg:-1);const pos=L.indexOf('P');const n=c.w+c.l+c.dr;let opp=oid&&W.F[oid]||null,bodies=[];
   const myB=cbBelts('P');if(kind===3&&!opp&&myB.length){const L=cbRank(c.d,myB[0]).filter(x=>x!=='P'&&W.F[x]&&!W.F[x].jm);if(L.length){opp=W.F[L[RI(0,Math.min(2,L.length-1))]];bodies=myB.slice();}}
   if(kind===3&&!opp){const nb=sp==='box'?4:3;const cand=[];for(let b=0;b<nb;b++){if(sp==='mma'&&b!==c.lg)continue;const ch=W.ch[cbKey(b,c.d)];if(!ch||ch==='P')continue;const pb=cbPos('P',c.d,b);const minW=sp==='box'?12:[6,4,3][c.lg];if(pb&&pb<=(sp==='box'?5:3)&&c.w>=minW)cand.push([b,ch,pb]);}
     if(!cand.length)kind=2;else{cand.sort((a,b)=>a[2]-b[2]);const [b,ch]=cand[0];opp=W.F[ch];bodies=cbBeltsD(ch,c.d);}}
@@ -210,7 +210,7 @@ function cbMkOffer(p,kind,free,oid){const c=p.fc.cb,W=G.cb,sp=W.sp;const me=cbMe
   let $=(aside?mvM:Math.max(mvM*.85,mvO*(kind===3?.2:.3)))*rf*pf*prf*R(.88,1.1)*(free?.7:1);if(c.prom)$=Math.max($,c.prom.min);$=Math.round($/100)*100;
   const cap=sp==='box'?RG[p.r].nm:RG[p.r].nm;const ven=vt===2?pick(CB_VEN2).slice():vt===1?[`Arena ${RG[capitalOf(natOf(p).id)]?RG[capitalOf(natOf(p).id)].nm:cap}`,natOf(p).name]:[pick(['Arena','Auditorio municipal','Palenque','Gimnasio municipal'])+' de '+cap,cap];
   const prn=c.prom?c.prom.nm:free?'Promotor independiente':'—';
-  return {o:opp.i,k:kind,rd,vt,ps,ven,$,ppv:0,t:bodies,pr:prn,dt:absDay()+RI(42,84),dl:absDay()+21,ng:0,last:false,aside};}
+  return {o:opp.i,k:kind,rd,vt,ps,ven,$,ppv:0,t:bodies,pr:prn,dt:absDay()+RI(42,84),dl:absDay()+21,ng:0,last:false,aside};};
 function cbKindPick(p){const c=p.fc.cb;const n=c.w+c.l+c.dr;if(n<6)return 0;const r=Math.random();const pos=p.fc.rk||99;if(cbBelts('P').length)return r<.8?3:1;
   if(pos<=6&&(c.callout===G.year||chance(.3))){return 3;}return r<.3?0:r<.75?1:2;}
 function cbOffersGen(p,n,free){const c=p.fc.cb;let k=0;for(let i=0;i<n*3&&k<n;i++){const o=cbMkOffer(p,cbKindPick(p),free);if(o&&!c.offers.some(x=>x.o===o.o)){c.offers.push(o);k++;}}if(c.offers.length>4)c.offers=c.offers.slice(-4);return k;}
@@ -251,7 +251,7 @@ function cbPress(p,ch){const c=p.fc.cb,o=c.fight;if(!o||o.press)return {t:''};o.
   else if(ch===2){pct=chkPct(p,'carisma',52);roll=RI(1,100);if(roll<=pct){o.hy+=2;fcAddFans(p,55,.5);t='Tus provocaciones se vuelven virales: todo el mundo quiere ver la pelea. Expectativa +2.';}else{o.hy+=1;f.img=clamp(f.img-8,0,100);t='La provocación cae mal: te acusan de irrespetuoso. Expectativa +1, imagen −8.';}}
   else{o.hy+=3;const fine=Math.round(o.$*.07);o.fine=(o.fine||0)+fine;t=`El careo termina en empujones y la seguridad os separa. Expectativa +3, pero la comisión te multa con ${fmt(toInt(fine,'USD'))}.`;if(chance(.3))t+=' '+fcScandal(p,'una pelea en el careo de la rueda de prensa');}
   return {t,roll,pct};}
-function cbWeighRisk(p){const c=p.fc.cb,o=c.fight;return clamp(.05+(c.dDown===G.year?.18:0)+(p.age>32?.04:0)-(o.team.nut?.07:0)-o.cq*.03,0,.4);}
+var cbWeighRisk=function(p){const c=p.fc.cb,o=c.fight;return clamp(.05+(c.dDown===G.year?.18:0)+(p.age>32?.04:0)-(o.team.nut?.07:0)-o.cq*.03,0,.4);};
 function cbWeigh(p,ch){const c=p.fc.cb,o=c.fight,sp=cbSp(p);const lim=CB_DIV[sp][c.d][1];
   if(ch==null){if(o.wt)return o.wt;if(!lim||!chance(cbWeighRisk(p))){o.wt={ok:1,t:(lim?`Das el peso sin problemas: ${cbKg(lim-R(.2,1))} kg (límite ${cbKg(lim)} kg).`:'Das el peso sin problemas.')};return o.wt;}o.wt={ok:0,t:`En la báscula marcas ${cbKg(lim+R(.6,2.5))} kg: ¡te pasaste del límite de ${cbKg(lim)} kg! Te quedan dos horas.`};return o.wt;}
   if(ch===0){o.wt={ok:1,cut:1,t:'Pasas dos horas en el sauna y con ropa térmica: das el peso, pero llegas deshidratado (menos resistencia y quijada en la pelea).'};}
@@ -262,13 +262,13 @@ const cbPlanAI=(f,sp)=>CB_ST[sp][f.s].pl;
 function cbSide(f,home,o){const sp=G.cb.sp;return {i:f.i,n:f.n,ap:f.ap||'',c:f.c,s:f.s,at:f.at.slice(),hp:100,sta:100,cut:0,kd:0,kdR:0,pl:cbPlanAI(f,sp),home:f.c===home?1:0,rec:cbRec(f)};}
 function cbJudges(home){const out=[];for(let j=0;j<3;j++){const nid=chance(.4)?home:pick(['USA','GBR','MEX','JPN','PHL','ESP','CAN','AUS','ARG','ZAF','THA','FRA']);const cu=cultOf(nid);
   out.push({n:rndFirst(chance(.7)?'M':'F',cu)+' '+rndSur(cu),c:nid,agg:+R(.6,1.4).toFixed(2),cl:+R(.8,1.2).toFixed(2),hb:nid===home?.6:0});}return out;}
-function cbSetup(p){const c=p.fc.cb,o=c.fight,sp=cbSp(p);const op=cbF(o.o);const me=cbMe(p);const home=o.vt===2&&o.ven[2]?o.ven[2]:natOf(p).id;
+var cbSetup=function(p){const c=p.fc.cb,o=c.fight,sp=cbSp(p);const op=cbF(o.o);const me=cbMe(p);const home=o.vt===2&&o.ven[2]?o.ven[2]:natOf(p).id;
   const A=cbSide(me,home),B=cbSide(op,home);A.pl=c.plan||A.pl;A.sta=70+30*o.cq+(o.team.pf?5:0);A.at=A.at.map(v=>Math.round(v*(.94+.06*o.cq)));if(o.wt&&o.wt.cut){A.sta-=20;A.at[4]-=6;}
   if(o.fixed)A.fix=1;
-  return {sp,f:[A,B],rd:0,mx:o.rd,j:cbJudges(home),sc:[[],[],[]],st:[],tx:[],end:null,home,t:o.t.slice(),cut:o.team.cut?1:0};}
+  return {sp,f:[A,B],rd:0,mx:o.rd,j:cbJudges(home),sc:[[],[],[]],st:[],tx:[],end:null,home,t:o.t.slice(),cut:o.team.cut?1:0};};
 const cbFill=(s,X,Y,extra)=>s.replace('{a}',X.n.split(' ').slice(-1)[0]).replace('{b}',Y.n.split(' ').slice(-1)[0]).replace('{s}',extra||'');
 function cbEndF(S,w,m,rd){S.end={w,m,rd};}
-function cbRound(S,corner){if(S.end)return S;const sp=S.sp,P0=CB_PLAN[sp];const A=S.f[0],B=S.f[1];const r=++S.rd;const tx=[];const st=[{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0},{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0}];
+var cbRound=function(S,corner){if(S.end)return S;const sp=S.sp,P0=CB_PLAN[sp];const A=S.f[0],B=S.f[1];const r=++S.rd;const tx=[];const st=[{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0},{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0}];
   if(corner&&corner!=='sigue')A.pl=corner;
   // la IA cambia de plan si va perdiendo en la segunda mitad
   if(r>S.mx/2){const cs=cbCards(S);const behind=cs.filter(x=>x[1]<x[0]).length>=2;if(behind)B.pl=B.hp>40?'ko':B.pl;}
@@ -316,7 +316,7 @@ function cbRound(S,corner){if(S.end)return S;const sp=S.sp,P0=CB_PLAN[sp];const 
   if(!S.end){for(const X of [A,B]){X.hp=Math.min(100,X.hp+2+X.at[3]/40);X.sta=Math.min(100,X.sta+4+X.at[3]/25);X.kdR=Math.max(0,X.kdR-1);}
     for(const [X,Y,k] of sides)if(Y.hp<16&&r<S.mx&&chance(.35)){cbEndF(S,k===0?'a':'b','RTD',r);S.tx[S.tx.length-1].l.push(`La esquina de ${cbFill('{b}',X,Y)} no lo deja salir al round ${r+1}.`);break;}
     if(!S.end&&r>=S.mx)cbEndF(S,'dec',null,r);}
-  if(S.end&&S.end.w==='dec')cbDecide(S);return S;}
+  if(S.end&&S.end.w==='dec')cbDecide(S);return S;};
 function cbCards(S){return S.sc.map(rs=>rs.reduce((t,x)=>[t[0]+x[0],t[1]+x[1]],[0,0]));}
 function cbDecide(S){const cs=cbCards(S);const va=cs.filter(x=>x[0]>x[1]).length,vb=cs.filter(x=>x[1]>x[0]).length,vd=3-va-vb;const tech=S.end.m==='DT';let w=null,m;
   if(va===3||vb===3){w=va===3?'a':'b';m='DU';}else if(va===2||vb===2){w=va===2?'a':'b';m=vd===1?'DM':'DD';}else{m='EMP';}if(tech&&w)m='DT';S.end={w,m,rd:S.rd};return S;}
@@ -325,7 +325,7 @@ function cbSimAll(S){let k=0;while(!S.end&&k++<20)cbRound(S,null);return S;}
 function cbTotals(S){const T=[{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0},{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0}];for(const st of S.st)for(let k=0;k<2;k++)for(const x in T[k])T[k][x]+=st[k][x]||0;return T;}
 
 /* ----- después de la pelea: dinero, récord, ranking, cinturones, fans, daño ----- */
-function cbFinish(p,S){const f=p.fc,c=f.cb,o=c.fight,W=G.cb,sp=W.sp;const op=W.F[o.o];const e=S.end;const win=e.w==='a',loss=e.w==='b';const fin=/KO|TKO|SUB|RTD|DOC/.test(e.m);const out=[];
+var cbFinish=function(p,S){const f=p.fc,c=f.cb,o=c.fight,W=G.cb,sp=W.sp;const op=W.F[o.o];const e=S.end;const win=e.w==='a',loss=e.w==='b';const fin=/KO|TKO|SUB|RTD|DOC/.test(e.m);const out=[];
   // récord y elo
   const me=cbMe(p);cbElo.m=e.m;const [da,db]=cbElo(me,op,win?'a':loss?'b':'d');c.e+=da;if(op){op.e+=db;op.lf=cbNow();}c.lf=absDay();
   if(win){c.w++;if(fin)c.ko++;if(op)op.l++;}else if(loss){c.l++;if(op){op.w++;if(fin)op.ko++;}}else{c.dr++;if(op)op.dr++;}
@@ -359,7 +359,7 @@ function cbFinish(p,S){const f=p.fc,c=f.cb,o=c.fight,W=G.cb,sp=W.sp;const op=W.F
   if(fcFama(f)>=30||o.t.length)archiveNews(`${o.ev}: ${win?fullName(p)+' vence a '+(op?op.n:'')+' por '+CB_M[e.m]:loss?(op?op.n:'')+' vence a '+fullName(p)+' por '+CB_M[e.m]:fullName(p)+' y '+(op?op.n:'')+' empatan'} en ${o.ven[0]}, ${o.ven[1]}.`,'news',o.t.length?'int':'nac');
   c.fight=null;c.live=null;c.lastRes=res;c.mand=0;f.act=Math.min(4,f.act+1);cbSync(p);
   log(((win?(fin?`🥊 Ganas contra ${res.opp} por ${CB_M[e.m]} en el round ${e.rd}.`:`🥊 Ganas contra ${res.opp} por ${CB_M[e.m]}.`):loss?(fin?`🥊 Pierdes contra ${res.opp} por ${CB_M[e.m]} en el round ${e.rd}.`:`🥊 Pierdes contra ${res.opp} por ${CB_M[e.m]}.`):(fin?`🥊 Empatas contra ${res.opp} por ${CB_M[e.m]} en el round ${e.rd}.`:`🥊 Empatas contra ${res.opp} por ${CB_M[e.m]}.`))+` Bolsa neta ${fmt(toInt(Math.max(0,net),'USD'))}.`+(c.dr?` Récord ${c.w}-${c.l}-${c.dr}.`:` Récord ${c.w}-${c.l}.`)),win?'good':'bad');
-  return res;}
+  return res;};
 function cbAutoFight(p){const c=cbC(p);if(!c||!c.fight)return null;if(!c.fight.wt)cbWeigh(p);if(c.fight.wt&&!c.fight.wt.ok)cbWeigh(p,0);const S=c.live||cbSetup(p);cbSimAll(S);return cbFinish(p,S);}
 function cbPostTalk(p,ch){const c=p.fc.cb,r=c.lastRes;if(!r||r.talk)return '';r.talk=1;
   if(ch===0){p.fc.img=clamp(p.fc.img+2,0,100);return 'Agradeces a tu equipo y a tu rival. Imagen +2.';}
@@ -412,8 +412,8 @@ const cbDue=()=>{const c=cbC(P);return !!(P&&P.alive&&c&&c.fight&&absDay()>=c.fi
   return _ca(n,opt);};}
 var CB_NOTE=0;
 // en el avance rápido (5 años) tu equipo maneja la carrera: firma la mejor promotora y acepta la pelea más conveniente
-function cbAutoManage(p){const c=cbC(p);if(!c||!c.pro)return;if(c.po&&c.po.length&&(!c.prom||c.po.some(o=>o.t<c.prom.t))){let b=0;c.po.forEach((o,i)=>{if(o.t<c.po[b].t)b=i;});cbSignProm(p,b);}
-  if(!c.fight&&c.offers.length&&!cbCanFight(p)){const me=cbMe(p);let b=-1,bv=0;c.offers.forEach((o,i)=>{const op=cbF(o.o);if(!op)return;const pr=1/(1+Math.exp(-(cbPw(me)-cbPw(op))/5.5));const v=pr>.42?o.$*(.5+pr):0;if(v>bv){bv=v;b=i;}});if(b>=0)cbAccept(p,b);}}
+var cbAutoManage=function(p){const c=cbC(p);if(!c||!c.pro)return;if(c.po&&c.po.length&&(!c.prom||c.po.some(o=>o.t<c.prom.t))){let b=0;c.po.forEach((o,i)=>{if(o.t<c.po[b].t)b=i;});cbSignProm(p,b);}
+  if(!c.fight&&c.offers.length&&!cbCanFight(p)){const me=cbMe(p);let b=-1,bv=0;c.offers.forEach((o,i)=>{const op=cbF(o.o);if(!op)return;const pr=1/(1+Math.exp(-(cbPw(me)-cbPw(op))/5.5));const v=pr>.42?o.$*(.5+pr):0;if(v>bv){bv=v;b=i;}});if(b>=0)cbAccept(p,b);}};
 ACT_COST.unshift([/^⭐ Campamento/,45],[/^⭐ Sparring/,8],[/^⭐ Pelea amateur/,8],[/^⭐ Torneo/,14],[/^⭐ Buscar pelea/,5],[/^⭐ Buscar promotora/,5]);
 
 /* ----- diálogos con causa del mundo de los golpes ----- */
