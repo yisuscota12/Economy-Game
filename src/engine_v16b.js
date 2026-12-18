@@ -58,7 +58,7 @@ function cbRec(f){return `${f.w}-${f.l}${f.dr?'-'+f.dr:''}`;}
 function cbStyleMod(a,b){const M=CB_MATCH[G.cb.sp];return (M[a.s]||[])[b.s]||0;}
 
 /* ----- pelea rápida (el resto del mundo) ----- */
-function cbElo(a,b,res){const K=32;const ea=1/(1+Math.pow(10,(b.e-a.e)/400));const sa=res==='a'?1:res==='b'?0:.5;const fin=res!=='d'&&/KO|TKO|SUB|RTD/.test(cbElo.m||'')?1.25:1;
+function cbElo(a,b,res){const K=32;const ea=1/(1+Math.pow(10,(b.e-a.e)/400));const sa=res==='a'?1:res==='b'?0:.5;const fin=res!=='d'&&/KO|TKO|SUB|RTD/.test(/** @type {any} */(cbElo).m||'')?1.25:1;
   const dA=K*fin*(sa-ea);return [Math.round(dA),Math.round(-dA)];}
 function cbQuick(A,B){const sp=G.cb.sp;const d=cbPw(A)-cbPw(B)+cbStyleMod(A,B)*60;const pa=1/(1+Math.exp(-d/5.5));
   if(chance(.025))return {w:null,m:'EMP',rd:0};const aw=chance(pa);const W=aw?A:B,L=aw?B:A;const mx=sp==='box'?(A.jm||B.jm?8:12):3;
@@ -66,7 +66,7 @@ function cbQuick(A,B){const sp=G.cb.sp;const d=cbPw(A)-cbPw(B)+cbStyleMod(A,B)*6
   if(chance(pf)){const sub=sp==='mma'&&W.at[7]>W.at[0]&&chance(.6);return {w:aw?'a':'b',m:sub?'SUB':chance(.55)?'KO':'TKO',rd:RI(1,mx)};}
   return {w:aw?'a':'b',m:Math.abs(d)>4?'DU':chance(.6)?'DU':chance(.6)?'DD':'DM',rd:mx};}
 // aplica un resultado del mundo (no del jugador): récords, elo, fama, cinturones en juego
-var cbApply=function(A,B,r,bodies){const W=G.cb;cbElo.m=r.m;const [da,db]=cbElo(A,B,r.w||'d');if(A.i!=='P'){A.e+=da;A.lf=cbNow();}if(B.i!=='P'){B.e+=db;B.lf=cbNow();}
+var cbApply=function(A,B,r,bodies){const W=G.cb;/** @type {any} */(cbElo).m=r.m;const [da,db]=cbElo(A,B,r.w||'d');if(A.i!=='P'){A.e+=da;A.lf=cbNow();}if(B.i!=='P'){B.e+=db;B.lf=cbNow();}
   const fin=/KO|TKO|SUB|RTD/.test(r.m);
   if(!r.w){if(A.i!=='P')A.dr++;if(B.i!=='P')B.dr++;}else{const X=r.w==='a'?A:B,Y=r.w==='a'?B:A;if(X.i!=='P'){X.w++;if(fin)X.ko++;X.hy=Math.round(X.hy*(fin?1.12:1.06));}if(Y.i!=='P'){Y.l++;Y.hy=Math.round(Y.hy*.93);}
     if(bodies&&bodies.length)for(const b of bodies){const k=cbKey(b,A.d);if(W.ch[k]===Y.i||W.ch[k]==null){W.ch[k]=X.i;if(X.i!=='P')X.hy=Math.round(X.hy*1.4);}}}
@@ -327,7 +327,7 @@ function cbTotals(S){const T=[{th:0,ln:0,pth:0,pln:0,kd:0,td:0,tda:0,ctl:0,sa:0}
 /* ----- después de la pelea: dinero, récord, ranking, cinturones, fans, daño ----- */
 var cbFinish=function(p,S){const f=p.fc,c=f.cb,o=c.fight,W=G.cb,sp=W.sp;const op=W.F[o.o];const e=S.end;const win=e.w==='a',loss=e.w==='b';const fin=/KO|TKO|SUB|RTD|DOC/.test(e.m);const out=[];
   // récord y elo
-  const me=cbMe(p);cbElo.m=e.m;const [da,db]=cbElo(me,op,win?'a':loss?'b':'d');c.e+=da;if(op){op.e+=db;op.lf=cbNow();}c.lf=absDay();
+  const me=cbMe(p);/** @type {any} */(cbElo).m=e.m;const [da,db]=cbElo(me,op,win?'a':loss?'b':'d');c.e+=da;if(op){op.e+=db;op.lf=cbNow();}c.lf=absDay();
   if(win){c.w++;if(fin)c.ko++;if(op)op.l++;}else if(loss){c.l++;if(op){op.w++;if(fin)op.ko++;}}else{c.dr++;if(op)op.dr++;}
   // cinturones
   let titleTxt='';if(o.t.length){const missed=o.wt&&o.wt.miss;const mine=o.t.filter(b=>W.ch[cbKey(b,c.d)]==='P');const nm=o.t.map(cbOrgN).join(', ');

@@ -69,5 +69,4 @@ declare var V28E_ON: boolean | undefined;
 interface Function {
   _shk?: any;
   _t?: any;
-  m?: any;
 }

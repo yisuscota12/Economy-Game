@@ -39,6 +39,8 @@ const CIT={MEX:30,USA:25,CAN:26,BRA:34,ARG:35,CHL:27,COL:35,PER:29.5,GBR:25,DEU:
    st: empleados por sucursal · oc: ocupación (grupo OIT para el sueldo) · in: insumos [recurso, peso en el costo] · roy: regalías al Estado / ventas
    Las ventas de una sucursal se derivan del personal: st × sueldo de la ocupación × 1.3 (prestaciones) / L, así cuadran en cualquier país.
    out: recurso que produce · d: qué mueve la demanda (pop consumo local · tour turismo · b2b economía · tech tecnología · ex exportación) · ed: estudios requeridos · mx: sucursales máximas · rc: resiste recesiones (1) o sufre (−1) */
+/** @typedef {{k:string,n:string,ic:string,sec:string,gm:number,L:number,rs:number,K:number,st:number,oc:string,in:any[],d:string,mx:number,rc:number,lg?:string,[x:string]:any}} BzDef */
+/** @type {BzDef[]} */
 const BZ=[
  {k:'comida',n:'Puesto de comida',ic:'🌮',sec:'cons',gm:0.55,L:0.25,rs:0.06,K:0.15,st:2,oc:'5',in:[['corn',.15],['wheat',.1]],d:'pop',mx:12,rc:1},
  {k:'abarrotes',n:'Tienda de abarrotes',ic:'🛒',sec:'retail',gm:0.24,L:0.1,rs:0.05,K:0.25,st:2,oc:'5',in:[['wheat',.05],['corn',.05]],d:'pop',mx:15,rc:1},

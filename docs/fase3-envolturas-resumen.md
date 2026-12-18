@@ -46,3 +46,7 @@ Tras la migración quedaban 70 errores de tipos ordinarios. Se resolvieron sin c
 - **`showBzMarket`** (llamado con argumento, declarado sin parámetros): `@type` con `nid?` en su declaración.
 
 Comprobación: el JavaScript emitido por TypeScript, con paréntesis redundantes eliminados, es idéntico al de HEAD en los 13 archivos modificados. Resultado: `npm run typecheck` sin errores; verificación completa en verde.
+
+### Ajustes tras la revisión
+- `lg` de la tabla `BZ`: el tipo de `BZ` (`src/data_v14.js`) declara ahora `lg?: string` mediante un `@typedef` (`BzDef`); se quitaron los casts del `push` en `src/engine_v24a.js`.
+- `m` de `cbElo`: ya no está en la interfaz global `Function`; se usa un cast local `/** @type {any} */(cbElo).m` en `src/engine_v16b.js`.
