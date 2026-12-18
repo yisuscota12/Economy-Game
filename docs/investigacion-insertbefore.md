@@ -58,3 +58,21 @@ Se clasificó cada llamada por la referencia que usa, y después se ejecutó en 
 - `src/ui_v24a.js:103`: `if(lt)mm.insertBefore(x,lt)` → `if(lt&&lt.parentNode)lt.parentNode.insertBefore(x,lt)`.
 
 Verificación: solo cambian esas dos sentencias en el build; Vitest 2/2; barrida de hojas sin fallos de `insertBefore` ni errores de página; funciones de disposición sin fallos; prueba de toque en iPhone correcta.
+
+## Auditoría por estados (fase 3, revisión posterior)
+
+Hay 61 llamadas a `insertBefore` en el build (30 líneas de código fuente).
+
+**Barrido de estados (24 meses reales de partida, negocio creado, todas las hojas y `render()` en cada mes):**
+- 0 fallos de `insertBefore`, 0 errores de página.
+- Las hojas que fallan sin estado (`showBizNew`, `showBuild`, `showFB`, `showPerson`, `showCB`, `showEvent`) fallan antes de llegar a cualquier `insertBefore`; no son de esta clase de error.
+
+**Cobertura (V8, 24 meses):** 31 de 61 llamadas se ejecutaron. Las 30 restantes:
+- **Menú «Más» (`ui_v11`…`ui_v17a`):** usan `b.querySelector('.item')` como referencia dentro de `sheetIn`. `v30Fold` excluye el menú (`#mFam`) del plegado, así que la referencia es hijo directo. Verificado al pulsar «Más»: el primer ítem es hijo directo y no hay fallos. Esta protección depende de una convención entre módulos: si el menú gana un `<h3>`, vuelve la clase de fallo de Ajustes.
+- **`ui_v19b.js:249`:** la rama de respaldo `b.insertBefore(x, b.querySelector('.item'))` es inalcanzable: `#sMfx` se crea siempre en `ui_v04.js:110`.
+- **Referencias por padre o por vecino (`ref.parentNode.insertBefore`, `ref.after`, `root.firstChild`, `ov.children[4]`):** seguras por construcción si la referencia existe.
+- **Capa v3 (`ui_v23d.js`):** se activa en horizontal con altura ≤ 520 px. Girar el teléfono de horizontal a vertical y de vuelta (cuatro cambios) no produce fallos ni errores de página, y las hojas se abren bien después.
+
+**Pendiente sin verificar:** el menú «Tu carrera» (`ui_v16`) solo aparece con una carrera de fútbol (`P.fc`); no se ejercitó en la auditoría.
+
+**Recomendación:** hacer preventivo el patrón del menú (inserción relativa al padre, como en la corrección de Ajustes) para no depender de la convención de `#mFam`.
