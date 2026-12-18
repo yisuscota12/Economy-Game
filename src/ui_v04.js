@@ -8,7 +8,7 @@ const SKIN={hisp:['#c98d62','#d9a57a','#a96d46','#e4b994'],luso:['#c98d62','#8a5
  chin:['#f1d2b2','#e9c39f','#f5dcc0','#dcb48e'],japo:['#f3d8bd','#ecc9a8','#f6e0c9','#e3bc97'],core:['#f3d8bd','#ecc9a8','#f6e0c9','#e3bc97'],indi:['#b07a52','#9a6642','#c48c62','#7f5133'],seas:['#d2a07a','#c08a62','#ddb08a','#a8764f'],
  afri:['#6b4429','#4a2e1c','#7d5233','#3a2416'],hebr:['#e9c2a0','#ddb08a','#f0d0b2','#c99a74']};
 const HAIR=['#2b1d14','#1b1410','#4a3020','#6b4a2a','#a0703a','#d8b56a','#8a2e14'];
-function face(x,size,o){if(typeof faceV2==='function')return faceV2(x,size,o); /* v1.7q: retratos nuevos en ui_v16f_face.js */o=o||{};const name=x.name||(x.first+' '+x.surname)||'x',sd=hsh(name),age=x.age||0,sex=x.sex||'M',c=x.c||x.cult||(P&&P.cult)||'hisp';
+var face=function(x,size,o){if(typeof faceV2==='function')return faceV2(x,size,o); /* v1.7q: retratos nuevos en ui_v16f_face.js */o=o||{};const name=x.name||(x.first+' '+x.surname)||'x',sd=hsh(name),age=x.age||0,sex=x.sex||'M',c=x.c||x.cult||(P&&P.cult)||'hisp';
   const sk=(SKIN[c]||SKIN.hisp)[sd%4];const dark=['afri','indi','chin','japo','core','arab','pers','turc','seas','hisp','luso'].includes(c);
   let hc=HAIR[dark?(sd>>3)%3:(sd>>3)%7];if(age>=55)hc=age>=72?'#e6e6e6':'#9a9a9a';
   const mood=o.mood!=null?o.mood:60,dead=o.dead,baby=age<3,kid=age<13,old=age>=60;
@@ -30,7 +30,7 @@ function face(x,size,o){if(typeof faceV2==='function')return faceV2(x,size,o); /
   s+=`<path d="${my}" stroke="#5a2a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
   if(old)s+=`<path d="M35 39 Q42 37 47 39M53 39 Q58 37 65 39M36 60 Q38 64 40 66M64 60 Q62 64 60 66" stroke="#000" stroke-opacity=".22" stroke-width="1.2" fill="none"/>`;
   if(o.crown)s+=`<path d="M34 22 L38 10 L44 18 L50 8 L56 18 L62 10 L66 22 Z" fill="#f2c14e" stroke="#7a5a10" stroke-width="1"/>`;
-  return s+'</svg>';}
+  return s+'</svg>';};
 /* ----- banderas ----- */
 const FLAG={};let flagImg=null;
 function loadFlags(){return loadImg(FLAG_PNG).then(im=>{flagImg=im;const c=document.createElement('canvas');c.width=FLAGS.w;c.height=FLAGS.h;const x=c.getContext('2d');
@@ -39,7 +39,7 @@ const flag=(n,h)=>FLAG[n]?`<img class="flag" src="${FLAG[n]}" style="height:${h|
 /* ----- sonido (síntesis, sin archivos) ----- */
 const SND={ctx:null,mus:null,state:''};
 function ac(){if(!SND.ctx){try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(SND.ctx&&SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx;}
-function tone(f,t,d,type,v){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(v||.06,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05);}
+var tone=function(f,t,d,type,v){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+t);g.gain.linearRampToValueAtTime(v||.06,c.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+d);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+d+.05);};
 function sfx(k){if(!CFG.snd)return;try{({click:()=>tone(660,0,.06,'triangle',.04),year:()=>{tone(523,0,.25,'sine',.05);tone(784,.08,.35,'sine',.04);},
   good:()=>[523,659,784,1046].forEach((f,i)=>tone(f,i*.07,.3,'triangle',.05)),bad:()=>{tone(220,0,.5,'sawtooth',.03);tone(207,.12,.6,'sawtooth',.03);},
   war:()=>[0,.18,.36].forEach(t=>tone(70,t,.25,'square',.07)),coin:()=>{tone(988,0,.08,'square',.03);tone(1319,.07,.2,'square',.03);},
@@ -59,23 +59,23 @@ const paperDue=()=>P&&P.alive&&P._paper&&CFG.paper!=='nunca'&&(CFG.paper==='siem
 /* ----- personas ----- */
 function relBar(v){return `<span class="rb"><i style="width:${clamp(v||0,0,100)}%;background:${v>=60?'#47c26b':v>=30?'#0a84ff':'#f0565d'}"></i></span>`;}
 const KLAB={padre:'Padre',madre:'Madre',pareja:'Pareja',hijo:'Hijo/a',hermano:'Hermano/a',amigo:'Amigo',rival:'Rival',jefe:'Jefe',maestro:'Maestro',mentor:'Mentor'};
-function showPeople(){const p=P;const all=allPeople(p);const grp=[['Familia',['padre','madre','hermano']],['Pareja e hijos',['pareja','hijo']],['Amigos y mentores',['amigo','mentor','maestro']],['Rivales',['rival']],['Trabajo',['jefe']]];
+var showPeople=function(){const p=P;const all=allPeople(p);const grp=[['Familia',['padre','madre','hermano']],['Pareja e hijos',['pareja','hijo']],['Amigos y mentores',['amigo','mentor','maestro']],['Rivales',['rival']],['Trabajo',['jefe']]];
   let h=`<h3>Personas</h3><div class="hint"><span>Toca a alguien para interactuar (una vez al año por persona).</span> <span>Las relaciones altas abren favores, préstamos y trabajos, y los rivales pueden sabotearte.</span></div>`;
   grp.forEach(([t,ks])=>{const xs=all.filter(x=>ks.includes(x.k));if(!xs.length)return;h+=`<div class="sect">${t}</div>`+xs.map(x=>{const i=all.indexOf(x),r=x.ref;
     return `<button class="item per" data-i="${i}">${face({name:r.name,age:r.age,sex:r.sex||(x.k==='madre'?'F':x.k==='padre'?'M':'M'),c:r.c||p.cult},40,{mood:r.rel})}<span><div class="t">${r.name}</div><div class="s">${KLAB[x.k]}${r.age!=null?' · '+r.age+' años':''}${r.iy===G.year?' · ya interactuaron este año':''}</div></span>${relBar(r.rel)}</button>`;}).join('');});
   if(!all.length)h+='<div class="hint">Aún no conoces a nadie.</div>';
-  openSheet(h,b=>b.querySelectorAll('.item.per').forEach(el=>el.onclick=()=>showPerson(all[+el.dataset.i])));}
-function showPerson(it){const r=it.ref,acts=interactions(P,it);
+  openSheet(h,b=>b.querySelectorAll('.item.per').forEach(el=>el.onclick=()=>showPerson(all[+el.dataset.i])));};
+var showPerson=function(it){const r=it.ref,acts=interactions(P,it);
   openSheet(`<div class="pp">${face({name:r.name,age:r.age,sex:r.sex,c:r.c||P.cult},72,{mood:r.rel})}<div><h3>${r.name}</h3><div class="hint">${KLAB[it.k]}${r.age!=null?' · '+r.age+' años':''}<br>Relación ${r.rel} ${relBar(r.rel)}</div></div></div>`+listHTML(acts)+`<button class="btn" id="pBack" style="width:100%;margin-top:8px">← Personas</button>`,
-   b=>{b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const t=acts[+el.dataset.i].fn();if(t)log(t);save();render();showPerson(it);});b.querySelector('#pBack').onclick=showPeople;});}
+   b=>{b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const t=acts[+el.dataset.i].fn();if(t)log(t);save();render();showPerson(it);});b.querySelector('#pBack').onclick=showPeople;});};
 /* ----- provincias: invertir, negocio, mudarse, construir ----- */
-function provActionsHTML(rid){const p=P;if(!p||!p.alive||p.event)return '';const own=G.regions[rid].o,me=natOf(p).id;let h='<div class="mini-actions">';
+var provActionsHTML=function(rid){const p=P;if(!p||!p.alive||p.event)return '';const own=G.regions[rid].o,me=natOf(p).id;let h='<div class="mini-actions">';
   if(p.age>=18&&!p.prison&&p.dinero>0)h+=`<button class="btn" data-pa="inv">💼 Invertir</button>`;
   if(p.age>=18&&!p.prison&&!p.biz)h+=`<button class="btn" data-pa="biz">🌮 Abrir negocio</button>`;
   if(rid!==p.r&&p.age>=18&&!p.prison&&!p.ruler)h+=`<button class="btn" data-pa="move">🏠 Mudarte aquí</button>`;
   if(p.ruler&&own===me)h+=`<button class="btn gold" data-pa="build">🏗️ Construir</button>`;
-  return h+'</div>';}
-function provAction(rid,k){const p=P,T=U(p),rd=RG[rid];
+  return h+'</div>';};
+var provAction=function(rid,k){const p=P,T=U(p),rd=RG[rid];
   if(k==='inv'){const opts=[];[['neg'],['inm']].forEach(([t])=>[.1,.25,.5].forEach(f=>{const a=Math.max(0,p.dinero*f);opts.push({sec:INV[t].n,t:`Invertir ${fmt(a)} (${Math.round(f*100)} % de tu dinero)`,s:INV[t].d,can:a>0,fn:()=>{invest(p,rid,t,a);sfx('coin');const msg=`Inviertes ${fmt(a)} en ${INV[t].n.toLowerCase()} en ${rd.nm}.`;try{toast('💼',msg);}catch(e){}return msg;}});}));
     openSheet(`<h3>Invertir en ${rd.nm}</h3><div class="hint">Crecimiento de la provincia: ${pct(((G.regions[rid].gl)||.02)*100)} al año · ${G.nations[G.regions[rid].o].name}${warsOf(G.regions[rid].o).length?' · <span class="pill war">país en guerra: riesgo de expropiación</span>':''}</div>`+listHTML(opts,'sec'),b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const r=opts[+el.dataset.i].fn();log(r,'good');fix(p);save();closeSheet();render();}));}
   if(k==='biz'){const c=.4*T;const opts=BIZT.map((b,i)=>({t:`${b.ic} ${b.n}`,s:`Inversión inicial ${fmt(c)} · gana ~${fmt(U(p)*BIZR[0])}/año al empezar; crece si inviertes`,can:p.dinero>=c,fn:()=>{p.dinero-=c;p.biz={t:i,lvl:0,r:rid,luck:1,y:G.year};sfx('coin');return `Abres tu ${b.n.toLowerCase()} en ${rd.nm}.`;}}));
@@ -83,14 +83,14 @@ function provAction(rid,k){const p=P,T=U(p),rd=RG[rid];
   if(k==='move'){const same=G.regions[rid].o===natOf(p).id;const c=same?.15*T:.5*T;const d=G.nations[G.regions[rid].o],cur=natOf(p);const visa=same?1:clamp(.9-(gdppc(d)/gdppc(cur)-1)*.15,.25,.95);
     const opts=[{t:same?`Mudarte a ${rd.nm} (${fmt(c)})`:`Emigrar a ${d.name} (${fmt(c)})`,s:same?'Mudanza dentro del país':`Probabilidad de visa ${Math.round(visa*100)} % · pierdes tu empleo`,can:p.dinero>=c||!isReal(),fn:()=>{p.dinero-=c;if(!chance(visa))return `Te niegan la visa para ${d.name}.`;p.r=rid;G.sel=rid;if(!same){p.job=null;if(p.career.track!=='negocios')p.career={track:null,rank:0,years:0};}p.ppl=p.ppl.filter(x=>x.k!=='jefe');p.s.felicidad+=same?2:-4;return `Te mudas a ${rd.nm}, ${d.name}.`;}}];
     openSheet(`<h3>Mudarte</h3>`+listHTML(opts),b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{log(opts[+el.dataset.i].fn(),'big');save();closeSheet();render();}));}
-  if(k==='build')showBuild(rid);}
-function showBuild(rid){const n=natOf(P),rd=RG[rid];const opts=Object.entries(BLD).map(([k,b])=>{const c=bldCost(rid,k),lv=bl(rid,k);
+  if(k==='build')showBuild(rid);};
+var showBuild=function(rid){const n=natOf(P),rd=RG[rid];const opts=Object.entries(BLD).map(([k,b])=>{const c=bldCost(rid,k),lv=bl(rid,k);
   return {t:`${b.ic} ${b.n} ${lv?'(nivel '+lv+' → '+(lv+1)+')':''}`,s:`${b.d} · ${fmtN(c)}`,can:canBuild(rid,k)&&(n.treas||0)>=c,fn:()=>{n.treas-=c;build(rid,k);P.built=(P.built||0)+1;sfx('coin');return `Construyes ${b.n.toLowerCase()} en ${rd.nm}.`;}};});
   openSheet(`<h3>Obras en ${rd.nm}</h3><div class="hint">Tesoro nacional: <b>${fmtN(n.treas||0)}</b> (recibe ${fmtN(treasuryIncome(n))} al año). Edificios aquí: ${bldIcons(rid)||'ninguno'}</div>`+listHTML(opts),
-   b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{log(opts[+el.dataset.i].fn(),'good');save();render();showBuild(rid);}));}
+   b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{log(opts[+el.dataset.i].fn(),'good');save();render();showBuild(rid);}));};
 const bldIcons=r=>{const x=G.regions[r];return x&&x.b?Object.entries(x.b).filter(([k,v])=>v).map(([k,v])=>BLD[k].ic+(v>1?'×'+v:'')).join(' '):'';};
 /* ----- bienes y negocios ----- */
-function showAssets(){const p=P,T=U(p),real=isReal();const items=[];
+var showAssets=function(){const p=P,T=U(p),real=isReal();const items=[];
   if(p.biz){const b=p.biz,tp=BIZT[b.t];items.push({sec:'Tu negocio',t:`${tp.ic} ${tp.n} · ${BIZL[b.lvl]}`,s:`En ${RG[b.r].nm} · ganancia último año ${fmt(b.last||0)} · suerte ${Math.round((b.luck||1)*100)} %`,can:false});
     if(b.lvl<3)items.push({sec:'Tu negocio',t:`Expandir a ${BIZL[b.lvl+1]} (${fmt(BIZUP[b.lvl+1]*T)})`,s:`Ganancia esperada ~${fmt(T*BIZR[b.lvl+1])}/año`,can:p.dinero>=BIZUP[b.lvl+1]*T,fn:()=>{p.dinero-=BIZUP[b.lvl+1]*T;b.lvl++;sfx('good');return `Tu negocio crece: ahora es ${BIZL[b.lvl].toLowerCase()}.`;}});
     items.push({sec:'Tu negocio',t:`Vender el negocio (${fmt((b.last||bizRevenue(p))*3)})`,s:'Tres años de ganancias',can:true,fn:()=>{const v=(b.last||bizRevenue(p))*3;p.dinero+=v;p.biz=null;return `Vendes tu negocio por ${fmt(v)}.`;}});}
@@ -101,7 +101,7 @@ function showAssets(){const p=P,T=U(p),real=isReal();const items=[];
   if(!real){if(!p.house)items.push({sec:'Vivienda',t:`Comprar casa de contado (${fmt(5*T)})`,s:'Ya no pagas renta: bajan tus gastos',can:p.age>=18&&p.dinero>=5*T,why:p.age<18?'Necesitas tener 18 años.':p.dinero<5*T?`Te faltan ${fmt(5*T-p.dinero)} para comprarla.`:'',fn:()=>{p.dinero-=5*T;p.house={val:5*T,y:G.year};p.s.felicidad+=8;return 'Compras tu casa.';}});
     else items.push({sec:'Vivienda',t:`Vender tu casa (${fmt(p.house.val)})`,s:'',can:true,fn:()=>{p.dinero+=p.house.val;p.house=null;return 'Vendes tu casa.';}});}
   else items.push({sec:'Vivienda',t:p.house?`🏠 Tu casa vale ${fmt(p.house.val)}`:'Comprar casa con hipoteca',s:'En Más → Finanzas y préstamos',can:false});
-  openSheet(`<h3>Bienes y negocios</h3><div class="hint">Patrimonio neto: <b>${fmt(netWorth(p))}</b></div>`+listHTML(items,'sec'),b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const it=items[+el.dataset.i];if(!it.fn)return;log(it.fn());fix(p);save();render();showAssets();}));}
+  openSheet(`<h3>Bienes y negocios</h3><div class="hint">Patrimonio neto: <b>${fmt(netWorth(p))}</b></div>`+listHTML(items,'sec'),b=>b.querySelectorAll('.item[data-i]').forEach(el=>el.onclick=()=>{const it=items[+el.dataset.i];if(!it.fn)return;log(it.fn());fix(p);save();render();showAssets();}));};
 /* ----- ajustes ----- */
 var showSettings=function(){openSheet(`<h3>Ajustes</h3>
   <button class="item" id="sSnd"><span><div class="t">Sonido y música: ${CFG.snd?'encendido':'apagado'}</div><div class="s">Generados por el juego, sin descargas</div></span></button>
