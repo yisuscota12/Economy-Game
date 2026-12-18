@@ -1,5 +1,5 @@
 {
- "total": 310,
+ "total": 309,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -23,7 +23,6 @@
   "engine_v15b.js|crimeRisk": 1,
   "engine_v15b.js|resNat": 1,
   "engine_v15b.js|careerTitle": 1,
-  "engine_v16.js|famaYear": 1,
   "engine_v16.js|actCost": 1,
   "engine_v16b.js|fcRankMonth": 1,
   "engine_v16b.js|fcStart": 1,

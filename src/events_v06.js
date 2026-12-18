@@ -1,7 +1,7 @@
 /* ===== v0.6 etapa 3: eventos hasta 300 + carreras de fama ===== */
 const fama=p=>FL(p,'fama')||0;
 const addFama=(p,k)=>{FL(p,'fama',clamp(fama(p)+k,0,100));};
-function famaYear(p){const f=fama(p);if(f>0&&p.age>=14){const m=U(p)*Math.pow(f/20,2.6)*.25;p.dinero+=m;if(f>=60)p.s.influencia+=1;FL(p,'fama',Math.max(0,f-R(0,2)));}}
+var famaYear=function(p){const f=fama(p);if(f>0&&p.age>=14){const m=U(p)*Math.pow(f/20,2.6)*.25;p.dinero+=m;if(f>=60)p.s.influencia+=1;FL(p,'fama',Math.max(0,f-R(0,2)));}};
 const _yv04=yearV04;yearV04=function(p){_yv04(p);famaYear(p);};
 const job=(p,re)=>p.job&&re.test(p.job.name);
 const adult=p=>p.age>=18&&!p.prison;
