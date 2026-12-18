@@ -12,8 +12,8 @@ const bl=(r,k)=>{const x=G.regions[r];return (x&&x.b&&x.b[k])||0;};
 const bldTotal=r=>{const x=G.regions[r];return x&&x.b?Object.values(x.b).reduce((s,v)=>s+v,0):0;};
 const bldCost=(r,k)=>G.regions[r].gdp*BLD[k].c*(1+bl(r,k)*.6);
 const provBonus=r=>{const x=G.regions[r];if(!x)return 0;let b=x.b?(.5*(x.b.carr||0)+.7*(x.b.fab||0)+.3*(x.b.esc||0)+.6*(x.b.puerto||0)+.4*(x.b.taller||0))/100:0;if(typeof provBonus9==='function')b+=provBonus9(r,x);return b;};
-function canBuild(r,k){return bl(r,k)<BLD[k].max&&(!BLD[k].coast||RG[r].co);}
-function build(r,k){const x=G.regions[r];x.b=x.b||{};x.b[k]=(x.b[k]||0)+1;if(k==='hosp'||k==='esc')G.nations[x.o].stab=clamp(G.nations[x.o].stab+.5,0,100);}
+var canBuild=function(r,k){return bl(r,k)<BLD[k].max&&(!BLD[k].coast||RG[r].co);};
+var build=function(r,k){const x=G.regions[r];x.b=x.b||{};x.b[k]=(x.b[k]||0)+1;if(k==='hosp'||k==='esc')G.nations[x.o].stab=clamp(G.nations[x.o].stab+.5,0,100);};
 function aiBuild(n){if(playerRules(n.id)||!chance(.35))return;const rs=regionsOf(n.id);if(!rs.length)return;const r=pick(rs);const k=pick(Object.keys(BLD));if(canBuild(r,k))build(r,k);}
 
 
@@ -24,7 +24,7 @@ const BIZL=['Pequeño','Local establecido','Cadena regional','Corporativo nacion
 const BIZR=[.55,1.5,4.5,14],BIZUP=[0,2.2,11,45];
 function invest(p,r,t,amt){p.dinero-=amt;p.inv.push({r,t,amt,val:amt,y:G.year});}
 function sellInv(p,i){const v=p.inv[i];const k=v.t==='inm'?.95:.8;p.dinero+=v.val*k;p.inv.splice(i,1);return v.val*k;}
-function bizRevenue(p){const b=p.biz;if(!b)return 0;const reg=G.regions[b.r];return U(p)*BIZR[b.lvl]*(b.luck||1)*(1+((reg&&reg.gl)||.02)*4);}
+var bizRevenue=function(p){const b=p.biz;if(!b)return 0;const reg=G.regions[b.r];return U(p)*BIZR[b.lvl]*(b.luck||1)*(1+((reg&&reg.gl)||.02)*4);};
 function onTransfer(rid,from,to){
   if(!P||!P.alive)return;
   P.inv=P.inv.filter(v=>{if(v.r!==rid)return true;if(chance(.3)){log(`El nuevo gobierno de ${G.nations[to].name} expropia tu inversión en ${RG[rid].nm} (${fmt(v.val)}).`,'bad');return false;}return true;});
@@ -43,7 +43,7 @@ function allPeople(p){const a=[];
   p.children.forEach(x=>a.push({ref:x,k:'hijo'}));
   p.siblings.forEach(x=>a.push({ref:x,k:'hermano'}));
   p.ppl.forEach(x=>a.push({ref:x,k:x.k}));return a;}
-function interactions(p,it){const x=it.ref,k=it.k,T=U(p),done=x.iy===G.year;const a=[];
+var interactions=function(p,it){const x=it.ref,k=it.k,T=U(p),done=x.iy===G.year;const a=[];
   const add=(t,s,can,fn)=>a.push({t,s,can:can&&!done&&!p.prison,fn});
   x.rel=x.rel==null?60:x.rel;
   add('Conversar','+Relación',true,()=>{x.rel+=RI(3,7);return `Platicas un buen rato con ${x.name}.`;});
@@ -57,7 +57,7 @@ function interactions(p,it){const x=it.ref,k=it.k,T=U(p),done=x.iy===G.year;cons
   if(k==='pareja'||k==='hijo'||k==='hermano'||k==='padre'||k==='madre'||k==='amigo')add('Discutir','−Relación',true,()=>{x.rel-=RI(8,14);if(chance(.3)){p.s.felicidad+=3;return `Le dices sus verdades a ${x.name}. Te desahogas.`;}p.s.felicidad-=3;return `Discutes feo con ${x.name}.`;});
   if(k==='amigo')add('Dejar de hablarle','Termina la amistad',true,()=>{p.ppl=p.ppl.filter(y=>y!==x);return `Te alejas de ${x.name}.`;});
   a.forEach(o=>{const f=o.fn;o.fn=()=>{const r=f();x.iy=G.year;x.rel=clamp(Math.round(x.rel),0,100);fix(p);return r;};});
-  return a;}
+  return a;};
 
 /* ----- escuela ----- */
 const CLUBS={deportes:{n:'Deportes',d:'+Salud, +Apariencia'},debate:{n:'Debate',d:'+Influencia, +Inteligencia'},musica:{n:'Música',d:'+Felicidad'},ciencias:{n:'Ciencias',d:'+Inteligencia'}};
@@ -100,7 +100,7 @@ const legacy=p=>Math.round(p.ach.length*10+Math.max(0,Math.log10(Math.max(1,netW
 function migrateP(p){if(!p)return;p.inv=p.inv||[];p.ppl=p.ppl||[];p.assets=p.assets||[];p.ach=p.ach||[];p.sch=p.sch||{g:7,club:null};p.born=p.born||regOf(p).w0;if(p.biz===undefined)p.biz=null;p.edu.degrees=p.edu.degrees||(p.edu.degree?[p.edu.degree]:[]);}
 
 /* ----- turno anual de los sistemas nuevos ----- */
-function yearV04(p){
+var yearV04=function(p){
   const real=isReal(),T=U(p);
   schoolYear(p);
   if(p.age>=6&&p.age<=25)p.s.inteligencia+=bl(p.r,'esc')*R(0,.7);
@@ -121,7 +121,7 @@ function yearV04(p){
   if(p.job&&!p.ppl.some(x=>x.k==='jefe'))p.ppl.push(newPerson('jefe',p,{age:p.age+RI(5,20)}));
   if(!p.job&&!p.career.track)p.ppl=p.ppl.filter(x=>x.k!=='jefe');
   checkAch(p);
-}
+};
 /* ----- periódico del año ----- */
 function makePaper(p,yearLog,yearNews){
   const me=natOf(p).name;
