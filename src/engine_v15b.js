@@ -3,11 +3,11 @@
 {const _dr=deskRet;deskRet=function(){const mo=G.mk?G.mk.mo:0;if(G._drc&&G._drc.mo===mo)return G._drc.R;const R=_dr();G._drc={mo,R};return R;};}
 
 /* ===================== BANCOS PARA PERSONAS ===================== */
-function bankList(p){const n=natOf(p),cap=capitalOf(n.id);const L=[];const add=(id,nm,t,nid,tk)=>L.push({id,nm,t,n:nid,tk});
+var bankList=function(p){const n=natOf(p),cap=capitalOf(n.id);const L=[];const add=(id,nm,t,nid,tk)=>L.push({id,nm,t,n:nid,tk});
   add('L:'+p.r,`Caja Popular ${RG[p.r].nm}`,'local',n.id);const big=regionsOf(n.id).filter(r=>r!==cap).sort((a,b)=>G.regions[b].pop-G.regions[a].pop)[0]||cap;add('R:'+big,`Banco Regional de ${RG[big].nm}`,'regional',n.id);
   add('N:'+n.id,`Banco Nacional de ${n.name}`,'nacional',n.id);const ex=(EXN[n.id]||[])[0];if(ex&&G.mk)Object.keys(G.mk.C).filter(id=>G.mk.C[id].x===ex&&G.mk.C[id].sec==='fin'&&!G.mk.C[id].dead&&!GBANKS.some(g=>g[4]===id)).forEach(id=>add('C:'+id,G.mk.C[id].nm,'nacional',n.id,id));
   if(p.bank)add('P:own',p.bank.nm,p.bank.t,n.id);
-  GBANKS.forEach(([k,nm,t,nid,tk])=>{if(G.nations[nid]&&G.nations[nid].alive&&!(tk&&G.mk.C[tk]&&G.mk.C[tk].dead))add('G:'+k,nm,t,nid,tk);});return L;}
+  GBANKS.forEach(([k,nm,t,nid,tk])=>{if(G.nations[nid]&&G.nations[nid].alive&&!(tk&&G.mk.C[tk]&&G.mk.C[tk].dead))add('G:'+k,nm,t,nid,tk);});return L;};
 function bkInfo(id){const p=P;return bankList(p).find(b=>b.id===id)||null;}
 function bnkEnsure(n){if(!n.bk)n.bk={h:clamp(55+(n.stab-50)*.4,20,85),reg:1,di:true,cr:0};return n.bk;}
 function bankHealth(b){const n=G.nations[b.n];const h=bnkEnsure(n).h;let x=h;if(b.tk&&G.mk.C[b.tk]){const s=mkSeries(b.tk,'w').s;if(s.length>52&&s[s.length-1]/s[s.length-53]<.5)x-=30;}if(b.id==='P:own'&&p0bank())x=clamp(P.bank.K/Math.max(1,P.bank.L)*500,0,100);return clamp(x,0,100);}
@@ -15,8 +15,8 @@ const p0bank=()=>P&&P.bank;
 function depRate(b){const T=BTIER[b.t];const pr=cxOf(homeN()).pr;const h=bankHealth(b);return Math.max(0,pr+T.dep+(h<40?(40-h)/20:0)+(b.id==='P:own'?P.bank.dp:0));}
 function csOf(p){let s=620+clamp(Math.log10(Math.max(1,netWorth(p)/U(p)))*60,-80,160)+Math.min(60,(p.age-18)*2)-(p.late||0)*90-(p.bankrupt?200:0)+((p.cs_ok||0)*8);return Math.round(clamp(s,300,850));}
 function loanRate(b,p){const T=BTIER[b.t];const n=natOf(p);return Math.max(1,cxOf(n).pr+T.loan+(700-csOf(p))/40);}
-function loanMax(p,b){const inc=Math.max(grossIncome(p),bzList(p).reduce((s,z)=>s+Math.max(0,z.last||0),0));const cs=csOf(p);const k=cs>=750?6:cs>=680?4:cs>=600?2.5:1;const pv=Math.max(0,netWorth(p))*(b.t==='privada'?.5:b.t==='local'?.1:.2)*(cs>=600?1:.3);
-  return Math.max(0,inc*k+pv-p.debts.reduce((s,d)=>s+d.bal,0));}
+var loanMax=function(p,b){const inc=Math.max(grossIncome(p),bzList(p).reduce((s,z)=>s+Math.max(0,z.last||0),0));const cs=csOf(p);const k=cs>=750?6:cs>=680?4:cs>=600?2.5:1;const pv=Math.max(0,netWorth(p))*(b.t==='privada'?.5:b.t==='local'?.1:.2)*(cs>=600?1:.3);
+  return Math.max(0,inc*k+pv-p.debts.reduce((s,d)=>s+d.bal,0));};
 function accDeposit(id,a){const b=bkInfo(id);if(!b)return 'Banco no disponible.';const T=BTIER[b.t];const acc=P.acc||(P.acc={});const nw=netWorth(P);if(T.min&&nw<T.min*U(P)&&!acc[id])return `${b.nm} pide un patrimonio de ${fmt(T.min*U(P))} para abrirte cuenta.`;
   a=Math.min(a,Math.max(0,P.dinero));if(a<=0)return 'No tienes efectivo para depositar.';P.dinero-=a;acc[id]=(acc[id]||0)+a;if(id==='P:own'){P.bank.D+=a;}return `Depositas ${fmt(a)} en ${b.nm} (${depRate(b).toFixed(2)} % anual).`;}
 function accWithdraw(id,a){const acc=P.acc||{};const have=acc[id]||0;a=Math.min(a,have);if(a<=0)return 'No tienes saldo ahí.';acc[id]-=a;if(acc[id]<1e-6)delete acc[id];P.dinero+=a;if(id==='P:own')P.bank.D=Math.max(0,P.bank.D-a);return `Retiras ${fmt(a)}.`;}
@@ -85,7 +85,7 @@ function minGrowth(n){if(!n.min)return 0;return (minC(n,'eco')-50)/100*.3+(minC(
 {const _ti=treasuryIncome;treasuryIncome=function(n){let t=_ti(n);if(!n.min)return t;const m=n.min.hac;t*=.92+minC(n,'hac')/600;if(m&&!m.pl)t*=1-(100-m.h)/1000;if(dvOn(n,'hac0'))t*=1.08;if(dvOn(n,'hac1'))t*=1.05;return t;};}
 
 {const _cr=crimeRisk;crimeRisk=function(p,k){const n=natOf(p);let r=_cr(p,k);if(n.min)r*=1.3-minC(n,'seg')/170;if(dvOn(n,'seg0'))r*=.75;if(n.dv&&n.dv.seg1)r*=.85;return r;};}
-function tourF(n){return (n.min?.9+minC(n,'tur')/500:1)*(dvOn(n,'tur0')?1.2:1);}
+var tourF=function(n){return (n.min?.9+minC(n,'tur')/500:1)*(dvOn(n,'tur0')?1.2:1);};
 function minYear(){for(const id in G.nations){const n=G.nations[id];if(!n.alive||!n.min)continue;
   n.army=Math.min(100,n.army+(minC(n,'def')-50)/100+(dvOn(n,'def0')?1.5:0));
   n.stab=clamp(n.stab+(minC(n,'gob')-50)/50+(dvOn(n,'gob0')?6:0)+(dvOn(n,'gob1')?-1:0),0,100);
