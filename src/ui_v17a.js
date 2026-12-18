@@ -22,13 +22,13 @@ function slDesc(){const n=P&&natOf(P);return {nm:P?fullName(P):'—',age:P?P.age
 // los guardados van en fila: uno no pisa al otro
 function slSave(i,name,quiet){const run=()=>slSave1(i,name,quiet);SL.q=(SL.q||Promise.resolve()).then(run,run);return SL.q;}
 const slGid=()=>{if(G&&!G.gid)G.gid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);return G?G.gid:null;};
-async function slSave1(i,name,quiet){if(!G||!P)return false;SL.busy=1;try{const str=slPayload();const blob=await slZip(str);await slPut(i,blob);
+var slSave1=async function(i,name,quiet){if(!G||!P)return false;SL.busy=1;try{const str=slPayload();const blob=await slZip(str);await slPut(i,blob);
     const old=SL.meta[i]||{};SL.meta[i]=Object.assign(slDesc(),{n:name||old.n||('Partida '+(i+1)),kb:Math.round(blob.size/1024),gid:slGid()});slMetaSave();if(!quiet)toast('💾 Guardado',`Ranura ${i+1}: ${SL.meta[i].n} (${SL.meta[i].kb} KB).`);return true;}
-  catch(e){toast('⚠️ No se pudo guardar',String(e&&e.message||e).slice(0,120));return false;}finally{SL.busy=0;}}
-async function slLoad(i,q){const b=await slGet(i);if(!b){toast('⚠️','Esa ranura está vacía.');return false;}try{const d=JSON.parse(await slUnzip(b));if(!d||!d.G||!d.P)throw new Error('archivo dañado');
+  catch(e){toast('⚠️ No se pudo guardar',String(e&&e.message||e).slice(0,120));return false;}finally{SL.busy=0;}};
+var slLoad=async function(i,q){const b=await slGet(i);if(!b){toast('⚠️','Esa ranura está vacía.');return false;}try{const d=JSON.parse(await slUnzip(b));if(!d||!d.G||!d.P)throw new Error('archivo dañado');
     if(P&&G&&CFG.slot!==i&&slMine())await slSave(CFG.slot,null,true); // primero se guarda la partida en curso en su ranura
     G=unpackG(d.G);P=d.P;invalidate();migrateP(P);natTotals();CFG.slot=i;saveCfg();saveNow();SHK.stack=[];closeSheet();hideModal();if(G.sel)try{centerOn(G.sel,600);}catch(e){}render();if(!q)toast('📂 Partida cargada',`${SL.meta[i]?SL.meta[i].n:'Ranura '+(i+1)}: ${fullName(P)}, ${G.year}.`);return true;}
-  catch(e){toast('⚠️ No se pudo cargar',String(e&&e.message||e).slice(0,120));return false;}}
+  catch(e){toast('⚠️ No se pudo cargar',String(e&&e.message||e).slice(0,120));return false;}};
 // si el guardado rápido falla (memoria del navegador llena), la partida se guarda en su ranura y se avisa una vez
 {const _sn=saveNow;saveNow=function(){_sn();try{if(!G||!P)return;if(!localStorage.getItem(SAVE_KEY)){if(!SL.warned){SL.warned=1;toast('⚠️ Memoria del navegador llena','La partida se guarda en su ranura de 💾 Partidas. Borra ranuras que no uses si el aviso sigue.');}if(SL.meta[CFG.slot]||CFG.slot>=0)slSave(Math.max(0,CFG.slot),null,true);}}catch(e){}};}
 const slFirstFree=()=>{for(let i=0;i<SLOTS_MAX;i++)if(!SL.meta[i])return i;return -1;};
@@ -109,8 +109,8 @@ body.land .sheet.on{transform:translateX(0)}
 body.land .overlay{background:transparent}
 body.land .bottom .in{max-width:760px}
 `;document.head.appendChild(st);})();
-function applyTheme(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLMetaElement} */(mc).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();}
-function applyOrient(){try{const mc=document.getElementById('mapWrap');if(mc&&mc.closest('.card'))mc.closest('.card').classList.add('mapcard');}catch(e){}const o=CFG.orient||'auto';const wide=innerWidth>innerHeight&&innerWidth>=700;const land=o==='h'?innerWidth>=600:o==='v'?false:wide;if(document.body.classList.contains('land')!==land){document.body.classList.toggle('land',land);try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}}}
+var applyTheme=function(){const t=THEMES[CFG.theme]?CFG.theme:'noche';document.documentElement.dataset.theme=t;const mc=document.querySelector('meta[name=theme-color]');if(mc)/** @type {HTMLMetaElement} */(mc).content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();};
+var applyOrient=function(){try{const mc=document.getElementById('mapWrap');if(mc&&mc.closest('.card'))mc.closest('.card').classList.add('mapcard');}catch(e){}const o=CFG.orient||'auto';const wide=innerWidth>innerHeight&&innerWidth>=700;const land=o==='h'?innerWidth>=600:o==='v'?false:wide;if(document.body.classList.contains('land')!==land){document.body.classList.toggle('land',land);try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}}};
 applyTheme();applyOrient();addEventListener('resize',()=>{clearTimeout(applyOrient._t);applyOrient._t=setTimeout(applyOrient,150);});addEventListener('orientationchange',()=>setTimeout(applyOrient,300));
 
 /* ===================== Ajustes: apariencia, vista y dificultad ===================== */

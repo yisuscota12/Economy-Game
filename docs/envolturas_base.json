@@ -1,5 +1,5 @@
 {
- "total": 180,
+ "total": 176,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -109,9 +109,7 @@
   "ui_v18b.js|refreshMap": 1,
   "ui_v18b.js|saveNow": 1,
   "ui_v18b.js|save": 1,
-  "ui_v18b.js|slSave1": 1,
   "ui_v18b.js|fastForward": 1,
-  "ui_v19a.js|slLoad": 1,
   "ui_v19b.js|cityReg": 1,
   "ui_v19b.js|plClubs": 1,
   "ui_v19b.js|mpopHTML": 1,
@@ -119,7 +117,6 @@
   "ui_v19b.js|coverHTML": 1,
   "ui_v19b.js|coverBind": 1,
   "ui_v19b.js|coverHide": 1,
-  "ui_v19b.js|applyTheme": 1,
   "ui_v19b.js|pxOn": 1,
   "ui_v19c.js|coverHTML": 1,
   "ui_v19c.js|mpopHTML": 1,
@@ -144,7 +141,6 @@
   "ui_v21c.js|showFamily": 1,
   "ui_v21c.js|ezGo": 1,
   "ui_v22d.js|hideModal": 1,
-  "ui_v22f.js|applyOrient": 1,
   "ui_v23b.js|composeLite": 1,
   "ui_v23d.js|setView": 1,
   "ui_v23d.js|setMapMode": 1,
