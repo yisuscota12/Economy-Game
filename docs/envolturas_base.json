@@ -1,12 +1,6 @@
 {
- "total": 34,
+ "total": 16,
  "reasignaciones": {
-  "engine_v16c.js|ftCupApply": 1,
-  "engine_v16c.js|ftContApply": 1,
-  "engine_v16c.js|ftCWCApply": 1,
-  "engine_v16c.js|ftNatApply": 1,
-  "engine_v16c.js|ftLigApply": 1,
-  "engine_v16c.js|ftSeasonEnd": 1,
   "engine_v17r.js|cbEnsure": 1,
   "engine_v17r.js|cbInit": 1,
   "engine_v17r.js|cbTrain": 1,
@@ -22,18 +16,6 @@
   "engine_v17r.js|cbPromOffers": 1,
   "engine_v17r.js|cbGym": 1,
   "engine_v17r.js|cbApply": 1,
-  "engine_v17r.js|cbAutoManage": 1,
-  "engine_v17s.js|ftPlay": 1,
-  "engine_v17s.js|ftAITransfers": 1,
-  "engine_v17s.js|ftSwap": 1,
-  "engine_v17s.js|fbRoleCalc": 1,
-  "engine_v17s.js|ftEnsure": 1,
-  "engine_v17s.js|ftMonthWorld": 1,
-  "engine_v17s.js|ftSeasonStart": 1,
-  "engine_v17s.js|ftSeasonEnd": 1,
-  "engine_v17s.js|ftStars": 1,
-  "engine_v17s.js|ftYear": 1,
-  "engine_v19b.js|ftCities": 1,
-  "engine_v19b.js|ftEnsure": 1
+  "engine_v17r.js|cbAutoManage": 1
  }
 }
