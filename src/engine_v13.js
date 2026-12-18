@@ -204,9 +204,9 @@ function mkTrade(wd,K){K=K||1;const M=G.mk;const t0=M.t;M.t+=K;const t=M.t;const
   if(wd===5){M.wk++;for(const k in M.X){const x=M.X[k];x.w.push(x.lv);if(x.w.length>60)x.w.splice(0,8);x.sub.forEach(s=>{s.w.push(s.lv);if(s.w.length>60)s.w.splice(0,8);});}
     for(const id in M.C){const c=M.C[id];if(c.dead)continue;c.w.push(c.p);if(c.w.length>60)c.w.splice(0,8);}}
   if(P&&P.bk)bkDay();}
-function mkMonthEnd(){const M=G.mk;M.mo++;for(const k in M.X){const x=M.X[k];x.m.push(x.lv);if(x.m.length>180)x.m.shift();x.sub.forEach(s=>{s.m.push(s.lv);if(s.m.length>180)s.m.shift();});}
+var mkMonthEnd=function(){const M=G.mk;M.mo++;for(const k in M.X){const x=M.X[k];x.m.push(x.lv);if(x.m.length>180)x.m.shift();x.sub.forEach(s=>{s.m.push(s.lv);if(s.m.length>180)s.m.shift();});}
   for(const id in M.C){const c=M.C[id];if(c.dead)continue;c.m.push(c.p);if(c.m.length>180)c.m.shift();}
-  cxMonth();mkWatch();if(P&&P.bk)bkMonth();}
+  cxMonth();mkWatch();if(P&&P.bk)bkMonth();};
 // vigila lo que pasa en el mundo y lo traduce en movimientos de bolsa (con causa)
 function mkWatch(){for(const nid in EXN){const n=G.nations[nid];if(!n)continue;const w=warsOf(nid).length,rec=n.rec>0?1:0,sc=n.sanc>0?1:0,gov=n.gov,al=n.alive;
   const o=n._mk||(n._mk={w,rec,sc,gov,al});
