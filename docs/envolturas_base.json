@@ -1,5 +1,5 @@
 {
- "total": 287,
+ "total": 285,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -18,9 +18,7 @@
   "engine_v15.js|natAdopt": 1,
   "engine_v15.js|cxCrisisCheck": 1,
   "engine_v15.js|cxDevalue": 1,
-  "engine_v15b.js|deskRet": 1,
   "engine_v15b.js|treasuryIncome": 1,
-  "engine_v15b.js|crimeRisk": 1,
   "engine_v15b.js|resNat": 1,
   "engine_v15b.js|careerTitle": 1,
   "engine_v16.js|actCost": 1,

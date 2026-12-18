@@ -46,10 +46,10 @@ const CEO_DEC=[
 const DESK_A=[['US','🇺🇸 Acciones EE. UU. (S&P 500)'],['DE','🇪🇺 Acciones Europa (DAX)'],['JP','🇯🇵 Acciones Japón'],['CN','🇨🇳 Acciones China'],['EM','🌎 Emergentes (Ibovespa, Nifty, IPC)'],
   ['oil','🛢️ Petróleo'],['gold','🥇 Oro'],['copper','🟠 Cobre'],['EUR','💶 Euro'],['JPY','💴 Yen'],['BUS','🏛️ Bonos EE. UU. a 10 años']];
 const DESK_PRE={conservador:{BUS:60,gold:10,US:30},balanceado:{US:40,DE:15,EM:15,BUS:25,gold:5},crecimiento:{US:50,EM:30,JP:10,copper:10},macro:{oil:30,gold:30,JPY:-30,EM:20,BUS:20},cobertura:{gold:40,BUS:60,US:-30}};
-function deskRet(){const M=G.mk,out={};const ch=s=>s&&s.length>1?s[s.length-1]/s[s.length-2]-1:0;
+var deskRet=function(){const M=G.mk,out={};const ch=s=>s&&s.length>1?s[s.length-1]/s[s.length-2]-1:0;
   ['US','DE','JP','CN'].forEach(k=>out[k]=ch(M.X[k].m));out.EM=(ch(M.X.BR.m)+ch(M.X.IN.m)+ch(M.X.MX.m))/3;['oil','gold','copper'].forEach(k=>out[k]=ch(G.rs[k].h));
   ['EUR','JPY'].forEach(c=>{const h=G.cx[c].h;out[c]=h.length>1?h[h.length-2]/h[h.length-1]-1+(G.cx[c].pr-G.cx.USD.pr)/1200:0;});
-  const us=G.cx.USD;const dr=(us.pr-(us._pr0??us.pr));us._pr0=us.pr;out.BUS=(us.pr+.6)/1200-.07*dr;return out;}
+  const us=G.cx.USD;const dr=(us.pr-(us._pr0??us.pr));us._pr0=us.pr;out.BUS=(us.pr+.6)/1200-.07*dr;return out;};
 function deskStep(o,skill){const R=deskRet();let r=0,gross=0;for(const k in o.w){const w=o.w[k]/100;r+=w*(R[k]||0);gross+=Math.abs(w);}r+=gross*((skill-40)/50*.002+gq()*.003)-gross*.0004;o.mh=(o.mh||[]).concat([r]).slice(-36);o.ytd=(o.ytd||0)+r;return r;}
 function fundOpen(p){const T=U(p);const own=20*T;p.dinero-=own;const ownUSD=own*usdPerInt(homeN());p.fund={nm:`${p.surname} Capital`,aum:ownUSD*5,mine:ownUSD,w:Object.assign({},DESK_PRE.balanceado),ytd:0,hwm:1,nav:1,mh:[],y0:G.year};
   return `Fundas ${p.fund.nm}: pones ${fmt(own)} y tus primeros inversionistas aportan cuatro veces más. Cobras 2 % anual de administración y 20 % de las ganancias.`;}
@@ -82,7 +82,7 @@ function svcYear(p){if(!p.svc)return;const v=k=>svcV(p,k);p.s.salud+=v('entrenad
 {const _ac=actCost;actCost=function(t){const c=_ac(t);if(!P)return c;return Math.max(1,Math.round(c*(1-svcV(P,'asistente')-svcV(P,'chofer')-svcV(P,'domestico')*.5)));};}
 {const _se=sentence;sentence=function(p){const v=svcV(p,'abogado');if(v&&chance(v))return 'Tu abogado encuentra fallas en el proceso: te absuelven.';return _se(p);};}
 // riesgo de delitos según tu riqueza y la violencia real del país (homicidios por 100 mil, ONUDD)
-function crimeRisk(p,k){const d=N0[regOf(p).w0]||{homi:5};const rich=Math.max(0,Math.log10(Math.max(1,netWorth(p)/U(p))));return clamp((d.homi||5)/20,.1,3)*rich;}
+var crimeRisk=function(p,k){const d=N0[regOf(p).w0]||{homi:5};const rich=Math.max(0,Math.log10(Math.max(1,netWorth(p)/U(p))));return clamp((d.homi||5)/20,.1,3)*rich;};
 E('secuestro',0,p=>p.age>=18&&netWorth(p)>30*U(p),p=>`Un grupo armado te intercepta y te secuestra. Piden ${fmt(Math.max(5*U(p),netWorth(p)*.1))} por tu liberación.`,p=>{const r=Math.max(5*U(p),netWorth(p)*.1);return [
   [`Pagar el rescate (${fmt(r)})`,p=>{p.dinero-=r;p.s.felicidad-=15;return 'Pagas y te liberan a los pocos días. La experiencia te marca.';}],
   ['Negociar con un especialista (cuesta la mitad, más riesgo)',p=>{p.dinero-=r*.5;if(chance(.8)){p.s.felicidad-=18;return 'El negociador consigue tu liberación por la mitad.';}p.s.salud-=30;p.s.felicidad-=25;return 'La negociación se complica: te liberan herido.';}],
