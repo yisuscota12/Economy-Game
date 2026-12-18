@@ -15,7 +15,7 @@ function whoHTML(p,x){if(!x)return '';const known=(x.hist&&x.hist.length>=2)||(x
   const rel=Math.round(x.rel==null?50:x.rel),col=rel>=65?'#3ccf8e':rel>=40?'#f2c14e':'#ff5a5a';
   return `<div class="who">${face(x,52)}<div><b>${x.name}</b><small>${rol}${x.age?' · '+x.age+' años':''} · ${known&&x.tr?'rasgo: '+x.tr:'rasgo: aún no lo conoces'}</small>
    <div class="bar"><i style="width:${rel}%;background:${col}"></i></div><small>Relación ${rel}/100${x.fav>0?` · 🤝 te debe ${x.fav}`:x.fav<0?` · 🤝 le debes ${-x.fav}`:''}${x.ren>0?` · 😠 rencor ${x.ren}`:''}${x.hist&&x.hist.length?` · recuerda: «${x.hist[x.hist.length-1].t}»`:''}</small></div></div>`;}
-function showDialog(){const p=P;const V=dlgNode(p);if(!V){render();return;}const D=p.dlg;const m=$('modal');const key=D.id+'|'+D.node+'|'+(D.res?1:0);if(m.classList.contains('on')&&m._dk===key)return;
+var showDialog=function(){const p=P;const V=dlgNode(p);if(!V){render();return;}const D=p.dlg;const m=$('modal');const key=D.id+'|'+D.node+'|'+(D.res?1:0);if(m.classList.contains('on')&&m._dk===key)return;
   const [cc,cn]=DCAT[V.cat]||['#9aa7b6',String(V.cat||'').toUpperCase()];
   let h=`<div class="dlg${V.cat==='mala suerte'?' bad':''}"><span class="cat" style="color:${cc}">${cn}</span><h2 style="margin:0 0 4px">${V.d.title||''}</h2><div style="font-size:12px;opacity:.65">${dateStr()}</div>${whoHTML(p,V.x)}`;
   if(!D.res){h+=`<div class="txt">${V.txt}</div>`+V.opts.map(o=>`<button class="opt" data-i="${o.i}" ${o.ok?'':'disabled'}>${o.t}${o.k?`<span class="ck">🎲 ${o.pct} % de éxito · ${STAT_N[o.k[0]]} ${Math.round(statV(p,o.k[0]))} vs ${Math.round(o.k[1]-(o.k[2]||0))}</span>`:''}${o.ok?'':`<span class="ck">🔒 ${o.lock}</span>`}</button>`).join('');}
@@ -23,7 +23,7 @@ function showDialog(){const p=P;const V=dlgNode(p);if(!V){render();return;}const
     `<div class="txt">${r.t||''}</div>${r.fx&&r.fx.length?`<div class="fx">${r.fx.map(f=>`<span>${f}</span>`).join('')}</div>`:''}<button class="btn gold" id="dGo" style="width:100%;padding:12px">${r.to?'Seguir':'Continuar'}</button>`;}
   showModal(h+'</div>',b=>{m._dk=key;b.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{const r=dlgChoose(+x.dataset.i);if(!r)return;save();sfx(r.succ?'good':'bad');showDialog();});
     const g=b.querySelector('#dGo');if(g)g.onclick=()=>{dlgNext();m._dk=null;save();if(P.dlg)showDialog();else{hideModal();render();}};
-    const dd=b.querySelector('#dDice');if(dd){let k=0;const fin=D.res.roll;const iv=setInterval(()=>{k++;dd.textContent='🎲 '+(k<12?RI(1,100):fin);if(k>=12){clearInterval(iv);const rr=b.querySelector('#dRes');if(rr)rr.style.visibility='visible';}},55);}});}
+    const dd=b.querySelector('#dDice');if(dd){let k=0;const fin=D.res.roll;const iv=setInterval(()=>{k++;dd.textContent='🎲 '+(k<12?RI(1,100):fin);if(k>=12){clearInterval(iv);const rr=b.querySelector('#dRes');if(rr)rr.style.visibility='visible';}},55);}});};
 {const _bt=blockedTurn;blockedTurn=function(){if(P&&P.dlg){showDialog();return true;}return _bt();};}
 // ajuste: frecuencia de diálogos
 {const _ss=showSettings;showSettings=function(){_ss();const b=$('sheetIn');const x=document.createElement('button');x.className='item';const L={baja:'baja (~4 al año)',normal:'normal (~8 al año)',alta:'alta (~14 al año)'};
