@@ -34,7 +34,7 @@ var showBanks=function(tab){if(!P||!G)return;ensureV14();if(tab)BKV.tab=tab;cons
     const cp=b.querySelector('#bkCap');if(cp)cp.onclick=()=>{const a=Math.max(0,P.dinero)*.2;P.dinero-=a;P.bank.K+=a;done(`Aportas ${fmt(a)} de capital a ${P.bank.nm}.`);};
     const sl=b.querySelector('#bkSell');if(sl)sl.onclick=()=>askText(`¿Vender ${P.bank.nm}?`,null,()=>done(bankSell(P)),'Vender');});};
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
-  x.innerHTML='<span><div class="t">🏦 Bancos y fondos</div><div class="s">Cuentas, créditos, fondos de inversión, banca privada y tu propio banco</div></span>';x.onclick=()=>showBanks();if(first)b.insertBefore(x,first);else b.append(x);};})();
+  x.innerHTML='<span><div class="t">🏦 Bancos y fondos</div><div class="s">Cuentas, créditos, fondos de inversión, banca privada y tu propio banco</div></span>';x.onclick=()=>showBanks();if(first)first.parentNode.insertBefore(x,first);else b.append(x);};})();
 {const _sf=showFinance;showFinance=function(){_sf();const b=$('sheetIn');const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">🏦 Bancos y fondos</div><div class="s">Historial crediticio ${csOf(P)} · en bancos ${fmt(accValue(P))} · fondos ${fmt(mfValue(P))}</div></span>`;x.onclick=()=>showBanks();const h3=b.querySelector('h3');if(h3)h3.after(x);};}
 
 /* ----- sistema financiero en País → Economía ----- */

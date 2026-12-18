@@ -77,7 +77,7 @@ var showBizD=function(i){const b=bzList(P)[i];if(!b)return showBiz();const T=bzT
 {const _sa=showAssets;showAssets=function(){_sa();if(!P)return;const b=$('sheetIn');b.querySelectorAll('.sect').forEach(s=>{if(s.textContent==='Tu negocio'){let el=s.nextElementSibling;while(el&&!el.classList.contains('sect')){const nx=el.nextElementSibling;el.remove();el=nx;}s.remove();}});
   const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">🏪 Mis empresas (${bzList(P).length})</div><div class="s">Estado de resultados, precios, personal, sucursales, préstamos, vender u abrir más</div></span>`;x.onclick=showBiz;const h3=b.querySelector('h3');if(h3&&h3.nextElementSibling)h3.nextElementSibling.after(x);else b.prepend(x);};}
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
-  x.innerHTML='<span><div class="t">🏪 Mis empresas</div><div class="s">Tus negocios: ventas, costos, utilidades y decisiones</div></span>';x.onclick=showBiz;if(first)b.insertBefore(x,first);else b.append(x);};})();
+  x.innerHTML='<span><div class="t">🏪 Mis empresas</div><div class="s">Tus negocios: ventas, costos, utilidades y decisiones</div></span>';x.onclick=showBiz;if(first)first.parentNode.insertBefore(x,first);else b.append(x);};})();
 
 /* ----- mapa de recursos ----- */
 MODES_MAP.res={n:'Recursos naturales',ic:'⛏️',mix:.75};

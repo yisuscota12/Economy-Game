@@ -46,7 +46,7 @@ var showServices=function(){const p=P;p.svc=p.svc||{};const tot=Object.keys(p.sv
   h+=SVC.map(s=>{const t=svcL(p,s.k);return `<div class="svc"><div class="ic">${s.ic}</div><div class="tt"><b>${s.n}${t>=0?` · ${SVT[t]}`:''}</b><span>${s.d}</span><div class="mpb">${SVT.map((n,i)=>`<button data-sv="${s.k}:${i}" class="${t===i?'on':''}">${n} ${fmt(svcCost(p,s.k,i))}</button>`).join('')}${t>=0?`<button data-sv="${s.k}:-1">Cancelar</button>`:''}</div></div></div>`;}).join('');
   openSheetRaw(h,b=>b.querySelectorAll('[data-sv]').forEach(x=>x.onclick=()=>{const [k,t]=x.dataset.sv.split(':');if(+t>=0&&P.age<18){toast('⚠️','Necesitas 18 años.');return;}log(svcSet(P,k,+t));save();render();showServices();}));};
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
-  x.innerHTML='<span><div class="t">🧑‍💼 Servicios</div><div class="s">Seguridad, escoltas, chofer, asistente, contador, abogado, asesor, chef…</div></span>';x.onclick=showServices;if(first)b.insertBefore(x,first);else b.append(x);};})();
+  x.innerHTML='<span><div class="t">🧑‍💼 Servicios</div><div class="s">Seguridad, escoltas, chofer, asistente, contador, abogado, asesor, chef…</div></span>';x.onclick=showServices;if(first)first.parentNode.insertBefore(x,first);else b.append(x);};})();
 
 /* ----- forex en la pestaña Divisas ----- */
 const FXS={c:'USD',a:.1};

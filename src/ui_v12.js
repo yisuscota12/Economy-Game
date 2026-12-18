@@ -98,4 +98,4 @@ function showCreations(){if(!P)return;const n=natOf(P),sur=P.surname;const slots
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');
   const mk=(t,s,fn)=>{const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">${t}</div><div class="s">${s}</div></span>`;x.onclick=fn;return x;};
   const a=mk('📰 Noticias','Portal regional, nacional e internacional',()=>showNews()),c=mk('🎨 Mis creaciones','Importa retratos, bandera, logo y escudo',showCreations);
-  if(first){b.insertBefore(a,first);b.insertBefore(c,first);}else b.append(a,c);};})();
+  if(first){first.parentNode.insertBefore(a,first);first.parentNode.insertBefore(c,first);}else b.append(a,c);};})();

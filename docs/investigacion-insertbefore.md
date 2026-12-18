@@ -76,3 +76,5 @@ Hay 61 llamadas a `insertBefore` en el build (30 líneas de código fuente).
 **Pendiente sin verificar:** el menú «Tu carrera» (`ui_v16`) solo aparece con una carrera de fútbol (`P.fc`); no se ejercitó en la auditoría.
 
 **Recomendación:** hacer preventivo el patrón del menú (inserción relativa al padre, como en la corrección de Ajustes) para no depender de la convención de `#mFam`.
+
+**Corrección preventiva aplicada:** las 11 llamadas del menú «Más» (`ui_v11`, `ui_v12`, `ui_v13`, `ui_v14`, `ui_v15`, `ui_v15b`, `ui_v16`, `ui_v16c`) insertan ahora junto a la referencia con `first.parentNode.insertBefore(…)`, como la corrección de Ajustes. Ya no dependen de que `first` sea hijo directo de `sheetIn`. Verificación: todas las pruebas en verde, menú «Más» sin fallos y barrido de 24 meses sin fallos de `insertBefore` ni errores de página.

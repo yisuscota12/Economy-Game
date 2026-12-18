@@ -211,7 +211,7 @@ var mkColumnHTML=function(formal){const M=G.mk,home=homeN();const xs=[...new Set
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');
   const mk=(t,s,fn)=>{const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">${t}</div><div class="s">${s}</div></span>`;x.onclick=fn;return x;};
   const a=mk('📈 Bolsa de valores','32 bolsas reales, velas, órdenes, cortos y margen',()=>showMarket('mk')),c=mk('💱 Monedas','Tu moneda, tipos de cambio y bancos centrales',()=>showMarket('fx'));
-  if(first){b.insertBefore(a,first);b.insertBefore(c,first);}else b.append(a,c);};})();
+  if(first){first.parentNode.insertBefore(a,first);first.parentNode.insertBefore(c,first);}else b.append(a,c);};})();
 {const _ss=showSettings;showSettings=function(){_ss();const b=$('sheetIn');const x=document.createElement('button');x.className='item';
   x.innerHTML=`<span><div class="t">Mostrar mi dinero en: ${CURV==='usd'?'dólares (US$)':'la moneda de mi país'}</div><div class="s">El PIB y el tesoro siempre se muestran en dólares de 2026</div></span>`;
   x.onclick=()=>{CURV=CURV==='usd'?'loc':'usd';CFG.curv=CURV;saveCfg();render();showSettings();};b.appendChild(x);};}

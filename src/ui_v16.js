@@ -103,7 +103,7 @@ var showFame=function(){const p=P;const kv=(a,v)=>`<div><span>${a}</span><b>${v}
     const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText(`¿Retirarte de ${C.n.toLowerCase()}?`,null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});};
 // accesos: Más y el registro
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();if(!P||!P.fc)return;const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
-  x.innerHTML=`<span><div class="t">⭐ Tu carrera: ${FC[P.fc.k].n}</div><div class="s">${FTIT[fcTier(P.fc)]} · ${fmtK(fcFans(P.fc))} fans · nivel ${Math.round(P.fc.sk)}</div></span>`;x.onclick=()=>showFame();if(first)b.insertBefore(x,first);else b.append(x);};})();
+  x.innerHTML=`<span><div class="t">⭐ Tu carrera: ${FC[P.fc.k].n}</div><div class="s">${FTIT[fcTier(P.fc)]} · ${fmtK(fcFans(P.fc))} fans · nivel ${Math.round(P.fc.sk)}</div></span>`;x.onclick=()=>showFame();if(first)first.parentNode.insertBefore(x,first);else b.append(x);};})();
 GUIA.splice(7,0,['⭐ Carreras de fama',`<b>Cómo empezar:</b> Carrera → Fama y espectáculo. Hay 11 carreras: música, actuación, fútbol, box, MMA, creador de contenido, modelaje, comedia, escritura, cocina y DJ. Cada una usa un atributo clave (apariencia, salud o inteligencia).
 <ul><li><b>Fans por territorio:</b> primero tu provincia, luego tu país y al final el mundo. Cada nivel tiene un techo (su población) y sin actividad los fans se van.</li>
 <li><b>Nivel y talento:</b> entrenar sube tu nivel; el talento natural (×0.7 a ×1.35) lo multiplica. Los primeros puntos son rápidos y los últimos muy lentos.</li>

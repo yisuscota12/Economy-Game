@@ -75,4 +75,4 @@ var tourShow=function(){if(!TUR)return;const [sel,t,x]=TOUR[TUR.i];const el=sel&
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');
   const mk=(t,s,fn)=>{const x=document.createElement('button');x.className='item';x.innerHTML=`<span><div class="t">${t}</div><div class="s">${s}</div></span>`;x.onclick=fn;return x;};
   const g=mk('📘 Guía y tutorial','Cómo se juega, por temas, y recorrido guiado',showGuide),d=mk('👑 Dinastía y herencia','Heredero, testamento, educación de tus hijos y árbol familiar',showDynasty);
-  if(first){b.insertBefore(g,first);b.insertBefore(d,first);}else{b.append(g,d);}};})();
+  if(first){first.parentNode.insertBefore(g,first);first.parentNode.insertBefore(d,first);}else{b.append(g,d);}};})();

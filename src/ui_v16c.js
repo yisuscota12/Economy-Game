@@ -49,7 +49,7 @@ var ftWorldBody=function(t){const W=FTW();const fb=fbOf(P);let h='';
     h+=`<div class="sect" style="position:static">Ranking de selecciones (fuerza)</div><table class="ftt">${R.slice(0,15).map((n,i)=>`<tr class="${n===me?'me':''}"><td>${i+1}</td><td>${flag(n,11)} ${ftNm(n)}</td><td colspan="5" style="text-align:left;color:var(--mut)">${FT_CONF[ftConf(n)].split(' ')[0]}</td><td><b>${Math.round(W.NT[n])}</b></td></tr>`).join('')}${myi>=15?`<tr class="me"><td>${myi+1}</td><td>${flag(me,11)} ${ftNm(me)}</td><td colspan="5"></td><td><b>${Math.round(W.NT[me])}</b></td></tr>`:''}</table>`;}
   else h+=ftHistHTML();return h;};
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
-  x.innerHTML=`<span><div class="t">⚽ Fútbol mundial</div><div class="s">Ligas, tablas, copas, Mundial, selecciones y campeones</div></span>`;x.onclick=()=>showFTWorld();if(first)b.insertBefore(x,first.nextSibling||null);else b.append(x);};})();
+  x.innerHTML=`<span><div class="t">⚽ Fútbol mundial</div><div class="s">Ligas, tablas, copas, Mundial, selecciones y campeones</div></span>`;x.onclick=()=>showFTWorld();if(first)first.parentNode.insertBefore(x,first.nextSibling||null);else b.append(x);};})();
 
 /* ----- panel del futbolista ----- */
 {const _sf=showFame;showFame=function(){if(fbOf(P)){showFB();return;}_sf();};}
