@@ -89,7 +89,7 @@ function bzOpen(p,k,r,loan){const err=bzCanOpen(p,k,r);if(err)return err;const T
   const b={v14:1,k,t:bzTi(k),n:`${T.n} ${p.surname}`,r,br:1,st:T.st,pr:0,q:0,wg:0,mk:2,py:50,rep:45,cash:wc,debt,assets:cap,lc:0,comp:1,m:[],ya:[],lvl:0,_lv:0,luck:1,y:G.year,last:0,res,dq:res&&DEP[r]&&DEP[r][res]?clamp(.9+Math.log10(1+DEP[r][res]*resVal(res)/1e8)*.12,.9,1.25):res?.8:1};
   if(!p.biz)p.biz=b;else (p.bzx=p.bzx||[]).push(b);return (debt?`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo (crédito bancario de ${fmt(debt)}).`:`Abres ${T.n.toLowerCase()} en ${RG[r].nm}: inviertes ${fmt(cap)} en local y equipo y ${fmt(wc)} de capital de trabajo.`);}
 const PM=[.85,1,1.15],QC=[.85,1,1.22],WGM=[.85,1,1.2];
-function bzMonth(p,b){const T=bzT(b);const x=G.regions[b.r];if(!x)return;const no=G.nations[x.o];const real=isReal();const mo=G.mk?((G.mk.doy?monthOfDay(Math.min(364,G.mk.doy-1)):11)):0;
+var bzMonth=function(p,b){const T=bzT(b);const x=G.regions[b.r];if(!x)return;const no=G.nations[x.o];const real=isReal();const mo=G.mk?((G.mk.doy?monthOfDay(Math.min(364,G.mk.doy-1)):11)):0;
   // eventos de la vida viejos cambian la "suerte": se convierte en reputación; los que suben de nivel regalan una sucursal
   if(b.luck!==1){b.rep=clamp(b.rep+(b.luck-1)*40,0,100);b.luck=1;}if((b.lvl||0)>(b._lv||0)){b.br=Math.min(T.mx,b.br+1);b.st+=T.st;}
   const Uw=bzU(b.r);const rvB=bzRv(T,b.r)*Uw;const base=b.br*rvB/12;const stNeed=T.st*b.br,sr=b.st/Math.max(1,stNeed);const capF=Math.pow(Math.min(1.15,sr),.8);
@@ -117,7 +117,7 @@ function bzMonth(p,b){const T=bzT(b);const x=G.regions[b.r];if(!x)return;const n
   const tgt=50+15*b.q+8*b.wg+(b.pr===-1?6:b.pr===1?-6:0)+(sr>1.1?5:sr<.85?-12:0)+(util>.98&&!T.out?-6:0);b.rep=clamp(b.rep+(tgt-b.rep)*.08+gq()*1.5,0,100);
   b.m.push({y:G.year,mo,rev,cogs,pay,rent,mkt,dep,int,tax,net,paid,util,dem:base*D/Math.max(1,cap)});if(b.m.length>24)b.m.shift();
   const L12=b.m.slice(-12);const ar=L12.reduce((s,z)=>s+z.rev,0)*12/L12.length;const U1=bzU(b.r);b.lvl=ar<3*U1?0:ar<10*U1?1:ar<40*U1?2:3;b._lv=b.lvl;b.last=L12.reduce((s,z)=>s+z.net,0)*12/L12.length;
-  if(b.debt>Math.max(b.assets*1.3,ar*2)&&b.debt>U1){bzBankrupt(p,b);}}
+  if(b.debt>Math.max(b.assets*1.3,ar*2)&&b.debt>U1){bzBankrupt(p,b);}};
 function bzBankrupt(p,b){const T=bzT(b);log(`💥 ${b.n} quiebra: las deudas (${fmt(b.debt)}) superan lo que vale. Cierras ${T.n.toLowerCase()} y pierdes lo invertido.`,'bad');p.s.felicidad-=8;
   if(p.biz===b){const pub=b.pub;p.biz=null;if(pub)ipoGuard(p,true);}else p.bzx=(p.bzx||[]).filter(z=>z!==b);if(isReal())p.late=(p.late||0)+1;}
 function bzValue(b){const T=bzT(b);const pe=T.out?5:/tec|ecom|medios/.test(T.sec)?9:6;return Math.max(0,b.cash-b.debt+b.assets*(T.re?1:.6)+Math.max(0,b.last||0)*pe);}
