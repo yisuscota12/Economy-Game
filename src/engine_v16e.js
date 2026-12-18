@@ -51,13 +51,13 @@ function jbMonth(p){const j=p.job;if(!j||!j.w||p.prison||p.ruler)return;const w=
   else if(w.rk<F.rk.length-1&&chance(.035*[.6,1,1.5][w.sz]))jbVacOpen(p);
   if(p.job&&p.job.w===w&&!w.off&&w.ant>=6&&chance(.012+(w.pf>70?.02:0)+(w.sk>70?.01:0)))jbOffer(p);
   if(p.job&&p.job.w===w&&w.ev>=6)jbEval(p);}
-function jbEval(p){const w=p.job.w,pay=jobPay(p);w.ev=0;const sc=Math.round(w.pf);let r,fx=0,bo=0;
+var jbEval=function(p){const w=p.job.w,pay=jobPay(p);w.ev=0;const sc=Math.round(w.pf);let r,fx=0,bo=0;
   if(sc>=80){r='e';fx=R(.015,.025); /* v1.7p: el sueldo base ya sigue a precios y prosperidad; esto es solo la prima real por mérito */bo=pay/12;p.dinero+=bo;}else if(sc>=65){r='b';fx=R(.005,.012);}else if(sc>=50)r='r';else{r='m';w.wr++;}
   if(r==='e'||r==='b')w.wr=Math.max(0,w.wr-1);if(fx)p.job.bonus=(p.job.bonus||1)*(1+fx);
   const f=(fx*100).toFixed(1);w.evs.push({y:G.year,sc,r,fx:fx?+f:0});if(w.evs.length>24)w.evs.shift();
   if(sc<25||(w.wr>=2&&sc<50)){jbFire(p,'ev');return;}
   log(r==='e'?`📋 Evaluación semestral: ${sc}/100, excelente. Bono de ${fmt(bo)} y aumento de ${f} %.`:r==='b'?`📋 Evaluación semestral: ${sc}/100, buena. Aumento de ${f} %.`:r==='r'?`📋 Evaluación semestral: ${sc}/100, regular. Sin aumento.`:`📋 Evaluación semestral: ${sc}/100, baja. Recibes una advertencia por escrito (${w.wr} de 2).`,r==='m'?'bad':r==='r'?'':'good');
-  if(!jbAuto())JB_NOTE=JB_NOTE||'ev';}
+  if(!jbAuto())JB_NOTE=JB_NOTE||'ev';};
 function jbFire(p,why){const w=p.job.w,L=jbLey(p),pay=jobPay(p),y=w.ant/12;const sev=w.fm?pay*(L.i0+L.iy*y)/365:0;p.dinero+=sev;const nm=w.nm;jbClose(p);p.job=null;
   log(!w.fm?`📄 Te despiden de ${nm}. Como el empleo era informal, no recibes indemnización.`:sev>0?`📄 Te despiden de ${nm}. Recibes ${fmt(sev)} de indemnización (ley de tu país: ${L.i0} días más ${L.iy} por año trabajado).`:`📄 Te despiden de ${nm}. La ley de tu país no obliga a pagar indemnización.`,'bad');
   p.s.felicidad-=8;if(!jbAuto())JB_NOTE='fi';}
