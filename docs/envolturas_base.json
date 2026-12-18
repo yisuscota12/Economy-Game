@@ -1,5 +1,5 @@
 {
- "total": 105,
+ "total": 93,
  "reasignaciones": {
   "engine_v12.js|becomeRuler": 1,
   "engine_v12.js|flushNews": 1,
@@ -62,7 +62,6 @@
   "ui_v17b.js|useAct": 1,
   "ui_v18a.js|useAct": 1,
   "ui_v18b.js|renderLog": 1,
-  "ui_v18b.js|refreshMap": 1,
   "ui_v18b.js|saveNow": 1,
   "ui_v18b.js|save": 1,
   "ui_v19b.js|cityReg": 1,
@@ -72,7 +71,6 @@
   "ui_v19b.js|coverHTML": 1,
   "ui_v19b.js|coverBind": 1,
   "ui_v19b.js|coverHide": 1,
-  "ui_v19b.js|pxOn": 1,
   "ui_v19c.js|coverHTML": 1,
   "ui_v19c.js|mpopHTML": 1,
   "ui_v19c.js|mpopShow": 1,
@@ -81,16 +79,10 @@
   "ui_v19d.js|mpopShow": 1,
   "ui_v20b.js|showAch": 1,
   "ui_v20b.js|showDeath": 1,
-  "ui_v21b.js|drawOverlay": 1,
   "ui_v21c.js|showFamily": 1,
   "ui_v22d.js|hideModal": 1,
-  "ui_v23b.js|composeLite": 1,
-  "ui_v24a.js|drawGL": 1,
-  "ui_v24a.js|drawLite": 1,
   "ui_v24b.js|mpopHTML": 1,
   "ui_v24b.js|mpopShow": 1,
-  "ui_v24h.js|drawOverlay": 1,
-  "ui_v25k.js|drawOverlay": 1,
   "ui_v25o.js|coverHTML": 1,
   "ui_v25o.js|cvStart": 1,
   "ui_v25q.js|coverHTML": 1,
@@ -101,10 +93,6 @@
   "ui_v28ad.js|renderLog": 1,
   "ui_v28w.js|showDeath": 1,
   "ui_v28x.js|showEvent": 1,
-  "ui_v28z.js|resolveEvent": 1,
-  "ui_v30a.js|fitCanvas": 1,
-  "ui_v30b.js|fitCanvas": 1,
-  "ui_v30c.js|cloudStart": 1,
-  "ui_v30c.js|tweenVB": 1
+  "ui_v28z.js|resolveEvent": 1
  }
 }
