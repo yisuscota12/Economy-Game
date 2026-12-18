@@ -33,7 +33,7 @@ function showBizNew(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id
     if(typeof useAct==='function'&&typeof actCost==='function'&&!canAfford('negocio')){toast('⏳ Sin tiempo libre','Abrir un negocio toma 10 días de tu tiempo.');return;}
     if(typeof useAct==='function')useAct(()=>{go();return null;},'Abrir negocio');else go();});});}
 /* ----- detalle de una empresa ----- */
-function showBizD(i){const b=bzList(P)[i];if(!b)return showBiz();const T=bzT(b);const m=b.m[b.m.length-1];const L12=b.m.slice(-12);const S=k=>L12.reduce((s,z)=>s+(z[k]||0),0);const ya=b.ya[b.ya.length-1];
+var showBizD=function(i){const b=bzList(P)[i];if(!b)return showBiz();const T=bzT(b);const m=b.m[b.m.length-1];const L12=b.m.slice(-12);const S=k=>L12.reduce((s,z)=>s+(z[k]||0),0);const ya=b.ya[b.ya.length-1];
   const need=T.st*b.br;const val=bzValue(b);let inF=1;(T.in||[]).forEach(([rk,w])=>{const o=G.rs[rk];inF+=w*(o.p/(o.p0*(isReal()?G.cx.USD.cp:1))-1);});
   let h=`<button class="btn" id="bkB" style="margin-bottom:6px">← Mis empresas</button><h3 style="margin:2px 0">${T.ic} ${b.n}${b.pub?' ⭐':''} <button class="btn" id="bzRn" style="padding:2px 8px;font-size:11px">Renombrar</button></h3>
     <div class="hint">${T.n} · ${RG[b.r].nm}, ${G.nations[G.regions[b.r].o].name} · desde ${b.y||G.year}${b.pub?` · cotiza en bolsa (tienes ${Math.round((b.own||0)*100)} %)`:''}</div>`;
@@ -71,7 +71,7 @@ function showBizD(i){const b=bzList(P)[i];if(!b)return showBiz();const T=bzT(b);
       else if(k==='ipo'){showMarket('pf');return;}
       else if(k==='sell'||k==='close'){askText(k==='sell'?`¿Vender ${b.n} por ~${fmt(val)}?`:`¿Cerrar ${b.n}?`,null,()=>{const r2=k==='sell'?bzSell(P,b):bzClose(P,b);log(r2);sfx('coin');fix(P);save();render();showBiz();},k==='sell'?'Vender':'Cerrar');return;}
       if(r){log(r);toast(T.ic+' '+b.n,r);}fix(P);save();render();showBizD(i);});
-    const rows=b.m.slice(-24);requestAnimationFrame(()=>drawBars(B.querySelector('#bzCv'),rows,[['rev','#5aa2f0','ventas'],['net',v=>v>=0?'#3ccf8e':'#f0565d','utilidad']],v=>fmt(v)));});}
+    const rows=b.m.slice(-24);requestAnimationFrame(()=>drawBars(B.querySelector('#bzCv'),rows,[['rev','#5aa2f0','ventas'],['net',v=>v>=0?'#3ccf8e':'#f0565d','utilidad']],v=>fmt(v)));});};
 // el panel de la provincia abre el selector nuevo
 {const _pa=provAction;provAction=function(rid,k){if(k==='biz'){showBizNew(rid);return;}return _pa(rid,k);};}
 {const _sa=showAssets;showAssets=function(){_sa();if(!P)return;const b=$('sheetIn');b.querySelectorAll('.sect').forEach(s=>{if(s.textContent==='Tu negocio'){let el=s.nextElementSibling;while(el&&!el.classList.contains('sect')){const nx=el.nextElementSibling;el.remove();el=nx;}s.remove();}});
