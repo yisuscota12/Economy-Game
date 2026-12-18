@@ -5,11 +5,11 @@ window.V28U_BZR=null; // región de la hoja «Abrir negocio» (la guarda showBiz
 (function(){const s=document.createElement('style');s.textContent='html body.land .modal:has(.v28uBox),html body .modal:has(.v28uBox){top:6px!important;bottom:auto!important;transform:translateX(-50%)!important;max-height:calc(100vh - 12px)!important;overflow:auto!important;width:min(92vw,460px)!important}';document.head.appendChild(s);})();
 function v28uRow(a,b,c){return `<div class="frow ${c||''}"><span>${a}</span><span>${b}</span></div>`;}
 // Modal genérico: título, filas del resumen y «Confirmar» / «Cancelar». Solo «Confirmar» ejecuta go().
-function v28uModal(title,rows,go){
+var v28uModal=function(title,rows,go){
   showModal(`<div class="v28uBox"><h2>${title}</h2><div class="fin">${rows}</div>`
     +`<button class="opt" id="v28uOk">Confirmar</button><button class="opt" id="v28uNo">Cancelar</button></div>`,
     m=>{m.querySelector('#v28uOk').onclick=()=>{hideModal();go();};m.querySelector('#v28uNo').onclick=hideModal;});
-}
+};
 // Casa (contado o hipoteca)
 function v28uConfirm(lbl,go){
   const p=P,T=U(p),isC=/contado/.test(lbl),H=window.V28U_H[lbl];
