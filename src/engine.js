@@ -253,7 +253,7 @@ function declareWar(a,b){if(warBetween(a,b))return;CACHE.wk=null;CACHE.fr=null;G
   if(isReal()&&G.nations[a].gdp<G.nations[b].gdp*3&&chance(.5)){G.nations[a].sanc=Math.max(G.nations[a].sanc,RI(3,6));pushNews(`Varios países imponen sanciones comerciales a ${G.nations[a].name}.`);}
   if(typeof onWarDeclared==='function')onWarDeclared(a,b);}
 function makePeace(w,quiet){G.wars=G.wars.filter(x=>x!==w);CACHE.wk=null;if(w.mando&&typeof onPeace==='function')onPeace(w);if(!quiet)pushNews(`Paz entre ${G.nations[w.a].name} y ${G.nations[w.b].name}.`,'good');}
-function simWorld(){
+var simWorld=function(){
   natTotals();
   const alive=Object.values(G.nations).filter(n=>n.alive);
   const real=isReal();
@@ -296,7 +296,7 @@ function simWorld(){
     else if(n.gov==='dictadura'&&n.stab>55&&chance(.03)){n.gov='democracia';n.leader=rndName(n.id);n.nextElec=G.year+n.term;pushNews(`${n.name} vuelve a la democracia.`,'good');}
   });
   natTotals();
-}
+};
 
 /* ===== EVENTOS ===== */
 const atWar=p=>warsOf(natOf(p).id).length>0;
