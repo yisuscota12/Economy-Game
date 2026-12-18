@@ -88,8 +88,8 @@ html[data-px=p2] .mpa button:first-child{box-shadow:inset 0 0 0 2px var(--gold),
 `;document.head.appendChild(st);})();
 
 /* ---------- riel horizontal: se activa con body.land y alto <= 520 px ---------- */
-function railUpdate(){try{const on=document.body.classList.contains('land')&&innerHeight<=520;const h=document.documentElement;if(h.classList.contains('rail')===on)return;h.classList.toggle('rail',on);
-  try{navH();}catch(e){}setTimeout(()=>{try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}},60);}catch(e){}}
+var railUpdate=function(){try{const on=document.body.classList.contains('land')&&innerHeight<=520;const h=document.documentElement;if(h.classList.contains('rail')===on)return;h.classList.toggle('rail',on);
+  try{navH();}catch(e){}setTimeout(()=>{try{if(typeof resizeMap==='function')resizeMap();else dispatchEvent(new Event('resize'));}catch(e){}},60);}catch(e){}};
 {const _ao=applyOrient;applyOrient=function(){_ao.apply(this,arguments);railUpdate();};}
 addEventListener('resize',()=>{clearTimeout(railUpdate._t);railUpdate._t=setTimeout(railUpdate,170);});addEventListener('orientationchange',()=>setTimeout(railUpdate,350));
 railUpdate();
