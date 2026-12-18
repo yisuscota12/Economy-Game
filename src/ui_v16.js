@@ -68,7 +68,7 @@ let HS=0;function helpScan(){if(HS)return;HS=requestAnimationFrame(()=>{HS=0;hel
 /* ----- panel de fama ----- */
 const FV={};
 function fmtUSD(v){return fmt(toInt(v,'USD'));}
-function showFame(){const p=P;const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;if(!p||!p.fc){toast('⭐','Aún no tienes una carrera de fama. Empieza una en Carrera → Fama y espectáculo.');return;}const f=p.fc,C=FC[f.k];const tier=fcTier(f),fama=fcFama(f);const blk=fcCanAct(p);
+var showFame=function(){const p=P;const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b></div>`;if(!p||!p.fc){toast('⭐','Aún no tienes una carrera de fama. Empieza una en Carrera → Fama y espectáculo.');return;}const f=p.fc,C=FC[f.k];const tier=fcTier(f),fama=fcFama(f);const blk=fcCanAct(p);
   const days=t=>{const c=actCost(t);return (c===1?`⏳ ${c} día`:`⏳ ${c} días`);};const can=t=>!blk&&!p.event&&canAfford(t);
   let h=`<h3>${C.ic} ${C.n}<span class="fch">${FTIT[tier]}</span></h3>`;
   h+=`<div class="hint">Fama ${fama}/100<div class="fbar"><i style="width:${fama}%;background:linear-gradient(90deg,#0a84ff,#e88a3a)"></i></div>${fcFull(p)?'Te dedicas de <b>tiempo completo</b>: cada actividad toma la mitad de días.':'Tienes otro trabajo o estudias: cada actividad toma el doble de días que si te dedicaras de tiempo completo.'} Tiempo libre: ${Math.floor(p.ft||0)} días.${blk?`<br><b style="color:var(--red)">${blk}</b>`:''}</div>`;
@@ -100,7 +100,7 @@ function showFame(){const p=P;const kv=(a,v)=>`<div><span>${a}</span><b>${v}</b>
     b.querySelectorAll('[data-sg]').forEach(x=>x.onclick=()=>{const r=fcSign(P,+x.dataset.sg);log(r,'good');toast('✍️',r);save();render();showFame();});
     b.querySelectorAll('[data-co]').forEach(x=>x.onclick=()=>{P.fc.coach=+x.dataset.co;save();showFame();});
     b.querySelectorAll('[data-ag]').forEach(x=>x.onclick=()=>{P.fc.ag=+x.dataset.ag;save();showFame();});
-    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText(`¿Retirarte de ${C.n.toLowerCase()}?`,null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});}
+    const rt=b.querySelector('#fcRet');if(rt)rt.onclick=()=>askText(`¿Retirarte de ${C.n.toLowerCase()}?`,null,()=>{const r=fcRetire(P);log(r);save();render();closeSheet();},'Retirarme');});};
 // accesos: Más y el registro
 (function(){const prev=$('nMore').onclick;$('nMore').onclick=()=>{prev();if(!P||!P.fc)return;const b=$('sheetIn');const first=b.querySelector('.item');const x=document.createElement('button');x.className='item';
   x.innerHTML=`<span><div class="t">⭐ Tu carrera: ${FC[P.fc.k].n}</div><div class="s">${FTIT[fcTier(P.fc)]} · ${fmtK(fcFans(P.fc))} fans · nivel ${Math.round(P.fc.sk)}</div></span>`;x.onclick=()=>showFame();if(first)b.insertBefore(x,first);else b.append(x);};})();

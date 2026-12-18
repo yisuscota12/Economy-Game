@@ -1,5 +1,5 @@
 {
- "total": 304,
+ "total": 301,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -144,14 +144,11 @@
   "ui_v14.js|mkColumnHTML": 1,
   "ui_v15b.js|showFinance": 1,
   "ui_v16b.js|blockedTurn": 1,
-  "ui_v16b.js|showFame": 1,
-  "ui_v16c.js|showFame": 1,
   "ui_v16c.js|blockedTurn": 1,
   "ui_v16c.js|clockInfo": 1,
   "ui_v16d.js|hideModal": 1,
   "ui_v16d.js|advanceUnit": 1,
   "ui_v16d.js|useAct": 1,
-  "ui_v16d.js|showFame": 1,
   "ui_v16d.js|blockedTurn": 1,
   "ui_v16d.js|clockInfo": 1,
   "ui_v16f_gx.js|showCB": 1,
