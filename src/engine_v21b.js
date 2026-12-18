@@ -35,7 +35,7 @@ const shG=n=>{const d=N0[n.id]||{};const g=n.g!=null&&isFinite(n.g)?n.g:null;if(
 function shHog(n,war){const S=G.sh;const x=S&&S.x[n.id];if(war==null)war=warsOf(n.id).length>0;return clamp(50+clamp(shG(n)*3,-18,12)-(n.rec>0?10:0)-(war?6:0)-(isReal()?Math.max(0,(n.infl||0)-8)*.6:0)+(x&&x.hog||0),5,95);}
 function shOf(nid,k){const S=G&&G.sh;const a=S&&S.h[nid];return a&&SH_I[k]!=null?a[SH_I[k]]:50;}
 // lo que no cambia entre sectores de un país (se calcula una vez por país y por mes)
-function shCtx(n){const S=G.sh;const war=warsOf(n.id).length>0;const pr=cxOf(n).pr;return {g:shG(n),rec:n.rec>0,dpr:pr-(S.pr[n.id]!=null?S.pr[n.id]:pr),war,bk:n.bk,hog:shHog(n,war),x:S.x[n.id]||null,a:S.h[n.id]};}
+var shCtx=function(n){const S=G.sh;const war=warsOf(n.id).length>0;const pr=cxOf(n).pr;return {g:shG(n),rec:n.rec>0,dpr:pr-(S.pr[n.id]!=null?S.pr[n.id]:pr),war,bk:n.bk,hog:shHog(n,war),x:S.x[n.id]||null,a:S.h[n.id]};};
 function shRefs(){return {oil:Math.log(shRef('oil')),met:(Math.log(shRef('copper'))+Math.log(shRef('iron'))+Math.log(shRef('gold'))+Math.log(shRef('lith')))/4};}
 /* causas del objetivo de un sector: devuelve la suma; si recibe L, anota [clave, puntos] (la interfaz pone el nombre). Solo cuentan las de ±0.5 o más */
 function shTerms(c,R,k,L){const sc=SECT[k];let t=0,v;
