@@ -27,7 +27,7 @@ function ftDTCardHTML(c,d,fit){const S=ftStyK(d.s);const q=Math.round(ftDTq(d));
     ft7kv('Estilo',S[1])+ft7kv('Formación habitual',S[3])+ft7kv('Calidad del DT',String(q))+(d.me?'':ft7kv('Edad',String(d.g)))+ft7kv('En el cargo desde',String(d.y0))+ft7kv('Récord (G-E-P)',`${d.w}-${d.e}-${d.l}`)+`</div><div class="s" style="margin-top:4px">${S[2]}</div>`;
   if(fit){const v=fbFitV(P);const w=S[5].map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]).slice(0,2);h+=`<div class="cb7g" style="margin-top:6px"><span>Encaje táctico</span><b style="color:${v>=.5?'#3ccf8e':v<=-.5?'#ff7b6b':'inherit'}">${fbFitN(v)}</b></div><div class="s">Atributos que más valora:</div><div class="ft7chips">${w.map(([x,i])=>`<span>${FT_ATI[i]} ${FT_AT[i]}</span>`).join('')}</div><div class="s">Un buen encaje te acerca a la titularidad.</div>`;}
   return h+'</div>';}
-function ftClubCard(cid){const W=FTW();const c=W.C[cid];if(!c)return;const L=W.L[c.l];const d=W.D&&W.D[c.dt];const S=ftStarsOf(cid);const mo=FT_MO[c.mo]||FT_MO.equ;const mine=ftcMine(cid);
+var ftClubCard=function(cid){const W=FTW();const c=W.C[cid];if(!c)return;const L=W.L[c.l];const d=W.D&&W.D[c.dt];const S=ftStarsOf(cid);const mo=FT_MO[c.mo]||FT_MO.equ;const mine=ftcMine(cid);
   if(!$('modal').classList.contains('on'))FT7.sh=$('sheet').classList.contains('on')?1:0;
   let h=`<div class="cbh">${crest(cid,true)}<div style="flex:1"><h3 style="margin:0">${c.n}</h3><small>${flag(c.c)} ${L?L.n:'Categorías regionales'}</small>${mine?'<small>💼 Tu club</small>':''}</div></div>`;
   h+=`<div class="kv">${ft7kv('Fuerza',String(Math.round(c.r)))+ft7kv('Modelo de negocio',mo[0])+ft7kv('Estadio (lugares)',fmtK(c.st))+ft7kv('Aficionados',fmtK(c.fa*1e6))+(L?ft7kv('Ingresos estimados al año',ftUSD(ftcRev(c).t)):'')+(L?ft7kv('Valor del club',ftUSD(ftcVal(c))):'')}</div><div class="hint" style="font-size:11.5px">${mo[1]}</div>`;
@@ -37,7 +37,7 @@ function ftClubCard(cid){const W=FTW();const c=W.C[cid];if(!c)return;const L=W.L
   if(c.tr.length)h+=`<div class="sect" style="position:static">Palmarés del club</div><div class="hint">${c.tr.slice(-6).reverse().map(t=>`🏆 ${t.y} · ${t.t}`).join('<br>')}</div>`;
   const canB=!mine&&c.l&&P&&!P.ftc&&!ftcCanOwn(P);if(canB){const pr=toInt(ftcAsk(c),'USD');h+=`<button class="btn gold" id="ccB" style="width:100%;padding:11px;margin-top:6px" ${P.dinero>=pr?'':'disabled'}>💼 Comprar el club · ${fmt(pr)}</button>`;}
   h+=`<button class="btn" id="ccX" style="width:100%;padding:11px;margin-top:6px">Cerrar</button>`;
-  showModal(h,m=>{m.querySelector('#ccX').onclick=()=>ft7close();const b=m.querySelector('#ccB');if(b)b.onclick=()=>askText('¿Comprar este club?',null,()=>{const r=ftcBuy(P,cid);if(r){log(r,'big');toast('💼',r);}save();render();FT7.sh=0;showFTC('res');},'Comprar');});}
+  showModal(h,m=>{m.querySelector('#ccX').onclick=()=>ft7close();const b=m.querySelector('#ccB');if(b)b.onclick=()=>askText('¿Comprar este club?',null,()=>{const r=ftcBuy(P,cid);if(r){log(r,'big');toast('💼',r);}save();render();FT7.sh=0;showFTC('res');},'Comprar');});};
 function ft7close(){hideModal();if(FT7.sh){$('sheet').classList.add('on');$('ov').classList.add('on');}FT7.sh=0;}
 
 /* ----- ⚽ Fútbol mundial: pestañas Mercado y Tu club ----- */
