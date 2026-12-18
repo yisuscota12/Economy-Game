@@ -21,7 +21,7 @@ function showWarLog(){VIEW.want='war';showWarLogV();}
 const NTABS=[['res','Resumen'],['prov','Provincias'],['arm','Ejército'],['eco','Economía'],['dip','Diplomacia'],['war','Guerra'],['rank','Ranking']];
 function setView(v){VIEW.v=v;CFG.view=v;saveCfg();document.body.classList.toggle('vpa',v==='pa');if(mapReady){fitCanvas();setVB();drawOverlay();}render();window.scrollTo({top:0,behavior:'smooth'});}
 function setTab(k){VIEW.tab=k;CFG.vtab=k;saveCfg();VIEW.sub=null;renderView();}
-function renderView(){if(!P||!G)return;document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW.v));if(VIEW.v!=='pa')return;
+var renderView=function(){if(!P||!G)return;document.querySelectorAll('#viewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===VIEW.v));if(VIEW.v!=='pa')return;
   const n=natOf(P),me=n.id,I=IDEO[ideoOf(n)];const rk=rankOf(me);
   $('natTop').innerHTML=`<div class="ntop"><div class="nflag">${flag(me,44)}</div><div class="nwho"><div class="name">${n.name}</div>
     <div class="sub">${I.n} · ${P.ruler?`gobiernas tú (${careerTitle(P)})`:`gobierna ${n.leader}`}</div>
@@ -36,7 +36,7 @@ function renderView(){if(!P||!G)return;document.querySelectorAll('#viewTabs butt
   else if(k==='arm'){if(hasCommand(P)){VIEW.force=true;showArmies();}else body.innerHTML=`<div class="hint">Mandan las tropas el gobierno y los Generales. Tu país tiene ${fmtK(armiesOf(me).length?soldiersOf(me):fieldOf(me))} soldados en campaña; calidad ${qualOf(me).toFixed(2)}.</div>`;}
   else if(k==='eco'){VIEW.force=true;showEconomy();}
   else if(k==='dip'){if(!P.ruler){body.innerHTML=`<div class="hint">Solo quien gobierna hace diplomacia.</div>`+relSummary(n);return;}VIEW.force=true;if(VIEW.sub&&G.nations[VIEW.sub])showNationDip(VIEW.sub);else showDiplomacy();}
-  else if(k==='war'){VIEW.force=true;showWarLog();}}
+  else if(k==='war'){VIEW.force=true;showWarLog();}};
 const stat2=(a,b,c)=>`<div class="nst"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
 function avgHap(nid){let s=0,p=0;regionsOf(nid).forEach(r=>{const x=G.regions[r];ensureProv(x);s+=x.hap*x.pop;p+=x.pop;});return p?s/p:50;}
 function relSummary(n){const me=n.id;const al=n.allies.map(t=>G.nations[t].name),vs=vassalsOf(me).map(t=>G.nations[t].name),ws=warsOf(me).map(w=>G.nations[enemyIn(w,me)].name);const ov=overlordOf(me);
