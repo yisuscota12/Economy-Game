@@ -156,7 +156,7 @@ function livingCost(p){
 function debtPay(p){return p.debts.reduce((s,d)=>s+Math.min(d.pay,d.bal*(1+d.rate)),0);}
 function netIncome(p){const g=grossIncome(p);return g-taxOf(p,g)-livingCost(p)-(isReal()?debtPay(p):0);}
 function annuity(P0,r,n){return r===0?P0/n:P0*r/(1-Math.pow(1+r,-n));}
-function netWorth(p){return p.dinero+(p.house?p.house.val:0)-p.debts.reduce((s,d)=>s+d.bal,0)+(p.inv||[]).reduce((s,v)=>s+v.val,0)+(p.assets||[]).reduce((s,a)=>s+a.val,0)+(p.biz?(p.biz.last||0)*3:0);}
+var netWorth=function(p){return p.dinero+(p.house?p.house.val:0)-p.debts.reduce((s,d)=>s+d.bal,0)+(p.inv||[]).reduce((s,v)=>s+v.val,0)+(p.assets||[]).reduce((s,a)=>s+a.val,0)+(p.biz?(p.biz.last||0)*3:0);};
 
 /* ===== PERSONAJE ===== */
 function newPlayer(o){
