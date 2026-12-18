@@ -576,7 +576,7 @@ function financeOptions(){ // solo Realista
   p.debts.forEach((d,i)=>add('Tus deudas',`Liquidar ${/^Crédito /.test(d.type)?d.type:d.type.toLowerCase()} (${fmt(d.bal)})`,`Tasa ${pct(d.rate*100)} · pago ${fmt(d.pay)}/año`,p.dinero>=d.bal,()=>{p.dinero-=d.bal;p.debts.splice(i,1);p.late=0;return `Liquidas tu ${d.type.toLowerCase()}.`;}));
   return a;
 }
-function careerOptions(){
+var careerOptions=function(){
   const p=P,a=[],T=U(p);const busy=p.ruler||p.career.track||p.job||p.edu.uni||p.prison;
   const add=(sec,t,s,can,fn,act)=>a.push({sec,t,s,can,fn,act});
   if(!busy&&p.age>=18){
@@ -603,7 +603,7 @@ function careerOptions(){
   if(p.age>=(isReal()?62:60)&&(p.career.track||p.job)&&!p.ruler)add('Tu trabajo','Jubilarte','Pensión del 40 % de tu sueldo',true,()=>{p.pension=grossIncome(p)*.4/U(p);p.career={track:null,rank:0,years:0};p.job=null;return 'Te jubilas.';});
   if(p.ruler)add('Poder','Renunciar al poder','Dejas de gobernar',true,()=>{clearPower(p);return 'Renuncias al poder.';});
   return a;
-}
+};
 function natActions(){
   const p=P,n=natOf(p),a=[],real=isReal();const add=(t,s,can,fn,vote)=>a.push({t,s,can,fn,vote});
   add('Invertir en infraestructura','+Crecimiento económico',true,()=>{shockGDP(n.id,1+R(1.5,3)/100);n.stab+=1;return 'Lanzas un plan de infraestructura.';},1);
