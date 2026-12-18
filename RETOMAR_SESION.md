@@ -138,7 +138,7 @@ Todo lo de la lista original está hecho en código, salvo lo que depende de ver
 Desde la sección 8 se añadieron: v2.5m–v2.5q (textos de v2.5 en 13 idiomas, métricas de box y MMA, rutas de barcos y envíos en el mapa, pantalla de elegir vida, riel unido y portada Facetas), v2.6a (ejércitos), v2.6b (ranking con vectores), v2.6c (programas nucleares) y v2.6d (textos de v2.6 en 13 idiomas).
 
 **Decisiones abiertas:**
-- Programas nucleares: quedan **apagados** (`NUKE_SYS.on=false` en `src/engine_v26c.js`). Las crisis bancarias suben en una tanda de balance. Decidir si se activan.
+- Programas nucleares: **activados** (`NUKE_SYS.on=true` en `src/engine_v26c.js`) por decisión del dueño. Pendiente: revisar el balance de las crisis bancarias y los supuestos (medido antes: PIB mundial medio −0.30 %, crisis +6.6 % en una tanda).
 - Lista de nombres para la portada: no está en el repositorio.
 - Supuestos de ejércitos, ranking y nuclear: revisar con el dueño.
 
