@@ -112,4 +112,4 @@ function aiAlliancesYear(){const me=P&&P.alive?natOf(P).id:null;const alive=Obje
   alive.forEach(n=>{if(n.id===me&&playerRules(me))return;n.allies.slice().forEach(t=>{if(t===me)return;if(chance(.01)){n.allies=n.allies.filter(x=>x!==t);G.nations[t].allies=G.nations[t].allies.filter(x=>x!==n.id);touchDip();}});});}
 
 /* ----- turno anual v0.8 ----- */
-function yearV08(p){ecoYear();rebellionsYear();aiAlliancesYear();if(G.blog)G.blog=G.blog.filter(b=>G.year-b.y<=3);}
+var yearV08=function(p){ecoYear();rebellionsYear();aiAlliancesYear();if(G.blog)G.blog=G.blog.filter(b=>G.year-b.y<=3);};

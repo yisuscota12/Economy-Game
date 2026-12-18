@@ -1,5 +1,5 @@
 {
- "total": 306,
+ "total": 305,
  "reasignaciones": {
   "engine_v11.js|yearV04": 1,
   "engine_v12.js|becomeRuler": 1,
@@ -131,7 +131,6 @@
   "engine_v25l.js|seAIYear": 1,
   "engine_v26c.js|shTerms": 1,
   "events_v06.js|yearV04": 1,
-  "events_v08.js|yearV08": 1,
   "ui_i18n.js|hhmm": 1,
   "ui_i18n.js|toast": 1,
   "ui_v06.js|face": 1,
