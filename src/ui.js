@@ -18,7 +18,7 @@ function natFacts(n,short){
   if(n.allies.length)h+=`<br>Aliados: ${n.allies.map(a=>G.nations[a].name).join(', ')}`;
   return h;
 }
-function renderSel(){
+var renderSel=function(){
   const box=$('selInfo');if(!G.sel||!RG[G.sel]){box.innerHTML='Toca una provincia del mapa para ver sus datos. Arrastra para moverte; pellizca o usa +/− para acercar; ⛶ abre el mapa en pantalla completa.';return;}
   const rd=RG[G.sel],r=G.regions[G.sel],nat=G.nations[r.o];
   const bi=bldIcons(G.sel),myInv=P?P.inv.filter(v=>v.r===G.sel):[];
@@ -30,7 +30,7 @@ function renderSel(){
   box.innerHTML=h;
   bindSel(box,nat);
   /** @type {NodeListOf<HTMLElement>} */(box.querySelectorAll('[data-pa]')).forEach(b=>b.onclick=()=>provAction(G.sel,b.dataset.pa));
-}
+};
 const STAT_UI=[['salud','Salud','#47c26b'],['felicidad','Felicidad','#f2c14e'],['inteligencia','Inteligencia','#5aa2f0'],['apariencia','Apariencia','#e07ad8'],['influencia','Influencia','#f08a4b']];
 const LG={ref:null,n:0};
 function renderLog(p){const lg=$('log');const L=p.log;const ref=L.length?L[0]:null;const row=x=>`<div class="lg ${x.c==='age'?'age':x.c}">${x.t}</div>`;
