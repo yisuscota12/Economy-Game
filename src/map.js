@@ -131,7 +131,7 @@ function foeSet(){const me=P&&P.alive&&natOf(P).id;return new Set(me?warsOf(me).
 let MMODE='pol';const NIDX={};Object.keys(N0).sort().forEach((k,i)=>NIDX[k]=i+1);
 const ramp=t=>{t=isFinite(t)?clamp(t,0,1):0;const a=[[192,57,43],[230,126,34],[241,196,15],[120,190,60],[39,160,96]];const x=t*4,i=Math.min(3,Math.floor(x)),f=x-i;return a[i].map((v,j)=>Math.round(v+(a[i+1][j]-v)*f));};
 const MODES_MAP={pol:{n:'Política',ic:'🏳️',mix:.58},ter:{n:'Terreno',ic:'🌍',mix:0},ric:{n:'Riqueza por persona',ic:'💰',mix:.72,lo:'$500',hi:'$100 mil'},pob:{n:'Densidad de población',ic:'👥',mix:.72,lo:'1/km²',hi:'5 mil/km²'},est:{n:'Estabilidad',ic:'⚖️',mix:.72,lo:'0',hi:'100'},des:{n:'Edificios',ic:'🏗️',mix:.72,lo:'0',hi:'8+'},mil:{n:'Terreno militar',ic:'⛰️',mix:.62,lo:'llano',hi:'montaña'},dip:{n:'Diplomacia',mix:.66},hap:{n:'Felicidad',mix:.7,lo:'0',hi:'100'},core:{n:'Provincias núcleo',mix:.66},ideo:{n:'Sistema de gobierno',mix:.62},dev:{n:'Desarrollo',mix:.7,lo:'0',hi:'10'}};
-function provColor(id){const x=G.regions[id];switch(MMODE){
+var provColor=function(id){const x=G.regions[id];switch(MMODE){
   case 'ric':return ramp((Math.log10(Math.max(1,x.gdp/x.pop))-2.7)/2.3);
   case 'pob':return ramp(Math.log10(Math.max(1,x.pop/Math.max(1,RG[id].area)))/3.7);
   case 'est':return ramp(G.nations[x.o].stab/100);
@@ -142,7 +142,7 @@ function provColor(id){const x=G.regions[id];switch(MMODE){
   case 'core':return G.occ&&G.occ[id]?[220,70,70]:isCore(id,x.o)?[80,170,100]:[235,150,60];
   case 'ideo':return IDEO[ideoOf(G.nations[x.o])].col;
   case 'mil':{const t=TRN(id);if(t[1]==='d')return [222,196,120];if(t[1]==='s')return [30,110,50];if(t[1]==='f')return [225,235,245];return [[110,175,90],[205,180,90],[140,95,60]][t[0]];}
-  default:return rgbOf(G.nations[(G.occ&&G.occ[id])||x.o].color);}}
+  default:return rgbOf(G.nations[(G.occ&&G.occ[id])||x.o].color);}};
 function updateLut(){const d=GLX.lutData,w=GLX.ownData,foes=foeSet();for(const id in G.regions){const k=RG[id].i,x=G.regions[id],o=x.o,c=provColor(id),j=k*4,ni=NIDX[o]||0;
   d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2];d[j+3]=foes.has(o)&&MMODE==='pol'?200:0;w[j]=ni&255;w[j+1]=ni>>8;w[j+2]=x.cq!=null&&G.year-x.cq<=1?255:(G.occ&&G.occ[id]?140:0);w[j+3]=255;}
   gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,GLX.lut);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LUTW,LUTH,gl.RGBA,gl.UNSIGNED_BYTE,d);
