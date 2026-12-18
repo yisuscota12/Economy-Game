@@ -20,7 +20,7 @@ function regenFt(p,days){ensureFt(p);p.ft=Math.min(FTY(p),p.ft+FTY(p)*days/365);
 
 /* ----- avance del reloj: día, semana, mes, año; el mundo pesado se calcula al cerrar cada mes y año ----- */
 const STOP_RX=/declara la guerra|te declara|capitula|invade|movilización general|golpe|crac/i;
-function clockAdvance(n,opt){opt=opt||{};ensureClock();const rep=[];let done=0,stop=null,months=0;
+var clockAdvance=function(n,opt){opt=opt||{};ensureClock();const rep=[];let done=0,stop=null,months=0;
   while(done<n){if(!P.alive){stop='muerte';break;}if(P.event||P.dlg||G.offer||(G.calls&&G.calls.length)){stop='decision';break;}
     const m=monthOfDay(G.day),nb=MCUM[m+1];let step=Math.min(n-done,nb-G.day);
     if(step>0&&typeof dlgRoll==='function'&&!opt.noDlg){const k=dlgRoll(step);if(k)step=Math.min(step,k);}
@@ -29,7 +29,7 @@ function clockAdvance(n,opt){opt=opt||{};ensureClock();const rep=[];let done=0,s
       r.rep.filter(x=>x.big).forEach(x=>archiveNews(x.t,x.c||'news'));
       if(G.day>=365||r.yearEnd){G.day=365;if(P.alive&&!G.offer&&!(G.calls&&G.calls.length)){ageUp();syncMando();}else{stop='decision';break;}}
       if(opt.pauseBig&&r.rep.some(x=>x.big&&STOP_RX.test(x.t))){stop='aviso';break;}}}
-  return {done,rep,stop,months};}
+  return {done,rep,stop,months};};
 
 /* el año cierra el reloj; si el año pasa sin avanzar por días (⏩), se recupera el tiempo libre que faltaba */
 {const _age=ageUp;ageUp=function(){ensureClock();const p=P;const miss=Math.max(0,365-(G.day||0));const y0=G.year;
