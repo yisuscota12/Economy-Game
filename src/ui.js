@@ -77,7 +77,7 @@ function doAlliance(t){useNat({fn:()=>{const n=natOf(P),T=G.nations[t];const c=c
 
 
 /* ----- hojas ----- */
-function openSheetRaw(html,bind){$('sheetIn').innerHTML=html;$('ov').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;if(bind)bind($('sheetIn'));}
+var openSheetRaw=function(html,bind){$('sheetIn').innerHTML=html;$('ov').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;if(bind)bind($('sheetIn'));};
 function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on');}
 $('ov').onclick=()=>{if(!$('modal').classList.contains('on'))closeSheet();};
 function listHTML(items,secKey){let h='',last=null;items.forEach((it,i)=>{if(secKey&&it[secKey]!==last){last=it[secKey];h+=`<div class="sect">${last}</div>`;}h+=`<button class="item" data-i="${i}" ${it.can?'':'disabled'}><span><div class="t">${it.t}</div>${it.s?`<div class="s">${it.s}</div>`:''}</span>${it.r?`<span class="r">${it.r}</span>`:''}${!it.can&&it.why?`<div class="hint" style="margin:4px 0 0;font-size:12px">${it.why}</div>`:''}</button>`;});return h;}
