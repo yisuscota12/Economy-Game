@@ -7,7 +7,7 @@ const FRANJAS=[['madrugada','🌌',0,6],['mañana','🌅',6,12],['tarde','☀️
 function hourOf(){return Math.floor(((G&&G.min)||0)/60);}
 function franjaOf(h){h=h==null?hourOf():h;return FRANJAS.find(f=>h>=f[2]&&h<f[3])||FRANJAS[1];}
 const isNight=h=>{h=h==null?hourOf():h;return h>=19||h<6;};
-function hhmm(min,short){min=((min||0)%1440+1440)%1440;const h=Math.floor(min/60),m=min%60;const h12=h%12||12;return `${h12}:${String(m).padStart(2,'0')}${short?(h<12?'a':'p'):(h<12?' a. m.':' p. m.')}`;}
+var hhmm=function(min,short){min=((min||0)%1440+1440)%1440;const h=Math.floor(min/60),m=min%60;const h12=h%12||12;return `${h12}:${String(m).padStart(2,'0')}${short?(h<12?'a':'p'):(h<12?' a. m.':' p. m.')}`;};
 {const _ec=ensureClock;ensureClock=function(){_ec();if(G&&G.min==null)G.min=8*60;};}
 // duración en horas de cada acción (por texto, como el costo en días)
 /** @type {any[][]} */ const ACT_HRS=[[/^😴/,0],[/Vacaciones/i,0],[/Estudiar|curso|Universidad|Posgrado|Maestr|Diplomado/i,4],[/Leer|libro/i,2],[/gimnasio|Entrenar|ejercicio|Correr/i,2],[/familia/i,3],[/contactos/i,3],[/pareja/i,3],
