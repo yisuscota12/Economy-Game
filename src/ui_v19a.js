@@ -192,7 +192,7 @@ const PL_EXP={pob:['Población','Personas que viven aquí, según censos y estim
  rec:['Recursos','Yacimientos y cultivos estratégicos según los datos de producción reales del país.','Su valor sale de los precios mundiales: guerras y crisis los mueven.']};
 function plExp(k){const e=PL_EXP[k];return e?`<div class="ple"><b>${e[0]}</b><span>${e[1]}</span> <span>${e[2]}</span></div>`:'';}
 function plTile(k,lab,val,sub,col){return `<div class="plt" data-k="${k}"><small>${lab}</small><b${col?` style="color:${col}"`:''}>${val}</b>${sub?`<i>${sub}</i>`:''}</div>`;}
-function showPlace(rid,tab){if(!G||!P)return;rid=rid||PL.rid||G.sel;if(!RG[rid]||!G.regions[rid])return;if(tab)PL.tab=tab;if(PL.rid!==rid&&tab!=='ci')PL.city=null;PL.rid=rid;
+var showPlace=function(rid,tab){if(!G||!P)return;rid=rid||PL.rid||G.sel;if(!RG[rid]||!G.regions[rid])return;if(tab)PL.tab=tab;if(PL.rid!==rid&&tab!=='ci')PL.city=null;PL.rid=rid;
   if(G.sel!==rid){G.sel=rid;try{renderSel();requestDraw();drawOverlay();}catch(e){}}
   const r=G.regions[rid],rd=RG[rid],nat=G.nations[r.o];ensureProv(r);const me=natOf(P).id;const ex=!!CFG.pexp;
   const cs=citiesOf(rid).map(i=>[CITIES[i],i]).sort((a,b)=>b[0][2]-a[0][2]);
@@ -239,7 +239,7 @@ function showPlace(rid,tab){if(!G||!P)return;rid=rid||PL.rid||G.sel;if(!RG[rid]|
     b.querySelectorAll('[data-pld]').forEach(x=>x.onclick=()=>showNationDip(nat.id));
     b.querySelectorAll('[data-plb]').forEach(x=>x.onclick=()=>{MKV.ex=x.dataset.plb;showMarket('mk');});
     b.querySelectorAll('[data-plg]').forEach(x=>x.onclick=()=>{FBV.lg=x.dataset.plg;showFTWorld('lg');});
-    renBind(b,()=>showPlace(rid));});}
+    renBind(b,()=>showPlace(rid));});};
 
 /* ---------- 4) ✏️ dentro de las fichas ---------- */
 function renBtn(k){return `<button class="renb" data-ren="${k}" title="Cambiar nombre" aria-label="Cambiar nombre">✏️</button>`;}
