@@ -60,7 +60,7 @@ function ntWar(C,nid){let v=C.w[nid];if(v==null)v=C.w[nid]=warsOf(nid).length>0;
 const ntAgSh=pc=>clamp(.30*Math.pow(Math.max(200,pc)/1000,-.6),.008,.4);   // peso de la agricultura en el PIB según la riqueza
 const ntPush=(L,k,v)=>{if(L&&(v>=.5||v<=-.5))L.push([k,v]);return v;};
 /* ---------- provincia ---------- */
-function ntProv(rid,Y){const C=ntCache();if(Y==null&&C.p[rid])return C.p[rid];const x=G.regions[rid];if(!x)return null;const b=ntBase(rid);const dv=ntDev(x);
+var ntProv=function(rid,Y){const C=ntCache();if(Y==null&&C.p[rid])return C.p[rid];const x=G.regions[rid];if(!x)return null;const b=ntBase(rid);const dv=ntDev(x);
   const yr=Y==null?G.year:Y;const sq=ntDrought(rid,yr);const pop=Math.max(1,x.pop),p0=Math.max(1,x.p0||x.pop);const n=G.nations[x.o];
   const occ=!!(G.occ&&G.occ[rid]),war=!!(n&&ntWar(C,n.id));
   const W=(b.Wr+b.Wv)*(1-.35*sq);                                    // km³/año que se renuevan este año
@@ -76,9 +76,9 @@ function ntProv(rid,Y){const C=ntCache();if(Y==null&&C.p[rid])return C.p[rid];co
     if(occ)v+=ntPush(L,'ocup',-12);else if(war)v+=ntPush(L,'guerra',-4);
     if(sq)v+=ntPush(L,'sequia',-10*sq);
     o.eco={v:Math.round(clamp(v,3,97)),L,base:B[4]};}
-  if(Y==null)C.p[rid]=o;return o;}
+  if(Y==null)C.p[rid]=o;return o;};
 /* ---------- país ---------- */
-function ntNat(nid){const C=ntCache();if(C.n[nid])return C.n[nid];const n=G.nations[nid];if(!n)return null;const rs=regionsOf(nid);
+var ntNat=function(nid){const C=ntCache();if(C.n[nid])return C.n[nid];const n=G.nations[nid];if(!n)return null;const rs=regionsOf(nid);
   let W=0,Wr=0,Wv=0,W0=0,pop=0,p0=0,fed=0,ar=0,area=0,eco=0,dpop=0,dsev=0,nd=0,dex=0;const dr=[];
   rs.forEach(r=>{const o=ntProv(r);if(!o)return;const b=o.b;W+=o.W;Wr+=b.Wr;Wv+=b.Wv;W0+=b.Wr+b.Wv;pop+=o.pop;p0+=o.p0;fed+=o.fed;ar+=b.ar;area+=b.a;eco+=o.eco.v*b.a;dex+=ntExpD(r)*o.pop;
     if(o.sq){dpop+=o.pop;dsev+=o.sq*o.pop;nd++;dr.push(r);}});
@@ -87,21 +87,21 @@ function ntNat(nid){const C=ntCache();if(C.n[nid])return C.n[nid];const n=G.nati
   const ss=NT_K*Math.sqrt(fed/p0)*p0/pop;const fk=fed>0?ss*pop/fed:0;
   const N={nid,W,W0,Wr,Wv,pop,p0,fed:ss*pop,fr:fed,fk,ar,area,wpc:W*1e9/pop,wpc0:W0*1e9/p0,ss,eco:area?Math.round(eco/area):50,
     dsh:dpop/pop,dsev:dpop?dsev/dpop:0,di:dsev/pop,dx:dex/pop,nd,dr,nr:rs.length};
-  C.n[nid]=N;return N;}
+  C.n[nid]=N;return N;};
 /* ---------- medidores (0–100) con causas ---------- */
-function ntWater(rid){const o=ntProv(rid);if(!o)return null;const x=G.regions[rid];const N=ntNat(x.o);const L=[];const b=o.b;
+var ntWater=function(rid){const o=ntProv(rid);if(!o)return null;const x=G.regions[rid];const N=ntNat(x.o);const L=[];const b=o.b;
   const cp=ntWSr(b.Wr*1e9/o.p0)-50,rp=ntWSr((b.Wr+b.Wv)*1e9/o.p0)-ntWSr(b.Wr*1e9/o.p0);
   let v=50+ntPush(L,'clima',.4*cp)+(b.riv?ntPush(L,'rio',.4*rp):0)+ntPush(L,'pais',.6*(ntWSr(N.wpc0)-50));
   v+=ntPush(L,'pob',ntWSr(N.wpc0*N.p0/N.pop)-ntWSr(N.wpc0));
   v+=ntPush(L,'infra',clamp((ntDev(x)-4)*2,-6,8));
   if(o.sq)v+=ntPush(L,'sequia',-12*o.sq);if(o.occ)v+=ntPush(L,'ocup',-6);
-  return {v:Math.round(clamp(v,2,98)),L};}
-function ntWaterN(nid){const N=ntNat(nid);const n=G.nations[nid];const L=[];const pc=n.gdp/Math.max(1,n.pop);
+  return {v:Math.round(clamp(v,2,98)),L};};
+var ntWaterN=function(nid){const N=ntNat(nid);const n=G.nations[nid];const L=[];const pc=n.gdp/Math.max(1,n.pop);
   let v=50+ntPush(L,'clima',ntWSr(N.Wr*1e9/N.p0)-50)+ntPush(L,'rio',ntWSr(N.W0*1e9/N.p0)-ntWSr(N.Wr*1e9/N.p0));
   v+=ntPush(L,'pob',ntWSr(N.wpc0*N.p0/N.pop)-ntWSr(N.wpc0));
   v+=ntPush(L,'infra',clamp((devFromPc(pc)-4)*2,-6,8));
   if(N.dsh)v+=ntPush(L,'sequia',-12*N.dsh*N.dsev);
-  return {v:Math.round(clamp(v,2,98)),L};}
+  return {v:Math.round(clamp(v,2,98)),L};};
 // precio contra su tendencia (media geométrica de los últimos 5 años): solo los choques cuentan, no la inflación de largo plazo
 function ntPxDev(k){const o=G.rs&&G.rs[k];if(!o||!o.h||!o.h.length)return 0;const C=ntCache();const key='px'+k+'|'+ntMonthKey();if(C.s[key]!=null)return C.s[key];
   const h=o.h,n=Math.min(60,h.length);let s=0;for(let i=h.length-n;i<h.length;i++)s+=Math.log(h[i]);return C.s[key]=Math.log(o.p)-s/n;}
