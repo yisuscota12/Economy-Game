@@ -26,10 +26,10 @@ const TUN={d:['Día','DÍA'],s:['Semana','SEMANA'],m:['Mes','MES'],a:['Año','A�
 if(!CFG.tu)CFG.tu='a';
 (function(){const c=document.createElement('div');c.id='clk';c.innerHTML='<div class="in">'+TUO.map(k=>`<button data-u="${k}">${TUN[k][0]}</button>`).join('')+'</div>';document.body.appendChild(c);
   c.querySelectorAll('button').forEach(b=>b.onclick=()=>{CFG.tu=b.dataset.u;saveCfg();clockUI();});})();
-function clockUI(){if(!P||!G)return;if(P.ft==null){ensureFt(P);syncActs(P);}document.querySelectorAll('#clk button').forEach(b=>b.classList.toggle('on',b.dataset.u===CFG.tu));
+var clockUI=function(){if(!P||!G)return;if(P.ft==null){ensureFt(P);syncActs(P);}document.querySelectorAll('#clk button').forEach(b=>b.classList.toggle('on',b.dataset.u===CFG.tu));
   const ab=$('ageBtn');if(P.alive)ab.textContent=(G&&G.clkRem&&G.clkRem.u===CFG.tu)?'▶ '+G.clkRem.n+' d':'+1 '+TUN[CFG.tu][1];ab.style.fontSize=CFG.tu==='s'||CFG.tu==='5'?'14px':'';
   document.body.classList.toggle('gmvida',gmode()==='vida');if(gmode()==='vida'&&VIEW.v==='pa'){VIEW.v='pj';try{renderView();}catch(e){}}
-  tickerUI();}
+  tickerUI();};
 function advanceUnit(u){if(!P)return;if(!P.alive){showDeath();return;}if(typeof FF_ON!=='undefined'&&FF_ON)return;if(blockedTurn()){render();return;}
   if(u==='5'){fastForward(5);return;}ensureClock();const mando=mandoActive();if(mando)ANIM.prev=snapPositions();const m=monthOfDay(G.day);
   let n=u==='d'?1:u==='s'?7:u==='m'?MCUM[m+1]-MCUM[m]:365; // v1.6d2: un mes o un año completo desde la fecha actual (antes saltaba al día 1 del mes o al 1 de enero)
