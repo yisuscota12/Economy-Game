@@ -17,11 +17,11 @@ function drawBars(wrap,rows,cols,fmtV){const cv=wrap.querySelector('canvas'),tip
   cv.onpointermove=cv.onpointerdown=e=>{const rc=cv.getBoundingClientRect();const i=clamp(Math.floor((e.clientX-rc.left)/bw),0,n-1);tip.textContent=lbl(i);};}
 
 /* ----- lista de empresas ----- */
-function showBiz(){if(!P||!G)return;ensureV14();const L=bzList(P);let h=`<h3>🏪 Mis empresas</h3><div class="hint">Cada mes tu empresa vende, paga insumos, nómina, renta, impuestos y deudas; lo que reparte llega a tu dinero. Máximo ${MAXBZ} empresas.</div>`;
+var showBiz=function(){if(!P||!G)return;ensureV14();const L=bzList(P);let h=`<h3>🏪 Mis empresas</h3><div class="hint">Cada mes tu empresa vende, paga insumos, nómina, renta, impuestos y deudas; lo que reparte llega a tu dinero. Máximo ${MAXBZ} empresas.</div>`;
   h+=L.length?L.map((b,i)=>{if(!b.v14)return '';const T=bzT(b);const m=b.m[b.m.length-1]||{rev:0,net:0,util:0};return `<button class="bzc" data-bi="${i}"><div class="h"><b>${T.ic} ${b.n}${b.pub?' ⭐':''}</b><span class="chg ${m.net>=0?'up':'dn'}">${fmt(m.net)}/mes</span></div>
     <div class="s">${T.n} · ${RG[b.r].nm} · ${b.br} ${b.br>1?'sucursales':'sucursal'} · ${b.st} empleados · reputación ${Math.round(b.rep)} · ventas ${fmt(m.rev)}/mes</div><div class="ubar"><i style="width:${Math.round(Math.min(1,m.util||0)*100)}%"></i></div></button>`;}).join(''):'<div class="hint">Aún no tienes negocios.</div>';
   h+=`<button class="btn gold" id="bzNew" style="width:100%;margin-top:8px" ${L.length>=MAXBZ?'disabled':''}>➕ Abrir un negocio en ${RG[P.r].nm}</button><div class="hint">Para abrir en otra provincia, tócala en el mapa → Abrir negocio. El modo ⛏️ del mapa muestra dónde hay minas, petróleo y cultivos.</div>`;
-  openSheetRaw(h,B=>{B.querySelectorAll('[data-bi]').forEach(x=>x.onclick=()=>showBizD(+x.dataset.bi));B.querySelector('#bzNew').onclick=()=>showBizNew(P.r);});}
+  openSheetRaw(h,B=>{B.querySelectorAll('[data-bi]').forEach(x=>x.onclick=()=>showBizD(+x.dataset.bi));B.querySelector('#bzNew').onclick=()=>showBizNew(P.r);});};
 /* ----- abrir negocio ----- */
 function showBizNew(r){ensureV14();const U0=bzU(r);let h=`<button class="btn" id="bkB" style="margin-bottom:6px">← Mis empresas</button><h3>Abrir negocio en ${RG[r].nm}</h3><div class="hint">Salario medio local: ${fmt(U0)}/año · tienes ${fmt(P.dinero)}. Con crédito, el banco pone la mitad (tasa ${(Math.max(1,G.nations[G.regions[r].o].rate)+2).toFixed(1)} %).</div>`;
   const dep=DEP[r]?Object.keys(DEP[r]).map(k=>RES0[k][1]+' '+RES0[k][0]).join(', '):'';if(dep)h+=`<div class="tip2">Yacimientos aquí: ${dep}</div>`;
