@@ -33,7 +33,7 @@ function ailAeYear(n,Y,left){const nid=n.id;if(h21(nid+'|'+Y+'|aia')>=AIL_K.aeP)
   return c;}
 const AIL_SE=['transporte','financiera','fabrica','aerocarga','constructora','hotel','granja','petrolera','mina','farmacia'];
 function ailSeYear(S,n,Y,left){const nid=n.id;if(h21(nid+'|'+Y+'|ait')>=AIL_K.seP)return 0;const lim=Math.min(left,n.gdp*AIL_K.seTope);if(lim<=0)return 0;
-  const mine=S.L.filter(e=>e.n===nid&&!e.dead&&!e.qb);let best=null,bm=.05;mine.forEach(e=>{if(e.ail===Y)return;const m=e.m||0;if(m>=bm){bm=m;best=e;}});
+  const mine=S.L.filter(e=>e.n===nid&&!e.dead&&!e.qb);let best=/** @type {any} */(null),bm=.05;mine.forEach(e=>{if(e.ail===Y)return;const m=e.m||0;if(m>=bm){bm=m;best=e;}});
   if(best){const c=Math.min(best.cap*.25,lim);if(c<=0)return 0;best.cap+=c;best.ef=clamp(best.ef+.03,.6,1.15);best.ail=Y;ailPay(n,c);AIL.si++;S.ch=(S.ch||0)+1;return c;}
   if(n.gdp<5e10||S.L.filter(e=>e.n===nid&&!e.dead).length>=4)return 0;const cap=n.gdp*SE_SZ[0][1];if(cap>lim)return 0;
   const R=shRefs();let bk=null,bkm=.04;for(const k of AIL_SE){if(seCan(nid,k)||S.L.some(e=>e.n===nid&&e.k===k&&!e.dead))continue;const r=seProv(nid,k);if(!r)continue;

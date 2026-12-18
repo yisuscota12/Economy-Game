@@ -35,3 +35,14 @@ Si una ronda fallaba, el bucle revertía ese archivo y se detenía.
 ## Pendiente fuera de esta fase
 - Los 70 errores de tipos ordinarios restantes (por ejemplo, aritmética con `string | number` en `engine_v16.js`).
 - Pendientes previos ya documentados: pantalla negra en iPhone (faltan datos del dueño), fallo de toque en el borde superior del mapa (`docs/investigacion-toque.md`), y `nk26test.js` (fallo previo a estos cambios).
+
+## Errores de tipos restantes (70 → 0)
+Tras la migración quedaban 70 errores de tipos ordinarios. Se resolvieron sin cambiar comportamiento:
+- **Marcas en funciones** (`_shk`, `_t`, `m`): declaradas en `types/globals.d.ts` como propiedades opcionales de `Function`. Solo tipos.
+- **Variables estrechadas a `never`** (`let x=null` asignada dentro de un callback): cast `/** @type {any} */(null)` en el inicializador.
+- **Aritmética con `string | number`** (datos de tablas): cast `/** @type {any} */( )` en el operando marcado por el error.
+- **Retornos `void` usados como valor** (`MKTAB_FN`): cast en la función capturada.
+- **Tabla `BZ`** (`lg` ausente en el tipo): cast en los dos objetos del `push`.
+- **`showBzMarket`** (llamado con argumento, declarado sin parámetros): `@type` con `nid?` en su declaración.
+
+Comprobación: el JavaScript emitido por TypeScript, con paréntesis redundantes eliminados, es idéntico al de HEAD en los 13 archivos modificados. Resultado: `npm run typecheck` sin errores; verificación completa en verde.

@@ -18,12 +18,12 @@
 /* ---------- 1) giros nuevos ---------- */
 const LG_M={ter:{n:'Terrestre',ic:'🚚',u:'camiones',per:12,tc:.05,td:.06,sp:900},mar:{n:'Marítimo',ic:'🚢',u:'buques',per:2,tc:.03,td:.03,sp:1700},aer:{n:'Aéreo',ic:'✈️',u:'aviones de carga',per:1,tc:.10,td:.04,sp:4200}};
 (function(){const t=BZ[BZK.transporte];if(t)t.lg='ter';
-  BZ.push({k:'naviera',n:'Naviera',ic:'🚢',sec:'trans',gm:.48,L:.14,rs:.03,K:1.8,st:14,oc:'8',in:[['oil',.5]],d:'b2b',mx:8,rc:-1,lg:'mar'},
-          {k:'aerocarga',n:'Carga aérea',ic:'✈️',sec:'trans',gm:.5,L:.2,rs:.04,K:1.5,st:10,oc:'3',in:[['oil',.55]],d:'b2b',ed:1,mx:6,rc:-1,lg:'aer'});
+  BZ.push(/** @type {any} */({k:'naviera',n:'Naviera',ic:'🚢',sec:'trans',gm:.48,L:.14,rs:.03,K:1.8,st:14,oc:'8',in:[['oil',.5]],d:'b2b',mx:8,rc:-1,lg:'mar'}),
+          /** @type {any} */({k:'aerocarga',n:'Carga aérea',ic:'✈️',sec:'trans',gm:.5,L:.2,rs:.04,K:1.5,st:10,oc:'3',in:[['oil',.55]],d:'b2b',ed:1,mx:6,rc:-1,lg:'aer'}));
   BZ.forEach((b,i)=>BZK[b.k]=i);['naviera','aerocarga'].forEach(k=>{if(!BIZT.some(x=>x.k===k)){const T=BZ[BZK[k]];BIZT.push({n:T.n,ic:T.ic,k});}});
   if(typeof NT_CWB!=='undefined'){NT_CWB.naviera=.35;NT_CWB.aerocarga=.3;}})();
 const lgMode=b=>b&&b.v14?bzT(b).lg||null:null;
-{const _co=bzCanOpen;bzCanOpen=function(p,k,r){const e=_co(p,k,r);if(e)return e;if(k==='naviera'&&RG[r]&&!RG[r].co)return 'Una naviera necesita una provincia con costa para su puerto.';return null;};}
+{const _co=bzCanOpen;bzCanOpen=/** @type {any} */(function(p,k,r){const e=_co(p,k,r);if(e)return e;if(k==='naviera'&&RG[r]&&!RG[r].co)return 'Una naviera necesita una provincia con costa para su puerto.';return null;});}
 
 /* ---------- transportistas de la IA (ficticios; 4 cotizan en bolsa) ---------- */
 // [id, nombre, modo, país sede, color, clave de bolsa]

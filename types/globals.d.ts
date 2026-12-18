@@ -64,3 +64,10 @@ declare var dayHook: ((step: number) => void) | undefined;
 declare var monthHook: ((r: any) => void) | undefined;
 declare var resizeMap: (() => void) | undefined;
 declare var V28E_ON: boolean | undefined;
+
+// Marcas que el juego guarda en funciones (anotaciones de temporizador y de sombreado, no del navegador).
+interface Function {
+  _shk?: any;
+  _t?: any;
+  m?: any;
+}

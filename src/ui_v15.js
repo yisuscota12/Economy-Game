@@ -50,7 +50,7 @@ var showServices=function(){const p=P;p.svc=p.svc||{};const tot=Object.keys(p.sv
 
 /* ----- forex en la pestaña Divisas ----- */
 const FXS={c:'USD',a:.1};
-{const _h=MKTAB_FN.fx[0],_b=MKTAB_FN.fx[1];MKTAB_FN.fx=[()=>{let h=_h();const b=bkEnsure(P);b.fx=b.fx||{};const home=homeN().cur;if(FXS.c===home)FXS.c=home==='USD'?'EUR':'USD';const x=G.cx[FXS.c];
+{const _h=/** @type {any} */(MKTAB_FN.fx[0]),_b=MKTAB_FN.fx[1];MKTAB_FN.fx=[()=>{let h=_h();const b=bkEnsure(P);b.fx=b.fx||{};const home=homeN().cur;if(FXS.c===home)FXS.c=home==='USD'?'EUR':'USD';const x=G.cx[FXS.c];
   const opts=[...new Set(['USD','EUR','GBP','JPY','CHF','CNY','CAD','MXN','BRL','ARS','INR','KRW','TRY','ZAR'])].filter(c=>c!==home&&G.cx[c]&&!G.cx[c].dead);
   let t=`<div class="sect">Comprar y vender divisas</div><div class="chips">${opts.map(c=>`<button data-fc="${c}" class="${FXS.c===c?'on':''}">${c}</button>`).join('')}</div>
     <div class="hint"><span>1 ${x.nm} = ${fmt(toInt(1,FXS.c))}</span> · <span>tus depósitos en ${x.nm} ganan ${(x.pr-.5).toFixed(2)} % al año (tasa ${cbDe(FXS.c)} − 0.5)</span> · <span>diferencial ${(fxSpread(FXS.c)*100).toFixed(1)} %</span></div>

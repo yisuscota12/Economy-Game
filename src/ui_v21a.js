@@ -22,6 +22,7 @@ function v21Biz(){const B=$('sheetIn');if(!B||!P||!B.querySelector('#bzNew')||B.
   nb.before(d);d.querySelector('#v21m').onclick=showBzMarket;d.querySelector('#v21g').onclick=()=>showGroups();d.querySelectorAll('[data-ctl]').forEach(x=>x.onclick=()=>showStock(x.dataset.ctl));}
 
 /* ---------- 🛒 Empresas en venta ---------- */
+/** @type {(nid?: any) => void} */
 var showBzMarket=function(){if(!P||!G)return;ensureV14();const M=bzmEnsure(P);let h=`<button class="btn" id="v21bk" style="margin-bottom:6px">← Mis empresas</button><h3>🛒 Empresas en venta</h3>
   <div class="hint"><span>Negocios de ${natOf(P).name} cuyos dueños quieren vender. Las cifras son las que declara el vendedor: pueden estar maquilladas.</span> <span>Una auditoría revisa libros y deudas antes de comprar.</span> <span>La lista se renueva cada 6 meses.</span></div>`;
   if(!M.L.length)h+=`<div class="hint">Por ahora no hay empresas en venta.</div>`;

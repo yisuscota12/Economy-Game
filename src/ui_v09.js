@@ -76,7 +76,7 @@ var showEconomy=function(){if(!P)return;const n=natOf(P);if(!P.ruler){VIEW.want=
   ensureBud(n);const inForce=VIEW.force;VIEW.want='eco';const I=treasuryIncome(n);
   const bh=`<div class="sect">Presupuesto del tesoro (${fmtN(I)} al año)</div><div class="hint">Lo que no asignes se ahorra en el tesoro: <b>${100-budSum(n)} %</b> (${fmtN(I*(1-budSum(n)/100))}).</div>`+
     Object.entries(BUD).map(([k,B])=>`<div class="bud"><div><b>${B.n}</b> <span class="s">${B.d}</span></div><div class="bctl"><button class="btn" data-b="${k}" data-d="-5">−</button><span>${n.bud[k]} %</span><button class="btn" data-b="${k}" data-d="5" ${budSum(n)>=100?'disabled':''}>+</button></div><div class="hb"><i style="width:${n.bud[k]}%;background:#3fb6a8"></i></div></div>`).join('');
-  const prevOpen=openSheet;let captured=null;openSheet=(h,bind)=>{captured=[h,bind];};try{showEconomyV();}finally{openSheet=prevOpen;}
+  const prevOpen=openSheet;let captured=/** @type {any} */(null);openSheet=(h,bind)=>{captured=[h,bind];};try{showEconomyV();}finally{openSheet=prevOpen;}
   if(!captured)return;const [h,bind]=captured;const i=h.indexOf('<div class="fin">');const html=i>=0?h.slice(0,i)+bh+h.slice(i):bh+h;
   VIEW.want='eco';VIEW.force=inForce;openSheet(html,b=>{bind&&bind(b);b.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{const k=x.dataset.b,d=+x.dataset.d;n.bud[k]=clamp(n.bud[k]+d,0,100);if(budSum(n)>100)n.bud[k]-=budSum(n)-100;save();VIEW.force=VIEW.v==='pa'&&VIEW.tab==='eco'&&!sheetIsOpen();showEconomy();});});};
 

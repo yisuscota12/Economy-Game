@@ -49,16 +49,16 @@ const cbBlkL=sp=>CB_BLK[sp]||[];
 function cbBlkPreview(p,j,it){const c=p.fc.cb,f=p.fc,sp=cbSp(p);const B=cbBlkL(sp)[j];const g=cbGym(p);const I=CB_INT[it];
   const lvl=f.sk<40?1.4:f.sk<55?1:f.sk<70?.62:f.sk<82?.32:.14;const nY=f.trY===G.year?f.trN||0:0;
   const base=.75*CB_GT[g.t][2]*c.chem*f.tal*(1+p.s.salud/120)*lvl*(p.age<18?.85:1)/(1+.12*nY);const mul=cbTrMult(p);
-  const gain=B[3].map((w,i)=>base*w*1.5*I[1]*mul[i]*cbDim(c.at[i])*(i===4?.35:1));
-  const fat=B[4]<0?B[4]:B[4]*I[2];const inj=B[4]<0?0:.02*B[5]*I[3]*(1+(c.fat||0)/40)*(p.age>32?1.4:1)*(g.t<1?1.4:1);
+  const gain=B[3].map((w,i)=>base*w*1.5*/** @type {any} */(I)[1]*mul[i]*cbDim(c.at[i])*(i===4?.35:1));
+  const fat=B[4]<0?B[4]:B[4]*/** @type {any} */(I)[2];const inj=B[4]<0?0:.02*B[5]*/** @type {any} */(I)[3]*(1+(c.fat||0)/40)*(p.age>32?1.4:1)*(g.t<1?1.4:1);
   return {gain,fat,inj:clamp(inj,0,.5),B,I};}
 function cbBlock(p,j,it){const c=cbR17(p),f=p.fc,sp=cbSp(p);const x=cbBlkPreview(p,j,it);const B=x.B;
   if(f.trY!==G.year){f.trY=G.year;f.trN=0;}f.trN++;
   c.at=c.at.map((v,i)=>clamp(v+x.gain[i],0,99));cbSync(p);c.fat=clamp((c.fat||0)+x.fat,0,100);cbSmAdd(p,cbGymSch(p),B[6]==='a'?.4:1.6);if(B[6]!=='a')cbSaAdd(p,x.gain);
-  if(B[0]==='spa'||B[0]==='mix')c.dmg=+(c.dmg+.25*x.I[1]).toFixed(2);p.s.salud=clamp(p.s.salud+(B[0]==='rec'?3:B[0]==='car'?1:0),0,100);
+  if(B[0]==='spa'||B[0]==='mix')c.dmg=+(c.dmg+.25*/** @type {any} */(x).I[1]).toFixed(2);p.s.salud=clamp(p.s.salud+(B[0]==='rec'?3:B[0]==='car'?1:0),0,100);
   if(c.fight){const o=c.fight;o.cp=o.cp||{f:0,t:0,s:0,a:0,l:''};o.cp[B[6]]++;o.cp.l=B[6];if(B[0]==='pes')o.pw=Math.min(2,(o.pw||0)+1);}
   let inj='';if(chance(x.inj)){f.inj=it===2?RI(1,3):RI(1,2);inj=f.inj===1?' Te lesionas durante el bloque: quedas fuera un mes.':` Te lesionas durante el bloque: quedas fuera ${f.inj} meses.`;}
-  return `Completas el bloque «${B[1]}» con intensidad ${x.I[0].toLowerCase()}. Fatiga ${Math.round(c.fat)}/100.`+inj;}
+  return `Completas el bloque «${B[1]}» con intensidad ${/** @type {any} */(x.I[0]).toLowerCase()}. Fatiga ${Math.round(c.fat)}/100.`+inj;}
 // calificación del campamento de la pelea programada (0–5)
 function cbCampScore(o){const cp=o&&o.cp;if(!cp)return 0;return (cp.f?1:0)+(cp.t?1:0)+(cp.s?1:0)+(cp.l==='a'?1:0)+((cp.f+cp.t+cp.s+cp.a)>=4?1:0);}
 
@@ -217,7 +217,7 @@ const CB_OPCAP=[2e4,2.5e5,1e12];
 function cbOPCands(p){const pr=p.cbo.pr;const W=G.cb;if(!W||W.sp!==pr.sp)return [];const nid=natOf(p).id;
   const L=Object.values(W.F).filter(f=>!f.jm&&!f.mp&&!cbBelts(f.i).length&&(W.sp==='mma'?f.lg===2||(pr.lv>=1&&f.lg===1):f.pr<0||(pr.lv>=1&&CB_PROM[f.pr]&&CB_PROM[f.pr][2]===1)));
   const V=L.map(f=>[f,cbOPVal(f)]).filter(x=>x[1]<=CB_OPCAP[pr.lv]);
-  return V.sort((a,b)=>(b[0].c===nid)-(a[0].c===nid)||b[1]-a[1]).slice(0,12).map(x=>x[0]);}
+  return V.sort((a,b)=>/** @type {any} */((b[0].c===nid))-/** @type {any} */((a[0].c===nid))||b[1]-a[1]).slice(0,12).map(x=>x[0]);}
 function cbOPSignCost(f){const W=G.cb;const buy=W.sp==='box'&&f.pr>=0?1.5:W.sp==='mma'&&f.lg===1?1.5:1;return .25*cbOPVal(f)*buy;}
 function cbOPSign(p,id){const pr=p.cbo.pr;const f=G.cb.F[id];if(!f)return '';if(pr.F.length>=cbOPMax(pr))return `Una ${CB_OP[pr.lv][0].toLowerCase()} puede tener ${cbOPMax(pr)} peleadores.`;
   const cost=toInt(cbOPSignCost(f),'USD');if(p.dinero<cost)return `El bono por firma es de ${fmt(cost)}.`;p.dinero-=cost;f.mp=1;f.pr=-1;if(G.cb.sp==='mma')f.lg=2;

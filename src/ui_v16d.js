@@ -127,7 +127,7 @@ var showFM=function(tab){const p=P,f=p.fc,fm=fmOf(p);if(!fm){toast('⭐','Aún n
     b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a,k=a.replace(/\d+$/,''),i=+(a.match(/\d+$/)||[0])[0];const F=fmOf(P),Dk=FM[P.fc.k];
       if(k==='tr')go('⭐ Practicar',()=>fmTrain(P,i));
       else if(k==='so')go('⭐ Redes',()=>fcSocial(P,i===1));else if(k==='sp')go('⭐ Patrocinio',()=>fcSponsor(P));else if(k==='ch')go('⭐ Causa',()=>fcCharity(P));
-      else if(k==='aud'){let r=null;useAct(()=>{r=fmProjStart(P,i,0);return r.t;},'⭐ Audición');if(r&&r.roll!=null)fmDice(r);else re();}
+      else if(k==='aud'){let r=/** @type {any} */(null);useAct(()=>{r=fmProjStart(P,i,0);return r.t;},'⭐ Audición');if(r&&r.roll!=null)fmDice(r);else re();}
       else if(k==='new'){go('⭐ Proyecto',()=>{const r=fmProjStart(P,i,FMV.bud,FMV.feat);if(fmOf(P).proj){fmOf(P).inv=null;FMV.feat=null;}return r.t;});}
       else if(k==='ses')go('⭐ Sesión',()=>fmProjWork(P));
       else if(k==='all'){let n=0;while(fmOf(P)&&fmOf(P).proj&&fmOf(P).proj.n<Dk.wk[fmOf(P).proj.wi][2]&&canAfford('⭐ Sesión')&&!P.event&&!P.dlg&&n++<12)useAct(()=>fmProjWork(P),'⭐ Sesión');re();}

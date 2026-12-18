@@ -186,7 +186,7 @@ var v4Met=function(k,a){const L=[];const f=(ic,l,v,t,c)=>L.push([ic,l,v,t,c||'']
 function v4MetPut(B,c){if(!B||B.querySelector(':scope>.v4mt'))return;const h=v4MtHTML(v4Met(c[0],c[1]));if(!h)return;
   const kids=[...B.children].slice(0,6);const tr=kids.find(x=>x.matches('.ntabs,.mkt,.nwt'));const h3=kids.find(x=>x.tagName==='H3');const ref=tr||h3||B.querySelector(':scope>.shx');
   if(ref)ref.insertAdjacentHTML('afterend',h);else B.insertAdjacentHTML('afterbegin',h);}
-function v4Ctx(n,k){const f=window[n];if(typeof f!=='function')return;const w=function(...a){V4.cx.push([k,a]);try{return f.apply(this,a);}finally{V4.cx.pop();}};w._shk=1;window[n]=w;}
+function v4Ctx(n,k){const f=/** @type {any} */(window[n]);if(typeof f!=='function')return;const w=function(...a){V4.cx.push([k,a]);try{return f.apply(this,a);}finally{V4.cx.pop();}};w._shk=1;window[n]=/** @type {any} */(w);}
 [['showMarket','bol'],['showBizD','emp'],['showBiz','empl'],['showBanks','ban'],['showFinance','ban'],['showJob','car'],['showEconomy','pais']].forEach(([n,k])=>{try{v4Ctx(n,k);}catch(e){}});
 {const _o=openSheetRaw;openSheetRaw=function(){const r=_o.apply(this,arguments);try{const B=$('sheetIn');v4Crumbs(B);const c=V4.cx[V4.cx.length-1];if(c)v4MetPut(B,c);v4RowScan(true);}catch(e){console.warn('v24b hoja',e);}return r;};}
 // País (panel en horizontal): métricas debajo de las pestañas

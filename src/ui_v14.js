@@ -117,7 +117,7 @@ MKTAB_FN.bd=[()=>{ensureV14();const me=natOf(P).id;const L=[...new Set([me].conc
   b.querySelectorAll('[data-bb]').forEach(x=>x.onclick=()=>{const r=bondBuy(x.dataset.bb,Math.max(0,P.dinero)*BSEL.a);if(r.err){toast('⚠️',r.err);return;}log(r.ok,'good');sfx('coin');save();render();showMarket('bd');});
   b.querySelectorAll('[data-bs]').forEach(x=>x.onclick=()=>{const r=bondSell(+x.dataset.bs);if(r.ok)log(r.ok);save();render();showMarket('bd');});}];
 // la cartera muestra materias primas y bonos
-{const _pf=MKTAB_FN.pf[0];MKTAB_FN.pf[0]=()=>{let h=_pf();const b=P.bk;const cm=Object.keys(b.cm||{}),bd=b.bd||[];if(cm.length||bd.length)h+=`<div class="sect">Materias primas y bonos</div>`+cm.map(k=>`<div class="stk"><div class="nm"><b>${RES0[k][1]} ${RES0[k][0]}</b><span>${resQty(k,b.cm[k].q)}</span></div><div class="px">${fmt(toInt(b.cm[k].q*G.rs[k].p,'USD'))}</div></div>`).join('')+
+{const _pf=/** @type {any} */(MKTAB_FN.pf[0]);MKTAB_FN.pf[0]=()=>{let h=_pf();const b=P.bk;const cm=Object.keys(b.cm||{}),bd=b.bd||[];if(cm.length||bd.length)h+=`<div class="sect">Materias primas y bonos</div>`+cm.map(k=>`<div class="stk"><div class="nm"><b>${RES0[k][1]} ${RES0[k][0]}</b><span>${resQty(k,b.cm[k].q)}</span></div><div class="px">${fmt(toInt(b.cm[k].q*G.rs[k].p,'USD'))}</div></div>`).join('')+
   bd.map(z=>`<div class="stk"><div class="nm"><b>Bono ${G.nations[z.nid].name} ${z.y.toFixed(2)} %</b><span>vence ${z.mat}</span></div><div class="px">${fmt(toInt(z.f*bondPx(z),z.cur))}</div></div>`).join('');return h;};}
 
 /* ----- recursos del país en País → Economía ----- */

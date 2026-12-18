@@ -55,7 +55,7 @@ function fcWork(p,i){const f=p.fc,C=FC[f.k];const big=i===1;const cost=big?toInt
 const VEN=[['bar o foro local',30,300,8,'en tu provincia'],['arena nacional',4e3,15e3,35,'en tu país'],['gira internacional',8e4,4e5,80,'fuera de tu país']];
 function fcShow(p,v){const f=p.fc,C=FC[f.k];const [nm,minF,cap,price,where]=VEN[v];const base=v===0?f.fans.loc:v===1?f.fans.nac+f.fans.loc*.3:f.fans.int;if(base<minF)return ([`Necesitas al menos ${fmtK(minF)} fans en tu provincia para llenar un bar o foro local.`,`Necesitas al menos ${fmtK(minF)} fans en tu país para llenar una arena nacional.`,`Necesitas al menos ${fmtK(minF)} fans fuera de tu país para llenar una gira internacional.`][v]);
   if(p.s.salud<30&&chance(.4)){p.s.salud=clamp(p.s.salud+5,0,100);return fcScandal(p,'cancelar de último minuto por agotamiento');}
-  const q=fcQual(p);const att=Math.min(cap,base*(.02+q/3000))*R(.6,1.05);const gross=att*price;const net=gross*(v===0?.5:v===1?.4:.35);p.dinero+=fcNet(p,net);f.earn+=net;
+  const q=fcQual(p);const att=Math.min(/** @type {any} */(cap),base*(.02+q/3000))*R(.6,1.05);const gross=att*/** @type {any} */(price);const net=gross*(v===0?.5:v===1?.4:.35);p.dinero+=fcNet(p,net);f.earn+=net;
   const add=fcAddFans(p,q,.3+v*.15);p.s.salud=clamp(p.s.salud-v*2,0,100);f.act=Math.min(4,f.act+1);
   return `${C.show} (${nm}): ${fmtK(att)} asistentes, utilidad ${fmt(toInt(net,'USD'))} después de producción y comisiones · +${fmtK(add)} fans.`;}
 function fcSocial(p,risky){const f=p.fc;const q=fcQual(p)*(risky?1.2:.8);if(risky&&chance(.14+(100-f.img)/500))return fcScandal(p,'una pelea en redes sociales que se salió de control');const add=fcAddFans(p,q,risky?.4:.15);f.img=clamp(f.img+(risky?-2:1),0,100);
@@ -69,8 +69,8 @@ const fcPow=p=>{const f=p.fc;return f.sk*.75+p.s.salud*.25+COACH[f.coach][2]*3;}
 const rkPow=rk=>95-rk*.6; // poder de un rival según su lugar en el ranking (el #1 ≈ 94, el #90 ≈ 41)
 function fcOdds(p,o){const f=p.fc;return clamp(.5+(fcPow(p)-rkPow(clamp(f.rk-[-15,0,10][o],1,99)))/30,.05,.95);}
 function fcFight(p,o){const f=p.fc;const [nm,d,mult]=FIGHT_OPP[o];const pw=clamp(fcOdds(p,o)+gz()*5/30,.05,.95);
-  const purse=(1500+Math.pow(fcFans(f),.85)*1.2)*mult*(f.rk<=10?2:1);const win=chance(pw),ko=chance(.35);p.s.salud=clamp(p.s.salud-(win?RI(2,6):RI(6,14)),0,100);
-  if(win){f.rec[0]++;if(ko)f.rec[2]++;f.rk=Math.max(1,f.rk-(o===2?RI(10,18):o===1?RI(5,10):RI(1,3)));fcAddFans(p,fcQual(p),(ko?1.6:1.2)*mult);}else{f.rec[1]++;f.rk=Math.min(99,f.rk+RI(3,8));if(chance(.15))f.inj=RI(2,6);}
+  const purse=(1500+Math.pow(fcFans(f),.85)*1.2)*/** @type {any} */(mult)*(f.rk<=10?2:1);const win=chance(pw),ko=chance(.35);p.s.salud=clamp(p.s.salud-(win?RI(2,6):RI(6,14)),0,100);
+  if(win){f.rec[0]++;if(ko)f.rec[2]++;f.rk=Math.max(1,f.rk-(o===2?RI(10,18):o===1?RI(5,10):RI(1,3)));fcAddFans(p,fcQual(p),(ko?1.6:1.2)*/** @type {any} */(mult));}else{f.rec[1]++;f.rk=Math.min(99,f.rk+RI(3,8));if(chance(.15))f.inj=RI(2,6);}
   const pay=purse*(win?1.3:1);p.dinero+=fcNet(p,pay);f.earn+=pay;f.act=Math.min(4,f.act+1);
   return ((win?(ko?`¡Ganas por nocaut contra ${nm} (probabilidad ${Math.round(pw*100)} %)!`:`¡Ganas por decisión contra ${nm} (probabilidad ${Math.round(pw*100)} %)!`):(ko?`Pierdes por nocaut contra ${nm} (probabilidad ${Math.round(pw*100)} %)!`:`Pierdes por decisión contra ${nm} (probabilidad ${Math.round(pw*100)} %)!`))+` Bolsa ${fmt(toInt(pay,'USD'))}. Récord ${f.rec[0]}-${f.rec[1]} (${f.rec[2]} KO) · ranking mundial #${f.rk}.`+(f.inj?` Lesión: ${f.inj} mes(es).`:''));}
 function fcTitle(p){const f=p.fc;if(!(f.rk<=3))return 'Necesitas estar en el top 3 del ranking para pelear por el título.';const pw=clamp(.5+(fcPow(p)-(92+gz()*5))/30,.08,.9);const purse=2e5+Math.pow(fcFans(f),.9)*2;
