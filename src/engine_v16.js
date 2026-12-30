@@ -116,6 +116,6 @@ const fcFull=p=>p&&p.fc&&!p.job&&!p.career.track&&!p.edu.uni&&!p.ruler;
 ACT_COST.unshift([/^⭐ Entrenar/,20],[/^⭐ Obra grande/,45],[/^⭐ Obra/,15],[/^⭐ Show local/,4],[/^⭐ Show nacional/,12],[/^⭐ Show internacional/,40],[/^⭐ Redes/,2],[/^⭐ Pelea por el título/,90],[/^⭐ Pelea/,60],[/^⭐ Causa/,3],[/^⭐ Patrocinio/,5]);
 {const _co=careerOptions;careerOptions=function(){const p=P,a=_co();if(p.age>=12&&!p.prison&&!p.ruler){
   if(p.fc)a.push({sec:'Fama y espectáculo',t:`⭐ Tu carrera: ${FC[p.fc.k].n} · ${FTIT[fcTier(p.fc)]}`,s:`${fmtK(fcFans(p.fc))} fans · nivel ${Math.round(p.fc.sk)} · toca para abrir el panel`,can:true,fn:()=>{if(typeof showFame==='function'&&typeof setTimeout!=='undefined')setTimeout(()=>showFame(),0);return null;}});
-  Object.entries(FC).forEach(([k,c])=>{if(p.fc&&p.fc.k===k)return;const minA=c.sp?12:14;
+  Object.entries(FC).forEach(([k,c])=>{if(['modelo','comedia','dj'].includes(k))return; /* retiradas de la oferta (dic 2026) */if(p.fc&&p.fc.k===k)return;const minA=c.sp?12:14;
     a.push({sec:'Fama y espectáculo',t:p.fc?`${c.ic} Cambiar a ${c.n.toLowerCase()}`:`${c.ic} Empezar en ${c.n.toLowerCase()}`,s:((c.sp?(c.sp===2?'Entrenamiento, peleas, ranking y título mundial':'Entrenamiento, fichajes, campeonatos y selección'):`Obras, presentaciones, contratos y el ${c.aw}`)+` · cuenta tu ${c.at}`+(p.fc?' · cambiar te deja ~30 % de tus fans':'')+(c.sp?' · hasta 32 años':'')),can:p.age>=minA&&!(c.sp&&p.age>32),
       fn:()=>{if(p.fc){for(const x in p.fc.fans)p.fc.fans[x]*=.3;FL(p,'fama',fcFama(p.fc));}return fcStart(p,k);}});});}return a;};}
